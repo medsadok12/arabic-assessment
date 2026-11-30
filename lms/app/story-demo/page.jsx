@@ -47,7 +47,7 @@ export default function StoryDemo() {
       .story-demo header,.story-demo nav{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
       .story-demo a{color:#276c5d}.story-demo .tag{font-size:14px;color:#586e68}
       .story-demo article{margin:20px 0;background:white;border:1px solid #e1e8dc;border-radius:28px;overflow:hidden;box-shadow:0 12px 40px #254f4210}
-      .story-demo svg{display:block;width:100%;max-height:400px;background:#e5f4ea}
+      .story-demo .story-illustration{display:block;width:100%;height:auto;background:#e5f4ea}
       .story-demo .copy{padding:24px 32px}.story-demo h1{font-size:clamp(24px,4vw,34px);margin:8px 0 16px;line-height:1.7}
       .story-demo p{font-size:clamp(21px,3.4vw,28px);line-height:2.2;margin:0 0 16px}
       .story-demo button{font:inherit;font-weight:700;min-height:48px;border-radius:14px;border:1px solid #bfd4ca;background:white;color:#275f52;padding:10px 22px;cursor:pointer}
@@ -59,11 +59,11 @@ export default function StoryDemo() {
     `}</style>
     <div className="shell"><header><Link href="/">أكاديمية عارم</Link><span className="tag">نموذج قصة تفاعلية · ٧ سنوات</span></header>
       <progress max={pages.length} value={page+1} aria-label="التقدم في القصة"/>
-      <article><Scene page={page}/><div className="copy"><span className="tag">{chapter}</span><h1>{title}</h1><p>{text}</p>
+      <article><img className="story-illustration" src="/stories/faheem-runaway-letter-generated.png" alt="مشاهد قصة فهيم والحرف الهارب — صورة قصصية مولّدة" fetchPriority="high"/><div className="copy"><span className="tag">{chapter}</span><h1>{title}</h1><p>{text}</p>
         {page === 3 && <section aria-label="اختيار الحرف"><div className="choices">{['ت', 'ب', 'ن'].map(letter => <button key={letter} aria-label={`حرف ${letter}`} aria-pressed={answer === letter} onClick={() => { setAnswer(letter); if (letter === 'ب') setSolved(true); }} disabled={solved}>{letter}</button>)}</div><p className="feedback" role="status">{solved ? 'أَحْسَنْتَ! ب + اب = بَابٌ. لِنُكْمِلِ الْقِصَّةَ!' : answer ? 'حَاوِلْ مَرَّةً أُخْرَى. ابْحَثْ عَنِ الْحَرْفِ ذِي النُّقْطَةِ الْوَاحِدَةِ تَحْتَهُ.' : 'اخْتَرِ الْحَرْفَ الْمُنَاسِبَ.'}</p></section>}
         <nav aria-label="صفحات القصة"><button onClick={() => setPage(p => p-1)} disabled={page === 0}>السابقة</button><span aria-live="polite">{page+1} / {pages.length}</span>{page < pages.length-1 ? <button className="primary" disabled={page === 3 && !solved} onClick={() => setPage(p => p+1)}>التالية</button> : <button className="primary" onClick={() => setDone(true)}>أَنْهَيْتُ الْقِصَّةَ</button>}</nav>
         {done && <section className="done" role="status"><h2>أَحْسَنْتَ يَا صَدِيقَ فَهِيمٍ!</h2><p>مَا الْكَلِمَةُ الَّتِي أَكْمَلْتَهَا؟</p><button onClick={restart}>إعادة القصة من البداية</button></section>}
-      </div></article><small>معاينة تجريبية برسوم أولية، بلا تسجيل دخول أو حفظ نقاط. لم يُضَف تسجيل صوتي لهذا النموذج بعد.</small>
+      </div></article><small>معاينة تجريبية بصورة قصصية مولّدة، بلا تسجيل دخول أو حفظ نقاط. لم يُضَف تسجيل صوتي لهذا النموذج بعد.</small>
     </div>
   </main>;
 }
