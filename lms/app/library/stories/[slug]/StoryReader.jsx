@@ -1,11 +1,12 @@
 'use client';
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect, useMemo, useRef } from 'react';
 import Link from 'next/link';
 import StoryReadAlong from '../../../../components/StoryReadAlong';
 import StoryFlipBook from '../../../../components/StoryFlipBook';
 import { useStoryNarration, PageListenButton } from '../../../../components/StoryNarration';
 import { childFetch } from '../../../../lib/child-fetch';
 import { splitStoryPages, normalizePageAudio } from '../../../../lib/story-audio';
+import { displayNumber } from '../../../../lib/display-number';
 
 const LEVEL_LABELS = { 1: 'مستوى 1', 2: 'مستوى 2', 3: 'مستوى 3' };
 
@@ -14,9 +15,9 @@ export default function StoryReader({ story, alreadyRead, isTeacher, isPublic = 
   const readOnly  = isTeacher || isPublic;
   const backHref  = isPublic ? '/' : '/library';
   const backLabel = isPublic ? '→ أكاديمية عارم' : '→ العودة للمكتبة';
-  const pages       = splitStoryPages(story.content);
+  const pages       = useMemo(() => splitStoryPages(story.content), [story.content]);
   const isMultiPage = pages.length > 1;
-  const pageAudio   = normalizePageAudio(story.page_audio, pages.length); // صوت كل صفحة بفهرسها
+  const pageAudio   = useMemo(() => normalizePageAudio(story.page_audio, pages.length), [story.page_audio, pages.length]); // صوت كل صفحة بفهرسها
 
   const [read,       setRead]       = useState(alreadyRead);
   const [loading,    setLoading]    = useState(false);
@@ -38,23 +39,44 @@ export default function StoryReader({ story, alreadyRead, isTeacher, isPublic = 
     return () => window.removeEventListener('resize', check);
   }, []);
 
-  /* تتبع التمرير للقصص ذات الصفحة الواحدة */
+  /* القارئ المتوازن يمرّر النص داخل مساحة مستقلة تحت الصورة. لا نحتسب
+     النص الاحتياطي قبل تنقية الصفحة وتهيئة تقسيمها النهائي كقراءة مكتملة. */
   useEffect(() => {
     if (isMultiPage) return;
-    const el = contentRef.current;
-    if (!el) return;
-    const fn = () => {
-      const { scrollTop, scrollHeight, clientHeight } = el;
-      const pct = scrollHeight <= clientHeight
+    const container = contentRef.current;
+    if (!container) return;
+    if (!read) { setBtnReady(false); setScrollPct(0); }
+    let reading = null;
+    const update = () => {
+      const frame = container.querySelector('.story-page-frame[data-story-layout-ready="true"]');
+      const next = frame?.querySelector('.story-page-reading');
+      if (!next) return;
+      if (reading !== next) {
+        if (reading) resize?.unobserve(reading);
+        reading = next;
+        resize?.observe(reading);
+      }
+      const { scrollTop, scrollHeight, clientHeight } = reading;
+      if (!reading.hidden && clientHeight <= 0) return;
+      const pct = reading.hidden || scrollHeight <= clientHeight + 1
         ? 100
-        : Math.round((scrollTop / (scrollHeight - clientHeight)) * 100);
+        : Math.max(0, Math.min(100, Math.round((scrollTop / (scrollHeight - clientHeight)) * 100)));
       setScrollPct(pct);
       if (pct >= 80 && !read) setBtnReady(true);
     };
-    el.addEventListener('scroll', fn, { passive: true });
-    fn();
-    return () => el.removeEventListener('scroll', fn);
-  }, [isMultiPage, read]);
+    const resize = typeof ResizeObserver === 'undefined' ? null : new ResizeObserver(update);
+    const changes = new MutationObserver(update);
+    resize?.observe(container);
+    changes.observe(container, { childList: true, subtree: true });
+    container.addEventListener('scroll', update, { passive: true, capture: true });
+    window.addEventListener('resize', update);
+    update();
+    return () => {
+      resize?.disconnect(); changes.disconnect();
+      container.removeEventListener('scroll', update, true);
+      window.removeEventListener('resize', update);
+    };
+  }, [isMultiPage, read, story.id, story.content]);
 
   const handleComplete = async () => {
     if (read || loading || readOnly) return;
@@ -132,6 +154,27 @@ export default function StoryReader({ story, alreadyRead, isTeacher, isPublic = 
     .sr-scroll-box::-webkit-scrollbar { width:6px; }
     .sr-scroll-box::-webkit-scrollbar-thumb { background:#e2e8f0;border-radius:99px; }
     .sr-scroll-box p { margin:0 0 1em; }
+    .sr-single { font-family:var(--font-cairo),var(--font-tajawal),sans-serif; }
+    .sr-single-top { display:flex;align-items:center;justify-content:space-between;gap:12px;max-width:760px;margin:0 auto 14px; }
+    .sr-single-top .sr-back { margin:0;min-height:44px; }
+    .sr-single-count { color:#8a7c60;font-size:.8rem;direction:ltr;white-space:nowrap; }
+    .sr-single-header { display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px 10px;padding:12px 4px 16px;border-radius:0;margin-bottom:0;overflow:visible; }
+    .sr-single-header .sr-icon { font-size:1.55rem;line-height:1.7;margin:0; }
+    .sr-single-header .sr-title { color:#1a2b4a;font-size:1.2rem;line-height:1.7;margin:0;text-shadow:none; }
+    .sr-single-header .sr-meta { grid-column:1/-1;gap:7px; }
+    .sr-single-header .sr-badge { color:#655c49;background:#f4efe5;border-color:#ece3d0;font-size:.78rem;font-weight:700; }
+    .sr-single-header .sr-pts-badge { font-size:.78rem; }
+    .sr-single .sr-prog-bar { position:static;margin-bottom:12px;height:4px;background:#eee7d8; }
+    .sr-balanced-box { --story-reading-size:1.55rem;background:#fffdf5;height:min(660px,70vh);min-height:480px;max-height:none;padding:12px 12px 4px;overflow:hidden;border:1px solid #eee5d5;border-radius:16px;box-shadow:none;min-width:0; }
+    .sr-single-audio { display:flex;justify-content:center;padding:20px 0 10px;max-width:760px;margin:0 auto; }
+    @media(max-width:639px) {
+      .sr-single { padding:14px 12px 36px; }
+      .sr-single-top { margin-bottom:8px; }
+      .sr-single-top .sr-back { padding:6px 11px;font-size:.8rem; }
+      .sr-single-header { padding:9px 2px 13px; }
+      .sr-single-header .sr-title { font-size:1.1rem; }
+      .sr-balanced-box { height:70vh;min-height:440px;padding:10px 8px 2px; }
+    }
     .sr-end-btn { display:flex;align-items:center;justify-content:center;gap:10px;width:100%;max-width:760px;margin:18px auto 0;border:none;border-radius:18px;padding:16px 24px;font-size:1.05rem;font-weight:900;cursor:pointer;color:#fff;font-family:inherit;transition:all .22s;box-shadow:0 6px 24px rgba(0,0,0,.18); }
     .sr-end-btn:disabled { opacity:.55;cursor:not-allowed; }
     .sr-done-card { display:flex;align-items:center;gap:14px;background:#f0fdf4;border:2px solid #86efac;border-radius:18px;padding:16px 20px;margin-top:16px;max-width:760px;margin-left:auto;margin-right:auto; }
@@ -143,31 +186,33 @@ export default function StoryReader({ story, alreadyRead, isTeacher, isPublic = 
 
       {/* ══ الحاسوب: صفحة واحدة ══ */}
       {!isMultiPage && (
-        <div className="sr-wrap" style={{ maxWidth: 800 }}>
-          <Link href={backHref} className="sr-back">{backLabel}</Link>
-          <div className="sr-header" style={{ background:`linear-gradient(135deg,${accent}ee,${accent})` }}>
-            <div className="sr-header-deco" />
+        <div className="sr-wrap sr-single" style={{ maxWidth: 800 }}>
+          <div className="sr-single-top">
+            <Link href={backHref} className="sr-back">{backLabel}</Link>
+            <span className="sr-single-count">1 / 1</span>
+          </div>
+          <div className="sr-header sr-single-header">
             <span className="sr-icon">{story.icon || '📖'}</span>
             <h1 className="sr-title">{story.title}</h1>
             <div className="sr-meta">
               <span className="sr-badge">{LEVEL_LABELS[story.level] || 'مستوى 1'}</span>
               <span className="sr-badge">⏱ {story.length || 'قصيرة'}</span>
-              {!readOnly && <span className="sr-pts-badge" style={{ color:accent }}>⭐ {story.points || 10} نقطة</span>}
+              {!readOnly && <span className="sr-pts-badge" style={{ color:accent }}>⭐ {displayNumber(story.points || 10)} نقطة</span>}
               {isTeacher && story.status === 'draft' && (
                 <span style={{ background:'rgba(251,191,36,.9)', color:'#78350f', borderRadius:20, padding:'3px 12px', fontSize:'.7rem', fontWeight:900 }}>✏️ مسودة</span>
               )}
             </div>
           </div>
           <div className="sr-prog-bar"><div className="sr-prog-fill" style={{ width:`${scrollPct}%`, background:accent }} /></div>
-          <div className="sr-scroll-box" ref={contentRef}>
+          <div className="sr-scroll-box sr-balanced-box" ref={contentRef}>
             {story.content
-              ? <StoryReadAlong html={story.content} enabled={narr.stateOf(0).readAlong} activeWord={narr.stateOf(0).activeWord} />
+              ? <StoryReadAlong key={story.content} balanced html={story.content} enabled={narr.stateOf(0).readAlong} activeWord={narr.stateOf(0).activeWord} />
               : <p style={{ color:'#94a3b8', textAlign:'center', padding:'40px 0' }}>محتوى القصة سيضاف قريباً...</p>
             }
           </div>
           {narr.audioElement}
           {narr.hasAudio && (
-            <div style={{ display:'flex', justifyContent:'center', margin:'24px auto 8px' }}>
+            <div className="sr-single-audio">
               <PageListenButton state={narr.stateOf(0)} onClick={() => narr.toggle(0)} pageNumber={1} />
             </div>
           )}

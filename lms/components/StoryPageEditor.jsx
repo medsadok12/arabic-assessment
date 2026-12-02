@@ -3,6 +3,8 @@ import { useState, useEffect, useRef } from 'react';
 import { splitStoryPages } from '../lib/story-audio';
 import { uploadStoryPageAudio } from '../lib/story-audio-client';
 import StoryPageAudioField from './StoryPageAudioField';
+import StoryReadAlong from './StoryReadAlong';
+import { displayNumber } from '../lib/display-number';
 
 /* ─── تعريف التخطيطات ─────────────────────────────────────────── */
 const LAYOUTS = [
@@ -366,13 +368,13 @@ export default function StoryPageEditor({
 
         /* ── معاينة ── */
         .spe-preview {
-          border:1.5px solid #e2e8f0; border-radius:14px; padding:18px;
-          background:#fffdf5; min-height:60px;
-          font-family:'Cairo','Tajawal',sans-serif; font-size:.92rem;
+          border:1.5px solid #e2e8f0; border-radius:14px; padding:14px;
+          background:#fffdf5; height:min(600px,70vh); min-height:480px;
+          width:100%; max-width:480px; min-width:0; margin-inline:auto;
+          box-sizing:border-box; --story-reading-size:1.55rem;
+          font-family:var(--font-cairo),var(--font-tajawal),sans-serif; font-size:.92rem;
           line-height:1.85; color:#2d1f0e; direction:rtl;
         }
-        .spe-preview img { max-width:100%; border-radius:8px; }
-        .spe-preview .sp-text { margin:0; }
 
         /* ── label صغير ── */
         .spe-lbl { font-size:.8rem; font-weight:800; color:#374151; margin-bottom:8px; display:block; }
@@ -526,8 +528,8 @@ export default function StoryPageEditor({
 
         {/* ══ معاينة مباشرة ══ */}
         <div style={{ marginTop: 4 }}>
-          <span className="spe-lbl">معاينة الصفحة {sel + 1}:</span>
-          <div className="spe-preview" dangerouslySetInnerHTML={{ __html: pageToHtml(cur) }} />
+          <span className="spe-lbl">معاينة الصفحة {displayNumber(sel + 1)} — العرض المتوازن:</span>
+          <div className="spe-preview"><StoryReadAlong balanced html={pageToHtml(cur)} /></div>
         </div>
 
         {/* ══ تحكم في الصفحة ══ */}

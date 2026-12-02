@@ -3,6 +3,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import DOMPurify from 'dompurify';
 import { htmlToText } from '../lib/html-text';
 import { readAlongWords } from '../lib/story-read-along';
+import { BALANCED_STORY_CSS, prepareBalancedStoryLayout, scrollBalancedActiveWord } from '../lib/story-balanced-layout';
 
 const BLOCK_END = /^(P|DIV|H[1-6]|LI|BLOCKQUOTE)$/;
 const MEDIA = 'img,video,audio,iframe,svg,canvas,input,select,textarea,button,table,tbody,thead,tfoot,tr,td,th';
@@ -64,8 +65,9 @@ export function wrapReadAlongWords(root, originalHtml) {
   return true;
 }
 
-export default function StoryReadAlong({ html, enabled = false, activeWord = -1, style, ...props }) {
+export default function StoryReadAlong({ html, enabled = false, activeWord = -1, balanced = false, style, className, ...props }) {
   const rootRef = useRef(null);
+  const lastScrollRef = useRef({ clean: null, index: -1 });
   const [clean, setClean] = useState(null);
   const safeMarkup = useMemo(() => ({ __html: clean || '' }), [clean]);
   useEffect(() => {
@@ -73,8 +75,9 @@ export default function StoryReadAlong({ html, enabled = false, activeWord = -1,
     const root = document.createElement('div');
     root.innerHTML = safe;
     if (enabled) wrapReadAlongWords(root, html);
+    if (balanced) prepareBalancedStoryLayout(root);
     setClean(root.innerHTML);
-  }, [html, enabled]);
+  }, [html, enabled, balanced]);
 
   useClientLayoutEffect(() => {
     const root = rootRef.current;
@@ -83,15 +86,20 @@ export default function StoryReadAlong({ html, enabled = false, activeWord = -1,
       word.classList.toggle('story-read-current', enabled && Number(word.dataset.storyWord) === activeWord);
     });
     root.dataset.storyAppliedWord = String(enabled ? activeWord : -1);
+    if (balanced && enabled && activeWord >= 0 && (lastScrollRef.current.clean !== clean || lastScrollRef.current.index !== activeWord)) {
+      scrollBalancedActiveWord(root, root.querySelector(`[data-story-word="${activeWord}"]`));
+    }
+    lastScrollRef.current = { clean, index: enabled ? activeWord : -1 };
   }); // Reapply after every commit: the flipbook/HTML renderer can replace a text run.
 
   return (
     <>
       {enabled && <style>{CSS}</style>}
+      {balanced && <style>{BALANCED_STORY_CSS}</style>}
       {clean === null
-        ? <div {...props} ref={rootRef} data-story-active-word={enabled ? activeWord : -1}
+        ? <div {...props} ref={rootRef} className={[className, balanced && 'story-balanced-content'].filter(Boolean).join(' ') || undefined} data-story-balanced={String(balanced)} data-story-active-word={enabled ? activeWord : -1}
             data-story-read-along={String(enabled)} style={{ ...style, whiteSpace: 'pre-line' }}>{htmlToText(html)}</div>
-        : <div {...props} ref={rootRef} data-story-active-word={enabled ? activeWord : -1}
+        : <div {...props} ref={rootRef} className={[className, balanced && 'story-balanced-content'].filter(Boolean).join(' ') || undefined} data-story-balanced={String(balanced)} data-story-active-word={enabled ? activeWord : -1}
             data-story-read-along={String(enabled)} style={style} dangerouslySetInnerHTML={safeMarkup} />}
     </>
   );

@@ -4,6 +4,7 @@ import Link from 'next/link';
 import HTMLFlipBook from 'react-pageflip';
 import StoryReadAlong from './StoryReadAlong';
 import { useStoryNarration, PageListenButton, AutoFlipToggle } from './StoryNarration';
+import { displayNumber } from '../lib/display-number';
 
 /* ── صفحة واحدة ── */
 const StoryNarrationContext = createContext(null);
@@ -15,7 +16,7 @@ const StoryPage = forwardRef(function StoryPage({ html, pageNum, total, isRight,
       <div style={{
         background: '#fffdf5',
         height: '100%',
-        padding: '26px 22px 40px',
+        padding: '14px 16px 32px',
         boxSizing: 'border-box',
         display: 'flex', flexDirection: 'column',
         position: 'relative',
@@ -31,15 +32,15 @@ const StoryPage = forwardRef(function StoryPage({ html, pageNum, total, isRight,
               borderRight: isRight ? 'none' : '1px solid #e8d9b8',
             }),
       }}>
-        <StoryReadAlong style={{ flex: 1, overflow: 'hidden' }} html={html}
+        <StoryReadAlong balanced style={{ flex: '1 1 auto', minHeight: 0 }} html={html}
           enabled={narration?.readAlong} activeWord={narration?.activeWord ?? -1} />
         <div style={{
           position: 'absolute', bottom: 10, left: '50%', transform: 'translateX(-50%)',
-          fontSize: '.58rem', color: '#c4a96d', fontWeight: 700,
+          fontSize: '.7rem', color: '#8c7e57', fontWeight: 700,
           letterSpacing: '.05em', whiteSpace: 'nowrap',
           direction: 'ltr',
         }}>
-          {total} / {pageNum}
+          {displayNumber(pageNum)} / {displayNumber(total)}
         </div>
       </div>
     </div>
@@ -49,6 +50,26 @@ const StoryPage = forwardRef(function StoryPage({ html, pageNum, total, isRight,
 /* ── أزرار التنقل ثلاثية الأبعاد (رجوع/التالي/انتهيت) — بنفس روح زر الاستماع:
       حافة سفلية أغمق + ظل، وتغوص عند الضغط. لون «التالي» = لون القصة نفسها ── */
 const NAV_CSS = `
+  .sfb-fullscreen { position:fixed; inset:0; z-index:9999; height:100vh; height:100dvh;
+    display:grid; grid-template-rows:auto minmax(0,1fr) auto; direction:rtl; background:#fffdf5;
+    --story-reading-size:1.55rem; }
+  .sfb-fullscreen-header { padding:calc(10px + env(safe-area-inset-top,0px)) max(14px,env(safe-area-inset-right,0px)) 6px max(14px,env(safe-area-inset-left,0px));
+    background:#fffdf5; border-bottom:1px solid #f0e6cf; min-width:0; }
+  .sfb-header-actions { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; }
+  .sfb-back-link { display:inline-flex; align-items:center; justify-content:center; min-height:42px;
+    padding:7px 13px; border-radius:14px; background:#1A2B4A; color:#fff; text-decoration:none;
+    font-size:.82rem; font-weight:800; font-family:inherit; }
+  .sfb-fullscreen-header .snb-auto { min-height:42px; padding:6px 10px; font-size:.8rem; }
+  .sfb-progress-dots { display:flex; justify-content:center; align-items:center; flex-wrap:wrap;
+    gap:6px; min-height:24px; padding-top:6px; }
+  .sfb-page-area { min-height:0; min-width:0; overflow:hidden; position:relative; }
+  .sfb-page-area-inner { height:100%; width:100%; transform:scaleX(-1); touch-action:pan-y; }
+  .sfb-fullscreen-footer { box-sizing:border-box; min-height:calc(100px + env(safe-area-inset-bottom,0px));
+    padding:8px max(12px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));
+    display:flex; align-items:center; justify-content:space-between; gap:10px;
+    background:#fffdf5; border-top:1.5px solid #f0e6cf; direction:rtl; }
+  @media(max-width:360px) { .sfb-fullscreen { --story-reading-size:1.4rem; }
+    .sfb-fullscreen-header .snb-auto,.sfb-back-link { font-size:.76rem; } }
   .sfb-nav { display:inline-flex; align-items:center; justify-content:center; gap:8px; box-sizing:border-box;
     min-height:54px; padding:0 20px; border-radius:16px; font-family:inherit; font-size:1.05rem; font-weight:900;
     cursor:pointer; user-select:none; text-decoration:none; white-space:nowrap; background-repeat:no-repeat;
@@ -71,18 +92,20 @@ function NavBtn({ kind = 'prev', onClick, disabled, href, children, style }) {
   return <button type="button" className={cls} onClick={onClick} disabled={disabled} style={style}>{children}</button>;
 }
 
-/* شريط أزرار الجوال أسفل الشاشة — الكتاب يقصر بقدره فلا تغطي الأزرار نص الصفحة */
+/* Reserve both chrome regions before the first measured viewport is available. */
 const FS_BAR_H = 100;
+const FS_HEADER_H = 82;
 
 /* حساب الأبعاد — يُستدعى فقط من جانب العميل */
 function calcDims(mode) {
   const vw = window.innerWidth;
-  const vh = window.innerHeight;
-  if (mode === 'fullscreen') return { w: vw, h: vh - FS_BAR_H };
+  const visual = window.visualViewport;
+  const vh = visual && visual.scale === 1 ? visual.height : window.innerHeight;
+  if (mode === 'fullscreen') return { w: Math.max(1,vw), h: Math.max(1,Math.floor(vh - FS_BAR_H - FS_HEADER_H)) };
   if (mode === 'spread') {
     const totalW = Math.min(vw - 48, 1100);
     const w = Math.floor((totalW - 12) / 2);
-    const h = Math.min(Math.round(w * 1.42), vh - 230);
+    const h = Math.max(280,Math.min(Math.round(w * 1.42), vh - 230));
     return { w, h };
   }
   const w = Math.min(vw - 32, 500);
@@ -102,14 +125,16 @@ export default function StoryFlipBook({
 }) {
   const bookRef     = useRef(null);
   const isFlipping  = useRef(false);
-  const touchStartX = useRef(null);
+  const touchStart = useRef(null);
+  const pageAreaRef = useRef(null);
   const [current, setCurrent] = useState(0);
+  const currentRef = useRef(current);
+  currentRef.current = current;
   /*
     dims = null حتى يُحسب من العميل (يمنع Hydration mismatch وتهيئة خاطئة)
     key على HTMLFlipBook يجبر إعادة التهيئة كلما تغيّرت الأبعاد
   */
   const [dims, setDims] = useState(null);
-  const [hoverSide, setHoverSide] = useState(null); // 'left' | 'right'
 
   const totalPages = pages.length;
   /* وضع الحاسوب يعرض صفحتين معاً (current وcurrent+1): آخر عرض هو الذي تظهر فيه
@@ -119,16 +144,31 @@ export default function StoryFlipBook({
 
   /* ── حساب الأبعاد ── */
   useEffect(() => {
-    // تهيئة فورية بعد أول render
-    setDims(calcDims(mode));
+    const measure = () => {
+      const area = pageAreaRef.current;
+      const fallback = calcDims(mode);
+      const next = mode === 'fullscreen' && area?.clientWidth && area?.clientHeight
+        ? { w: area.clientWidth, h: area.clientHeight } : fallback;
+      setDims(previous => {
+        if (previous?.w === next.w && previous?.h === next.h) return previous;
+        // The keyed book is recreated at this size; its previous turn may never
+        // send a final "read" event after the old instance leaves the page.
+        isFlipping.current = false;
+        return next;
+      });
+    };
+    measure();
 
     let timer;
     const onResize = () => {
       clearTimeout(timer);
-      timer = setTimeout(() => setDims(calcDims(mode)), 140);
+      timer = setTimeout(measure, 140);
     };
     window.addEventListener('resize', onResize);
-    return () => { window.removeEventListener('resize', onResize); clearTimeout(timer); };
+    window.visualViewport?.addEventListener('resize', onResize);
+    const observer = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : null;
+    if (pageAreaRef.current) observer?.observe(pageAreaRef.current);
+    return () => { window.removeEventListener('resize', onResize); window.visualViewport?.removeEventListener('resize', onResize); observer?.disconnect(); clearTimeout(timer); };
   }, [mode]);
 
   /* ── flip آمن ── */
@@ -136,9 +176,11 @@ export default function StoryFlipBook({
     if (isFlipping.current) return;
     if (dir === 'next' && current >= totalPages - 1) return;
     if (dir === 'prev' && current <= 0) return;
+    const flip = bookRef.current?.pageFlip?.();
+    if (!flip) return;
     isFlipping.current = true;
-    if (dir === 'next') bookRef.current?.pageFlip().flipNext();
-    else                bookRef.current?.pageFlip().flipPrev();
+    if (dir === 'next') flip.flipNext();
+    else               flip.flipPrev();
   }, [current, totalPages]);
 
   const onFlip        = useCallback((e) => setCurrent(e.data), []);
@@ -166,6 +208,8 @@ export default function StoryFlipBook({
   /* لوحة المفاتيح */
   useEffect(() => {
     const fn = (e) => {
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey
+        || e.target?.closest?.('input,textarea,select,button,a,[contenteditable="true"],.story-page-reading')) return;
       if (e.key === 'ArrowLeft'  || e.key === 'ArrowDown')  safeFlip('next');
       if (e.key === 'ArrowRight' || e.key === 'ArrowUp')    safeFlip('prev');
     };
@@ -174,12 +218,16 @@ export default function StoryFlipBook({
   }, [safeFlip]);
 
   /* لمس ── */
-  const onTouchStart = useCallback((e) => { touchStartX.current = e.touches[0].clientX; }, []);
+  const onTouchStart = useCallback((e) => {
+    if (e.target?.closest?.('.story-page-reading,button,a,input,select,textarea')) { touchStart.current = null; return; }
+    touchStart.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
+  }, []);
   const onTouchEnd   = useCallback((e) => {
-    if (touchStartX.current === null) return;
-    const delta = touchStartX.current - e.changedTouches[0].clientX;
-    touchStartX.current = null;
-    if (Math.abs(delta) < 48) return;
+    if (!touchStart.current) return;
+    const delta = touchStart.current.x - e.changedTouches[0].clientX;
+    const vertical = touchStart.current.y - e.changedTouches[0].clientY;
+    touchStart.current = null;
+    if (Math.abs(delta) < 48 || Math.abs(delta) <= Math.abs(vertical) * 1.25) return;
     safeFlip(delta > 0 ? 'next' : 'prev');
   }, [safeFlip]);
 
@@ -189,7 +237,7 @@ export default function StoryFlipBook({
     size: 'fixed',
     flippingTime: 460,
     drawShadow: true,
-    startPage: 0, showCover: false,
+    startPage: Math.min(currentRef.current,Math.max(0,totalPages - 1)), showCover: false,
     mobileScrollSupport: true,
     useMouseEvents: false, clickEventForward: false,
     usePortrait: portrait,
@@ -200,69 +248,45 @@ export default function StoryFlipBook({
      ① وضع الشاشة الكاملة — الهاتف
   ════════════════════════════════════════ */
   if (mode === 'fullscreen') {
-    if (!dims) return null;
     return (
-      <div style={{ position: 'fixed', inset: 0, zIndex: 9999, direction: 'rtl', background: '#fffdf5', '--sfb-accent': accent }}>
+      <div className="sfb-fullscreen" style={{ '--sfb-accent': accent }}>
         <style>{NAV_CSS}</style>
-
-        <Link href={backHref} style={{
-          position: 'absolute', top: 14, right: 14, zIndex: 30,
-          background: 'rgba(0,0,0,.46)', backdropFilter: 'blur(10px)',
-          WebkitBackdropFilter: 'blur(10px)',
-          borderRadius: 20, padding: '6px 14px',
-          color: '#fff', fontSize: '.72rem', fontWeight: 900,
-          textDecoration: 'none', display: 'inline-flex', alignItems: 'center', gap: 4,
-        }}>{backLabel}</Link>
-
-        {/* قلب تلقائي — الزاوية العليا اليسرى */}
-        {narr.hasAudio && totalPages > 1 && (
-          <div style={{ position: 'absolute', top: 12, left: 14, zIndex: 30 }}>
-            <AutoFlipToggle on={narr.autoFlip} onToggle={narr.toggleAuto} />
+        <header className="sfb-fullscreen-header" data-story-header>
+          <div className="sfb-header-actions">
+            <Link href={backHref} className="sfb-back-link">{backLabel}</Link>
+            {narr.hasAudio && totalPages > 1 && <AutoFlipToggle on={narr.autoFlip} onToggle={narr.toggleAuto} />}
           </div>
-        )}
-
-        {/* نقاط التقدم — الحاوية RTL أصلاً فتبدأ الأولى من اليمين (اتجاه القراءة العربي).
-            لا scaleX(-1) هنا: كان يعكسها مرة ثانية فتبدأ من اليسار */}
-        <div style={{
-          position: 'absolute', top: 18, left: '50%',
-          transform: 'translateX(-50%)',
-          zIndex: 30, display: 'flex', gap: totalPages > 8 ? 4 : 6,
-        }}>
-          {pages.map((_, i) => (
-            <div key={i} style={{
-              width: i === current ? 18 : (totalPages > 8 ? 6 : 8), height: 8, borderRadius: 99,
+          <div className="sfb-progress-dots" aria-label={`الصفحة ${displayNumber(current + 1)} من ${displayNumber(totalPages)}`}>
+            {pages.map((_, i) => <div key={i} aria-hidden="true" style={{
+              width: i === current ? 18 : (totalPages > 8 ? 6 : 8), height: 7, borderRadius: 99,
               background: i < current ? `${accent}88` : i === current ? accent : 'rgba(0,0,0,.15)',
               transition: 'all .3s',
-            }} />
-          ))}
-        </div>
+            }} />)}
+          </div>
+        </header>
 
-        {/* الكتاب — مقلوب لجعل حركة القلب من اليمين لليسار (عربي) */}
-        <div
+        {/* This measured grid row excludes the header, footer and safe areas. */}
+        <div className="sfb-page-area" ref={pageAreaRef} data-story-page-area>
+        <div className="sfb-page-area-inner"
           onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}
-          onClick={(e) => safeFlip(e.clientX < window.innerWidth / 2 ? 'next' : 'prev')}
-          style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: FS_BAR_H, touchAction: 'pan-y', transform: 'scaleX(-1)' }}
         >
+          {dims && (
           <StoryNarrationContext.Provider value={narr}>
           <HTMLFlipBook
             key={`fs-${dims.w}x${dims.h}`}
             {...flipProps(true)}
             width={dims.w} height={dims.h}
-            minWidth={240} minHeight={360} maxWidth={600} maxHeight={1200}
+            minWidth={1} minHeight={1} maxWidth={Math.max(1,dims.w)} maxHeight={Math.max(1,dims.h)}
           >
             {bookPages}
           </HTMLFlipBook>
           </StoryNarrationContext.Provider>
+          )}
+        </div>
         </div>
 
-        {/* شريط الأزرار السفلي: رجوع (يميناً) — استمع (وسطاً) — التالي/انتهيت (يساراً) */}
-        {narr.audioElement}
-        <div style={{
-          position: 'absolute', left: 0, right: 0, bottom: 0, height: FS_BAR_H, zIndex: 30,
-          boxSizing: 'border-box', padding: '0 12px env(safe-area-inset-bottom, 0px)',
-          display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10,
-          background: '#fffdf5', borderTop: '1.5px solid #f0e6cf', direction: 'rtl',
-        }}>
+        <footer className="sfb-fullscreen-footer" data-story-footer>
+          {narr.audioElement}
           <NavBtn kind="prev" onClick={() => safeFlip('prev')} disabled={current === 0}
             style={{ flex: '1 1 0', maxWidth: 150, minWidth: 0, padding: '0 10px' }}>
             ▶ رجوع
@@ -291,7 +315,7 @@ export default function StoryFlipBook({
               {loading ? '⏳...' : `🎉 انتهيت! +${points}`}
             </NavBtn>
           )}
-        </div>
+        </footer>
       </div>
     );
   }
@@ -302,15 +326,8 @@ export default function StoryFlipBook({
   if (mode === 'spread') {
     const bookW = dims ? dims.w * 2 + 12 : 840;
 
-    /* cursor يتغيّر حسب جهة الهوفر */
-    const spreadCursor = hoverSide === 'left'
-      ? 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'32\' height=\'32\'%3E%3Ctext y=\'24\' font-size=\'24\'%3E◀%3C/text%3E%3C/svg%3E") 16 16, w-resize'
-      : hoverSide === 'right'
-        ? 'url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'32\' height=\'32\'%3E%3Ctext y=\'24\' font-size=\'24\'%3E▶%3C/text%3E%3C/svg%3E") 16 16, e-resize'
-        : 'pointer';
-
     return (
-      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%', gap: 0, '--sfb-accent': accent }}>
+      <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%', gap: 0, '--sfb-accent': accent, '--story-reading-size': '1.35rem' }}>
         <style>{NAV_CSS}</style>
 
         {/* نقاط التقدم */}
@@ -327,17 +344,7 @@ export default function StoryFlipBook({
         {/* غلاف الكتاب المفتوح */}
         {dims && (
           <div
-            onClick={(e) => {
-              const rect = e.currentTarget.getBoundingClientRect();
-              safeFlip(e.clientX - rect.left < rect.width / 2 ? 'next' : 'prev');
-            }}
-            onMouseMove={(e) => {
-              const rect = e.currentTarget.getBoundingClientRect();
-              setHoverSide(e.clientX - rect.left < rect.width / 2 ? 'left' : 'right');
-            }}
-            onMouseLeave={() => setHoverSide(null)}
             style={{
-              cursor: spreadCursor,
               /* ظل الكتاب المفتوح */
               filter: `
                 drop-shadow(-4px 0 0 #e0d0a8)
@@ -424,7 +431,7 @@ export default function StoryFlipBook({
      ③ الوضع الافتراضي — صفحة واحدة (موبايل غير fullscreen)
   ════════════════════════════════════════ */
   return (
-    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%', '--sfb-accent': accent }}>
+    <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%', '--sfb-accent': accent, '--story-reading-size': '1.45rem' }}>
       <style>{NAV_CSS}</style>
       <div style={{ display: 'flex', gap: 7, marginBottom: 14 }}>
         {pages.map((_, i) => (
