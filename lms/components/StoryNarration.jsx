@@ -193,6 +193,11 @@ export function useStoryNarration({ pageAudio = [], visiblePages = [], hasNext =
     <audio
       ref={audioRef}
       preload="none"
+      data-story-narration-page={page ?? ''}
+      data-story-active-word={activeWord.page === page ? activeWord.index : -1}
+      data-story-read-along={String(readAlong.enabledFor(page))}
+      data-story-timing-count={wordTimings.length}
+      data-story-narration-playing={String(playing)}
       onPlay={() => { setPlaying(true); setEndedPage(null); }}
       onPause={() => setPlaying(false)}
       onEmptied={() => { setPlaying(false); setActiveWord({ page: null, index: -1 }); }}

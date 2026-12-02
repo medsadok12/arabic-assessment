@@ -80,14 +80,17 @@ export default function StoryReadAlong({ html, enabled = false, activeWord = -1,
     root.querySelectorAll('[data-story-word]').forEach(word => {
       word.classList.toggle('story-read-current', enabled && Number(word.dataset.storyWord) === activeWord);
     });
+    root.dataset.storyAppliedWord = String(enabled ? activeWord : -1);
   }, [clean, enabled, activeWord]);
 
   return (
     <>
       {enabled && <style>{CSS}</style>}
       {clean === null
-        ? <div {...props} ref={rootRef} style={{ ...style, whiteSpace: 'pre-line' }}>{htmlToText(html)}</div>
-        : <div {...props} ref={rootRef} style={style} dangerouslySetInnerHTML={{ __html: clean }} />}
+        ? <div {...props} ref={rootRef} data-story-active-word={enabled ? activeWord : -1}
+            data-story-read-along={String(enabled)} style={{ ...style, whiteSpace: 'pre-line' }}>{htmlToText(html)}</div>
+        : <div {...props} ref={rootRef} data-story-active-word={enabled ? activeWord : -1}
+            data-story-read-along={String(enabled)} style={style} dangerouslySetInnerHTML={{ __html: clean }} />}
     </>
   );
 }
