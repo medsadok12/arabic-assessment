@@ -1,7 +1,9 @@
 {
-  "buildCommand": "next build",
+  "buildCommand": "next build && node scripts/import-story-missing-ball.mjs --publish",
   "devCommand": "next dev",
   "installCommand": "npm install",
   "framework": "nextjs",
-  "regions": ["fra1"]
+  "regions": [
+    "fra1"
+  ]
 }
