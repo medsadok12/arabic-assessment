@@ -3,6 +3,7 @@ import React, { act } from 'react';
 import { createRoot } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import StoryFlipBook from './StoryFlipBook';
+import StoryReadAlong from './StoryReadAlong';
 
 let root, host, frames, nextFrame;
 const html = '<p>أَنا أَعيشُ مَعَ عائِلَتي.</p>';
@@ -40,6 +41,20 @@ afterEach(() => {
 });
 
 describe('read-along inside the actual flipbook engine', () => {
+  it('restores the same spoken word after the renderer resets descendant classes', async () => {
+    const render = marker => root.render(<StoryReadAlong html={html} enabled activeWord={1} data-render-marker={marker} />);
+    await act(async () => render('before'));
+    const target = host.querySelector('[data-story-word="1"]');
+    expect(target.classList.contains('story-read-current')).toBe(true);
+    target.classList.remove('story-read-current');
+    expect(host.querySelectorAll('.story-read-current')).toHaveLength(0);
+    await act(async () => render('after'));
+    expect(host.querySelector('[data-story-word="1"]')).toBe(target);
+    expect(target.classList.contains('story-read-current')).toBe(true);
+    expect(host.querySelectorAll('.story-read-current')).toHaveLength(1);
+    expect(host.querySelector('[data-story-applied-word]').dataset.storyAppliedWord).toBe('1');
+  });
+
   it('updates the displayed page while retaining the same shared audio and page nodes', async () => {
     await act(async () => root.render(<StoryFlipBook mode="spread" pages={[html, '<p>النهاية.</p>']}
       pageAudio={[source, null]} storyId="original-story" isTeacher />));

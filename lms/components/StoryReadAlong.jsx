@@ -1,11 +1,12 @@
 'use client';
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import DOMPurify from 'dompurify';
 import { htmlToText } from '../lib/html-text';
 import { readAlongWords } from '../lib/story-read-along';
 
 const BLOCK_END = /^(P|DIV|H[1-6]|LI|BLOCKQUOTE)$/;
 const MEDIA = 'img,video,audio,iframe,svg,canvas,input,select,textarea,button,table,tbody,thead,tfoot,tr,td,th';
+const useClientLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 const CSS = `
   .story-read-word { display:inline-block; position:relative; transform-origin:50% 65%;
     border-radius:.18em; transition:transform 120ms ease,background-color 120ms ease,color 120ms ease; }
@@ -66,6 +67,7 @@ export function wrapReadAlongWords(root, originalHtml) {
 export default function StoryReadAlong({ html, enabled = false, activeWord = -1, style, ...props }) {
   const rootRef = useRef(null);
   const [clean, setClean] = useState(null);
+  const safeMarkup = useMemo(() => ({ __html: clean || '' }), [clean]);
   useEffect(() => {
     const safe = DOMPurify.sanitize(html || '');
     const root = document.createElement('div');
@@ -74,14 +76,14 @@ export default function StoryReadAlong({ html, enabled = false, activeWord = -1,
     setClean(root.innerHTML);
   }, [html, enabled]);
 
-  useEffect(() => {
+  useClientLayoutEffect(() => {
     const root = rootRef.current;
     if (!root) return;
     root.querySelectorAll('[data-story-word]').forEach(word => {
       word.classList.toggle('story-read-current', enabled && Number(word.dataset.storyWord) === activeWord);
     });
     root.dataset.storyAppliedWord = String(enabled ? activeWord : -1);
-  }, [clean, enabled, activeWord]);
+  }); // Reapply after every commit: the flipbook/HTML renderer can replace a text run.
 
   return (
     <>
@@ -90,7 +92,7 @@ export default function StoryReadAlong({ html, enabled = false, activeWord = -1,
         ? <div {...props} ref={rootRef} data-story-active-word={enabled ? activeWord : -1}
             data-story-read-along={String(enabled)} style={{ ...style, whiteSpace: 'pre-line' }}>{htmlToText(html)}</div>
         : <div {...props} ref={rootRef} data-story-active-word={enabled ? activeWord : -1}
-            data-story-read-along={String(enabled)} style={style} dangerouslySetInnerHTML={{ __html: clean }} />}
+            data-story-read-along={String(enabled)} style={style} dangerouslySetInnerHTML={safeMarkup} />}
     </>
   );
 }
