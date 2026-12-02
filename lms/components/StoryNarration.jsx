@@ -1,5 +1,7 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import { useStoryReadAlong } from '../lib/use-story-read-along';
+import { readAlongActiveWord } from '../lib/story-read-along';
 
 /* ════════════════════════════════════════════════════════════════
    صوت قراءة القصة — زر مستقل تحت كل صفحة
@@ -41,10 +43,13 @@ const CSS = `
   .snb-auto.on { border-color:#1A2B4A; background:#1A2B4A; color:#fff; }
 `;
 
-export function useStoryNarration({ pageAudio = [], visiblePages = [], hasNext = false, onAdvance }) {
+export function useStoryNarration({ pageAudio = [], visiblePages = [], hasNext = false, onAdvance,
+  storyId, shareToken, pages = [] }) {
   const audioRef = useRef(null);
   const pageRef  = useRef(null);  // الصفحة المحمَّلة في العنصر الآن (متزامن فوراً بلا انتظار رسم)
   const autoRef  = useRef(false); // شغّل أول صفحة ظاهرة تلقائياً بعد القلب
+  const sourceRef = useRef(null);
+  const requestRef = useRef(0);
 
   const [page,      setPage]      = useState(null);
   const [playing,   setPlaying]   = useState(false);
@@ -53,6 +58,9 @@ export function useStoryNarration({ pageAudio = [], visiblePages = [], hasNext =
   const [endedPage, setEndedPage] = useState(null);
   const [failedPage,setFailedPage]= useState(null);
   const [autoFlip,  setAutoFlip]  = useState(false);
+  const [activeWord, setActiveWord] = useState({ page: null, index: -1 });
+  const readAlong = useStoryReadAlong({ storyId, shareToken, pages, pageAudio, visiblePages });
+  const wordTimings = readAlong.timingsFor(page);
 
   const hasAudio = pageAudio.some(Boolean);
 
@@ -61,30 +69,64 @@ export function useStoryNarration({ pageAudio = [], visiblePages = [], hasNext =
   }, []);
 
   useEffect(() => {
-    const el = audioRef.current;
-    return () => { el?.pause(); };
+    return () => { requestRef.current++; audioRef.current?.pause(); };
   }, []);
+
+  useEffect(() => {
+    const el = audioRef.current;
+    if (!el || page === null || !wordTimings.length || failedPage === page || endedPage === page) {
+      setActiveWord(previous => previous.index === -1 ? previous : { page: null, index: -1 });
+      return;
+    }
+    let frame = 0;
+    const update = () => {
+      const index = pageRef.current === page && !el.ended
+        ? readAlongActiveWord(wordTimings, el.currentTime) : -1;
+      setActiveWord(previous => previous.page === page && previous.index === index ? previous : { page, index });
+    };
+    const tick = () => {
+      update();
+      if (!el.paused && !el.ended) frame = requestAnimationFrame(tick);
+    };
+    update();
+    if (playing) frame = requestAnimationFrame(tick);
+    el.addEventListener('seeked', update);
+    el.addEventListener('timeupdate', update);
+    return () => {
+      cancelAnimationFrame(frame);
+      el.removeEventListener('seeked', update);
+      el.removeEventListener('timeupdate', update);
+    };
+  }, [page, playing, wordTimings, failedPage, endedPage]);
 
   /* تشغيل صوت صفحة — يُستدعى مباشرة داخل معالج اللمسة (أو بعد انتهاء صوت سابق) */
   const start = (p, fromStart) => {
     const el  = audioRef.current;
     const src = pageAudio[p];
     if (!el || !src) return;
-    if (pageRef.current !== p) {
+    const request = ++requestRef.current;
+    if (pageRef.current !== p || sourceRef.current !== src) {
       el.src = src;
       pageRef.current = p;
+      sourceRef.current = src;
       setPage(p);
       setProgress(0);
+      setActiveWord({ page: null, index: -1 });
     } else if (fromStart) {
       el.currentTime = 0;
       setProgress(0);
+      setActiveWord({ page: null, index: -1 });
     }
     setEndedPage(null);
     setFailedPage(null);
     setWaiting(true);
     el.play()
-      .then(() => setWaiting(false))
-      .catch((e) => { setWaiting(false); if (e?.name !== 'AbortError') setFailedPage(p); });
+      .then(() => { if (requestRef.current === request) setWaiting(false); })
+      .catch((e) => {
+        if (requestRef.current !== request) return;
+        setWaiting(false);
+        if (e?.name !== 'AbortError') { setFailedPage(p); setActiveWord({ page: null, index: -1 }); }
+      });
   };
 
   const toggle = (p) => {
@@ -96,11 +138,20 @@ export function useStoryNarration({ pageAudio = [], visiblePages = [], hasNext =
   };
 
   const stop = () => {
-    audioRef.current?.pause();
+    requestRef.current++;
     pageRef.current = null;
+    sourceRef.current = null;
+    audioRef.current?.pause();
     setPage(null); setPlaying(false); setWaiting(false); setProgress(0);
     setEndedPage(null); setFailedPage(null);
+    setActiveWord({ page: null, index: -1 });
   };
+
+  const sourceKey = pageAudio.join('\u0000');
+  useEffect(() => {
+    const p = pageRef.current;
+    if (p !== null && sourceRef.current !== pageAudio[p]) stop();
+  }, [sourceKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
   /* قلب الصفحة: أوقف صوت أي صفحة لم تعد ظاهرة، أو أكمل تلقائياً بعد قلب آلي */
   const visKey = visiblePages.join(',');
@@ -117,6 +168,7 @@ export function useStoryNarration({ pageAudio = [], visiblePages = [], hasNext =
     const p = pageRef.current;
     setPlaying(false);
     setProgress(1);
+    setActiveWord({ page: null, index: -1 });
     if (autoFlip && p !== null) {
       const next = p + 1;
       if (next < pageAudio.length && pageAudio[next]) {
@@ -143,11 +195,11 @@ export function useStoryNarration({ pageAudio = [], visiblePages = [], hasNext =
       preload="none"
       onPlay={() => { setPlaying(true); setEndedPage(null); }}
       onPause={() => setPlaying(false)}
-      onEmptied={() => setPlaying(false)}
+      onEmptied={() => { setPlaying(false); setActiveWord({ page: null, index: -1 }); }}
       onWaiting={() => setWaiting(true)}
-      onPlaying={() => setWaiting(false)}
+      onPlaying={() => { setPlaying(true); setWaiting(false); }}
       onEnded={handleEnded}
-      onError={() => { if (pageRef.current !== null) { setPlaying(false); setWaiting(false); setFailedPage(pageRef.current); } }}
+      onError={() => { if (pageRef.current !== null) { setPlaying(false); setWaiting(false); setFailedPage(pageRef.current); setActiveWord({ page: null, index: -1 }); } }}
       onTimeUpdate={(e) => {
         const { currentTime, duration } = e.currentTarget;
         if (Number.isFinite(duration) && duration > 0) setProgress(currentTime / duration);
@@ -166,6 +218,8 @@ export function useStoryNarration({ pageAudio = [], visiblePages = [], hasNext =
       progress: active ? progress : 0,
       ended:    endedPage === p,
       failed:   failedPage === p,
+      readAlong: readAlong.enabledFor(p),
+      activeWord: active && activeWord.page === p && readAlong.enabledFor(p) ? activeWord.index : -1,
     };
   };
 

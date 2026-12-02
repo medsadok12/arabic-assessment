@@ -1,7 +1,7 @@
 'use client';
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
-import SafeHtml from '../../../../components/SafeHtml';
+import StoryReadAlong from '../../../../components/StoryReadAlong';
 import StoryFlipBook from '../../../../components/StoryFlipBook';
 import { useStoryNarration, PageListenButton } from '../../../../components/StoryNarration';
 import { childFetch } from '../../../../lib/child-fetch';
@@ -9,7 +9,7 @@ import { splitStoryPages, normalizePageAudio } from '../../../../lib/story-audio
 
 const LEVEL_LABELS = { 1: 'مستوى 1', 2: 'مستوى 2', 3: 'مستوى 3' };
 
-export default function StoryReader({ story, alreadyRead, isTeacher, isPublic = false }) {
+export default function StoryReader({ story, alreadyRead, isTeacher, isPublic = false, shareToken }) {
   // isPublic: رابط مشاركة عام (/story/<token>) — قراءة واستماع فقط، بلا نقاط ولا زر «انتهيت»
   const readOnly  = isTeacher || isPublic;
   const backHref  = isPublic ? '/' : '/library';
@@ -28,7 +28,8 @@ export default function StoryReader({ story, alreadyRead, isTeacher, isPublic = 
   const contentRef = useRef(null);
 
   /* قصة بصفحة واحدة: زر استماع تحت النص (المتعددة الصفحات يتولاها StoryFlipBook) */
-  const narr = useStoryNarration({ pageAudio: isMultiPage ? [] : pageAudio, visiblePages: [0] });
+  const narr = useStoryNarration({ pageAudio: isMultiPage ? [] : pageAudio, visiblePages: [0],
+    pages: isMultiPage ? [] : pages, storyId: story.id, shareToken });
 
   useEffect(() => {
     const check = () => setIsMobile(window.innerWidth < 640);
@@ -95,6 +96,8 @@ export default function StoryReader({ story, alreadyRead, isTeacher, isPublic = 
           isTeacher={readOnly}
           points={story.points || 10}
           pageAudio={pageAudio}
+          storyId={story.id}
+          shareToken={shareToken}
           backHref={backHref}
           backLabel={isPublic ? '→ الرئيسية' : '→ المكتبة'}
           mode="fullscreen"
@@ -158,7 +161,7 @@ export default function StoryReader({ story, alreadyRead, isTeacher, isPublic = 
           <div className="sr-prog-bar"><div className="sr-prog-fill" style={{ width:`${scrollPct}%`, background:accent }} /></div>
           <div className="sr-scroll-box" ref={contentRef}>
             {story.content
-              ? <SafeHtml html={story.content} />
+              ? <StoryReadAlong html={story.content} enabled={narr.stateOf(0).readAlong} activeWord={narr.stateOf(0).activeWord} />
               : <p style={{ color:'#94a3b8', textAlign:'center', padding:'40px 0' }}>محتوى القصة سيضاف قريباً...</p>
             }
           </div>
@@ -221,6 +224,8 @@ export default function StoryReader({ story, alreadyRead, isTeacher, isPublic = 
             isTeacher={readOnly}
             points={story.points || 10}
             pageAudio={pageAudio}
+            storyId={story.id}
+            shareToken={shareToken}
             mode="spread"
           />
         </div>

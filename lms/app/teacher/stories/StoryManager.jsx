@@ -3,6 +3,7 @@ import { useState, useEffect, useRef, useLayoutEffect } from 'react';
 import Link from 'next/link';
 import StoryPageEditor from '../../../components/StoryPageEditor';
 import StoryCoverField from '../../../components/StoryCoverField';
+import StoryReadAlongControl from '../../../components/StoryReadAlongControl';
 import { readStoryDraft, writeStoryDraft, clearStoryDraft, draftSnapshot, draftDiffers } from '../../../lib/story-draft';
 import { editorVersionHeaders, EDITOR_OUTDATED_CODE } from '../../../lib/story-editor-version';
 
@@ -739,6 +740,8 @@ export default function StoryManager({ initialStories, editStory, onClose, onSto
                 </div>
               </div>
             )}
+
+            <StoryReadAlongControl key={editId || 'new-read-along'} storyId={editId} />
 
             {/* معاينة البطاقة */}
             {preview && (

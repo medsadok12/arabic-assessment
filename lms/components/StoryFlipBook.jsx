@@ -1,12 +1,15 @@
 'use client';
-import { useRef, useState, useCallback, forwardRef, useEffect } from 'react';
+import { createContext, useContext, useMemo, useRef, useState, useCallback, forwardRef, useEffect } from 'react';
 import Link from 'next/link';
 import HTMLFlipBook from 'react-pageflip';
-import SafeHtml from './SafeHtml';
+import StoryReadAlong from './StoryReadAlong';
 import { useStoryNarration, PageListenButton, AutoFlipToggle } from './StoryNarration';
 
 /* ── صفحة واحدة ── */
+const StoryNarrationContext = createContext(null);
 const StoryPage = forwardRef(function StoryPage({ html, pageNum, total, isRight, mirrorX }, ref) {
+  const narr = useContext(StoryNarrationContext);
+  const narration = narr?.stateOf(pageNum - 1);
   return (
     <div ref={ref} style={{ overflow: 'hidden', background: 'transparent' }}>
       <div style={{
@@ -28,7 +31,8 @@ const StoryPage = forwardRef(function StoryPage({ html, pageNum, total, isRight,
               borderRight: isRight ? 'none' : '1px solid #e8d9b8',
             }),
       }}>
-        <SafeHtml style={{ flex: 1, overflow: 'hidden' }} html={html} />
+        <StoryReadAlong style={{ flex: 1, overflow: 'hidden' }} html={html}
+          enabled={narration?.readAlong} activeWord={narration?.activeWord ?? -1} />
         <div style={{
           position: 'absolute', bottom: 10, left: '50%', transform: 'translateX(-50%)',
           fontSize: '.58rem', color: '#c4a96d', fontWeight: 700,
@@ -93,6 +97,7 @@ export default function StoryFlipBook({
   backHref = '/library',
   backLabel = '→ المكتبة',
   pageAudio = [],
+  storyId, shareToken,
   mode = 'default',
 }) {
   const bookRef     = useRef(null);
@@ -143,6 +148,7 @@ export default function StoryFlipBook({
   const visiblePages = Array.from({ length: step }, (_, k) => current + k).filter(i => i < totalPages);
   const narr = useStoryNarration({
     pageAudio,
+    pages, storyId, shareToken,
     visiblePages,
     hasNext: current + step < totalPages,
     onAdvance: () => safeFlip('next'),
@@ -150,6 +156,12 @@ export default function StoryFlipBook({
   const listenBtn = (p, variant) => (
     <PageListenButton state={narr.stateOf(p)} onClick={() => narr.toggle(p)} pageNumber={p + 1} variant={variant} />
   );
+  // react-pageflip rebuilds its page collection when children change. Keep the
+  // collection stable while the context updates only each page's spoken word.
+  const bookPages = useMemo(() => pages.map((html, i) => (
+    <StoryPage key={i} html={html} pageNum={i + 1} total={totalPages}
+      isRight={mode === 'spread' && i % 2 === 0} mirrorX={mode !== 'default'} />
+  )), [pages, totalPages, mode]);
 
   /* لوحة المفاتيح */
   useEffect(() => {
@@ -231,16 +243,16 @@ export default function StoryFlipBook({
           onClick={(e) => safeFlip(e.clientX < window.innerWidth / 2 ? 'next' : 'prev')}
           style={{ position: 'absolute', top: 0, left: 0, right: 0, bottom: FS_BAR_H, touchAction: 'pan-y', transform: 'scaleX(-1)' }}
         >
+          <StoryNarrationContext.Provider value={narr}>
           <HTMLFlipBook
             key={`fs-${dims.w}x${dims.h}`}
             {...flipProps(true)}
             width={dims.w} height={dims.h}
             minWidth={240} minHeight={360} maxWidth={600} maxHeight={1200}
           >
-            {pages.map((html, i) => (
-              <StoryPage key={i} html={html} pageNum={i+1} total={totalPages} mirrorX={true} />
-            ))}
+            {bookPages}
           </HTMLFlipBook>
+          </StoryNarrationContext.Provider>
         </div>
 
         {/* شريط الأزرار السفلي: رجوع (يميناً) — استمع (وسطاً) — التالي/انتهيت (يساراً) */}
@@ -349,20 +361,16 @@ export default function StoryFlipBook({
               zIndex: 10, pointerEvents: 'none',
             }} />
 
+            <StoryNarrationContext.Provider value={narr}>
             <HTMLFlipBook
               key={`sp-${dims.w}x${dims.h}`}
               {...flipProps(false)}
               width={dims.w} height={dims.h}
               minWidth={200} minHeight={280} maxWidth={560} maxHeight={820}
             >
-              {pages.map((html, i) => (
-                <StoryPage
-                  key={i} html={html} pageNum={i+1} total={totalPages}
-                  isRight={i % 2 === 0}
-                  mirrorX={true}
-                />
-              ))}
+              {bookPages}
             </HTMLFlipBook>
+            </StoryNarrationContext.Provider>
           </div>
         )}
 
@@ -438,16 +446,16 @@ export default function StoryFlipBook({
             borderRadius: 6, touchAction: 'pan-y',
           }}
         >
+          <StoryNarrationContext.Provider value={narr}>
           <HTMLFlipBook
             key={`df-${dims.w}x${dims.h}`}
             {...flipProps(true)}
             width={dims.w} height={dims.h}
             minWidth={220} minHeight={300} maxWidth={500} maxHeight={720}
           >
-            {pages.map((html, i) => (
-              <StoryPage key={i} html={html} pageNum={i+1} total={totalPages} />
-            ))}
+            {bookPages}
           </HTMLFlipBook>
+          </StoryNarrationContext.Provider>
         </div>
       )}
 

@@ -47,7 +47,7 @@ export default async function SharedStoryPage({ params }) {
     <>
       <Navbar />
       <main className="page-wrap">
-        <StoryReader story={story} alreadyRead={false} isTeacher={false} isPublic />
+        <StoryReader story={story} alreadyRead={false} isTeacher={false} isPublic shareToken={params.token} />
       </main>
     </>
   );

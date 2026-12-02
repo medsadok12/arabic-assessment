@@ -1,5 +1,6 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
+import StoryReadAlongControl from '../StoryReadAlongControl';
 import { STORY_AUDIO_MAX_MB, splitStoryPages, normalizePageAudio } from '../../lib/story-audio';
 import {
   STORY_AUDIO_ACCEPT, checkStoryAudioFile, uploadStoryPageAudio,
@@ -231,6 +232,7 @@ export default function StoryAudioPanel({ story, onSaved }) {
           📁 رفع ملفات عدة صفحات دفعة واحدة
         </button>
       </div>
+      <StoryReadAlongControl storyId={story.id} />
       {bulkInfo && <div style={{ color: NAVY, fontWeight: 800, fontSize: '.85rem' }}>{bulkInfo}</div>}
 
       {msg && (

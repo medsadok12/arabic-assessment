@@ -1,0 +1,93 @@
+'use client';
+import { useEffect, useRef, useState } from 'react';
+import DOMPurify from 'dompurify';
+import { htmlToText } from '../lib/html-text';
+import { readAlongWords } from '../lib/story-read-along';
+
+const BLOCK_END = /^(P|DIV|H[1-6]|LI|BLOCKQUOTE)$/;
+const MEDIA = 'img,video,audio,iframe,svg,canvas,input,select,textarea,button,table,tbody,thead,tfoot,tr,td,th';
+const CSS = `
+  .story-read-word { display:inline-block; position:relative; transform-origin:50% 65%;
+    border-radius:.18em; transition:transform 120ms ease,background-color 120ms ease,color 120ms ease; }
+  .story-read-word.story-read-current { background:#ffdf83; color:#654100 !important; transform:scale(1.1); z-index:1; }
+  .story-read-word.story-read-current * { color:#654100 !important; }
+  @media(prefers-reduced-motion:reduce) { .story-read-word { transition:none; } }
+`;
+
+/** Preserve the sanitized tree, including partially bold/colored words. Ranges
+ * are processed backwards so earlier UTF-16 text offsets remain valid. */
+export function wrapReadAlongWords(root, originalHtml) {
+  let flattened = '';
+  const nodes = [];
+  const visit = node => {
+    if (node.nodeType === 3) {
+      const start = flattened.length;
+      flattened += node.nodeValue || '';
+      if (flattened.length > start) nodes.push({ node, start, end: flattened.length });
+      return;
+    }
+    if (node.nodeType !== 1) return;
+    if (/^(SCRIPT|STYLE)$/.test(node.tagName)) return;
+    if (node.tagName === 'BR') { flattened += '\n'; return; }
+    Array.from(node.childNodes).forEach(visit);
+    if (BLOCK_END.test(node.tagName)) flattened += '\n';
+  };
+  Array.from(root.childNodes).forEach(visit);
+  const words = readAlongWords(flattened);
+  const canonical = readAlongWords(htmlToText(originalHtml));
+  if (words.length !== canonical.length || words.some((word, i) => word.text !== canonical[i].text)) return false;
+
+  for (const word of [...words].reverse()) {
+    const first = nodes.find(part => word.start >= part.start && word.start < part.end);
+    const last = nodes.find(part => word.end > part.start && word.end <= part.end);
+    if (!first || !last) continue;
+    const range = root.ownerDocument.createRange();
+    range.setStart(first.node, word.start - first.start);
+    range.setEnd(last.node, word.end - last.start);
+    if (range.cloneContents().querySelector?.(MEDIA)) continue;
+    const common = range.commonAncestorContainer;
+    const contents = range.extractContents();
+    const span = root.ownerDocument.createElement('span');
+    span.className = 'story-read-word';
+    span.dataset.storyWord = String(word.index);
+    span.appendChild(contents);
+    if (common.nodeType === 3 || range.startContainer === common) range.insertNode(span);
+    else {
+      // After extraction the start branch contains only the original prefix.
+      // Insert outside that branch so its font/color cannot leak into the word.
+      let branch = range.startContainer;
+      while (branch.parentNode && branch.parentNode !== common) branch = branch.parentNode;
+      common.insertBefore(span, branch.nextSibling);
+    }
+  }
+  return true;
+}
+
+export default function StoryReadAlong({ html, enabled = false, activeWord = -1, style, ...props }) {
+  const rootRef = useRef(null);
+  const [clean, setClean] = useState(null);
+  useEffect(() => {
+    const safe = DOMPurify.sanitize(html || '');
+    const root = document.createElement('div');
+    root.innerHTML = safe;
+    if (enabled) wrapReadAlongWords(root, html);
+    setClean(root.innerHTML);
+  }, [html, enabled]);
+
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    root.querySelectorAll('[data-story-word]').forEach(word => {
+      word.classList.toggle('story-read-current', enabled && Number(word.dataset.storyWord) === activeWord);
+    });
+  }, [clean, enabled, activeWord]);
+
+  return (
+    <>
+      {enabled && <style>{CSS}</style>}
+      {clean === null
+        ? <div {...props} ref={rootRef} style={{ ...style, whiteSpace: 'pre-line' }}>{htmlToText(html)}</div>
+        : <div {...props} ref={rootRef} style={style} dangerouslySetInnerHTML={{ __html: clean }} />}
+    </>
+  );
+}
