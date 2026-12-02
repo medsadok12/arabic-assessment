@@ -1,4 +1,4 @@
-import { htmlToText } from './html-text';
+import { htmlToText } from './html-text.js';
 
 /* Display indexes belong to the original text, never the recognizer's spelling.
    Offsets are UTF-16 offsets, matching DOM text nodes and Range APIs. */

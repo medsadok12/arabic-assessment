@@ -1,5 +1,5 @@
 {
-  "buildCommand": "next build && node scripts/import-story-missing-ball.mjs --publish",
+  "buildCommand": "next build && node scripts/import-story-missing-ball.mjs --publish && node scripts/add-missing-ball-narration.mjs --publish",
   "devCommand": "next dev",
   "installCommand": "npm install",
   "framework": "nextjs",

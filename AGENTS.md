@@ -1,5 +1,7 @@
 # Arem Academy project instructions
 
+- إنشاء القصص (توجيه محمد، 2026-12-02): استخدم قارئ القصص وأزراره الحالية كما هي، بما فيها زر الاستماع الدائري والقلب التلقائي وتظليل الكلمات المتزامن. أضف صوت قراءة قابلًا للتشغيل لكل صفحة عند إنشاء قصة؛ يُسمح بتوليد قراءة عربية مناسبة للأطفال. احتفظ بإمكان استبدال تسجيل كل صفحة من المحرر نفسه، واحمِ التسجيلات التي يضعها المعلم لاحقًا من الاستبدال الآلي. لا تنشر قصة جديدة بأصوات صفحات فارغة.
+
 - User-facing training numbers must use Western digits `0–9`, including in Arabic interfaces. This is Mohamed's standing requirement (2026-10-31) for current training edits and all future training work.
 - Use `lms/lib/display-number.js` for counters, scores, progress, rewards and result totals. With `Intl` formatters explicitly set `numberingSystem: 'latn'`.
 - Do not convert display numbers to Arabic-Indic or Persian digits. Keep Arabic text and RTL layout intact.
