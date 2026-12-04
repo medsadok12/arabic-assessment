@@ -61,6 +61,7 @@ describe('quiet story reader', () => {
     expect(state.props.requireReadProgress).toBe(requireReadProgress);
     expect(state.props.isTeacher).toBe(isTeacher || isPublic);
     expect(state.props.title).toBe(story.title);
+    expect(state.props.immersive).toBe(true);
     expect(state.props.storyId).toBe(story.id);
     expect(state.props.shareToken).toBe(isPublic ? 'public-token' : undefined);
     expect(state.props.pageAudio).toEqual(story.page_audio);

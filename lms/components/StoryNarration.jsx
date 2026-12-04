@@ -44,7 +44,7 @@ const CSS = `
 `;
 
 export function useStoryNarration({ pageAudio = [], visiblePages = [], hasNext = false, onAdvance,
-  storyId, shareToken, pages = [] }) {
+  storyId, shareToken, pages = [], allowAutoAdvance = true }) {
   const audioRef = useRef(null);
   const pageRef  = useRef(null);  // الصفحة المحمَّلة في العنصر الآن (متزامن فوراً بلا انتظار رسم)
   const autoRef  = useRef(false); // شغّل أول صفحة ظاهرة تلقائياً بعد القلب
@@ -100,10 +100,11 @@ export function useStoryNarration({ pageAudio = [], visiblePages = [], hasNext =
   }, [page, playing, wordTimings, failedPage, endedPage]);
 
   /* تشغيل صوت صفحة — يُستدعى مباشرة داخل معالج اللمسة (أو بعد انتهاء صوت سابق) */
-  const start = (p, fromStart) => {
+  const start = (p, fromStart = false, seekTime = null) => {
     const el  = audioRef.current;
     const src = pageAudio[p];
-    if (!el || !src) return;
+    if (!el || !src) return false;
+    autoRef.current = false;
     const request = ++requestRef.current;
     if (pageRef.current !== p || sourceRef.current !== src) {
       el.src = src;
@@ -117,6 +118,15 @@ export function useStoryNarration({ pageAudio = [], visiblePages = [], hasNext =
       setProgress(0);
       setActiveWord({ page: null, index: -1 });
     }
+    if (seekTime !== null) {
+      try { el.currentTime = seekTime; }
+      catch {
+        // Do not read an earlier part if this browser cannot seek yet.
+        el.pause(); setPlaying(false); setWaiting(false);
+        return false;
+      }
+      setProgress(Number.isFinite(el.duration) && el.duration > 0 ? seekTime / el.duration : 0);
+    }
     setEndedPage(null);
     setFailedPage(null);
     setWaiting(true);
@@ -127,18 +137,40 @@ export function useStoryNarration({ pageAudio = [], visiblePages = [], hasNext =
         setWaiting(false);
         if (e?.name !== 'AbortError') { setFailedPage(p); setActiveWord({ page: null, index: -1 }); }
       });
+    return true;
+  };
+
+  // A measured reading part still belongs to the original page/recording.
+  // Seek only to a real indexed word boundary; never estimate its position.
+  const startAtWord = (p, index) => {
+    if (!Number.isInteger(index) || index < 0) return false;
+    const timings = readAlong.timingsFor(p);
+    const timing = Array.isArray(timings) && timings.find(value => Number.isInteger(value?.index)
+      && value.index >= index && Number.isFinite(value.start) && value.start >= 0);
+    return timing ? start(p, false, timing.start) : false;
+  };
+
+  // Immersive reading can pause from the text itself without replacing the
+  // recording or losing its playback clock. Ignore an older play() promise.
+  const pause = () => {
+    requestRef.current++;
+    autoRef.current = false;
+    audioRef.current?.pause();
+    setPlaying(false);
+    setWaiting(false);
   };
 
   const toggle = (p) => {
     const el = audioRef.current;
     if (!el) return;
     autoRef.current = false;
-    if (pageRef.current === p && !el.paused) { el.pause(); return; }
+    if (pageRef.current === p && !el.paused) { pause(); return; }
     start(p, endedPage === p || failedPage === p);
   };
 
   const stop = () => {
     requestRef.current++;
+    autoRef.current = false;
     pageRef.current = null;
     sourceRef.current = null;
     audioRef.current?.pause();
@@ -159,17 +191,17 @@ export function useStoryNarration({ pageAudio = [], visiblePages = [], hasNext =
     if (autoRef.current) {
       autoRef.current = false;
       const first = visiblePages[0];
-      if (first !== undefined && pageAudio[first]) { start(first, true); return; }
+      if (allowAutoAdvance && first !== undefined && pageAudio[first]) { start(first, true); return; }
     }
     if (pageRef.current !== null && !visiblePages.includes(pageRef.current)) stop();
-  }, [visKey]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [visKey, allowAutoAdvance]); // eslint-disable-line react-hooks/exhaustive-deps
 
   const handleEnded = () => {
     const p = pageRef.current;
     setPlaying(false);
     setProgress(1);
     setActiveWord({ page: null, index: -1 });
-    if (autoFlip && p !== null) {
+    if (allowAutoAdvance && autoFlip && p !== null) {
       const next = p + 1;
       if (next < pageAudio.length && pageAudio[next]) {
         if (visiblePages.includes(next)) { start(next, true); return; }  // الصفحة المقابلة
@@ -228,7 +260,7 @@ export function useStoryNarration({ pageAudio = [], visiblePages = [], hasNext =
     };
   };
 
-  return { audioElement, hasAudio, stateOf, toggle, autoFlip, toggleAuto };
+  return { audioElement, hasAudio, stateOf, start, startAtWord, pause, stop, toggle, autoFlip, toggleAuto };
 }
 
 

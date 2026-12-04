@@ -54,6 +54,7 @@ export default function StoryReader({ story, alreadyRead, isTeacher, isPublic = 
         backLabel={isPublic ? '→ أكاديمية عارم' : '→ العودة للمكتبة'}
         requireReadProgress={pages.length === 1 && !readOnly && !alreadyRead}
         mode="quiet"
+        immersive
       />
       {showCelebr && (
         <>

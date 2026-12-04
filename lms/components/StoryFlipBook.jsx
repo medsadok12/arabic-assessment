@@ -5,6 +5,7 @@ import HTMLFlipBook from 'react-pageflip';
 import StoryReadAlong from './StoryReadAlong';
 import { useStoryNarration, PageListenButton, AutoFlipToggle } from './StoryNarration';
 import { displayNumber } from '../lib/display-number';
+import { useStoryFullscreen } from '../lib/use-story-fullscreen';
 
 /* ── صفحة واحدة ── */
 const StoryNarrationContext = createContext(null);
@@ -120,11 +121,36 @@ const NAV_CSS = `
   .sfb-nav:not(:disabled):active { transform:translateY(4px); border-bottom-width:2px; box-shadow:0 3px 8px rgba(26,43,74,.16); }
   .sfb-nav:disabled { opacity:.35; cursor:default; box-shadow:none; }
   .sfb-nav:focus-visible { outline:3px solid #1A2B4A; outline-offset:3px; }
+  .sfb-immersive .sfb-header-actions { justify-content:flex-start; }
+  .sfb-immersive .sfb-exit { display:inline-flex; align-items:center; gap:6px; min-height:44px;
+    padding:0 7px; border-radius:10px; color:#1A2B4A; font-size:.85rem; font-weight:700; text-decoration:none; }
+  .sfb-immersive .sfb-exit:focus-visible { outline:2px solid #1A2B4A; outline-offset:2px; }
+  .sfb-immersive .sfb-fullscreen-footer { min-height:calc(64px + env(safe-area-inset-bottom,0px)); }
+  .sfb-immersive[data-story-reading-started="false"] > .sfb-fullscreen-header,
+  .sfb-immersive[data-story-reading-started="false"] > .sfb-page-area,
+  .sfb-immersive[data-story-reading-started="false"] > .sfb-fullscreen-footer { visibility:hidden; pointer-events:none; }
+  .sfb-reading-gate { position:absolute; inset:0; z-index:50; display:grid; place-items:center; padding:24px;
+    box-sizing:border-box; background:#fffdf5; text-align:center; }
+  .sfb-reading-gate .sfb-exit { position:absolute; top:calc(4px + env(safe-area-inset-top,0px)); inset-inline-start:max(14px,env(safe-area-inset-right,0px)); }
+  .sfb-reading-gate-content { display:flex; flex-direction:column; align-items:center; gap:18px; max-width:420px; }
+  .sfb-reading-gate h1 { margin:0; color:#1A2B4A; font-size:1.2rem; line-height:1.8; }
+  .sfb-reading-gate p { margin:0; color:#756c59; font-size:.86rem; line-height:1.8; }
+  .sfb-reading-gate label { display:flex; align-items:center; gap:9px; color:#1A2B4A; font-size:.94rem; min-height:44px; }
+  .sfb-reading-gate input { width:19px; height:19px; accent-color:#1A2B4A; }
+  .sfb-reading-start { min-width:180px; min-height:52px; border:0; border-radius:14px; padding:8px 24px;
+    background:#E8B84B; color:#1A2B4A; font-family:inherit; font-size:1.04rem; font-weight:800; cursor:pointer; }
+  .sfb-reading-fallback { background:transparent; border:1px solid #e9e1d0; color:#1A2B4A; min-height:44px;
+    padding:8px 14px; border-radius:12px; font-family:inherit; cursor:pointer; }
+  .sfb-immersive .sfb-sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+    overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+  @media(orientation:landscape) and (min-width:480px) {
+    .sfb-fullscreen.sfb-immersive .story-page-reading { --story-reading-center:1; }
+  }
 `;
 
 function NavBtn({ kind = 'prev', onClick, disabled, href, children, style }) {
   const cls = `sfb-nav sfb-${kind}`;
-  if (href) return <Link href={href} className={cls} style={style}>{children}</Link>;
+  if (href) return <Link href={href} className={cls} style={style} onClick={onClick}>{children}</Link>;
   return <button type="button" className={cls} onClick={onClick} disabled={disabled} style={style}>{children}</button>;
 }
 
@@ -159,9 +185,19 @@ export default function StoryFlipBook({
   storyId, shareToken,
   title,
   requireReadProgress = false,
+  immersive = false,
   mode = 'default',
 }) {
   const quiet = mode === 'quiet';
+  const isImmersive = quiet && immersive;
+  const fullscreen = useStoryFullscreen({ enabled:isImmersive });
+  const [readingStarted, setReadingStarted] = useState(!isImmersive);
+  const [hasBegun, setHasBegun] = useState(false);
+  const [audioEnabled, setAudioEnabled] = useState(true);
+  const [fullscreenFailed, setFullscreenFailed] = useState(false);
+  const wasFullscreen = useRef(false);
+  const mounted = useRef(true);
+  useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
   const bookRef     = useRef(null);
   const isFlipping  = useRef(false);
   const touchStart = useRef(null);
@@ -170,6 +206,7 @@ export default function StoryFlipBook({
   const currentRef = useRef(current);
   currentRef.current = current;
   const readingPagers = useRef(new Map());
+  const pendingPartNarration = useRef(null);
   const quietMenuRef = useRef(null);
   const [,refreshReadingPager] = useState(0);
   const registerReadingPager = useCallback((page, controller) => {
@@ -256,7 +293,56 @@ export default function StoryFlipBook({
     visiblePages,
     hasNext: current + step < totalPages,
     onAdvance: () => safeFlip('next'),
+    allowAutoAdvance: !isImmersive,
   });
+  const narrationRef = useRef(narr);
+  narrationRef.current = narr;
+  useEffect(() => {
+    if (!isImmersive) return;
+    if (fullscreen.fullscreen) { wasFullscreen.current = true; return; }
+    if (wasFullscreen.current) {
+      wasFullscreen.current = false;
+      narrationRef.current.pause();
+      setReadingStarted(false);
+    }
+  }, [isImmersive, fullscreen.fullscreen]);
+
+  const beginReading = (requestFullscreen = true) => {
+    setFullscreenFailed(false);
+    setHasBegun(true);
+    // Keep both browser APIs inside this real tap, before any promise awaits.
+    if (audioEnabled && narr.stateOf(current).hasAudio) {
+      const pending = pendingPartNarration.current;
+      if (pending?.page === current) {
+        if (narr.startAtWord(current, pending.index)) pendingPartNarration.current = null;
+      } else narr.start(current);
+    }
+    const request = requestFullscreen && fullscreen.supported ? fullscreen.request() : null;
+    setReadingStarted(true);
+    request?.then(success => {
+      if (!success && mounted.current) {
+        narrationRef.current.pause();
+        setReadingStarted(false);
+        setFullscreenFailed(true);
+      }
+    });
+  };
+  const leaveReading = () => {
+    narr.stop();
+    void fullscreen.exit();
+  };
+  const toggleVisibleNarration = () => {
+    if (!narr.stateOf(current).hasAudio) return;
+    const pending = pendingPartNarration.current;
+    if (pending?.page === current && !narr.stateOf(current).playing) {
+      if (narr.startAtWord(current, pending.index)) pendingPartNarration.current = null;
+      return;
+    }
+    narr.toggle(current);
+  };
+  const exitLink = <Link href={backHref} className="sfb-exit" data-story-exit onClick={leaveReading}>
+    خروج <span aria-hidden="true">×</span>
+  </Link>;
   const listenBtn = (p, variant) => (
     <PageListenButton state={narr.stateOf(p)} onClick={() => { quietMenuRef.current?.removeAttribute('open'); narr.toggle(p); }} pageNumber={p + 1} variant={variant} />
   );
@@ -265,11 +351,23 @@ export default function StoryFlipBook({
     const pager = quiet ? readingPagers.current.get(current)?.controller : null;
     const snapshot = pager?.snapshot?.();
     if (snapshot && (dir === 'next' ? snapshot.canNext : snapshot.canPrevious)) {
-      if (narr.stateOf(current).playing) narr.toggle(current);
-      if (dir === 'next' ? pager.next() : pager.previous()) return;
+      if (narr.stateOf(current).playing) narr.pause();
+      if (dir === 'next' ? pager.next() : pager.previous()) {
+        if (isImmersive && audioEnabled && narr.stateOf(current).hasAudio) {
+          const index = pager.snapshot().anchorWord;
+          pendingPartNarration.current = { page:current, index };
+          if (narr.startAtWord(current, index)) pendingPartNarration.current = null;
+        }
+        return;
+      }
+    }
+    pendingPartNarration.current = null;
+    if (isImmersive && audioEnabled) {
+      const nextPage = current + (dir === 'next' ? 1 : -1);
+      if (nextPage >= 0 && nextPage < totalPages && narr.stateOf(nextPage).hasAudio) narr.start(nextPage, true);
     }
     safeFlip(dir);
-  }, [quiet, current, narr, safeFlip]);
+  }, [quiet, current, narr, safeFlip, isImmersive, audioEnabled, totalPages]);
   const narrationContext = { ...narr, quiet, registerReadingPager, getReadingAnchor };
   // react-pageflip rebuilds its page collection when children change. Keep the
   // collection stable while the context updates only each page's spoken word.
@@ -283,13 +381,19 @@ export default function StoryFlipBook({
     const fn = (e) => {
       if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey
         || e.target?.closest?.('input,textarea,select,button,a,summary,[contenteditable="true"]')) return;
+      if (isImmersive && !readingStarted) return;
+      if (isImmersive && audioEnabled && e.target?.closest?.('.story-page-reading') && ['Enter',' '].includes(e.key)) {
+        e.preventDefault();
+        toggleVisibleNarration();
+        return;
+      }
       if (!quiet && e.target?.closest?.('.story-page-reading')) return;
       if (['ArrowLeft','ArrowDown','PageDown'].includes(e.key)) { e.preventDefault(); navigateReading('next'); }
       if (['ArrowRight','ArrowUp','PageUp'].includes(e.key)) { e.preventDefault(); navigateReading('prev'); }
     };
     window.addEventListener('keydown', fn);
     return () => window.removeEventListener('keydown', fn);
-  }, [navigateReading, quiet]);
+  }, [navigateReading, quiet, isImmersive, readingStarted, audioEnabled, narr, current]);
 
   /* لمس ── */
   const onTouchStart = useCallback((e) => {
@@ -323,10 +427,18 @@ export default function StoryFlipBook({
   ════════════════════════════════════════ */
   if (mode === 'fullscreen' || quiet) {
     return (
-      <div className={`sfb-fullscreen${quiet ? ' sfb-quiet' : ''}`} data-story-quiet={quiet || undefined} style={{ '--sfb-accent': accent }}>
+      <div className={`sfb-fullscreen${quiet ? ' sfb-quiet' : ''}${isImmersive ? ' sfb-immersive' : ''}`}
+        data-story-quiet={quiet || undefined} data-story-immersive={isImmersive || undefined}
+        data-story-reading-started={isImmersive ? String(readingStarted) : undefined}
+        data-story-native-fullscreen={isImmersive ? String(fullscreen.fullscreen) : undefined}
+        style={{ '--sfb-accent': accent }}>
         <style>{NAV_CSS}</style>
-        <header className="sfb-fullscreen-header" data-story-header>
-          {quiet ? <div className="sfb-header-actions">
+        <header className="sfb-fullscreen-header" data-story-header aria-hidden={isImmersive && !readingStarted ? true : undefined}>
+          {isImmersive ? <div className="sfb-header-actions">{readingStarted && exitLink}
+            <span className="sfb-sr-only" aria-live="polite">الصفحة {displayNumber(current + 1)} من {displayNumber(totalPages)}
+              {currentReading?.parts > 1 ? `، المقطع ${displayNumber(currentReading.part + 1)} من ${displayNumber(currentReading.parts)}` : ''}
+            </span>
+          </div> : quiet ? <div className="sfb-header-actions">
             <div>
               <span className="sfb-quiet-counter" aria-label={`الصفحة ${displayNumber(current + 1)} من ${displayNumber(totalPages)}`} aria-live="polite">{displayNumber(current + 1)} / {displayNumber(totalPages)}</span>
               {currentReading?.parts > 1 && <span className="sfb-quiet-part" aria-live="polite">المقطع {displayNumber(currentReading.part + 1)} / {displayNumber(currentReading.parts)}</span>}
@@ -355,9 +467,14 @@ export default function StoryFlipBook({
         </header>
 
         {/* This measured grid row excludes the header, footer and safe areas. */}
-        <div className="sfb-page-area" ref={pageAreaRef} data-story-page-area>
+        <div className="sfb-page-area" ref={pageAreaRef} data-story-page-area aria-hidden={isImmersive && !readingStarted ? true : undefined}>
         <div className="sfb-page-area-inner"
           onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}
+          onClick={isImmersive ? event => {
+            if (!readingStarted || !audioEnabled || !event.target.closest?.('.story-page-reading')
+              || event.target.closest?.('a,button,input,select,textarea')) return;
+            toggleVisibleNarration();
+          } : undefined}
         >
           {quiet ? <StoryNarrationContext.Provider value={narrationContext}>
             <StoryPage key={current} html={pages[current]} pageNum={current + 1} total={totalPages} mirrorX={false} />
@@ -376,37 +493,54 @@ export default function StoryFlipBook({
         </div>
         </div>
 
-        <footer className="sfb-fullscreen-footer" data-story-footer>
+        <footer className="sfb-fullscreen-footer" data-story-footer aria-hidden={isImmersive && !readingStarted ? true : undefined}>
           {narr.audioElement}
           <NavBtn kind="prev" onClick={() => navigateReading('prev')} disabled={current === 0 && !hasPreviousPart}
-            style={{ flex: '1 1 0', maxWidth: 150, minWidth: 0, padding: '0 10px' }}>
+            style={{ flex: '1 1 0', maxWidth: isImmersive ? 104 : 150, minWidth: 0, padding: '0 10px' }}>
             {quiet ? 'رجوع' : '▶ رجوع'}
           </NavBtn>
 
-          <div style={{ flex: '0 0 76px', display: 'flex', justifyContent: 'center' }}>
+          {!isImmersive && <div style={{ flex: '0 0 76px', display: 'flex', justifyContent: 'center' }}>
             {narr.stateOf(current).hasAudio && listenBtn(current, 'round')}
-          </div>
+          </div>}
 
           {!isLastPage || hasNextPart ? (
             <NavBtn kind="next" onClick={() => navigateReading('next')}
-              style={{ flex: '1 1 0', maxWidth: 150, minWidth: 0, padding: '0 10px' }}>
+              style={{ flex: '1 1 0', maxWidth: isImmersive ? 104 : 150, minWidth: 0, padding: '0 10px' }}>
               {quiet ? 'التالي' : 'التالي ◀'}
             </NavBtn>
           ) : isTeacher ? (
-            <NavBtn kind="next" disabled style={{ flex: '1 1 0', maxWidth: 150, minWidth: 0, padding: '0 10px' }}>
+            <NavBtn kind="next" disabled style={{ flex: '1 1 0', maxWidth: isImmersive ? 104 : 150, minWidth: 0, padding: '0 10px' }}>
               {quiet ? 'التالي' : 'التالي ◀'}
             </NavBtn>
           ) : read ? (
-            <NavBtn kind="done" href="/library" style={{ flex: '1 1 0', maxWidth: 150, minWidth: 0, padding: '0 10px', fontSize: '.95rem' }}>
-              ✅ أنهيت
+            <NavBtn kind={isImmersive ? 'next' : 'done'} href="/library" onClick={isImmersive ? leaveReading : undefined}
+              style={{ flex: '1 1 0', maxWidth: isImmersive ? 104 : 150, minWidth: 0, padding: '0 10px', fontSize: '.95rem' }}>
+              {isImmersive ? 'التالي' : '✅ أنهيت'}
             </NavBtn>
           ) : (
             <NavBtn kind="next" onClick={onComplete} disabled={loading || !canComplete}
-              style={{ flex: '1 1 0', maxWidth: 160, minWidth: 0, padding: '0 10px', fontSize: '.95rem' }}>
-              {loading ? '⏳...' : quiet ? 'أنهيت القصة' : `🎉 انتهيت! +${points}`}
+              style={{ flex: '1 1 0', maxWidth: isImmersive ? 104 : 160, minWidth: 0, padding: '0 10px', fontSize: '.95rem' }}>
+              {loading ? '⏳...' : isImmersive ? 'التالي' : quiet ? 'أنهيت القصة' : `🎉 انتهيت! +${points}`}
             </NavBtn>
           )}
         </footer>
+        {isImmersive && !readingStarted && <div className="sfb-reading-gate" role="dialog" aria-modal="true" aria-label="بدء قراءة القصة">
+          {exitLink}
+          <div className="sfb-reading-gate-content">
+            <h1>{title || 'قراءة هادئة'}</h1>
+            {narr.hasAudio && <>
+              <label><input type="checkbox" checked={audioEnabled} onChange={event => setAudioEnabled(event.target.checked)} />قراءة بصوت</label>
+              {audioEnabled && <p>المس النص لإيقاف الصوت أو متابعته.</p>}
+            </>}
+            {!fullscreen.supported && <p>إذا لم يدعم متصفحك ملء الشاشة، يمكنك متابعة القراءة هنا.</p>}
+            {fullscreenFailed && <p role="status">تعذّر تفعيل ملء الشاشة. حاول مجددًا أو تابع القراءة.</p>}
+            <button type="button" className="sfb-reading-start" data-story-start onClick={() => beginReading()}>
+              {hasBegun ? 'متابعة القراءة' : 'ابدأ القراءة'}
+            </button>
+            {fullscreenFailed && <button type="button" className="sfb-reading-fallback" onClick={() => beginReading(false)}>متابعة دون ملء الشاشة</button>}
+          </div>
+        </div>}
       </div>
     );
   }

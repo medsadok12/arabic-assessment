@@ -72,6 +72,48 @@ describe('quiet story reading columns', () => {
     expect(changes).toHaveBeenLastCalledWith(pager);
     pager.destroy();
   });
+  it('centers each visible part without changing its column, reading anchor or text', () => {
+    const { root, pane } = fixture({ positions: [0, 0, 1, 1] });
+    pane.style.setProperty('--story-reading-center', '1');
+    [...root.querySelectorAll('[data-story-word]')].forEach((word, index) => {
+      Object.defineProperties(word, {
+        offsetTop: { configurable: true, value: [0, 60, 0, 140][index] },
+        offsetHeight: { configurable: true, value: 40 },
+      });
+    });
+    const originalText = root.textContent;
+    const pager = createStoryReadingPager(root);
+    const columns = root.querySelector('.story-reading-columns');
+    expect(columns.style.getPropertyValue('--story-reading-column-height')).toBe('200px');
+    expect(columns.style.getPropertyValue('--story-reading-text-offset')).toBe('50px');
+    expect(pager.snapshot()).toEqual({ part: 0, parts: 2, anchorWord: 0, canNext: true, canPrevious: false });
+    pager.revealWord(3);
+    expect(columns.style.getPropertyValue('--story-reading-text-offset')).toBe('10px');
+    expect(columns.style.getPropertyValue('--story-reading-column-shift')).toBe('232px');
+    expect(pager.snapshot().anchorWord).toBe(3);
+    expect(root.textContent).toBe(originalText);
+    pager.destroy();
+  });
+  it('recalculates centering after resize and removes it when portrait layout disables centering', () => {
+    const { root, pane, layout } = fixture({ positions: [0] });
+    pane.style.setProperty('--story-reading-center', '1');
+    const word = root.querySelector('[data-story-word]');
+    Object.defineProperties(word, {
+      offsetTop: { configurable: true, value: 0 },
+      offsetHeight: { configurable: true, value: 40 },
+    });
+    const pager = createStoryReadingPager(root);
+    const columns = root.querySelector('.story-reading-columns');
+    expect(columns.style.getPropertyValue('--story-reading-text-offset')).toBe('80px');
+    layout.height = 320;
+    observers[0].callback(); flush();
+    expect(columns.style.getPropertyValue('--story-reading-text-offset')).toBe('130px');
+    pane.style.removeProperty('--story-reading-center');
+    window.dispatchEvent(new Event('resize')); flush();
+    expect(columns.style.getPropertyValue('--story-reading-text-offset')).toBe('0px');
+    expect(pager.snapshot().parts).toBe(1);
+    pager.destroy();
+  });
   it('does not report nonempty text ready before it has a valid measured area', () => {
     const { root, layout } = fixture({ width: 0, height: 0 });
     const changed = vi.fn(); const pager = createStoryReadingPager(root, { onChange: changed });

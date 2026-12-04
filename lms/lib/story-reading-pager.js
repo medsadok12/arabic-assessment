@@ -17,16 +17,16 @@ export function readingColumnForOffset(offsetLeft, offsetWidth, width, gap = COL
   return Math.max(0, Math.floor((distance + .5) / (width + gap)));
 }
 
-function offsetWithin(element, columns) {
-  let left = 0, current = element, steps = 0;
+function offsetWithin(element, columns, property = 'offsetLeft') {
+  let offset = 0, current = element, steps = 0;
   while (current && current !== columns && steps++ < 100) {
-    if (numeric(current.offsetLeft) === null) return null;
-    left += current.offsetLeft;
+    if (numeric(current[property]) === null) return null;
+    offset += current[property];
     current = current.offsetParent;
   }
   // In a hidden page (and DOM-only tests) offsetParent can be null. The reading
   // pane is measured separately, so zero-sized hidden pages never get paged.
-  return current === columns || element.offsetParent === null ? left : null;
+  return current === columns || element.offsetParent === null ? offset : null;
 }
 
 function interactiveTarget(target) {
@@ -44,8 +44,9 @@ export function createStoryReadingPager(root, { initialAnchor = 0, onChange } = 
   pane.append(columns);
 
   let destroyed = false, scheduled = null, scheduledKind = null, published = null;
-  let part = 0, parts = 1, anchorWord = 0, width = 0;
+  let part = 0, parts = 1, anchorWord = 0, width = 0, height = 0, centerText = false;
   let wordColumns = new Map(), orderedWords = [];
+  let partBounds = new Map();
   let pendingAnchor = validAnchor(initialAnchor) ? initialAnchor : 0;
   const previousAttributes = ['data-reading-part', 'data-reading-parts', 'data-reading-anchor']
     .map(name => [name, pane.getAttribute(name)]);
@@ -69,6 +70,13 @@ export function createStoryReadingPager(root, { initialAnchor = 0, onChange } = 
   function paint() {
     const shift = width > 0 ? part * (width + COLUMN_GAP) : 0;
     columns.style.setProperty('--story-reading-column-shift', `${shift}px`);
+    const bounds = partBounds.get(part);
+    // Translate the already-fragmented flow, rather than adding padding that
+    // would change which words fit each column. Offset geometry is unaffected
+    // by either transform, including the active spoken word's scale.
+    const offset = centerText && bounds && bounds.top >= 0 && bounds.bottom <= height
+      ? Math.max(0, (height - (bounds.bottom - bounds.top)) / 2 - bounds.top) : 0;
+    columns.style.setProperty('--story-reading-text-offset', `${offset}px`);
   }
 
   function firstWordInPart(nextPart) {
@@ -100,6 +108,7 @@ export function createStoryReadingPager(root, { initialAnchor = 0, onChange } = 
     const kind = root.querySelector('.story-page-frame')?.dataset.storyContentKind;
     if (kind === 'image-only' || kind === 'empty') {
       part = 0; parts = 1; anchorWord = 0;
+      partBounds = new Map();
       paint(); publish();
       return;
     }
@@ -111,10 +120,23 @@ export function createStoryReadingPager(root, { initialAnchor = 0, onChange } = 
       return;
     }
     width = availableWidth;
+    height = availableHeight;
+    centerText = parseFloat(style?.getPropertyValue('--story-reading-center')) === 1;
     columns.style.setProperty('--story-reading-column-width', `${width}px`);
     columns.style.setProperty('--story-reading-column-height', `${availableHeight}px`);
     // Reading offsetLeft is unaffected by the transform used to reveal a part.
     const nextColumns = new Map();
+    const nextBounds = new Map();
+    const measureBounds = (element, column) => {
+      const top = offsetWithin(element, columns, 'offsetTop');
+      const elementHeight = element.offsetHeight;
+      if (top === null || !Number.isFinite(elementHeight) || elementHeight <= 0) return;
+      const previous = nextBounds.get(column);
+      nextBounds.set(column, {
+        top: Math.min(previous?.top ?? top, top),
+        bottom: Math.max(previous?.bottom ?? (top + elementHeight), top + elementHeight),
+      });
+    };
     let lastColumn = 0;
     for (const word of columns.querySelectorAll(WORD_SELECTOR)) {
       const index = Number(word.dataset.storyWord);
@@ -123,6 +145,7 @@ export function createStoryReadingPager(root, { initialAnchor = 0, onChange } = 
       const column = readingColumnForOffset(left, word.offsetWidth, width);
       if (column === null) continue;
       nextColumns.set(index, column);
+      measureBounds(word, column);
       lastColumn = Math.max(lastColumn, column);
     }
     // Original non-picture media is retained in the text flow. It can occupy a
@@ -130,9 +153,10 @@ export function createStoryReadingPager(root, { initialAnchor = 0, onChange } = 
     for (const media of columns.querySelectorAll(NON_TEXT_MEDIA)) {
       const left = offsetWithin(media, columns);
       const column = left === null ? null : readingColumnForOffset(left, media.offsetWidth, width);
-      if (column !== null) lastColumn = Math.max(lastColumn, column);
+      if (column !== null) { lastColumn = Math.max(lastColumn, column); measureBounds(media, column); }
     }
     wordColumns = nextColumns;
+    partBounds = nextBounds;
     orderedWords = [...wordColumns.keys()].sort((a, b) => a - b);
     parts = lastColumn + 1;
     const preserved = wordColumns.has(pendingAnchor) ? pendingAnchor
@@ -220,7 +244,7 @@ export const STORY_READING_PAGER_CSS = `
     height:var(--story-reading-column-height,100%)!important; min-height:0!important;
     max-height:none!important; max-width:none!important; padding:0!important; margin:0!important;
     column-count:1; column-width:auto; column-fill:auto; column-gap:32px;
-    overflow:visible!important; transform:translateX(var(--story-reading-column-shift,0px))!important;
+    overflow:visible!important; transform:translate(var(--story-reading-column-shift,0px),var(--story-reading-text-offset,0px))!important;
     transform-origin:top right; transition:none; }
   .story-balanced-content.story-reading-paged .story-reading-columns .story-read-word {
     break-inside:avoid-column; page-break-inside:avoid; -webkit-column-break-inside:avoid; }
