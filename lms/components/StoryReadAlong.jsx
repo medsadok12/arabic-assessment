@@ -4,6 +4,7 @@ import DOMPurify from 'dompurify';
 import { htmlToText } from '../lib/html-text';
 import { readAlongWords } from '../lib/story-read-along';
 import { BALANCED_STORY_CSS, prepareBalancedStoryLayout, scrollBalancedActiveWord } from '../lib/story-balanced-layout';
+import { createStoryReadingPager, STORY_READING_PAGER_CSS } from '../lib/story-reading-pager';
 
 const BLOCK_END = /^(P|DIV|H[1-6]|LI|BLOCKQUOTE)$/;
 const MEDIA = 'img,video,audio,iframe,svg,canvas,input,select,textarea,button,table,tbody,thead,tfoot,tr,td,th';
@@ -65,19 +66,39 @@ export function wrapReadAlongWords(root, originalHtml) {
   return true;
 }
 
-export default function StoryReadAlong({ html, enabled = false, activeWord = -1, balanced = false, style, className, ...props }) {
+export default function StoryReadAlong({ html, enabled = false, activeWord = -1, balanced = false,
+  paged = false, onReadingPager, initialReadingAnchor = 0, style, className, ...props }) {
   const rootRef = useRef(null);
   const lastScrollRef = useRef({ clean: null, index: -1 });
+  const pagerRef = useRef(null);
+  const callbackRef = useRef(onReadingPager);
+  const initialAnchorRef = useRef(initialReadingAnchor);
+  callbackRef.current = onReadingPager;
+  initialAnchorRef.current = initialReadingAnchor;
+  const useBalanced = balanced || paged;
   const [clean, setClean] = useState(null);
   const safeMarkup = useMemo(() => ({ __html: clean || '' }), [clean]);
   useEffect(() => {
     const safe = DOMPurify.sanitize(html || '');
     const root = document.createElement('div');
     root.innerHTML = safe;
-    if (enabled) wrapReadAlongWords(root, html);
-    if (balanced) prepareBalancedStoryLayout(root);
+    if (enabled || paged) wrapReadAlongWords(root, html);
+    if (useBalanced) prepareBalancedStoryLayout(root);
     setClean(root.innerHTML);
-  }, [html, enabled, balanced]);
+  }, [html, enabled, paged, useBalanced]);
+
+  useClientLayoutEffect(() => {
+    if (!paged || clean === null || !rootRef.current) return;
+    const pager = createStoryReadingPager(rootRef.current, {
+      initialAnchor: initialAnchorRef.current,
+      onChange: controller => callbackRef.current?.(controller),
+    });
+    pagerRef.current = pager;
+    return () => {
+      if (pagerRef.current === pager) pagerRef.current = null;
+      pager?.destroy();
+    };
+  }, [clean, paged]);
 
   useClientLayoutEffect(() => {
     const root = rootRef.current;
@@ -86,20 +107,22 @@ export default function StoryReadAlong({ html, enabled = false, activeWord = -1,
       word.classList.toggle('story-read-current', enabled && Number(word.dataset.storyWord) === activeWord);
     });
     root.dataset.storyAppliedWord = String(enabled ? activeWord : -1);
-    if (balanced && enabled && activeWord >= 0 && (lastScrollRef.current.clean !== clean || lastScrollRef.current.index !== activeWord)) {
-      scrollBalancedActiveWord(root, root.querySelector(`[data-story-word="${activeWord}"]`));
+    if (useBalanced && enabled && activeWord >= 0 && (lastScrollRef.current.clean !== clean || lastScrollRef.current.index !== activeWord)) {
+      if (paged) pagerRef.current?.revealWord(activeWord);
+      else scrollBalancedActiveWord(root, root.querySelector(`[data-story-word="${activeWord}"]`));
     }
     lastScrollRef.current = { clean, index: enabled ? activeWord : -1 };
   }); // Reapply after every commit: the flipbook/HTML renderer can replace a text run.
 
   return (
     <>
-      {enabled && <style>{CSS}</style>}
-      {balanced && <style>{BALANCED_STORY_CSS}</style>}
+      {(enabled || paged) && <style>{CSS}</style>}
+      {useBalanced && <style>{BALANCED_STORY_CSS}</style>}
+      {paged && <style>{STORY_READING_PAGER_CSS}</style>}
       {clean === null
-        ? <div {...props} ref={rootRef} className={[className, balanced && 'story-balanced-content'].filter(Boolean).join(' ') || undefined} data-story-balanced={String(balanced)} data-story-active-word={enabled ? activeWord : -1}
+        ? <div {...props} ref={rootRef} className={[className, useBalanced && 'story-balanced-content', paged && 'story-reading-paged'].filter(Boolean).join(' ') || undefined} data-story-balanced={String(useBalanced)} data-story-paged={String(paged)} data-story-active-word={enabled ? activeWord : -1}
             data-story-read-along={String(enabled)} style={{ ...style, whiteSpace: 'pre-line' }}>{htmlToText(html)}</div>
-        : <div {...props} ref={rootRef} className={[className, balanced && 'story-balanced-content'].filter(Boolean).join(' ') || undefined} data-story-balanced={String(balanced)} data-story-active-word={enabled ? activeWord : -1}
+        : <div {...props} ref={rootRef} className={[className, useBalanced && 'story-balanced-content', paged && 'story-reading-paged'].filter(Boolean).join(' ') || undefined} data-story-balanced={String(useBalanced)} data-story-paged={String(paged)} data-story-active-word={enabled ? activeWord : -1}
             data-story-read-along={String(enabled)} style={style} dangerouslySetInnerHTML={safeMarkup} />}
     </>
   );

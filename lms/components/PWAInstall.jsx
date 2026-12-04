@@ -117,7 +117,8 @@ export default function PWAInstall() {
   }
 
   // Don't render anything until client is mounted (prevents hydration mismatch)
-  if (!mounted) return null;
+  const onStoryPath = !!pathname && (pathname.startsWith('/story/') || pathname.startsWith('/library/stories/'));
+  if (!mounted || onStoryPath) return null;
 
   const onAdminPath = ADMIN_PATHS.some(p => pathname?.startsWith(p));
 

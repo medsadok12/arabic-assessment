@@ -418,8 +418,7 @@ export default function Navbar({ user: initialUser, sessionCountdown = null, vie
 
   const role      = getRole(user) ?? 'student';
   const fullName  = user?.user_metadata?.full_name ?? '';
-  // صفحات قراءة القصص (المكتبة + رابط المشاركة العام /story/) مساحة للطفل —
-  // زر «محادثات الفريق» العائم خاص بالمعلمين والإدارة ويغطي أزرار الكتاب، فلا يُعرض فيها.
+  // قارئ القصص مساحة مستقلة هادئة: التنقل والنقاط وأدوات المنصة تبقى خارجها.
   const isStoryPage = !!pathname && (pathname.startsWith('/story/') || pathname.startsWith('/library/stories/'));
   // عند عرض لوحة طفل مُضاف، تعرض القائمة العلوية اسم الطفل المعروض لا اسم
   // حساب الدخول الجذر (displayName يمرَّر من DashboardContent). صورة الأفاتار
@@ -434,6 +433,11 @@ export default function Navbar({ user: initialUser, sessionCountdown = null, vie
   const isStudent = role === 'student';
   const [progressChild, setProgressChild] = useState('self');
   useEffect(() => { setProgressChild(viewingChildId !== undefined ? viewingChildId || 'self' : getActiveChildTab() || 'self'); }, [viewingChildId, pathname]);
+
+  // Keep every hook above this route guard so navigating into/out of a story
+  // preserves the normal account/subscription lifecycle at every screen width.
+  if (isStoryPage) return null;
+
   const navLinks = [
     {
       href:  destPath,

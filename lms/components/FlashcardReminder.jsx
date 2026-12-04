@@ -1,11 +1,13 @@
 'use client';
 import { useState, useEffect, useRef } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { childFetch } from '../lib/child-fetch';
 
 const CHECK_INTERVAL = 10 * 60 * 1000; // 10 minutes
 
 export default function FlashcardReminder() {
+  const pathname = usePathname();
   const [pending, setPending]   = useState(0);
   const [visible, setVisible]   = useState(false);
   const [dismissed, setDismissed] = useState(false);
@@ -29,7 +31,8 @@ export default function FlashcardReminder() {
     return () => { clearTimeout(initial); clearInterval(timerRef.current); };
   }, []);
 
-  if (!visible || dismissed || pending === 0) return null;
+  const onStoryPath = !!pathname && (pathname.startsWith('/story/') || pathname.startsWith('/library/stories/'));
+  if (onStoryPath || !visible || dismissed || pending === 0) return null;
 
   return (
     <>
