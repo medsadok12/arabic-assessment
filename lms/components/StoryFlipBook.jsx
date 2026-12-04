@@ -57,7 +57,7 @@ const NAV_CSS = `
   .sfb-quiet .sfb-page-area-inner { transform:none; touch-action:pan-x; }
   .sfb-quiet .sfb-fullscreen-header { border-bottom:none; padding-top:calc(4px + env(safe-area-inset-top,0px)); padding-bottom:0; }
   .sfb-quiet .sfb-header-actions { flex-wrap:nowrap; min-height:44px; }
-  .sfb-quiet-counter { font-size:.8rem; color:#756c59; direction:ltr; }
+  .sfb-quiet-counter { display:inline-block; font-size:.8rem; color:#756c59; direction:ltr; unicode-bidi:isolate; }
   .sfb-quiet-part { font-size:.72rem; color:#756c59; direction:rtl; margin-inline-start:10px; }
   .sfb-quiet-options { position:relative; }
   .sfb-quiet-options summary { list-style:none; min-height:44px; min-width:44px; display:flex;
