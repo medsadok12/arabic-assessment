@@ -25,7 +25,7 @@ export default function StoryVocabularyPopup({ vocabulary, readAloud = true, onC
   return <dialog ref={dialog} className="story-vocabulary-card" aria-labelledby="story-vocabulary-title"
     data-story-vocabulary onCancel={event => { event.preventDefault(); audio.current?.pause(); onClose(); }}>
     <style>{`
-      .story-vocabulary-card{border:1px solid #EDE5D8;border-radius:28px;background:#FAF7F2;color:#1A2B4A;
+      .story-vocabulary-card{position:fixed;inset:0;margin:auto;height:fit-content;border:1px solid #EDE5D8;border-radius:28px;background:#FAF7F2;color:#1A2B4A;
         width:min(440px,92vw);max-height:90dvh;padding:16px 20px 22px;box-shadow:0 18px 70px #1A2B4A40;direction:rtl}
       .story-vocabulary-card::backdrop{background:#1A2B4A80;backdrop-filter:blur(4px)}
       .story-vocabulary-close{display:block;margin-inline-start:auto;background:transparent;color:#1A2B4A;
