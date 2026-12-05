@@ -4,10 +4,11 @@ import { createRoot } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import StoryFlipBook from './StoryFlipBook';
 import { htmlToText } from '../lib/html-text';
+import { writeStoryLearning } from '../lib/story-learning';
 
 const harness = vi.hoisted(() => ({ partCount: 1, anchorStep: 10, controllers: new Map(),
   legacyBook: vi.fn(() => { throw new Error('Immersive reading must remain one page'); }),
-  router: { push: vi.fn(), replace: vi.fn(), back: vi.fn() } }));
+  wordStop:vi.fn(),router: { push: vi.fn(), replace: vi.fn(), back: vi.fn() } }));
 vi.mock('react-pageflip', () => ({ default: harness.legacyBook }));
 vi.mock('next/navigation', () => ({ useRouter: () => harness.router }));
 
@@ -34,7 +35,9 @@ vi.mock('./StoryReadAlong', async () => {
       harness.controllers.set(props.html, pager); onPager.current?.(pager);
       return () => { onPager.current?.(null); harness.controllers.delete(props.html); };
     }, [props.html, pager]);
-    return <div style={props.style} data-test-reading-pane data-part={part} data-active-word={props.activeWord}>
+    React.useEffect(()=>{props.onVocabularyAudioStop?.(harness.wordStop);return()=>props.onVocabularyAudioStop?.(null);},[props.onVocabularyAudioStop]);
+    return <div style={props.style} data-test-reading-pane data-part={part} data-active-word={props.activeWord}
+      data-vocabulary-sound={String(props.vocabularySound)}>
       <div className="story-page-reading" tabIndex={0}>{htmlToText(props.html)}</div>
     </div>;
   } };
@@ -61,6 +64,7 @@ beforeEach(() => {
   globalThis.IS_REACT_ACT_ENVIRONMENT = true;
   localStorage.clear(); harness.controllers.clear(); harness.partCount = 1; harness.anchorStep = 10;
   harness.legacyBook.mockClear(); Object.values(harness.router).forEach(mock => mock.mockClear());
+  harness.wordStop.mockClear();
   savedProperties = []; fullscreenElement = null;
   property(document, 'fullscreenElement', { get: () => fullscreenElement });
   property(document, 'fullscreenEnabled', { value: true });
@@ -123,6 +127,27 @@ function expectOnlyReadingControls() {
 }
 
 describe('immersive story reader', () => {
+  it('offers the sound choice when image-word recordings are the only audio and propagates silence',async()=>{
+    const imagePage=writeStoryLearning('<img src="/scene.webp"><p>الْكُرَةُ.</p>',{imageVocabulary:{enabled:true,
+      items:[{id:'ball',word:'كُرَةٌ',forms:['الكرة'],audioUrl:'/word.mp3'}]}});
+    await render({pages:[imagePage],pageAudio:[null]});
+    const option=[...host.querySelectorAll('label')].find(label=>label.textContent.includes('قراءة بصوت'));
+    expect(option).toBeDefined();
+    await act(async()=>option.querySelector('input').click());
+    await begin();
+    expect(pane().dataset.vocabularySound).toBe('false');
+    expect(mediaPlay).not.toHaveBeenCalled();
+  });
+
+  it('stops word playback before resuming the page recording or navigating',async()=>{
+    await render();await begin();harness.wordStop.mockClear();
+    await act(async()=>host.querySelector('.story-page-reading').click());
+    expect(harness.wordStop).toHaveBeenCalled();
+    harness.wordStop.mockClear();
+    await act(async()=>button('التالي').click());
+    expect(harness.wordStop).toHaveBeenCalled();
+  });
+
   it('waits for the start gesture, then requests native fullscreen and original audio while leaving only three controls', async () => {
     await render();
     expect(host.querySelector('[data-story-immersive]')).not.toBeNull();

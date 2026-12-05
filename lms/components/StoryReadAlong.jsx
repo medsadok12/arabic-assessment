@@ -5,7 +5,9 @@ import { htmlToText } from '../lib/html-text';
 import { readAlongWords } from '../lib/story-read-along';
 import { BALANCED_STORY_CSS, prepareBalancedStoryLayout, scrollBalancedActiveWord } from '../lib/story-balanced-layout';
 import { createStoryReadingPager, STORY_READING_PAGER_CSS } from '../lib/story-reading-pager';
-import { storyReadingStyle } from '../lib/story-learning';
+import { storyReadingStyle, readStoryLearning } from '../lib/story-learning';
+import { decorateStoryImageVocabulary } from '../lib/story-image-vocabulary';
+import StoryImageVocabulary from './StoryImageVocabulary';
 
 const BLOCK_END = /^(P|DIV|H[1-6]|LI|BLOCKQUOTE)$/;
 const MEDIA = 'img,video,audio,iframe,svg,canvas,input,select,textarea,button,table,tbody,thead,tfoot,tr,td,th';
@@ -27,6 +29,8 @@ function prepareMarkup(html, words, balanced) {
   if(preparedPages.has(key))return preparedPages.get(key);
   const root=document.createElement('div');root.innerHTML=DOMPurify.sanitize(html || '');
   if(words)wrapReadAlongWords(root,html);
+  const learning=readStoryLearning(html);
+  if(learning.imageEnabled)decorateStoryImageVocabulary(root,learning.imageVocabulary);
   if(balanced)prepareBalancedStoryLayout(root);
   const clean=root.innerHTML,size=key.length+clean.length;
   if(size<250_000) {
@@ -92,7 +96,9 @@ export function wrapReadAlongWords(root, originalHtml) {
 }
 
 export default function StoryReadAlong({ html, enabled = false, activeWord = -1, balanced = false,
-  paged = false, onReadingPager, initialReadingAnchor = 0, style, className, ...props }) {
+  paged = false, onReadingPager, initialReadingAnchor = 0, style, className,
+  imageVocabularyActive = true, vocabularySound = true, onVocabularyInteract,
+  onVocabularyAudioStop, vocabularySeen, resolveAudioSource, ...props }) {
   const rootRef = useRef(null);
   const lastScrollRef = useRef({ clean: null, index: -1 });
   const pagerRef = useRef(null);
@@ -100,8 +106,10 @@ export default function StoryReadAlong({ html, enabled = false, activeWord = -1,
   const initialAnchorRef = useRef(initialReadingAnchor);
   callbackRef.current = onReadingPager;
   initialAnchorRef.current = initialReadingAnchor;
+  const learning=useMemo(()=>readStoryLearning(html),[html]);
+  const imageVocabulary=learning.imageEnabled ? learning.imageVocabulary : undefined;
   const useBalanced = balanced || paged;
-  const needsWords = enabled || paged;
+  const needsWords = enabled || paged || !!imageVocabulary?.enabled;
   const [clean, setClean] = useState(() => preparedPages.get(preparedKey(html,needsWords,useBalanced)) ?? null);
   const readingStyle=useMemo(()=>({...style,...storyReadingStyle(html)}),[html,style]);
   const safeMarkup = useMemo(() => ({ __html: clean || '' }), [clean]);
@@ -146,6 +154,10 @@ export default function StoryReadAlong({ html, enabled = false, activeWord = -1,
             data-story-read-along={String(enabled)} style={{ ...readingStyle, whiteSpace: 'pre-line' }}>{htmlToText(html)}</div>
         : <div {...props} ref={rootRef} className={[className, useBalanced && 'story-balanced-content', paged && 'story-reading-paged'].filter(Boolean).join(' ') || undefined} data-story-balanced={String(useBalanced)} data-story-paged={String(paged)} data-story-active-word={enabled ? activeWord : -1}
             data-story-read-along={String(enabled)} style={readingStyle} dangerouslySetInnerHTML={safeMarkup} />}
+      {clean !== null && imageVocabulary?.enabled && <StoryImageVocabulary contentKey={clean}
+        contentRef={rootRef} config={imageVocabulary} active={imageVocabularyActive}
+        sound={vocabularySound} onInteract={onVocabularyInteract}
+        onAudioStop={onVocabularyAudioStop} seen={vocabularySeen} resolveAudioSource={resolveAudioSource} />}
     </>
   );
 }

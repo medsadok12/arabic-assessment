@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { htmlToText } from './html-text';
-import { hasStoryVocabulary, normalizeStoryLearning, readableStoryPage, readStoryLearning, writeStoryLearning } from './story-learning';
+import { hasStoryImageVocabulary, hasStoryVocabulary, normalizeStoryImageVocabulary, normalizeStoryLearning, readableStoryPage, readStoryLearning, writeStoryLearning } from './story-learning';
 
 const image='https://example.test/carrot.webp', audio='https://example.test/carrot.mp3';
 const html='<div data-sp-layout="img-top" data-sp-img="https://example.test/page.webp"><img src="https://example.test/page.webp"><div class="sp-text"><p>هَذِهِ جَزَرَةٌ.</p></div></div>';
@@ -8,7 +8,7 @@ const settings={readingFont:'naskh',imageEnabled:false,audioEnabled:false,vocabu
 describe('story page learning metadata',()=>{
   it('round-trips disabled assets without deleting them or adding words to narration',()=>{
     const saved=writeStoryLearning(html,settings);
-    expect(readStoryLearning(saved)).toEqual(settings);
+    expect(readStoryLearning(saved)).toEqual(normalizeStoryLearning(settings));
     expect(htmlToText(saved)).toBe(htmlToText(html));
     expect(hasStoryVocabulary(readStoryLearning(saved))).toBe(true);
     expect(saved).not.toContain('data:');
@@ -31,5 +31,32 @@ describe('story page learning metadata',()=>{
     expect(normalizeStoryLearning({vocabulary:{imageUrl:'javascript:alert(1)',audioUrl:'data:audio/mpeg;base64,x'}}).vocabulary).toMatchObject({imageUrl:'',audioUrl:''});
     expect(hasStoryVocabulary(readStoryLearning('<p>نص قديم</p>'))).toBe(false);
     expect(readStoryLearning('<div data-sp-learning="%broken">')).toMatchObject({imageEnabled:true,audioEnabled:true});
+  });
+  it('keeps image-word media and positions when every optional effect is disabled',()=>{
+    const imageVocabulary={enabled:false,handEnabled:false,handImageUrl:'/hands/chosen.webp',highlightEnabled:false,audioEnabled:false,
+      items:[{id:'ball',enabled:false,word:'كُرَةٌ',forms:['الكرة','كرته'],audioUrl:'https://example.test/ball.mp3',audioEnabled:false,highlightEnabled:false,x:70.5,y:78.5,width:11,height:15}]};
+    const saved=writeStoryLearning(html,{...settings,imageVocabulary});
+    expect(readStoryLearning(saved).imageVocabulary).toEqual(imageVocabulary);
+    expect(htmlToText(saved)).toBe(htmlToText(html));
+    expect(hasStoryImageVocabulary(readStoryLearning(saved))).toBe(false);
+    const enabled={...readStoryLearning(saved),imageEnabled:true,imageVocabulary:{...imageVocabulary,enabled:true,items:[{...imageVocabulary.items[0],enabled:true}]}};
+    expect(hasStoryImageVocabulary(enabled)).toBe(true);
+  });
+  it('normalizes safe bounded image-word configuration and unique ids without looping',()=>{
+    const imageWords=normalizeStoryImageVocabulary({enabled:true,handImageUrl:'javascript:alert(1)',items:[
+      {id:'same-3-1'}, {id:'same'}, {id:'same',word:'كُرَةٌ',forms:[' الكرة ','الكرة','كرته',null],audioUrl:'data:audio/wav;base64,x',width:24,height:200,x:-100,y:Infinity},
+    ]});
+    expect(new Set(imageWords.items.map(item=>item.id)).size).toBe(3);
+    expect(imageWords.handImageUrl).toBe('');
+    expect(imageWords.items[2]).toMatchObject({forms:['الكرة','كرته'],audioUrl:'',x:12,y:50,width:24,height:100});
+    expect(normalizeStoryImageVocabulary({items:Array.from({length:30},()=>({}))}).items).toHaveLength(20);
+    expect(normalizeStoryLearning().imageVocabulary).toMatchObject({enabled:false,handEnabled:true,handImageUrl:'/story-vocabulary/hand-point-down.webp'});
+  });
+  it('round-trips a larger configured page without dropping its learning settings',()=>{
+    const forms=Array.from({length:12},(_,index)=>`كلمة${index}${'ع'.repeat(65)}`);
+    const imageVocabulary={enabled:true,items:Array.from({length:20},(_,index)=>({id:`word-${index}`,word:'كلمة',forms,audioUrl:`https://example.test/${index}.mp3`}))};
+    const saved=writeStoryLearning(html,{imageVocabulary});
+    expect(/data-sp-learning="([^"]*)"/.exec(saved)[1].length).toBeGreaterThan(30_000);
+    expect(readStoryLearning(saved).imageVocabulary).toEqual(normalizeStoryImageVocabulary(imageVocabulary));
   });
 });

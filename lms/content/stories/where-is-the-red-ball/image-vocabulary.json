@@ -1,0 +1,169 @@
+[
+  {
+    "pageNumber": 1,
+    "imageUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/where-is-the-red-ball/page-01-f8be22748cd745d9.webp",
+    "items": [
+      {
+        "id": "ball",
+        "enabled": true,
+        "word": "كُرَةٌ",
+        "forms": [
+          "كرته"
+        ],
+        "audioUrl": "/story-vocabulary/kuratun.mp3",
+        "audioEnabled": true,
+        "highlightEnabled": true,
+        "x": 59.86,
+        "y": 74.32,
+        "width": 11.2,
+        "height": 14.94
+      }
+    ]
+  },
+  {
+    "pageNumber": 2,
+    "imageUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/where-is-the-red-ball/page-02-277fb1bdc2232ed6.webp",
+    "items": [
+      {
+        "id": "ball",
+        "enabled": true,
+        "word": "كُرَةٌ",
+        "forms": [
+          "الكرة"
+        ],
+        "audioUrl": "/story-vocabulary/kuratun.mp3",
+        "audioEnabled": true,
+        "highlightEnabled": true,
+        "x": 87.41,
+        "y": 69.38,
+        "width": 10,
+        "height": 13.33
+      }
+    ]
+  },
+  {
+    "pageNumber": 3,
+    "imageUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/where-is-the-red-ball/page-03-e28cb764031a0ab1.webp",
+    "items": []
+  },
+  {
+    "pageNumber": 4,
+    "imageUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/where-is-the-red-ball/page-04-4e6f8a6308a3f037.webp",
+    "items": []
+  },
+  {
+    "pageNumber": 5,
+    "imageUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/where-is-the-red-ball/page-05-45d9fc20659ceed8.webp",
+    "items": [
+      {
+        "id": "ball",
+        "enabled": true,
+        "word": "كُرَةٌ",
+        "forms": [
+          "كرته"
+        ],
+        "audioUrl": "/story-vocabulary/kuratun.mp3",
+        "audioEnabled": true,
+        "highlightEnabled": true,
+        "x": 59.54,
+        "y": 65.43,
+        "width": 8.4,
+        "height": 11.2
+      }
+    ]
+  },
+  {
+    "pageNumber": 6,
+    "imageUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/where-is-the-red-ball/page-06-fd38ed4adbea0f66.webp",
+    "items": [
+      {
+        "id": "ball",
+        "enabled": true,
+        "word": "كُرَةٌ",
+        "forms": [
+          "الكرة",
+          "كرتي"
+        ],
+        "audioUrl": "/story-vocabulary/kuratun.mp3",
+        "audioEnabled": true,
+        "highlightEnabled": true,
+        "x": 78.33,
+        "y": 76.42,
+        "width": 10.4,
+        "height": 13.87
+      },
+      {
+        "id": "cat",
+        "enabled": true,
+        "word": "قِطَّةٌ",
+        "forms": [
+          "قطة"
+        ],
+        "audioUrl": "/story-vocabulary/qittatun.mp3",
+        "audioEnabled": true,
+        "highlightEnabled": true,
+        "x": 61.4,
+        "y": 67.4,
+        "width": 23.5,
+        "height": 27.5
+      }
+    ]
+  },
+  {
+    "pageNumber": 7,
+    "imageUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/where-is-the-red-ball/page-07-b3ea62ad644362ac.webp",
+    "items": [
+      {
+        "id": "ball",
+        "enabled": true,
+        "word": "كُرَةٌ",
+        "forms": [
+          "الكرة"
+        ],
+        "audioUrl": "/story-vocabulary/kuratun.mp3",
+        "audioEnabled": true,
+        "highlightEnabled": true,
+        "x": 54.3,
+        "y": 80.7,
+        "width": 11.5,
+        "height": 15.34
+      },
+      {
+        "id": "cat",
+        "enabled": true,
+        "word": "قِطَّةٌ",
+        "forms": [
+          "القطة"
+        ],
+        "audioUrl": "/story-vocabulary/qittatun.mp3",
+        "audioEnabled": true,
+        "highlightEnabled": true,
+        "x": 72.5,
+        "y": 71.6,
+        "width": 32.5,
+        "height": 33
+      }
+    ]
+  },
+  {
+    "pageNumber": 8,
+    "imageUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/where-is-the-red-ball/page-08-b7fed3355eee9c23.webp",
+    "items": [
+      {
+        "id": "ball",
+        "enabled": true,
+        "word": "كُرَةٌ",
+        "forms": [
+          "كرتك"
+        ],
+        "audioUrl": "/story-vocabulary/kuratun.mp3",
+        "audioEnabled": true,
+        "highlightEnabled": true,
+        "x": 70.55,
+        "y": 78.6,
+        "width": 11.5,
+        "height": 15.34
+      }
+    ]
+  }
+]

@@ -26,6 +26,15 @@ export function storyMediaWindow(pages, pageAudio, learning, current, sound=true
     }
     if(sound && pageAudio[index])audio.add(pageAudio[index]);
     const page=learning[index];
+    const imageWords=page?.imageVocabulary;
+    if(page?.imageEnabled!==false && imageWords?.enabled) {
+      if(imageWords.handEnabled && imageWords.handImageUrl)images.add(imageWords.handImageUrl);
+      if(sound && imageWords.audioEnabled) {
+        for(const word of imageWords.items || []) {
+          if(word.enabled && word.audioEnabled && word.audioUrl)audio.add(word.audioUrl);
+        }
+      }
+    }
     if(!hasStoryVocabulary(page))continue;
     const word=page.vocabulary;
     if(word.imageEnabled && word.imageUrl)images.add(word.imageUrl);

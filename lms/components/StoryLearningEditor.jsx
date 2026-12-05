@@ -1,9 +1,10 @@
 'use client';
 import { useState } from 'react';
 import AudioClipField from './AudioClipField';
+import StoryImageVocabularyEditor from './StoryImageVocabularyEditor';
 
 const control = { display:'flex', alignItems:'center', gap:8, minHeight:44, fontSize:14, fontWeight:700 };
-export default function StoryLearningEditor({ learning, onChange, uploadImage, uploadAudio }) {
+export default function StoryLearningEditor({ learning, onChange, uploadImage, uploadAudio, pageImageUrl, uploadHandImage, uploadImageWordAudio }) {
   const [busy, setBusy] = useState(false), [error, setError] = useState('');
   const word = learning.vocabulary;
   const patchWord = patch => onChange(current => ({ ...current, vocabulary:{ ...current.vocabulary, ...patch } }));
@@ -50,5 +51,8 @@ export default function StoryLearningEditor({ learning, onChange, uploadImage, u
         added:'رُفع التسجيل؛ اضغط حفظ التغييرات لاعتماده.', removeConfirm:'إزالة تسجيل الكلمة؟',
         removed:'أُزيل تسجيل الكلمة من هذه البطاقة؛ احفظ التغييرات.', footer:'يمكن رفع ملف صوتي أو تسجيل الكلمة بصوتك.' }} />
     <p style={{ fontSize:14, lineHeight:1.8, margin:'10px 0 0' }}>تعطيل أي خيار يحفظ الصورة والتسجيل لإعادة تشغيلهما لاحقًا. تُحفظ تعديلات البطاقة مع «حفظ التغييرات».</p>
+    <StoryImageVocabularyEditor value={learning.imageVocabulary} pageImageUrl={pageImageUrl}
+      uploadHandImage={uploadHandImage} uploadImageWordAudio={uploadImageWordAudio}
+      onChange={update => onChange(current => ({ ...current, imageVocabulary:typeof update === 'function' ? update(current.imageVocabulary || {}) : update }))} />
   </section>;
 }

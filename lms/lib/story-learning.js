@@ -8,6 +8,47 @@ function mediaUrl(value) {
   try { return new URL(url).protocol === 'https:' ? url : ''; } catch { return ''; }
 }
 
+export const DEFAULT_STORY_VOCABULARY_HAND = '/story-vocabulary/hand-point-down.webp';
+
+function percent(value, fallback, minimum = 0, maximum = 100) {
+  const number = (typeof value === 'number' || (typeof value === 'string' && value.trim())) ? Number(value) : NaN;
+  return Number.isFinite(number) ? Math.max(minimum, Math.min(maximum, number)) : fallback;
+}
+
+export function normalizeStoryImageVocabulary(value) {
+  const source = value && typeof value === 'object' && !Array.isArray(value) ? value : {};
+  const ids = new Set();
+  const items = (Array.isArray(source.items) ? source.items : []).slice(0, 20).map((entry, index) => {
+    const item = entry && typeof entry === 'object' && !Array.isArray(entry) ? entry : {};
+    const proposed = typeof item.id === 'string' ? item.id.replace(/[^a-z0-9_-]/gi, '').slice(0, 80) : '';
+    let id = proposed || `image-word-${index + 1}`;
+    let duplicate = 0;
+    while (ids.has(id)) id = `${proposed.slice(0, 65) || 'image-word'}-${index + 1}-${++duplicate}`;
+    ids.add(id);
+    const forms = (Array.isArray(item.forms) ? item.forms : typeof item.forms === 'string' ? item.forms.split(/[,،\n]+/) : [])
+      .filter(form => typeof form === 'string').map(form => form.trim().slice(0, 120)).filter(Boolean);
+    const width = percent(item.width, 16, 1), height = percent(item.height, 20, 1);
+    return {
+      id, enabled: item.enabled !== false,
+      word: typeof item.word === 'string' ? item.word.slice(0, 120) : '',
+      forms: [...new Set(forms)].slice(0, 12),
+      audioUrl: mediaUrl(item.audioUrl), audioEnabled: item.audioEnabled !== false,
+      highlightEnabled: item.highlightEnabled !== false,
+      x: Math.max(width / 2, Math.min(100 - width / 2, percent(item.x, 50))),
+      y: Math.max(height / 2, Math.min(100 - height / 2, percent(item.y, 50))),
+      width, height,
+    };
+  });
+  return {
+    enabled: source.enabled === true,
+    handEnabled: source.handEnabled !== false,
+    handImageUrl: typeof source.handImageUrl === 'string' ? mediaUrl(source.handImageUrl) : DEFAULT_STORY_VOCABULARY_HAND,
+    highlightEnabled: source.highlightEnabled !== false,
+    audioEnabled: source.audioEnabled !== false,
+    items,
+  };
+}
+
 export function normalizeStoryLearning(value) {
   const source = value && typeof value === 'object' ? value : {};
   const word = source.vocabulary && typeof source.vocabulary === 'object' ? source.vocabulary : {};
@@ -15,6 +56,7 @@ export function normalizeStoryLearning(value) {
     readingFont: source.readingFont === 'naskh' ? 'naskh' : 'cairo',
     imageEnabled: source.imageEnabled !== false,
     audioEnabled: source.audioEnabled !== false,
+    imageVocabulary: normalizeStoryImageVocabulary(source.imageVocabulary),
     vocabulary: {
       enabled: word.enabled === true,
       word: typeof word.word === 'string' ? word.word.slice(0, 120) : '',
@@ -32,7 +74,7 @@ export function storyReadingStyle(html) {
 
 export function readStoryLearning(html) {
   const encoded = /\bdata-sp-learning\s*=\s*"([^"]*)"/i.exec(String(html || ''))?.[1];
-  if (!encoded || encoded.length > 30_000) return normalizeStoryLearning();
+  if (!encoded || encoded.length > 750_000) return normalizeStoryLearning();
   try { return normalizeStoryLearning(JSON.parse(decodeURIComponent(encoded))); }
   catch { return normalizeStoryLearning(); }
 }
@@ -46,6 +88,12 @@ export function writeStoryLearning(html, value) {
 export function hasStoryVocabulary(config) {
   const word = normalizeStoryLearning(config).vocabulary;
   return word.enabled && !!word.word.trim();
+}
+
+export function hasStoryImageVocabulary(config) {
+  const learning = normalizeStoryLearning(config);
+  return learning.imageEnabled && learning.imageVocabulary.enabled
+    && learning.imageVocabulary.items.some(item => item.enabled && item.word.trim());
 }
 
 // إخفاء الصورة في نسخة العرض فقط؛ تبقى الروابط محفوظة في المحرر وفي بيانات الصفحة.

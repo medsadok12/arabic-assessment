@@ -47,6 +47,21 @@ describe('bounded preparation of nearby story media',()=>{
     expect(window.images).toEqual([]);expect(window.audio).toEqual(audio.slice(0,2));
     expect(window.markup).toHaveLength(2);
   });
+  it('prepares image vocabulary without a popup and preserves independent sound and hand switches',()=>{
+    const pageLearning=pages.map(()=>normalizeStoryLearning({imageVocabulary:{enabled:true,
+      handImageUrl:'/story-vocabulary/hand-point-down.webp',items:[
+        {id:'ball',word:'كُرَةٌ',forms:['الكرة'],audioUrl:'/story-vocabulary/kuratun.mp3'},
+        {id:'cat',word:'قِطَّةٌ',forms:['القطة'],audioUrl:'/story-vocabulary/qittatun.mp3',audioEnabled:false},
+      ]}}));
+    const prepared=storyMediaWindow(pages,[],pageLearning,0,true);
+    expect(prepared.audio).toEqual(['/story-vocabulary/kuratun.mp3']);
+    expect(prepared.images).toContain('/story-vocabulary/hand-point-down.webp');
+    const disabled=pageLearning.map(page=>({...page,imageVocabulary:{...page.imageVocabulary,handEnabled:false,audioEnabled:false}}));
+    const quiet=storyMediaWindow(pages,[],disabled,0,true);
+    expect(quiet.audio).toEqual([]);expect(quiet.images).not.toContain('/story-vocabulary/hand-point-down.webp');
+    expect(disabled[0].imageVocabulary.items[0].audioUrl).toBe('/story-vocabulary/kuratun.mp3');
+    expect(storyMediaWindow(pages,[],pageLearning,0,false).audio).toEqual([]);
+  });
   it('falls back to the saved URL for oversized files, without blocking reading',async()=>{
     fetcher.mockImplementation(async()=>({ok:true,headers:new Headers({'content-type':'audio/mpeg','content-length':String(4*1024*1024)})}));
     await render();await render({nonce:1});
