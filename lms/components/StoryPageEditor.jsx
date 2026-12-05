@@ -5,7 +5,7 @@ import { uploadStoryPageAudio } from '../lib/story-audio-client';
 import StoryPageAudioField from './StoryPageAudioField';
 import StoryReadAlong from './StoryReadAlong';
 import { displayNumber } from '../lib/display-number';
-import { normalizeStoryLearning, readStoryLearning, writeStoryLearning, readableStoryPage } from '../lib/story-learning';
+import { normalizeStoryLearning, readStoryLearning, writeStoryLearning, readableStoryPage, storyReadingStyle } from '../lib/story-learning';
 import StoryLearningEditor from './StoryLearningEditor';
 
 /* ─── تعريف التخطيطات ─────────────────────────────────────────── */
@@ -543,6 +543,7 @@ export default function StoryPageEditor({
                 ref={textRef}
                 className="spe-txt"
                 contentEditable
+                style={storyReadingStyle(pageToHtml(cur))}
                 suppressContentEditableWarning
                 data-ph="اكتب نص الصفحة هنا..."
                 dir="rtl"

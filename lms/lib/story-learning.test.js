@@ -4,7 +4,7 @@ import { hasStoryVocabulary, normalizeStoryLearning, readableStoryPage, readStor
 
 const image='https://example.test/carrot.webp', audio='https://example.test/carrot.mp3';
 const html='<div data-sp-layout="img-top" data-sp-img="https://example.test/page.webp"><img src="https://example.test/page.webp"><div class="sp-text"><p>هَذِهِ جَزَرَةٌ.</p></div></div>';
-const settings={imageEnabled:false,audioEnabled:false,vocabulary:{enabled:true,word:'جَزَرَةٌ',imageUrl:image,imageEnabled:false,audioUrl:audio,audioEnabled:false}};
+const settings={readingFont:'naskh',imageEnabled:false,audioEnabled:false,vocabulary:{enabled:true,word:'جَزَرَةٌ',imageUrl:image,imageEnabled:false,audioUrl:audio,audioEnabled:false}};
 describe('story page learning metadata',()=>{
   it('round-trips disabled assets without deleting them or adding words to narration',()=>{
     const saved=writeStoryLearning(html,settings);

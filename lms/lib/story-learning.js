@@ -12,6 +12,7 @@ export function normalizeStoryLearning(value) {
   const source = value && typeof value === 'object' ? value : {};
   const word = source.vocabulary && typeof source.vocabulary === 'object' ? source.vocabulary : {};
   return {
+    readingFont: source.readingFont === 'naskh' ? 'naskh' : 'cairo',
     imageEnabled: source.imageEnabled !== false,
     audioEnabled: source.audioEnabled !== false,
     vocabulary: {
@@ -21,6 +22,12 @@ export function normalizeStoryLearning(value) {
       audioUrl: mediaUrl(word.audioUrl), audioEnabled: word.audioEnabled !== false,
     },
   };
+}
+
+export function storyReadingStyle(html) {
+  return readStoryLearning(html).readingFont === 'naskh'
+    ? { fontFamily:"var(--font-naskh), 'Noto Naskh Arabic', serif", fontWeight:700 }
+    : {};
 }
 
 export function readStoryLearning(html) {

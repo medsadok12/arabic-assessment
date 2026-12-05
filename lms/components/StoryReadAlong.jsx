@@ -5,6 +5,7 @@ import { htmlToText } from '../lib/html-text';
 import { readAlongWords } from '../lib/story-read-along';
 import { BALANCED_STORY_CSS, prepareBalancedStoryLayout, scrollBalancedActiveWord } from '../lib/story-balanced-layout';
 import { createStoryReadingPager, STORY_READING_PAGER_CSS } from '../lib/story-reading-pager';
+import { storyReadingStyle } from '../lib/story-learning';
 
 const BLOCK_END = /^(P|DIV|H[1-6]|LI|BLOCKQUOTE)$/;
 const MEDIA = 'img,video,audio,iframe,svg,canvas,input,select,textarea,button,table,tbody,thead,tfoot,tr,td,th';
@@ -16,6 +17,30 @@ const CSS = `
   .story-read-word.story-read-current * { color:#654100 !important; }
   @media(prefers-reduced-motion:reduce) { .story-read-word { transition:none; } }
 `;
+
+// صفحات قريبة فقط: نُحضّر النص الآمن قبل الانتقال بدل إعادة بنائه بعد اللمسة.
+const preparedPages = new Map();
+let preparedSize=0;
+const preparedKey = (html, words, balanced) => JSON.stringify([html,words,balanced]);
+function prepareMarkup(html, words, balanced) {
+  const key=preparedKey(html,words,balanced);
+  if(preparedPages.has(key))return preparedPages.get(key);
+  const root=document.createElement('div');root.innerHTML=DOMPurify.sanitize(html || '');
+  if(words)wrapReadAlongWords(root,html);
+  if(balanced)prepareBalancedStoryLayout(root);
+  const clean=root.innerHTML,size=key.length+clean.length;
+  if(size<250_000) {
+    preparedPages.set(key,clean);preparedSize+=size;
+    while(preparedPages.size>18 || preparedSize>1_000_000) {
+      const oldest=preparedPages.keys().next().value;
+      preparedSize-=oldest.length+preparedPages.get(oldest).length;preparedPages.delete(oldest);
+    }
+  }
+  return clean;
+}
+export function warmStoryReadingPage(html) {
+  if(typeof document!=='undefined')prepareMarkup(html,true,true);
+}
 
 /** Preserve the sanitized tree, including partially bold/colored words. Ranges
  * are processed backwards so earlier UTF-16 text offsets remain valid. */
@@ -76,16 +101,13 @@ export default function StoryReadAlong({ html, enabled = false, activeWord = -1,
   callbackRef.current = onReadingPager;
   initialAnchorRef.current = initialReadingAnchor;
   const useBalanced = balanced || paged;
-  const [clean, setClean] = useState(null);
+  const needsWords = enabled || paged;
+  const [clean, setClean] = useState(() => preparedPages.get(preparedKey(html,needsWords,useBalanced)) ?? null);
+  const readingStyle=useMemo(()=>({...style,...storyReadingStyle(html)}),[html,style]);
   const safeMarkup = useMemo(() => ({ __html: clean || '' }), [clean]);
   useEffect(() => {
-    const safe = DOMPurify.sanitize(html || '');
-    const root = document.createElement('div');
-    root.innerHTML = safe;
-    if (enabled || paged) wrapReadAlongWords(root, html);
-    if (useBalanced) prepareBalancedStoryLayout(root);
-    setClean(root.innerHTML);
-  }, [html, enabled, paged, useBalanced]);
+    setClean(prepareMarkup(html,needsWords,useBalanced));
+  }, [html, needsWords, useBalanced]);
 
   useClientLayoutEffect(() => {
     if (!paged || clean === null || !rootRef.current) return;
@@ -121,9 +143,9 @@ export default function StoryReadAlong({ html, enabled = false, activeWord = -1,
       {paged && <style>{STORY_READING_PAGER_CSS}</style>}
       {clean === null
         ? <div {...props} ref={rootRef} className={[className, useBalanced && 'story-balanced-content', paged && 'story-reading-paged'].filter(Boolean).join(' ') || undefined} data-story-balanced={String(useBalanced)} data-story-paged={String(paged)} data-story-active-word={enabled ? activeWord : -1}
-            data-story-read-along={String(enabled)} style={{ ...style, whiteSpace: 'pre-line' }}>{htmlToText(html)}</div>
+            data-story-read-along={String(enabled)} style={{ ...readingStyle, whiteSpace: 'pre-line' }}>{htmlToText(html)}</div>
         : <div {...props} ref={rootRef} className={[className, useBalanced && 'story-balanced-content', paged && 'story-reading-paged'].filter(Boolean).join(' ') || undefined} data-story-balanced={String(useBalanced)} data-story-paged={String(paged)} data-story-active-word={enabled ? activeWord : -1}
-            data-story-read-along={String(enabled)} style={style} dangerouslySetInnerHTML={safeMarkup} />}
+            data-story-read-along={String(enabled)} style={readingStyle} dangerouslySetInnerHTML={safeMarkup} />}
     </>
   );
 }

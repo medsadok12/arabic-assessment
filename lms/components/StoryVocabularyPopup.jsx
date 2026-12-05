@@ -1,9 +1,10 @@
 'use client';
 import { useEffect, useRef, useState } from 'react';
 
-export default function StoryVocabularyPopup({ vocabulary, readAloud = true, onContinue, onClose }) {
+export default function StoryVocabularyPopup({ vocabulary, readAloud = true, onContinue, onClose, resolveAudioSource = source=>source }) {
   const dialog = useRef(null), audio = useRef(null);
   const shouldPlay = readAloud && vocabulary.audioEnabled && !!vocabulary.audioUrl;
+  const [source]=useState(()=>resolveAudioSource(vocabulary.audioUrl));
   const [complete, setComplete] = useState(!shouldPlay);
   const [failed, setFailed] = useState(false);
   const request = useRef(0);
@@ -49,7 +50,7 @@ export default function StoryVocabularyPopup({ vocabulary, readAloud = true, onC
         src={vocabulary.imageUrl} alt={vocabulary.word} onClick={shouldPlay ? play : undefined} />}
       <div>
         <h2 id="story-vocabulary-title" className="story-vocabulary-word">{vocabulary.word}</h2>
-        {shouldPlay && <audio ref={audio} src={vocabulary.audioUrl} preload="auto" data-story-vocabulary-audio
+        {shouldPlay && <audio ref={audio} src={source} preload="auto" data-story-vocabulary-audio data-story-audio-source={vocabulary.audioUrl}
           onEnded={() => setComplete(true)} onError={() => setFailed(true)} />}
         {failed && <p className="story-vocabulary-message" role="status">اضغط «استمع» للمحاولة مجددًا، أو تابع القراءة.</p>}
         <div className="story-vocabulary-actions">

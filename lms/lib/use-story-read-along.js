@@ -1,5 +1,5 @@
 'use client';
-import { useEffect, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { htmlToText } from './html-text';
 import { readAlongWords } from './story-read-along';
 
@@ -12,13 +12,16 @@ export function useStoryReadAlong({ storyId, shareToken, pages = [], pageAudio =
   const [entries, setEntries] = useState({});
   const [revision, setRevision] = useState(0);
   const [forcedOff, setForcedOff] = useState(false);
+  const cache=useRef(new Map()), generation=useRef(0);
+  const pageWords=useMemo(()=>pages.map(html=>wordKey(htmlToText(html))),[pages]);
   const scope = `${storyId || ''}\u0000${shareToken || ''}`;
   const indexes = [...new Set([...visiblePages, ...(visiblePages.length ? [Math.max(...visiblePages) + 1] : [])])]
     .filter(page => Number.isInteger(page) && page >= 0 && page < pages.length && !!pageAudio[page]);
-  const requests = indexes.map(page => ({ page, source: pageAudio[page], words: wordKey(htmlToText(pages[page])) }));
+  const requests = indexes.map(page => ({ page, source: pageAudio[page], words: pageWords[page] }));
   const requestKey = JSON.stringify([scope, requests]);
 
   useEffect(() => {
+    cache.current.clear();generation.current++;
     setEntries({});
     setForcedOff(false);
   }, [scope]);
@@ -26,6 +29,7 @@ export function useStoryReadAlong({ storyId, shareToken, pages = [], pageAudio =
   useEffect(() => {
     const changed = event => {
       if (String(event.detail?.storyId) !== String(storyId)) return;
+      cache.current.clear();generation.current++;
       setForcedOff(event.detail?.enabled === false);
       setEntries({});
       setRevision(value => value + 1);
@@ -37,11 +41,14 @@ export function useStoryReadAlong({ storyId, shareToken, pages = [], pageAudio =
   useEffect(() => {
     if (!storyId || forcedOff || !requests.length) return;
     const controller = new AbortController();
+    const epoch=generation.current;
     const load = async () => {
       // Keep recognition requests sequential; a visible page has priority over
       // prefetching its successor, including on constrained speech-service plans.
       for (const request of requests) {
         if (controller.signal.aborted) return;
+        const cached=cache.current.get(request.page);
+        if(cached?.scope===scope && cached.source===request.source && cached.words===request.words)continue;
         const params = new URLSearchParams({ page: String(request.page) });
         if (shareToken) params.set('share', shareToken);
         try {
@@ -50,13 +57,15 @@ export function useStoryReadAlong({ storyId, shareToken, pages = [], pageAudio =
           });
           if (!response.ok) continue;
           const data = await response.json();
-          if (controller.signal.aborted) return;
+          if (controller.signal.aborted || epoch!==generation.current) return;
           if (!data || data.source !== request.source || wordKey(data.text) !== request.words) continue;
           const timings = Array.isArray(data.timings) ? data.timings : EMPTY;
-          setEntries(previous => ({ ...previous, [request.page]: {
+          const entry={
             scope, source: request.source, words: request.words,
             enabled: data.enabled === true, timings,
-          } }));
+          };
+          cache.current.set(request.page,entry);
+          setEntries(previous => ({ ...previous, [request.page]:entry }));
         } catch { /* Narration remains available if alignment is unavailable. */ }
       }
     };
@@ -68,7 +77,7 @@ export function useStoryReadAlong({ storyId, shareToken, pages = [], pageAudio =
     if (forcedOff) return null;
     const entry = entries[page];
     if (!entry || entry.scope !== scope || entry.source !== pageAudio[page]
-      || entry.words !== wordKey(htmlToText(pages[page]))) return null;
+      || entry.words !== pageWords[page]) return null;
     return entry;
   };
   return {

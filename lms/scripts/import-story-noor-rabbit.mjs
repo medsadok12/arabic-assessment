@@ -65,7 +65,7 @@ for(const [file,bytes] of sources){
 const escape=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const content=story.pages.map(page=>writeStoryLearning(
   `<div data-sp-layout="img-top" data-sp-img="${escape(urls.get(page.image))}"><img src="${escape(urls.get(page.image))}" style="width:100%;object-fit:contain;display:block" alt="${escape(page.alt)}"><div class="sp-text">${page.paragraphs.map(text=>`<p>${escape(text)}</p>`).join('')}</div></div>`,
-  {imageEnabled:true,audioEnabled:true,vocabulary:{enabled:true,word:page.word.text,imageEnabled:true,imageUrl:urls.get(page.word.image),audioEnabled:true,audioUrl:urls.get(page.word.audio)}},
+  {readingFont:'naskh',imageEnabled:true,audioEnabled:true,vocabulary:{enabled:true,word:page.word.text,imageEnabled:true,imageUrl:urls.get(page.word.image),audioEnabled:true,audioUrl:urls.get(page.word.audio)}},
 )).join('\n<!-- PAGE -->\n');
 const {pages,...metadata}=story;
 const payload={...metadata,content,page_audio:pages.map(page=>urls.get(page.audio)),cover_image_url:urls.get('cover.webp'),status:'published',is_published:true};

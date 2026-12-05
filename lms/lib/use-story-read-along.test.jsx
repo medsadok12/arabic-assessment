@@ -39,6 +39,19 @@ afterEach(() => {
 });
 
 describe('story read-along timing requests', () => {
+  it('reuses verified timings when moving forward and back, without extra recognition requests',async()=>{
+    const original=props();
+    act(()=>root.render(<Harness {...original}/>));
+    await respond(pending[0],response());
+    await respond(pending[1],response({source:original.pageAudio[1],text:'هُنا'}));
+    act(()=>root.render(<Harness {...original} visiblePages={[1]}/>));
+    expect(pending).toHaveLength(3);
+    expect(pending[2].url).toContain('page=2');
+    await respond(pending[2],response({source:original.pageAudio[2],text:'غَدًا'}));
+    act(()=>root.render(<Harness {...original} visiblePages={[0]}/>));
+    expect(pending).toHaveLength(3);
+    expect(host.querySelector('output').dataset.enabled).toBe('true');
+  });
   it('requests visible pages before the immediate successor and never fetches the whole story', async () => {
     act(() => root.render(<Harness {...props()} />));
     expect(pending).toHaveLength(1);

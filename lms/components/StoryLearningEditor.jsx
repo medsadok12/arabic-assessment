@@ -8,6 +8,14 @@ export default function StoryLearningEditor({ learning, onChange, uploadImage, u
   const word = learning.vocabulary;
   const patchWord = patch => onChange(current => ({ ...current, vocabulary:{ ...current.vocabulary, ...patch } }));
   return <section style={{ margin:'18px 0', padding:18, border:'1px solid #EDE5D8', borderRadius:16, background:'#FAF7F2', color:'#1A2B4A' }}>
+    <label style={{ ...control, marginBottom:14 }}>خط نص الصفحة
+      <select value={learning.readingFont || 'cairo'} onChange={event => {
+        const readingFont=event.target.value;onChange(current=>({...current,readingFont}));
+      }} style={{ font:'inherit', minHeight:44, border:'1px solid #EDE5D8', borderRadius:10, padding:8 }}>
+        <option value="naskh">النسخ — خط بطاقة الكلمة</option>
+        <option value="cairo">الخط السابق</option>
+      </select>
+    </label>
     <h3 style={{ fontSize:18, margin:'0 0 8px' }}>إظهار الصورة وتشغيل الصوت</h3>
     <label style={control}><input type="checkbox" checked={learning.imageEnabled}
       onChange={e => onChange(current => ({ ...current, imageEnabled:e.target.checked }))} />إظهار صورة الصفحة</label>

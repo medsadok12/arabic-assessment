@@ -20,6 +20,7 @@ const audioUrls=['https://example.test/page-1.mp3','https://example.test/page-2.
 const makePages=(wordAudioEnabled=true)=>['جَزَرَةٌ','أَرْنَبٌ'].map((word,i)=>writeStoryLearning(`<div><p>${word}</p></div>`,{vocabulary:{enabled:true,word,imageUrl:`https://example.test/word-${i}.webp`,audioUrl:`https://example.test/word-${i}.mp3`,audioEnabled:wordAudioEnabled}}));
 beforeEach(()=>{
   globalThis.IS_REACT_ACT_ENVIRONMENT=true;localStorage.clear();
+  vi.stubGlobal('fetch',vi.fn(async()=>({ok:false})));
   play=vi.spyOn(HTMLMediaElement.prototype,'play').mockImplementation(function(){Object.defineProperty(this,'paused',{value:false,configurable:true});this.dispatchEvent(new Event('play'));return Promise.resolve();});
   pause=vi.spyOn(HTMLMediaElement.prototype,'pause').mockImplementation(function(){Object.defineProperty(this,'paused',{value:true,configurable:true});this.dispatchEvent(new Event('pause'));});
   vi.stubGlobal('requestAnimationFrame',()=>1);vi.stubGlobal('cancelAnimationFrame',()=>{});
@@ -32,6 +33,26 @@ async function begin(pages=makePages()){
   await act(async()=>named(host,'ابدأ القراءة').click());
 }
 describe('native story vocabulary flow',()=>{
+  it('plays prepared local clips while retaining original file identities and navigation order',async()=>{
+    const BaseURL=URL;class PreparedURL extends BaseURL {}
+    let clip=0;PreparedURL.createObjectURL=vi.fn(()=>`blob:prepared-${++clip}`);PreparedURL.revokeObjectURL=vi.fn();
+    vi.stubGlobal('URL',PreparedURL);
+    const fetcher=vi.fn(async()=>({ok:true,headers:new Headers({'content-type':'audio/mpeg','content-length':'4'}),blob:async()=>new Blob(['clip'],{type:'audio/mpeg'})}));
+    vi.stubGlobal('fetch',fetcher);
+    await begin();
+    const narration=host.querySelector('audio[data-story-narration-page]');
+    expect(narration.getAttribute('src')).toMatch(/^blob:prepared-/);
+    expect(narration.dataset.storyAudioSource).toBe(audioUrls[0]);
+    await act(async()=>narration.dispatchEvent(new Event('ended')));
+    const card=host.querySelector('[data-story-vocabulary]'),wordAudio=card.querySelector('audio');
+    expect(wordAudio.getAttribute('src')).toMatch(/^blob:prepared-/);
+    expect(wordAudio.dataset.storyAudioSource).toBe('https://example.test/word-0.mp3');
+    await act(async()=>wordAudio.dispatchEvent(new Event('ended')));
+    await act(async()=>named(card,'التالي').click());
+    expect(narration.dataset.storyAudioSource).toBe(audioUrls[1]);
+    expect(narration.getAttribute('src')).toMatch(/^blob:prepared-/);
+    expect(fetcher).toHaveBeenCalledTimes(4);
+  });
   it('waits for page audio, shows the correct card and continues only after word audio',async()=>{
     await begin();
     expect(host.querySelector('[data-story-vocabulary]')).toBeNull();

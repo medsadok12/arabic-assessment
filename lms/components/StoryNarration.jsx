@@ -44,7 +44,7 @@ const CSS = `
 `;
 
 export function useStoryNarration({ pageAudio = [], visiblePages = [], hasNext = false, onAdvance,
-  storyId, shareToken, pages = [], allowAutoAdvance = true, onPageEnded }) {
+  storyId, shareToken, pages = [], allowAutoAdvance = true, onPageEnded, resolveAudioSource = source=>source }) {
   const audioRef = useRef(null);
   const pageRef  = useRef(null);  // الصفحة المحمَّلة في العنصر الآن (متزامن فوراً بلا انتظار رسم)
   const autoRef  = useRef(false); // شغّل أول صفحة ظاهرة تلقائياً بعد القلب
@@ -107,7 +107,7 @@ export function useStoryNarration({ pageAudio = [], visiblePages = [], hasNext =
     autoRef.current = false;
     const request = ++requestRef.current;
     if (pageRef.current !== p || sourceRef.current !== src) {
-      el.src = src;
+      el.src = resolveAudioSource(src);
       pageRef.current = p;
       sourceRef.current = src;
       setPage(p);
@@ -227,6 +227,7 @@ export function useStoryNarration({ pageAudio = [], visiblePages = [], hasNext =
       ref={audioRef}
       preload="none"
       data-story-narration-page={page ?? ''}
+      data-story-audio-source={page === null ? undefined : pageAudio[page]}
       data-story-active-word={activeWord.page === page ? activeWord.index : -1}
       data-story-read-along={String(readAlong.enabledFor(page))}
       data-story-timing-count={wordTimings.length}

@@ -1,0 +1,94 @@
+'use client';
+import { useCallback, useEffect, useMemo, useRef } from 'react';
+import { hasStoryVocabulary } from './story-learning';
+import { warmStoryReadingPage } from '../components/StoryReadAlong';
+
+const AUDIO_LIMIT=3*1024*1024;
+function sourceUrl(value) {
+  if(typeof value!=='string')return null;
+  const source=value.replace(/&amp;/g,'&');
+  try {
+    const url=new URL(source,window.location.href);
+    return url.protocol==='https:' ? url.href : null;
+  } catch {return null;}
+}
+
+// نافذة صغيرة حول الصفحة الحالية: لا تنزيل للقصة كلها، ولا تشغيل لصوت مخفي.
+export function storyMediaWindow(pages, pageAudio, learning, current, sound=true) {
+  const images=new Set(), audio=new Set(), markup=[];
+  for(const index of [current,current+1,current-1]) {
+    if(index<0 || index>=pages.length)continue;
+    const html=pages[index];markup.push(html);
+    if(learning[index]?.imageEnabled!==false) {
+      for(const match of html.matchAll(/<img\b[^>]*\bsrc\s*=\s*["']([^"']+)["']/gi)) {
+        const source=sourceUrl(match[1]);if(source)images.add(source);
+      }
+    }
+    if(sound && pageAudio[index])audio.add(pageAudio[index]);
+    const page=learning[index];
+    if(!hasStoryVocabulary(page))continue;
+    const word=page.vocabulary;
+    if(word.imageEnabled && word.imageUrl)images.add(word.imageUrl);
+    if(sound && word.audioEnabled && word.audioUrl)audio.add(word.audioUrl);
+  }
+  return {images:[...images],audio:[...audio],markup};
+}
+
+async function smallAudioBlob(response,signal) {
+  if(!response.ok || !response.headers?.get('content-type')?.startsWith('audio/'))return null;
+  if(Number(response.headers.get('content-length'))>AUDIO_LIMIT)return null;
+  const reader=response.body?.getReader?.();
+  if(!reader) {
+    const blob=await response.blob();return blob.size<=AUDIO_LIMIT ? blob : null;
+  }
+  const parts=[];let size=0;
+  try {
+    while(!signal.aborted) {
+      const {done,value}=await reader.read();if(done)return new Blob(parts,{type:response.headers.get('content-type')});
+      size+=value.byteLength;if(size>AUDIO_LIMIT)break;parts.push(value);
+    }
+    await reader.cancel().catch(()=>{});
+  } finally {reader.releaseLock();}
+  return null;
+}
+
+export function useStoryMediaPreload({pages,pageAudio,learning,current,sound=true,enabled=true}) {
+  const cache=useRef(new Map());
+  const media=useMemo(()=>enabled ? storyMediaWindow(pages,pageAudio,learning,current,sound) : {images:[],audio:[],markup:[]},
+    [pages,pageAudio,learning,current,sound,enabled]);
+  const key=useMemo(()=>JSON.stringify(media),[media]);
+  const dispose=entry=>{
+    entry.controller?.abort();
+    if(entry.url)URL.revokeObjectURL(entry.url);
+    entry.image?.removeAttribute('src');
+  };
+  useEffect(()=>{
+    const wanted=new Set([...media.images,...media.audio]);
+    for(const [source,entry] of cache.current)if(!wanted.has(source)){dispose(entry);cache.current.delete(source);}
+    for(const source of media.images) {
+      if(cache.current.has(source))continue;
+      const image=new Image();image.decoding='async';
+      cache.current.set(source,{image});image.src=source;
+      image.decode?.().catch(()=>{});
+    }
+    for(const source of media.audio) {
+      if(cache.current.has(source))continue;
+      const controller=new AbortController(),entry={controller,url:null};cache.current.set(source,entry);
+      // حفظ التسجيل الجاهز محليًا يمنع طلب Range جديدًا عند كل بطاقة أو صفحة.
+      fetch(source,{signal:controller.signal,credentials:'omit',cache:'force-cache'})
+        .then(response=>smallAudioBlob(response,controller.signal))
+        .then(blob=>{if(blob && !controller.signal.aborted)entry.url=URL.createObjectURL(blob);})
+        .catch(()=>{}); // يبقى الرابط الأصلي صالحًا إذا لم تسمح الشبكة بالتجهيز المسبق.
+    }
+    const warm=()=>{
+      for(const html of media.markup) {
+        try {warmStoryReadingPage(html);} catch { /* تُحضَّر الصفحة عند عرضها إذا تعذّر التجهيز المسبق. */ }
+      }
+    };
+    const idle=typeof window.requestIdleCallback==='function';
+    const job=idle ? window.requestIdleCallback(warm,{timeout:500}) : window.setTimeout(warm,0);
+    return ()=>{if(idle)window.cancelIdleCallback(job);else window.clearTimeout(job);};
+  },[key]); // eslint-disable-line react-hooks/exhaustive-deps
+  useEffect(()=>()=>{for(const entry of cache.current.values())dispose(entry);cache.current.clear();},[]);
+  return useCallback(source=>cache.current.get(source)?.url || source,[]);
+}

@@ -8,6 +8,7 @@ import { displayNumber } from '../lib/display-number';
 import { useStoryFullscreen } from '../lib/use-story-fullscreen';
 import { hasStoryVocabulary, readableStoryPage, readStoryLearning } from '../lib/story-learning';
 import StoryVocabularyPopup from './StoryVocabularyPopup';
+import { useStoryMediaPreload } from '../lib/use-story-media-preload';
 
 /* ── صفحة واحدة ── */
 const StoryNarrationContext = createContext(null);
@@ -209,12 +210,15 @@ export default function StoryFlipBook({
   const touchStart = useRef(null);
   const pageAreaRef = useRef(null);
   const [current, setCurrent] = useState(0);
+  const prepareNearbyMedia=useMemo(()=>vocabularyMode && learning.some(hasStoryVocabulary),[vocabularyMode,learning]);
+  const resolveAudioSource=useStoryMediaPreload({pages,pageAudio,learning,current,sound:audioEnabled,
+    enabled:prepareNearbyMedia});
   const currentRef = useRef(current);
   currentRef.current = current;
   const [vocabularyPage, setVocabularyPage] = useState(null);
   const vocabularyRead = useRef(new Set());
   const narrated = useRef(new Set());
-  const learningKey = storedPages.join('\u0000') + storedAudio.join('\u0000');
+  const learningKey = useMemo(()=>storedPages.join('\u0000') + storedAudio.join('\u0000'),[storedPages,storedAudio]);
   useEffect(() => { vocabularyRead.current.clear(); narrated.current.clear(); setVocabularyPage(null); }, [storyId,learningKey]);
   useEffect(() => { setVocabularyPage(null); }, [current]);
   useEffect(() => { if (isImmersive && !readingStarted) setVocabularyPage(null); }, [isImmersive,readingStarted]);
@@ -227,7 +231,9 @@ export default function StoryFlipBook({
     const snapshot = controller?.snapshot?.() || previous?.snapshot;
     if (!controller) { if (previous) readingPagers.current.set(page, { ...previous, controller: null }); return; }
     readingPagers.current.set(page, { controller, snapshot });
-    if (!previous || JSON.stringify(previous.snapshot) !== JSON.stringify(snapshot) || !previous.controller) refreshReadingPager(value => value + 1);
+    // موضع الكلمة محفوظ في المرجع؛ إعادة الرسم تلزم فقط عند تغيّر مقطع التنقل.
+    const navigation=value=>value && [value.part,value.parts,value.canNext,value.canPrevious].join(',');
+    if (!previous || navigation(previous.snapshot) !== navigation(snapshot) || !previous.controller) refreshReadingPager(value => value + 1);
   }, []);
   const getReadingAnchor = useCallback(page => readingPagers.current.get(page)?.snapshot?.anchorWord || 0, []);
   /*
@@ -302,6 +308,7 @@ export default function StoryFlipBook({
   const visiblePages = Array.from({ length: step }, (_, k) => current + k).filter(i => i < totalPages);
   const narr = useStoryNarration({
     pageAudio,
+    resolveAudioSource,
     pages, storyId, shareToken,
     visiblePages,
     hasNext: current + step < totalPages,
@@ -577,7 +584,7 @@ export default function StoryFlipBook({
         </footer>
         {vocabularyPage !== null && (!isImmersive || readingStarted) && hasStoryVocabulary(learning[vocabularyPage]) &&
           <StoryVocabularyPopup key={`${vocabularyPage}-${learningKey}`}
-            vocabulary={learning[vocabularyPage].vocabulary} readAloud={audioEnabled}
+            vocabulary={learning[vocabularyPage].vocabulary} readAloud={audioEnabled} resolveAudioSource={resolveAudioSource}
             onContinue={continueVocabulary} onClose={() => setVocabularyPage(null)} />}
         {isImmersive && !readingStarted && <div className="sfb-reading-gate" role="dialog" aria-modal="true" aria-label="بدء قراءة القصة">
           {exitLink}

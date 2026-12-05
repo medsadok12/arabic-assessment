@@ -24,6 +24,14 @@ afterEach(()=>{act(()=>root.unmount());host.remove();vi.restoreAllMocks();vi.uns
 async function render(){const content=first+'\n<!-- PAGE -->\n'+second;await act(async()=>root.render(<StoryPageEditor value={content} savedContent={content} storyId="test-story" audio={[]} onChange={changed} onAudioBusy={busy}/>));}
 const checkbox=text=>[...host.querySelectorAll('label')].find(label=>label.textContent.includes(text)).querySelector('input');
 describe('editable vocabulary in the story page editor',()=>{
+  it('saves the Naskh font choice with the page and keeps it through reordering',async()=>{
+    await render();
+    const select=[...host.querySelectorAll('select')].find(el=>el.parentElement.textContent.includes('خط نص الصفحة'));
+    await act(async()=>{select.value='naskh';select.dispatchEvent(new Event('change',{bubbles:true}));});
+    expect(readStoryLearning(changed.mock.lastCall[0].split('<!-- PAGE -->')[0]).readingFont).toBe('naskh');
+    await act(async()=>[...host.querySelectorAll('button')].find(b=>b.textContent==='↓ تأخير').click());
+    expect(readStoryLearning(changed.mock.lastCall[0].split('<!-- PAGE -->')[1]).readingFont).toBe('naskh');
+  });
   it('disables media without dropping file URLs and moves the card with its page',async()=>{
     await render();
     expect(host.querySelector('input[maxlength="120"]').value).toBe('جَزَرَةٌ');
