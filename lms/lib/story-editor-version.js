@@ -10,7 +10,8 @@
    ارفع STORY_EDITOR_VERSION مع أي تغيير يجعل حفظ المحرر القديم يُضيع بيانات. */
 
 export const STORY_EDITOR_HEADER  = 'x-story-editor';
-export const STORY_EDITOR_VERSION = 3;
+// النسخة 4 تحفظ إعدادات الصورة والصوت وبطاقة الكلمة مع الصفحة؛ المحرر الأقدم يُسقطها.
+export const STORY_EDITOR_VERSION = 4;
 export const EDITOR_OUTDATED_CODE = 'editor_outdated';
 export const EDITOR_OUTDATED_MSG  =
   'هذه الصفحة تعمل بنسخة قديمة من المحرر — أعد تحميل الصفحة (⌘+R أو زر التحديث ↻) ثم ارفع الأصوات واحفظ مرة أخرى. '

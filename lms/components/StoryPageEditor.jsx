@@ -5,6 +5,8 @@ import { uploadStoryPageAudio } from '../lib/story-audio-client';
 import StoryPageAudioField from './StoryPageAudioField';
 import StoryReadAlong from './StoryReadAlong';
 import { displayNumber } from '../lib/display-number';
+import { normalizeStoryLearning, readStoryLearning, writeStoryLearning, readableStoryPage } from '../lib/story-learning';
+import StoryLearningEditor from './StoryLearningEditor';
 
 /* ─── تعريف التخطيطات ─────────────────────────────────────────── */
 const LAYOUTS = [
@@ -24,10 +26,14 @@ const BLANK = { layout: 'text-only', imageUrl: '', fit: 'cover', text: '', audio
    يصل لصفحته هو)، وsavedIdx: موضعها في المحتوى المحفوظ على الخادم أو null لصفحة
    لم تُحفظ بعد — به يُحفظ صوتها في القصة فوراً بلا انتظار «حفظ التغييرات». */
 let pageUidSeq = 0;
-const newPage = (fields = {}) => ({ ...BLANK, ...fields, uid: ++pageUidSeq, savedIdx: null });
+const newPage = (fields = {}) => ({ ...BLANK, ...fields, learning:normalizeStoryLearning(fields.learning), uid: ++pageUidSeq, savedIdx: null });
 
 /* ─── تحويل بيانات الصفحة → HTML للحفظ ────────────────────────── */
-function pageToHtml({ layout, imageUrl, fit = 'cover', text = '' }) {
+function pageToHtml(page) {
+  return writeStoryLearning(pageLayoutToHtml(page), page.learning);
+}
+
+function pageLayoutToHtml({ layout, imageUrl, fit = 'cover', text = '' }) {
   const safeUrl  = (imageUrl || '').replace(/'/g, '%27');
   const safeAttr = (imageUrl || '').replace(/"/g, '%22');
   const imgTag   = `<img src="${safeAttr}" style="width:100%;display:block;border-radius:10px;object-fit:${fit}" alt="">`;
@@ -66,7 +72,7 @@ function htmlToPage(html) {
   const text     = textDiv ? textDiv.innerHTML : wrapper.innerHTML;
   const img      = wrapper.querySelector('img');
   const fit      = img?.style?.objectFit || 'cover';
-  return { layout, imageUrl, fit, text };
+  return { layout, imageUrl, fit, text, learning:readStoryLearning(html) };
 }
 
 /* ─── أيقونة مصغّرة للتخطيط (SVG) ─────────────────────────────── */
@@ -176,6 +182,33 @@ export default function StoryPageEditor({
     commit(pagesRef.current.map(p => p.uid === uid ? { ...p, ...patch } : p));
   }
 
+  function patchLearningByUid(uid, update) {
+    commit(pagesRef.current.map(page => page.uid === uid
+      ? { ...page, learning:normalizeStoryLearning(typeof update === 'function' ? update(page.learning) : update) }
+      : page));
+  }
+
+  async function uploadVocabularyImage(uid, file) {
+    trackAudioJob(1);
+    try {
+      const form=new FormData();form.append('file',file);
+      const response=await fetch('/api/stories/upload-image',{method:'POST',body:form});
+      const data=await response.json();
+      if(!response.ok || !data.url)throw new Error(data.error || 'تعذّر حفظ صورة الكلمة');
+      patchLearningByUid(uid,current=>({...current,vocabulary:{...current.vocabulary,imageUrl:data.url}}));
+      return data.url;
+    } finally {trackAudioJob(-1);}
+  }
+
+  async function uploadVocabularyAudio(uid, pageIdx, blob, onProgress) {
+    trackAudioJob(1);
+    try {
+      const url=await uploadStoryPageAudio(storyId,pageIdx,blob,onProgress);
+      patchLearningByUid(uid,current=>({...current,vocabulary:{...current.vocabulary,audioUrl:url}}));
+      return url;
+    } finally {trackAudioJob(-1);}
+  }
+
   /* ── صوت الصفحة: رفع ← يوضع في صفحته ← يُحفظ في القصة على الخادم فوراً ── */
   function trackAudioJob(delta) {
     audioJobsRef.current += delta;
@@ -262,17 +295,19 @@ export default function StoryPageEditor({
 
   async function uploadImage(file) {
     if (!file?.type?.startsWith('image/')) return;
-    // نلتقط index الصفحة الحالية لحظة الاستدعاء لتجنب stale closure
-    const targetIdx = selRef.current;
+    // هوية الصفحة ثابتة حتى إذا أعاد المعلم ترتيبها أثناء الرفع.
+    const targetUid = pagesRef.current[selRef.current]?.uid;
     setUploading(true);
+    trackAudioJob(1);
     try {
       const fd = new FormData();
       fd.append('file', file);
       const res  = await fetch('/api/stories/upload-image', { method: 'POST', body: fd });
       const json = await res.json();
-      if (json.url) patchPage(targetIdx, { imageUrl: json.url });
+      if (json.url) patchPageByUid(targetUid, { imageUrl: json.url });
     } catch {}
     setUploading(false);
+    trackAudioJob(-1);
   }
 
   const cur     = pages[sel] || { ...BLANK };
@@ -526,10 +561,15 @@ export default function StoryPageEditor({
           onChange={(url) => patchPageByUid(cur.uid, { audio: url })}
         />
 
+        <StoryLearningEditor key={`learning-${cur.uid}`} learning={cur.learning || normalizeStoryLearning()}
+          onChange={update => patchLearningByUid(cur.uid,update)}
+          uploadImage={file => uploadVocabularyImage(cur.uid,file)}
+          uploadAudio={(blob,onProgress) => uploadVocabularyAudio(cur.uid,sel,blob,onProgress)} />
+
         {/* ══ معاينة مباشرة ══ */}
         <div style={{ marginTop: 4 }}>
           <span className="spe-lbl">معاينة الصفحة {displayNumber(sel + 1)} — العرض المتوازن:</span>
-          <div className="spe-preview"><StoryReadAlong balanced html={pageToHtml(cur)} /></div>
+          <div className="spe-preview"><StoryReadAlong balanced html={readableStoryPage(pageToHtml(cur))} /></div>
         </div>
 
         {/* ══ تحكم في الصفحة ══ */}

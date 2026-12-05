@@ -44,7 +44,7 @@ const CSS = `
 `;
 
 export function useStoryNarration({ pageAudio = [], visiblePages = [], hasNext = false, onAdvance,
-  storyId, shareToken, pages = [], allowAutoAdvance = true }) {
+  storyId, shareToken, pages = [], allowAutoAdvance = true, onPageEnded }) {
   const audioRef = useRef(null);
   const pageRef  = useRef(null);  // الصفحة المحمَّلة في العنصر الآن (متزامن فوراً بلا انتظار رسم)
   const autoRef  = useRef(false); // شغّل أول صفحة ظاهرة تلقائياً بعد القلب
@@ -201,6 +201,7 @@ export function useStoryNarration({ pageAudio = [], visiblePages = [], hasNext =
     setPlaying(false);
     setProgress(1);
     setActiveWord({ page: null, index: -1 });
+    if (p !== null && onPageEnded?.(p)) { setEndedPage(p); return; }
     if (allowAutoAdvance && autoFlip && p !== null) {
       const next = p + 1;
       if (next < pageAudio.length && pageAudio[next]) {

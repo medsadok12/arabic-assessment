@@ -6,6 +6,8 @@ import StoryReadAlong from './StoryReadAlong';
 import { useStoryNarration, PageListenButton, AutoFlipToggle } from './StoryNarration';
 import { displayNumber } from '../lib/display-number';
 import { useStoryFullscreen } from '../lib/use-story-fullscreen';
+import { hasStoryVocabulary, readableStoryPage, readStoryLearning } from '../lib/story-learning';
+import StoryVocabularyPopup from './StoryVocabularyPopup';
 
 /* ── صفحة واحدة ── */
 const StoryNarrationContext = createContext(null);
@@ -178,17 +180,21 @@ function calcDims(mode) {
    المكوّن الرئيسي — mode: 'quiet' | 'fullscreen' | 'spread' | 'default'
 ══════════════════════════════════════════════════════ */
 export default function StoryFlipBook({
-  pages, accent = '#10b981', onComplete, read, loading, isTeacher, points,
+  pages: storedPages, accent = '#10b981', onComplete, read, loading, isTeacher, points,
   backHref = '/library',
   backLabel = '→ المكتبة',
-  pageAudio = [],
+  pageAudio: storedAudio = [],
   storyId, shareToken,
   title,
   requireReadProgress = false,
   immersive = false,
   mode = 'default',
 }) {
+  const learning = useMemo(() => storedPages.map(readStoryLearning), [storedPages]);
+  const pages = useMemo(() => storedPages.map(readableStoryPage), [storedPages]);
+  const pageAudio = useMemo(() => storedAudio.map((url,index) => learning[index]?.audioEnabled === false ? null : url), [storedAudio,learning]);
   const quiet = mode === 'quiet';
+  const vocabularyMode = quiet || mode === 'fullscreen';
   const isImmersive = quiet && immersive;
   const fullscreen = useStoryFullscreen({ enabled:isImmersive });
   const [readingStarted, setReadingStarted] = useState(!isImmersive);
@@ -205,6 +211,13 @@ export default function StoryFlipBook({
   const [current, setCurrent] = useState(0);
   const currentRef = useRef(current);
   currentRef.current = current;
+  const [vocabularyPage, setVocabularyPage] = useState(null);
+  const vocabularyRead = useRef(new Set());
+  const narrated = useRef(new Set());
+  const learningKey = storedPages.join('\u0000') + storedAudio.join('\u0000');
+  useEffect(() => { vocabularyRead.current.clear(); narrated.current.clear(); setVocabularyPage(null); }, [storyId,learningKey]);
+  useEffect(() => { setVocabularyPage(null); }, [current]);
+  useEffect(() => { if (isImmersive && !readingStarted) setVocabularyPage(null); }, [isImmersive,readingStarted]);
   const readingPagers = useRef(new Map());
   const pendingPartNarration = useRef(null);
   const quietMenuRef = useRef(null);
@@ -294,6 +307,12 @@ export default function StoryFlipBook({
     hasNext: current + step < totalPages,
     onAdvance: () => safeFlip('next'),
     allowAutoAdvance: !isImmersive,
+    onPageEnded: page => {
+      narrated.current.add(page);
+      if (!vocabularyMode || page !== currentRef.current || (isImmersive && !readingStarted) || !hasStoryVocabulary(learning[page])) return false;
+      setVocabularyPage(page);
+      return true;
+    },
   });
   const narrationRef = useRef(narr);
   narrationRef.current = narr;
@@ -328,6 +347,7 @@ export default function StoryFlipBook({
     });
   };
   const leaveReading = () => {
+    setVocabularyPage(null);
     narr.stop();
     void fullscreen.exit();
   };
@@ -346,7 +366,7 @@ export default function StoryFlipBook({
   const listenBtn = (p, variant) => (
     <PageListenButton state={narr.stateOf(p)} onClick={() => { quietMenuRef.current?.removeAttribute('open'); narr.toggle(p); }} pageNumber={p + 1} variant={variant} />
   );
-  const navigateReading = useCallback(dir => {
+  const navigateReading = useCallback((dir, confirmedVocabulary = false) => {
     quietMenuRef.current?.removeAttribute('open');
     const pager = quiet ? readingPagers.current.get(current)?.controller : null;
     const snapshot = pager?.snapshot?.();
@@ -361,13 +381,37 @@ export default function StoryFlipBook({
         return;
       }
     }
+    if (vocabularyMode && dir === 'next' && !confirmedVocabulary && hasStoryVocabulary(learning[current]) && !vocabularyRead.current.has(current)) {
+      if (audioEnabled && narr.stateOf(current).hasAudio && !narrated.current.has(current) && !narr.stateOf(current).failed) return;
+      narr.pause();
+      setVocabularyPage(current);
+      return;
+    }
     pendingPartNarration.current = null;
     if (isImmersive && audioEnabled) {
       const nextPage = current + (dir === 'next' ? 1 : -1);
       if (nextPage >= 0 && nextPage < totalPages && narr.stateOf(nextPage).hasAudio) narr.start(nextPage, true);
     }
     safeFlip(dir);
-  }, [quiet, current, narr, safeFlip, isImmersive, audioEnabled, totalPages]);
+  }, [quiet, current, narr, safeFlip, isImmersive, audioEnabled, totalPages, learning, vocabularyMode]);
+  const continueVocabulary = () => {
+    if (vocabularyPage !== current) { setVocabularyPage(null); return; }
+    vocabularyRead.current.add(current);
+    setVocabularyPage(null);
+    if (!isLastPage || hasNextPart) navigateReading('next',true);
+    else if (!isTeacher && !read && canComplete) onComplete?.();
+  };
+  const vocabularyPending = vocabularyMode && hasStoryVocabulary(learning[current]) && !vocabularyRead.current.has(current);
+  const hasReadingAudio = narr.hasAudio || learning.some(page => hasStoryVocabulary(page) && page.vocabulary.audioEnabled && page.vocabulary.audioUrl);
+  const narrationPending = vocabularyPending && audioEnabled && narr.stateOf(current).hasAudio
+    && !narrated.current.has(current) && !narr.stateOf(current).failed && !hasNextPart;
+  const finishReading = () => {
+    if (vocabularyPending) {
+      if (!narrationPending) { narr.pause(); setVocabularyPage(current); }
+      return;
+    }
+    onComplete?.();
+  };
   const narrationContext = { ...narr, quiet, registerReadingPager, getReadingAnchor };
   // react-pageflip rebuilds its page collection when children change. Keep the
   // collection stable while the context updates only each page's spoken word.
@@ -382,6 +426,7 @@ export default function StoryFlipBook({
       if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey
         || e.target?.closest?.('input,textarea,select,button,a,summary,[contenteditable="true"]')) return;
       if (isImmersive && !readingStarted) return;
+      if (vocabularyPage !== null) return;
       if (isImmersive && audioEnabled && e.target?.closest?.('.story-page-reading') && ['Enter',' '].includes(e.key)) {
         e.preventDefault();
         toggleVisibleNarration();
@@ -393,7 +438,7 @@ export default function StoryFlipBook({
     };
     window.addEventListener('keydown', fn);
     return () => window.removeEventListener('keydown', fn);
-  }, [navigateReading, quiet, isImmersive, readingStarted, audioEnabled, narr, current]);
+  }, [navigateReading, quiet, isImmersive, readingStarted, audioEnabled, narr, current, vocabularyPage]);
 
   /* لمس ── */
   const onTouchStart = useCallback((e) => {
@@ -505,8 +550,13 @@ export default function StoryFlipBook({
           </div>}
 
           {!isLastPage || hasNextPart ? (
-            <NavBtn kind="next" onClick={() => navigateReading('next')}
+            <NavBtn kind="next" onClick={() => navigateReading('next')} disabled={narrationPending}
               style={{ flex: '1 1 0', maxWidth: isImmersive ? 104 : 150, minWidth: 0, padding: '0 10px' }}>
+              {quiet ? 'التالي' : 'التالي ◀'}
+            </NavBtn>
+          ) : vocabularyPending ? (
+            <NavBtn kind="next" onClick={finishReading} disabled={loading || !canComplete || narrationPending}
+              style={{ flex:'1 1 0', maxWidth:isImmersive ? 104 : 160, minWidth:0, padding:'0 10px' }}>
               {quiet ? 'التالي' : 'التالي ◀'}
             </NavBtn>
           ) : isTeacher ? (
@@ -519,17 +569,21 @@ export default function StoryFlipBook({
               {isImmersive ? 'التالي' : '✅ أنهيت'}
             </NavBtn>
           ) : (
-            <NavBtn kind="next" onClick={onComplete} disabled={loading || !canComplete}
+            <NavBtn kind="next" onClick={finishReading} disabled={loading || !canComplete || narrationPending}
               style={{ flex: '1 1 0', maxWidth: isImmersive ? 104 : 160, minWidth: 0, padding: '0 10px', fontSize: '.95rem' }}>
               {loading ? '⏳...' : isImmersive ? 'التالي' : quiet ? 'أنهيت القصة' : `🎉 انتهيت! +${points}`}
             </NavBtn>
           )}
         </footer>
+        {vocabularyPage !== null && (!isImmersive || readingStarted) && hasStoryVocabulary(learning[vocabularyPage]) &&
+          <StoryVocabularyPopup key={`${vocabularyPage}-${learningKey}`}
+            vocabulary={learning[vocabularyPage].vocabulary} readAloud={audioEnabled}
+            onContinue={continueVocabulary} onClose={() => setVocabularyPage(null)} />}
         {isImmersive && !readingStarted && <div className="sfb-reading-gate" role="dialog" aria-modal="true" aria-label="بدء قراءة القصة">
           {exitLink}
           <div className="sfb-reading-gate-content">
             <h1>{title || 'قراءة هادئة'}</h1>
-            {narr.hasAudio && <>
+            {hasReadingAudio && <>
               <label><input type="checkbox" checked={audioEnabled} onChange={event => setAudioEnabled(event.target.checked)} />قراءة بصوت</label>
               {audioEnabled && <p>المس النص لإيقاف الصوت أو متابعته.</p>}
             </>}

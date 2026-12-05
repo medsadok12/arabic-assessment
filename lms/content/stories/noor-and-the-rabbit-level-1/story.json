@@ -1,0 +1,127 @@
+{
+  "slug": "noor-and-the-rabbit-level-1",
+  "title": "نُورٌ وَالْأَرْنَبُ",
+  "level": 1,
+  "icon": "🐇",
+  "length": "قصيرة",
+  "points": 10,
+  "accent": "#1A2B4A",
+  "bg": "#F4EFE6",
+  "border_color": "#E8B84B",
+  "pages": [
+    {
+      "number": 1,
+      "paragraphs": [
+        "هَذِهِ نُورٌ.",
+        "هَذَا صُنْدُوقٌ."
+      ],
+      "alt": "نور تجلس بجوار صندوق مغلق.",
+      "image": "scenes/page-01.webp",
+      "audio": "audio/page-01.mp3",
+      "word": {
+        "text": "صُنْدُوقٌ",
+        "image": "vocabulary/word-01.webp",
+        "audio": "audio/word-01.mp3"
+      }
+    },
+    {
+      "number": 2,
+      "paragraphs": [
+        "نُورٌ تَفْتَحُ الصُّنْدُوقَ."
+      ],
+      "alt": "نور ترفع غطاء الصندوق لتفتحه.",
+      "image": "scenes/page-02.webp",
+      "audio": "audio/page-02.mp3",
+      "word": {
+        "text": "تَفْتَحُ",
+        "image": "vocabulary/word-02.webp",
+        "audio": "audio/word-02.mp3"
+      }
+    },
+    {
+      "number": 3,
+      "paragraphs": [
+        "في الصُّنْدُوقِ أَرْنَبٌ!"
+      ],
+      "alt": "أرنب أبيض داخل الصندوق المفتوح بجوار نور.",
+      "image": "scenes/page-03.webp",
+      "audio": "audio/page-03.mp3",
+      "word": {
+        "text": "أَرْنَبٌ",
+        "image": "vocabulary/word-03.webp",
+        "audio": "audio/word-03.mp3"
+      }
+    },
+    {
+      "number": 4,
+      "paragraphs": [
+        "الْأَرْنَبُ جَائِعٌ."
+      ],
+      "alt": "أرنب جائع يضع يده على بطنه وينظر إلى صحن فارغ.",
+      "image": "scenes/page-04.webp",
+      "audio": "audio/page-04.mp3",
+      "word": {
+        "text": "جَائِعٌ",
+        "image": "vocabulary/word-04.webp",
+        "audio": "audio/word-04.mp3"
+      }
+    },
+    {
+      "number": 5,
+      "paragraphs": [
+        "هَذِهِ جَزَرَةٌ."
+      ],
+      "alt": "نور تعرض جزرة واحدة للأرنب.",
+      "image": "scenes/page-05.webp",
+      "audio": "audio/page-05.mp3",
+      "word": {
+        "text": "جَزَرَةٌ",
+        "image": "vocabulary/word-05.webp",
+        "audio": "audio/word-05.mp3"
+      }
+    },
+    {
+      "number": 6,
+      "paragraphs": [
+        "الْأَرْنَبُ يَأْكُلُ الْجَزَرَةَ."
+      ],
+      "alt": "الأرنب يقضم الجزرة.",
+      "image": "scenes/page-06.webp",
+      "audio": "audio/page-06.mp3",
+      "word": {
+        "text": "يَأْكُلُ",
+        "image": "vocabulary/word-06.webp",
+        "audio": "audio/word-06.mp3"
+      }
+    },
+    {
+      "number": 7,
+      "paragraphs": [
+        "الْأَرْنَبُ يَقْفِزُ!"
+      ],
+      "alt": "الأرنب يقفز وقدماه بعيدتان عن الأرض.",
+      "image": "scenes/page-07.webp",
+      "audio": "audio/page-07.mp3",
+      "word": {
+        "text": "يَقْفِزُ",
+        "image": "vocabulary/word-07.webp",
+        "audio": "audio/word-07.mp3"
+      }
+    },
+    {
+      "number": 8,
+      "paragraphs": [
+        "نُورٌ سَعِيدَةٌ.",
+        "الْأَرْنَبُ يَقْفِزُ!"
+      ],
+      "alt": "نور تبتسم فرحًا والأرنب يقفز بجوارها.",
+      "image": "scenes/page-08.webp",
+      "audio": "audio/page-08.mp3",
+      "word": {
+        "text": "سَعِيدَةٌ",
+        "image": "vocabulary/word-08.webp",
+        "audio": "audio/word-08.mp3"
+      }
+    }
+  ]
+}
