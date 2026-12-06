@@ -1,7 +1,8 @@
 import { readStoryLearning, writeStoryLearning } from './story-learning.js';
 
 const visualFields=['enabled','highlightEnabled','liftImageUrl','liftEnabled','liftOriginX','liftOriginY',
-  'liftParentId','liftZ','liftScale','x','y','width','height'];
+  'liftParentId','liftZ','liftScale','liftOutlineEnabled','liftOutlineColor','liftArrowAnchorX','liftArrowAnchorY',
+  'x','y','width','height'];
 const withoutSettings=html=>String(html).replace(/\sdata-sp-learning\s*=\s*"[^"]*"/gi,'');
 
 // إعدادات بصرية فقط؛ تبقى كلمات النص وأشكالها وتسجيلات المعلم كما هي.

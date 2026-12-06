@@ -16,6 +16,16 @@ function percent(value, fallback, minimum = 0, maximum = 100) {
   return Number.isFinite(number) ? Math.max(minimum, Math.min(maximum, number)) : fallback;
 }
 
+function optionalPercent(value) {
+  const number = (typeof value === 'number' || (typeof value === 'string' && value.trim())) ? Number(value) : NaN;
+  return Number.isFinite(number) && number >= 0 && number <= 100 ? number : null;
+}
+
+function outlineColor(value) {
+  const color = typeof value === 'string' ? value.trim() : '';
+  return /^#[0-9a-f]{6}$/i.test(color) ? color.toUpperCase() : '#2F8B57';
+}
+
 export function normalizeStoryImageVocabulary(value) {
   const source = value && typeof value === 'object' && !Array.isArray(value) ? value : {};
   const ids = new Set();
@@ -43,6 +53,10 @@ export function normalizeStoryImageVocabulary(value) {
       liftParentId: typeof item.liftParentId === 'string' ? item.liftParentId.replace(/[^a-z0-9_-]/gi, '').slice(0, 80) : '',
       liftZ: percent(item.liftZ, index),
       liftScale: percent(item.liftScale, 1.1, 1.02, 1.15),
+      liftOutlineEnabled: item.liftOutlineEnabled === true,
+      liftOutlineColor: outlineColor(item.liftOutlineColor),
+      liftArrowAnchorX: optionalPercent(item.liftArrowAnchorX),
+      liftArrowAnchorY: optionalPercent(item.liftArrowAnchorY),
       x, y,
       width, height,
     };

@@ -10,10 +10,11 @@ vi.mock('../lib/use-story-word-audio',()=>({useStoryWordAudio:()=>audio}));
 const box = (left,top,width,height)=>({left,top,width,height,right:left+width,bottom:top+height});
 const item=(id,word,x)=>({id,word,enabled:true,forms:[word],x,y:50,width:20,height:20,audioEnabled:true,audioUrl:`/${id}.mp3`});
 const config={enabled:true,handEnabled:false,highlightEnabled:true,audioEnabled:true,handImageUrl:'/hand.webp',items:[item('ball','الكرة',50),item('cat','القطة',80)]};
-let host,root,content,contentRef,alphaSample;
+let host,root,content,contentRef,alphaSample,outlinePixels;
 beforeEach(()=>{
   vi.useFakeTimers(); vi.clearAllMocks(); audio.failed=false;
   globalThis.IS_REACT_ACT_ENVIRONMENT=true;
+  outlinePixels=[];
   alphaSample=(image,x,y,width,height)=>{
     const id=image?.dataset.storyLiftSprite,px=x/width,py=y/height;
     if(id==='ball')return px>=.4 && px<.6 && py>=.4 && py<.6 ? 255 : 0;
@@ -23,12 +24,13 @@ beforeEach(()=>{
   };
   vi.spyOn(HTMLCanvasElement.prototype,'getContext').mockImplementation(()=>{
     let source;
-    return {drawImage:image=>{source=image;},getImageData:(_x,_y,width,height)=>{
+    return {drawImage:image=>{source=image;},createImageData:(width,height)=>({width,height,data:new Uint8ClampedArray(width*height*4)}),putImageData:image=>outlinePixels.push(image),getImageData:(_x,_y,width,height)=>{
       const data=new Uint8ClampedArray(width*height*4);
       for(let y=0;y<height;y++)for(let x=0;x<width;x++)data[(y*width+x)*4+3]=alphaSample(source,x,y,width,height);
       return {data};
     }};
   });
+  vi.spyOn(HTMLCanvasElement.prototype,'toDataURL').mockReturnValue('data:image/png;base64,b3V0bGluZQ==');
   host=document.createElement('div');document.body.append(host);
   content=document.createElement('div');host.append(content);
   content.innerHTML='<div class="story-page-illustrations"><img src="/scene.webp"></div><div class="story-page-reading" data-reading-part="0"><span class="story-read-word" data-story-word="0">الكرة</span> <span class="story-read-word" data-story-word="1">القطة</span></div>';
@@ -457,5 +459,58 @@ describe('تكبير العنصر المنفصل داخل الصورة',()=>{
     expect(host.querySelector('[data-story-lift-arrow]')).toBe(null);
     expect(host.querySelector('[data-story-lift-object="cat"]').classList.contains('is-active')).toBe(true);
     expect(withoutLabel.liftArrowEnabled).toBe(true);
+  });
+
+  it('يلون حدود العنصر الحقيقية فقط ويحتفظ بالمقدمة والحركة وقفل القراءة',()=>{
+    const configured=liftConfig({liftForegroundUrl:'/fixed-boy.webp',liftForegroundZ:90});
+    configured.items[0]={...configured.items[0],liftOutlineEnabled:true,liftOutlineColor:'#2F8B57'};
+    const sample=alphaSample;
+    alphaSample=(image,...args)=>image?.dataset.storyLiftSprite==='@foreground' ? 0 : sample(image,...args);
+    mount({config:configured});loadLift();
+    const prepared=host.querySelector('[data-story-lift-outline-layer="ball"]');
+    expect(prepared.style.visibility).toBe('hidden');
+    expect(host.querySelector('[data-story-lift-outline]')).toBe(null);
+    const encoded=HTMLCanvasElement.prototype.toDataURL.mock.calls.length;
+    clickImage('ball');
+    const outline=host.querySelector('[data-story-lift-outline="ball"]');
+    const ball=host.querySelector('[data-story-lift-sprite="ball"]');
+    expect(outline).toBe(prepared);expect(outline.style.visibility).toBe('visible');
+    expect(outline.getAttribute('src')).toMatch(/^data:image\/png;base64,\S+/);
+    const pixels=outlinePixels[0].data;
+    expect(pixels.some((value,index)=>index%4===3 && value>200)).toBe(true);
+    expect(pixels.some((value,index)=>index%4===3 && value>0 && value<50)).toBe(true);
+    expect(outline.classList.contains('is-active')).toBe(true);
+    expect(outline.style.transformOrigin).toBe(ball.style.transformOrigin);
+    expect(outline.style.getPropertyValue('--story-lift-scale')).toBe(ball.style.getPropertyValue('--story-lift-scale'));
+    expect(outline.previousElementSibling).toBe(ball);
+    const fixed=host.querySelector('[data-story-lift-static-foreground]');
+    expect(outline.compareDocumentPosition(fixed)&Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(host.querySelectorAll('[data-story-lift-sprite="ball"]')).toHaveLength(1);
+    expect(host.querySelector('[data-story-lift-label]').style.color).toBe('rgb(47, 139, 87)');
+    expect(host.querySelector('[data-story-lift-arrow-line]').getAttribute('stroke')).toBe('#2F8B57');
+    expect(host.querySelector('[data-story-image-ring]')).toBe(null);
+    clickImage('ball');expect(HTMLCanvasElement.prototype.toDataURL).toHaveBeenCalledTimes(encoded);
+    clickImage('cat');expect(prepared.style.visibility).toBe('hidden');
+    expect(host.querySelector('[data-story-lift-outline]')).toBe(null);
+    mount({config:configured,locked:true});
+    expect(host.querySelector('[data-story-lift-outline-layer]')).toBe(null);
+    expect(host.querySelector('[data-story-lift-arrow]')).toBe(null);
+  });
+
+  it('يوجه سهم الكلمة إلى النقطة المحددة في جسم العنصر ويحفظ تعطيل الحدود مستقلاً',()=>{
+    const configured=liftConfig();
+    configured.items[0]={...configured.items[0],liftOutlineEnabled:true,liftOutlineColor:'#326AA6',liftArrowAnchorX:50,liftArrowAnchorY:45};
+    mount({config:configured});loadLift();clickImage('ball');
+    const scene=host.querySelector('[data-story-image-lift]'),line=host.querySelector('[data-story-lift-arrow-line]');
+    const x=parseFloat(scene.style.left)+parseFloat(scene.style.width)*.5;
+    const y=parseFloat(scene.style.top)+parseFloat(scene.style.height)*.45;
+    expect(Number(line.getAttribute('x2'))).toBeCloseTo(x,0);
+    expect(Number(line.getAttribute('y2'))).toBeCloseTo(y,0);
+    const disabled={...configured,items:configured.items.map(entry=>({...entry,liftOutlineEnabled:false}))};
+    mount({config:disabled});clickImage('ball');
+    expect(host.querySelector('[data-story-lift-outline-layer]')).toBe(null);
+    expect(host.querySelector('[data-story-lift-arrow-line]')).not.toBe(null);
+    expect(host.querySelector('[data-story-lift-label]').textContent).toBe('الكرة');
+    expect(host.querySelector('[data-story-lift-object="ball"]').classList.contains('is-active')).toBe(true);
   });
 });

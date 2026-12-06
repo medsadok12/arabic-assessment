@@ -71,6 +71,44 @@ describe('موضع اسم العنصر وسهمه',()=>{
     expect(storyLiftAlphaHit(shifted[0].mask,shifted[0].rect,arrow.x2,arrow.y2)).toBe(true);
     expect(storyVocabularyCalloutArrow()).toBe(null);
   });
+  it('يشير إلى تاج الشجرة المقصود بدل أقرب جزء من جذعها',()=>{
+    const tree=mask(20,20,(x,y)=>y<6||x>=17),layer={mask:tree,rect:box(200,40,300,300)};
+    const preferredTarget={x:342.5,y:77.5},card={x:520,y:250,width:70,height:48};
+    const legacy=storyVocabularyCalloutArrow({card,sceneBounds:box(200,40,400,320),targetMasks:[layer]});
+    const arrow=storyVocabularyCalloutArrow({card,sceneBounds:box(200,40,400,320),targetMasks:[layer],preferredTarget});
+    expect(legacy.y2).toBeGreaterThan(130);expect(arrow).toMatchObject({x2:342.5,y2:77.5});
+    const input=setup({sceneBounds:box(200,40,380,330),targetMasks:[layer]});
+    const withoutAnchor=layoutStoryVocabularyCallout(input),withAnchor=layoutStoryVocabularyCallout({...input,preferredTarget});
+    expect(withAnchor.card).toEqual(withoutAnchor.card);
+    expect(withAnchor.arrow).toMatchObject({x2:342.5,y2:77.5});
+    expect(coversOpaque(withAnchor.card,[layer])).toBe(false);
+  });
+  it('يصل إلى واجهة البيت داخل القناع بدل حافة درجته السفلية',()=>{
+    const facade=mask(20,20,(x,y)=>y<15||x<6),layer={mask:facade,rect:box(200,40,300,300)};
+    const preferredTarget={x:342.5,y:92.5},card={x:180,y:350,width:100,height:48};
+    const legacy=storyVocabularyCalloutArrow({card,sceneBounds:box(150,20,430,360),targetMasks:[layer]});
+    const arrow=storyVocabularyCalloutArrow({card,sceneBounds:box(150,20,430,360),targetMasks:[layer],preferredTarget});
+    expect(legacy.y2).toBeGreaterThan(265);expect(arrow).toMatchObject({x2:342.5,y2:92.5});
+    expect(storyLiftAlphaHit(facade,layer.rect,arrow.x2,arrow.y2)).toBe(true);
+  });
+  it('يختار أقرب بكسل ظاهر للمرساة المحجوبة دون التحول إلى حافة قريبة من الكلمة',()=>{
+    const layer={mask:solid(),rect:box(200,100,100,100)},preferredTarget={x:255,y:155};
+    const options={card:{x:400,y:220,width:100,height:48},sceneBounds:box(180,80,300,220),targetMasks:[layer],preferredTarget,
+      isPointVisible:(x,y)=>x>=275&&y>=145};
+    const arrow=storyVocabularyCalloutArrow(options);
+    expect(arrow).toMatchObject({x2:275,y2:155});
+    expect(storyVocabularyCalloutArrow({...options,isPointVisible:()=>false})).toBe(null);
+    expect(layoutStoryVocabularyCallout(setup({targetMasks:[layer],preferredTarget,isPointVisible:()=>false}))).toBe(null);
+  });
+  it('يراعي قص المشهد للمرساة ويُبقي المراسي غير الصالحة على السلوك السابق',()=>{
+    const layer={mask:solid(),rect:box(200,100,100,100)},options={card:{x:400,y:220,width:100,height:48},sceneBounds:box(250,120,50,50),targetMasks:[layer]};
+    expect(storyVocabularyCalloutArrow({...options,preferredTarget:{x:-100,y:-100}})).toMatchObject({x2:255,y2:125});
+    const legacy=storyVocabularyCalloutArrow(options);
+    for(const preferredTarget of [null,{}, {x:NaN,y:125},{x:255,y:Infinity},{x:'255',y:125}]){
+      expect(storyVocabularyCalloutArrow({...options,preferredTarget})).toEqual(legacy);
+      expect(layoutStoryVocabularyCallout(setup({preferredTarget}))).toEqual(layoutStoryVocabularyCallout(setup()));
+    }
+  });
   it('يراعي مجال الحركة أيضًا إذا أعطاه المستدعي حدود العنصر الأصلية فقط',()=>{
     const layers=[{mask:solid(),rect:box(380,180,70,90)}],future=[{mask:solid(),rect:box(320,110,140,150)}];
     const input=setup({targetMasks:layers,targetBounds:layers[0].rect,collisionMasks:[...layers,...future]});

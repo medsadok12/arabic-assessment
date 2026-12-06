@@ -156,6 +156,20 @@ export default function StoryImageVocabularyEditor({ value, onChange, pageImageU
       </div>
       <label style={control}><input type="checkbox" checked={item.highlightEnabled} onChange={event => patchItem(item.id, { highlightEnabled:event.target.checked })} />إظهار دائرة هذه الكلمة</label>
       <label style={control}><input type="checkbox" checked={item.liftEnabled} onChange={event => patchItem(item.id, { liftEnabled:event.target.checked })} />تكبير هذا العنصر عند اختياره</label>
+      <label style={control}><input type="checkbox" checked={item.liftOutlineEnabled} onChange={event => patchItem(item.id, { liftOutlineEnabled:event.target.checked })} />إبراز حدود رسم العنصر كاملًا</label>
+      <label style={{ display:'block', fontSize:14, fontWeight:700 }}>لون حدود رسم العنصر
+        <input type="color" value={item.liftOutlineColor}
+          onChange={event => patchItem(item.id, { liftOutlineColor:event.target.value })}
+          onBlur={event => patchItem(item.id, { liftOutlineColor:event.target.value })}
+          style={{ ...inputStyle, maxWidth:120, padding:4 }} />
+      </label>
+      <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(150px,1fr))', gap:10, marginTop:10 }}>
+        {[['liftArrowAnchorX','نهاية السهم أفقيًا (%)'],['liftArrowAnchorY','نهاية السهم عموديًا (%)']].map(([name,label]) => <label key={name} style={{ fontSize:14, fontWeight:700 }}>{label}
+          <input key={`${item.id}-${name}-${item[name]}`} type="number" min={0} max={100} step="0.00001" placeholder="تلقائي" defaultValue={item[name] ?? ''}
+            onBlur={event => patchItem(item.id, { [name]:event.target.value })} style={inputStyle} />
+        </label>)}
+      </div>
+      <p style={{ fontSize:13, lineHeight:1.8, margin:'6px 0 10px' }}>تتبع الحدود شكل العنصر نفسه. حدّد نهاية السهم داخل الشيء المقصود، أو اترك الموضعين فارغين للاختيار التلقائي.</p>
       <label style={{ display:'block', fontSize:14, fontWeight:700 }}>صورة شفافة لهذا العنصر وحده
         <input key={`lift-image-${item.id}-${item.liftImageUrl}`} defaultValue={item.liftImageUrl} maxLength={2048}
           onBlur={event => patchItem(item.id, { liftImageUrl:event.target.value })} style={inputStyle} />

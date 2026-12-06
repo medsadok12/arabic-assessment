@@ -173,7 +173,11 @@
           "y": 7.41252,
           "clearancePx": 80.28,
           "visiblePixels": 258595
-        }
+        },
+        "liftOutlineEnabled": true,
+        "liftOutlineColor": "#2F8B57",
+        "liftArrowAnchorX": 74.96547,
+        "liftArrowAnchorY": 7.41252
       },
       {
         "id": "house",
@@ -201,7 +205,11 @@
           "y": 16.52855,
           "clearancePx": 144.09,
           "visiblePixels": 498306
-        }
+        },
+        "liftOutlineEnabled": true,
+        "liftOutlineColor": "#397DA8",
+        "liftArrowAnchorX": 23.65331,
+        "liftArrowAnchorY": 16.52855
       }
     ],
     "lift": {
@@ -283,7 +291,11 @@
           "y": 10.4512,
           "clearancePx": 114.0,
           "visiblePixels": 266802
-        }
+        },
+        "liftOutlineEnabled": true,
+        "liftOutlineColor": "#2F8B57",
+        "liftArrowAnchorX": 73.51519,
+        "liftArrowAnchorY": 10.4512
       }
     ],
     "lift": {

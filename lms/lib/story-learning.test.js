@@ -143,4 +143,28 @@ describe('story page learning metadata',()=>{
     expect(normalizeStoryImageVocabulary({...imageVocabulary,liftLabelEnabled:true})).toEqual({...imageVocabulary,liftLabelEnabled:true});
     expect(normalizeStoryImageVocabulary().liftArrowEnabled).toBe(true);
   });
+  it('keeps whole-object outlines off by default and normalizes only safe colors and optional anchors',()=>{
+    const config=normalizeStoryImageVocabulary({items:[
+      {id:'tree',liftOutlineEnabled:true,liftOutlineColor:' #2f8b57 ',liftArrowAnchorX:'74.96547',liftArrowAnchorY:7.41252},
+      {id:'house',liftOutlineColor:'var(--unsafe)',liftArrowAnchorX:-1,liftArrowAnchorY:101},
+      {id:'ball',liftArrowAnchorX:' ',liftArrowAnchorY:Infinity},
+      {id:'edge',liftArrowAnchorX:0,liftArrowAnchorY:100},
+    ]});
+    expect(config.items[0]).toMatchObject({liftOutlineEnabled:true,liftOutlineColor:'#2F8B57',liftArrowAnchorX:74.96547,liftArrowAnchorY:7.41252});
+    expect(config.items[1]).toMatchObject({liftOutlineEnabled:false,liftOutlineColor:'#2F8B57',liftArrowAnchorX:null,liftArrowAnchorY:null});
+    expect(config.items[2]).toMatchObject({liftOutlineEnabled:false,liftArrowAnchorX:null,liftArrowAnchorY:null});
+    expect(config.items[3]).toMatchObject({liftOutlineEnabled:false,liftArrowAnchorX:0,liftArrowAnchorY:100});
+  });
+  it('round-trips a disabled contour with color and arrow anchors without replacing its images or voice',()=>{
+    const imageVocabulary=normalizeStoryImageVocabulary({enabled:false,liftEnabled:false,liftSceneUrl:'/clean.webp',items:[
+      {id:'house',word:'بَيْتٌ',audioUrl:'/house.mp3',liftImageUrl:'/house.webp',liftOutlineEnabled:false,
+        liftOutlineColor:'#397DA8',liftArrowAnchorX:23.65331,liftArrowAnchorY:16.52855},
+      {id:'ball',word:'كُرَةٌ',audioUrl:'/ball.mp3',liftImageUrl:'/ball.webp'},
+    ]});
+    const saved=writeStoryLearning(html,{imageVocabulary});
+    expect(readStoryLearning(saved).imageVocabulary).toEqual(imageVocabulary);
+    expect(htmlToText(saved)).toBe(htmlToText(html));
+    expect(normalizeStoryImageVocabulary({...imageVocabulary,enabled:true}).items[0]).toEqual(imageVocabulary.items[0]);
+    expect(imageVocabulary.items[1].liftOutlineEnabled).toBe(false);
+  });
 });

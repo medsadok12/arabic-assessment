@@ -23,4 +23,11 @@ describe('تجهيز جميع مشاهد سامي دون استبدال عمل �
     const next=applySamiImageObjectPages(story,[{...targets[0],items:[{id:'ball',enabled:false}]}]);
     expect(readStoryLearning(next).imageVocabulary).toMatchObject({enabled:false,items:[{id:'ball',enabled:false,audioUrl:'/teacher-recording.mp3'}]});
   });
+  it('ينقل حدود الرسم ونهاية السهم إلى المعاينة دون استبدال كلمة المعلم أو تسجيله',()=>{
+    const next=applySamiImageObjectPages(story,[{...targets[0],items:[{...targets[0].items[0],
+      liftOutlineEnabled:true,liftOutlineColor:'#397DA8',liftArrowAnchorX:23.65331,liftArrowAnchorY:16.52855}]}]);
+    expect(readStoryLearning(next).imageVocabulary.items[0]).toMatchObject({liftOutlineEnabled:true,liftOutlineColor:'#397DA8',
+      liftArrowAnchorX:23.65331,liftArrowAnchorY:16.52855,audioUrl:'/teacher-recording.mp3',audioEnabled:false,forms:['الكرة'],liftImageUrl:'/ball-only.webp'});
+    expect(next.replace(/\sdata-sp-learning="[^"]*"/g,'')).toBe(original);
+  });
 });

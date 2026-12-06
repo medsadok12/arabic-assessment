@@ -53,10 +53,39 @@ function occupied(layer,box,threshold){
   return g.prefix[y1*g.stride+x1]-g.prefix[y0*g.stride+x1]-g.prefix[y1*g.stride+x0]+g.prefix[y0*g.stride+x0]>0;
 }
 
-function arrowFor(card,layers,scene,threshold,isPointVisible){
-  const cx=card.left+card.width/2,cy=card.top+card.height/2;
+// الموضع المقصود قد يكون داخل تاج الشجرة أو واجهة البيت، لا عند أقرب حافة للكلمة.
+function preferredOpaquePoint(layers,scene,threshold,point,isPointVisible){
   let best=null,score=Infinity;
   for(const layer of layers){
+    const r=rect(layer.rect),g=geometry(layer.mask,threshold),bounds=g?.bounds;if(!r||!bounds)continue;
+    const consider=(px,py)=>{
+      if(g.alpha[py*g.w+px]<=threshold)return;
+      const x=r.left+(px+.5)/g.w*r.width,y=r.top+(py+.5)/g.h*r.height;
+      const distance=(x-point.x)**2+(y-point.y)**2;
+      if(distance>=score||scene&&(x<scene.left||x>scene.right||y<scene.top||y>scene.bottom)
+        ||isPointVisible&&!isPointVisible(x,y))return;
+      score=distance;best={x,y};
+    };
+    // المرساة السليمة تصيب بكسلًا ظاهرًا غالبًا؛ يبدأ الفحص به قبل البحث في الجزء المحجوب.
+    consider(clamp(Math.round((point.x-r.left)/r.width*g.w-.5),bounds.minX,bounds.maxX-1),
+      clamp(Math.round((point.y-r.top)/r.height*g.h-.5),bounds.minY,bounds.maxY-1));
+    if(score===0)return best;
+    for(let py=bounds.minY;py<bounds.maxY;py++){
+      const dy=r.top+(py+.5)/g.h*r.height-point.y;if(dy*dy>=score)continue;
+      const span=Number.isFinite(score)?Math.sqrt(score-dy*dy):Infinity;
+      const from=Number.isFinite(span)?Math.max(bounds.minX,Math.ceil((point.x-span-r.left)/r.width*g.w-.5)):bounds.minX;
+      const to=Number.isFinite(span)?Math.min(bounds.maxX-1,Math.floor((point.x+span-r.left)/r.width*g.w-.5)):bounds.maxX-1;
+      for(let px=from;px<=to;px++)consider(px,py);
+    }
+  }
+  return best;
+}
+
+function arrowFor(card,layers,scene,threshold,isPointVisible,preferredTarget){
+  const cx=card.left+card.width/2,cy=card.top+card.height/2;
+  const preferred=preferredTarget&&Number.isFinite(preferredTarget.x)&&Number.isFinite(preferredTarget.y)?preferredTarget:null;
+  let best=preferred?preferredOpaquePoint(layers,scene,threshold,preferred,isPointVisible):null,score=Infinity;
+  for(const layer of preferred?[]:layers){
     const r=rect(layer.rect),g=geometry(layer.mask,threshold);if(!r||!g)continue;
     for(const [px,py] of g.boundary){
       const x=r.left+px/g.w*r.width,y=r.top+py/g.h*r.height;
@@ -73,11 +102,11 @@ function arrowFor(card,layers,scene,threshold,isPointVisible){
   return Number.isFinite(scale)?{x1:cx+dx*scale,y1:cy+dy*scale,x2:best.x,y2:best.y}:null;
 }
 
-export function storyVocabularyCalloutArrow({card,sceneBounds,targetMasks=[],isPointVisible,threshold=32}={}){
-  const label=rect(card),scene=rect(sceneBounds);return label&&scene?arrowFor(label,targetMasks,scene,threshold,isPointVisible):null;
+export function storyVocabularyCalloutArrow({card,sceneBounds,targetMasks=[],isPointVisible,preferredTarget,threshold=32}={}){
+  const label=rect(card),scene=rect(sceneBounds);return label&&scene?arrowFor(label,targetMasks,scene,threshold,isPointVisible,preferredTarget):null;
 }
 
-export function layoutStoryVocabularyCallout({rootBounds,sceneBounds,targetBounds,labelSize,avoidRects=[],softAvoidRects=[],targetMasks=[],collisionMasks=targetMasks,isPointVisible,requireArrow=true,gap=14,padding=8,threshold=32}={}){
+export function layoutStoryVocabularyCallout({rootBounds,sceneBounds,targetBounds,labelSize,avoidRects=[],softAvoidRects=[],targetMasks=[],collisionMasks=targetMasks,isPointVisible,preferredTarget,requireArrow=true,gap=14,padding=8,threshold=32}={}){
   const root=rect(rootBounds),scene=rect(sceneBounds);
   if(!root||!scene||!(labelSize?.width>0&&labelSize?.height>0))return null;
   const w=labelSize.width,h=labelSize.height;
@@ -111,7 +140,7 @@ export function layoutStoryVocabularyCallout({rootBounds,sceneBounds,targetBound
       .map(candidate=>({...candidate,score:Math.hypot(candidate.box.left+w/2-cx,candidate.box.top+h/2-cy)
         +soft.reduce((total,b)=>total+overlap(candidate.box,b)/(w*h)*150,0)})).sort((a,b)=>a.score-b.score);
     for(const {box,placement} of valid){
-      const arrow=arrowFor(box,targetMasks,scene,threshold,isPointVisible);if(!arrow&&requireArrow)continue;
+      const arrow=arrowFor(box,targetMasks,scene,threshold,isPointVisible,preferredTarget);if(!arrow&&requireArrow)continue;
       return {card:{x:box.left,y:box.top,width:w,height:h},arrow,placement};
     }
     return null;

@@ -1,9 +1,10 @@
 'use client';
-import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { containedStoryImageRect, imageVocabularyItems, storyImageTargetRect, storyVocabularyWordVisible } from '../lib/story-image-vocabulary';
 import { useStoryWordAudio } from '../lib/use-story-word-audio';
 import { createStoryLiftAlphaMask, pickStoryLiftTarget, storyLiftMotionItem } from '../lib/story-lift-hit';
 import { layoutStoryVocabularyCallout, storyLiftAlphaBounds, storyVocabularyCalloutArrow } from '../lib/story-vocabulary-callout';
+import { createStoryObjectOutline } from '../lib/story-object-outline';
 
 export const STORY_IMAGE_VOCABULARY_CSS = `
   button.story-image-word{font:inherit;line-height:inherit;color:#765307;background:transparent;border:0;padding:0;
@@ -28,6 +29,7 @@ export const STORY_IMAGE_VOCABULARY_CSS = `
     object-fit:fill;pointer-events:none;user-select:none;}
   .story-image-lift-sprite{transition:transform .28s cubic-bezier(.2,.8,.25,1),filter .28s ease;}
   .story-image-lift-sprite.is-active{transform:translateY(-2px) scale(var(--story-lift-scale,1.1));filter:drop-shadow(0 5px 4px #1A2B4A44);}
+  .story-image-lift-outline.is-active{filter:none;}
   .story-image-lift-hit{position:absolute;padding:0;border:0;background:transparent;color:inherit;
     min-width:44px;min-height:44px;pointer-events:none;-webkit-tap-highlight-color:transparent;}
   .story-image-lift-hit:focus-visible{outline:2px solid #1A2B4A;outline-offset:3px;border-radius:6px;}
@@ -41,6 +43,28 @@ export const STORY_IMAGE_VOCABULARY_CSS = `
 
 const sameBox = (a,b) => a === b || (!!a && !!b && a.targetId === b.targetId && ['left','top','width','height'].every(key=>Math.abs(a[key]-b[key])<.1));
 const useClientLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
+const outlineSources = new WeakMap();
+const colorForOutline=item=>/^#[\da-f]{6}$/i.test(item?.liftOutlineColor || '') ? item.liftOutlineColor : '#2F8B57';
+function objectOutlineSource(mask,color,box,document) {
+  if(!mask || !(box?.width>0 && box?.height>0))return null;
+  const radiusX=Math.max(1,Math.min(12,Math.round(3*mask.width/box.width)));
+  const radiusY=Math.max(1,Math.min(12,Math.round(3*mask.height/box.height)));
+  let cache=outlineSources.get(mask);
+  if(!cache){cache=new Map();outlineSources.set(mask,cache);}
+  const key=`${color}:${radiusX}:${radiusY}`;
+  if(cache.has(key))return cache.get(key);
+  try{
+    const pixels=createStoryObjectOutline(mask,{color,radiusX,radiusY});
+    if(!pixels)return null;
+    const canvas=document.createElement('canvas');canvas.width=pixels.width;canvas.height=pixels.height;
+    const context=canvas.getContext('2d');if(!context)return null;
+    const image=context.createImageData(pixels.width,pixels.height);image.data.set(pixels.data);
+    context.putImageData(image,0,0);
+    const source=canvas.toDataURL('image/png');
+    cache.set(key,source);if(cache.size>24)cache.delete(cache.keys().next().value);
+    return source;
+  }catch{return null;}
+}
 
 export default function StoryImageVocabulary({ contentRef, contentKey, config, active = true, locked = false, sound = true,
   onInteract, onAudioStop, seen, resolveAudioSource }) {
@@ -171,6 +195,9 @@ export default function StoryImageVocabulary({ contentRef, contentKey, config, a
           rect:observed?.width>0 && observed?.height>0 ? local(observed) : base};
       });
       const targetMasks=layers.filter(entry=>entry.id===item.id);
+      const selectedRect=targetMasks[0]?.rect;
+      const preferredTarget=selectedRect && Number.isFinite(item.liftArrowAnchorX) && Number.isFinite(item.liftArrowAnchorY)
+        ? {x:selectedRect.left+selectedRect.width*item.liftArrowAnchorX/100,y:selectedRect.top+selectedRect.height*item.liftArrowAnchorY/100} : undefined;
       const inside=(point,box)=>point.x>=box.left && point.x<=box.left+box.width && point.y>=box.top && point.y<=box.top+box.height;
       const isPointVisible=(x,y)=>inside({x,y},base) && inside({x,y},rootBounds) && pickStoryLiftTarget(layers,x,y)===item.id;
       const collisionMasks=[];
@@ -196,12 +223,12 @@ export default function StoryImageVocabulary({ contentRef, contentKey, config, a
       const observedReading=reading?.getBoundingClientRect(),avoidRects=observedReading?.width>0 && observedReading?.height>0 ? [local(observedReading)] : [];
       let layout;
       if(keepCard && stable && stable.width===width && stable.height===height && stable.labelWidth===labelSize.width && stable.labelHeight===labelSize.height){
-        const arrow=targetMasks.length ? storyVocabularyCalloutArrow({card:stable.layout.card,sceneBounds:base,targetMasks,isPointVisible}) : null;
+        const arrow=targetMasks.length ? storyVocabularyCalloutArrow({card:stable.layout.card,sceneBounds:base,targetMasks,isPointVisible,preferredTarget}) : null;
         layout=arrow || !targetMasks.length ? {...stable.layout,arrow} : null;
       }else{
         layout=layoutStoryVocabularyCallout({rootBounds,sceneBounds:base,targetBounds,labelSize,avoidRects,
           softAvoidRects:layers.filter(entry=>!groupIds.has(entry.id)).map(entry=>storyLiftAlphaBounds(entry.mask,entry.rect)).filter(Boolean),
-          targetMasks,collisionMasks,isPointVisible,requireArrow:targetMasks.length>0});
+          targetMasks,collisionMasks,isPointVisible,preferredTarget,requireArrow:targetMasks.length>0});
         stable=layout ? {layout,width,height,labelWidth:labelSize.width,labelHeight:labelSize.height} : null;
       }
       const next=layout ? {...layout,targetId:item.id,width,height,targetBounds} : null;
@@ -408,6 +435,17 @@ export default function StoryImageVocabulary({ contentRef, contentKey, config, a
     }),clientX,clientY);
   };
   const labelItem=items.find(item=>item.id===liftSelection?.id);
+  const outlineColor=colorForOutline(labelItem);
+  const contours=useMemo(()=>{
+    const sources=new Map();if(locked || !liftReady)return sources;
+    for(const item of sprites){
+      if(!item.liftOutlineEnabled || item.static)continue;
+      const source=objectOutlineSource(liftMasks.current.items.get(item.id)?.mask,colorForOutline(item),liftBox,contentRef.current?.ownerDocument);
+      if(source)sources.set(item.id,source);
+    }
+    return sources;
+  },[locked,liftReady,sprites,liftBox,contentRef]);
+  const calloutColor=labelItem?.liftOutlineEnabled ? outlineColor : '#1A2B4A';
   const visibleCallout=!locked && callout?.targetId===liftSelection?.id ? callout : null;
   const arrow=visibleCallout?.arrow;
   let arrowHead='';
@@ -449,15 +487,21 @@ export default function StoryImageVocabulary({ contentRef, contentKey, config, a
           const originItem=motionItem || item;
           const configuredScale=Number(originItem.liftScale);
           const scale=Number.isFinite(configuredScale) ? Math.max(1.02,Math.min(1.15,configuredScale)) : 1.1;
-          return <img key={item.id} className={`story-image-lift-sprite${motionItem ? ' is-active' : ''}`}
+          const transformStyle={transformOrigin:`${originItem.liftOriginX ?? originItem.x ?? 50}% ${originItem.liftOriginY ?? Math.min(100,(originItem.y ?? 50)+(originItem.height ?? 0)/2)}%`,
+            '--story-lift-scale':scale};
+          return <Fragment key={item.id}><img className={`story-image-lift-sprite${motionItem ? ' is-active' : ''}`}
             data-story-lift-source data-story-lift-sprite={item.id} data-story-lift-object={item.static ? undefined : item.id}
             data-story-lift-static-foreground={item.static || undefined} data-story-lift-press={motionItem ? liftSelection?.version : undefined}
             data-story-lift-motion-parent={motionItem?.id || undefined}
             crossOrigin={/^https:\/\//i.test(item.liftImageUrl) ? 'anonymous' : undefined}
             src={item.liftImageUrl} alt="" draggable="false"
-            style={{transformOrigin:`${originItem.liftOriginX ?? originItem.x ?? 50}% ${originItem.liftOriginY ?? Math.min(100,(originItem.y ?? 50)+(originItem.height ?? 0)/2)}%`,
-              '--story-lift-scale':scale}}
-            onLoad={event=>recordLiftAsset(event.currentTarget,item.liftImageUrl)} onError={()=>failLiftAsset()} />;
+            style={transformStyle}
+            onLoad={event=>recordLiftAsset(event.currentTarget,item.liftImageUrl)} onError={()=>failLiftAsset()} />
+            {!locked && contours.has(item.id) && <img className={`story-image-lift-sprite story-image-lift-outline${motionItem ? ' is-active' : ''}`}
+              data-story-lift-outline={item.id===labelItem?.id ? item.id : undefined} data-story-lift-outline-layer={item.id}
+              data-story-outline-color={colorForOutline(item)} src={contours.get(item.id)} alt="" aria-hidden="true"
+              draggable="false" style={{...transformStyle,visibility:item.id===labelItem?.id ? 'visible' : 'hidden'}} />}
+          </Fragment>;
         })}
         {liftReady && config.imageClickEnabled !== false && items.filter(item=>sprites.some(sprite=>sprite.id===item.id)).map(item=><button key={item.id}
           type="button" disabled={locked} className="story-image-lift-hit" data-story-lift-hit={item.id}
@@ -470,12 +514,13 @@ export default function StoryImageVocabulary({ contentRef, contentKey, config, a
         {visibleCallout && arrow && config.liftArrowEnabled!==false && <svg className="story-image-lift-arrow" data-story-lift-arrow
           data-story-arrow-target={labelItem.id} viewBox={`0 0 ${visibleCallout.width} ${visibleCallout.height}`} aria-hidden="true">
           <line x1={arrow.x1} y1={arrow.y1} x2={arrow.x2} y2={arrow.y2} stroke="#fffdf5" strokeWidth="5" strokeLinecap="round" />
-          <line data-story-lift-arrow-line x1={arrow.x1} y1={arrow.y1} x2={arrow.x2} y2={arrow.y2} stroke="#1A2B4A" strokeWidth="2.25" strokeLinecap="round" />
-          <path d={arrowHead} fill="#1A2B4A" stroke="#fffdf5" strokeWidth="3" strokeLinejoin="round" paintOrder="stroke" />
+          <line data-story-lift-arrow-line x1={arrow.x1} y1={arrow.y1} x2={arrow.x2} y2={arrow.y2} stroke={calloutColor} strokeWidth="2.25" strokeLinecap="round" />
+          <path d={arrowHead} fill={calloutColor} stroke="#fffdf5" strokeWidth="3" strokeLinejoin="round" paintOrder="stroke" />
         </svg>}
         <span ref={labelRef} className="story-image-lift-label" data-story-lift-label data-story-callout-target={labelItem.id}
           data-story-callout-placement={visibleCallout?.placement} aria-live="polite" aria-hidden={visibleCallout ? undefined : true}
-          style={{left:visibleCallout?.card.x || 0,top:visibleCallout?.card.y || 0,visibility:visibleCallout ? 'visible' : 'hidden'}}>{labelItem.word}</span>
+          style={{left:visibleCallout?.card.x || 0,top:visibleCallout?.card.y || 0,visibility:visibleCallout ? 'visible' : 'hidden',
+            color:calloutColor,boxShadow:labelItem.liftOutlineEnabled ? `inset 0 0 0 1px ${outlineColor}66` : undefined}}>{labelItem.word}</span>
       </>}
       {!locked && ring && <span className="story-image-vocabulary-ring" data-story-image-ring data-story-image-target={ring.targetId}
         style={{left:ring.left,top:ring.top,width:ring.width,height:ring.height}} />}

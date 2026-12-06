@@ -179,4 +179,20 @@ describe('story image vocabulary controls', () => {
       liftForegroundUrl:initial.liftForegroundUrl,audioEnabled:initial.audioEnabled});
     expect(latest.items).toEqual(initial.items);
   });
+  it('edits a whole-object contour and explicit arrow target independently without touching other objects or media', async () => {
+    await render();
+    expect(latest.items.every(item=>item.liftOutlineEnabled===false)).toBe(true);
+    await blurValue(field('لون حدود رسم العنصر',wordEditor()),'#397da8');
+    await blurValue(field('نهاية السهم أفقيًا (%)',wordEditor()),'23.65331');
+    await blurValue(field('نهاية السهم عموديًا (%)',wordEditor()),'16.52855');
+    await act(async()=>field('إبراز حدود رسم العنصر كاملًا',wordEditor()).click());
+    expect(latest.items[0]).toEqual({...initial.items[0],liftOutlineEnabled:true,liftOutlineColor:'#397DA8',liftArrowAnchorX:23.65331,liftArrowAnchorY:16.52855});
+    await act(async()=>field('إبراز حدود رسم العنصر كاملًا',wordEditor()).click());
+    expect(latest.items[0]).toMatchObject({liftOutlineEnabled:false,liftOutlineColor:'#397DA8',liftArrowAnchorX:23.65331,liftArrowAnchorY:16.52855,
+      liftImageUrl:initial.items[0].liftImageUrl,audioUrl:initial.items[0].audioUrl});
+    expect(latest.items[1]).toEqual(initial.items[1]);
+    await blurValue(field('نهاية السهم أفقيًا (%)',wordEditor()),'');
+    await blurValue(field('نهاية السهم عموديًا (%)',wordEditor()),'');
+    expect(latest.items[0]).toMatchObject({liftArrowAnchorX:null,liftArrowAnchorY:null,liftOutlineColor:'#397DA8'});
+  });
 });
