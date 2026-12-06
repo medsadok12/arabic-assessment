@@ -245,6 +245,28 @@ export default function StoryPageEditor({
     } finally {trackAudioJob(-1);}
   }
 
+  async function uploadSceneImage(uid,itemId,file) {
+    trackAudioJob(1);
+    try {
+      const form=new FormData();form.append('file',file);
+      const response=await fetch('/api/stories/upload-image',{method:'POST',body:form});
+      const data=await response.json();
+      if(!response.ok||!data.url)throw new Error(data.error||'تعذّر حفظ صورة المشهد');
+      patchLearningByUid(uid,current=>({...current,imageScene:{...current.imageScene,
+        ...(itemId?{items:current.imageScene.items.map(item=>item.id===itemId?{...item,imageUrl:data.url}:item)}:{backgroundUrl:data.url})}}));
+      return data.url;
+    }finally{trackAudioJob(-1);}
+  }
+  async function uploadSceneAudio(uid,pageIdx,itemId,blob,onProgress) {
+    trackAudioJob(1);
+    try {
+      const url=await uploadStoryPageAudio(storyId,pageIdx,blob,onProgress);
+      patchLearningByUid(uid,current=>({...current,imageScene:{...current.imageScene,
+        items:current.imageScene.items.map(item=>item.id===itemId?{...item,audioUrl:url}:item)}}));
+      return url;
+    }finally{trackAudioJob(-1);}
+  }
+
   /* ── صوت الصفحة: رفع ← يوضع في صفحته ← يُحفظ في القصة على الخادم فوراً ── */
   function trackAudioJob(delta) {
     audioJobsRef.current += delta;
@@ -439,6 +461,7 @@ export default function StoryPageEditor({
 
         /* ── معاينة ── */
         .spe-preview {
+          position:relative;
           border:1.5px solid #e2e8f0; border-radius:14px; padding:14px;
           background:#fffdf5; height:min(600px,70vh); min-height:480px;
           width:100%; max-width:480px; min-width:0; margin-inline:auto;
@@ -605,6 +628,8 @@ export default function StoryPageEditor({
           uploadImageWordAudio={(itemId,blob,onProgress) => uploadImageWordAudio(cur.uid,sel,itemId,blob,onProgress)}
           uploadLiftSceneImage={file => uploadImageVocabularyLayer(cur.uid,null,file)}
           uploadImageWordImage={(itemId,file) => uploadImageVocabularyLayer(cur.uid,itemId,file)}
+          uploadSceneImage={(itemId,file)=>uploadSceneImage(cur.uid,itemId,file)}
+          uploadSceneAudio={(itemId,blob,onProgress)=>uploadSceneAudio(cur.uid,sel,itemId,blob,onProgress)}
           uploadImage={file => uploadVocabularyImage(cur.uid,file)}
           uploadAudio={(blob,onProgress) => uploadVocabularyAudio(cur.uid,sel,blob,onProgress)} />
 

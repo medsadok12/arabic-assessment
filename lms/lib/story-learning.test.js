@@ -77,4 +77,19 @@ describe('story page learning metadata',()=>{
     expect(config.items[0]).toMatchObject({liftImageUrl:'',liftEnabled:true,liftOriginX:72,liftOriginY:86});
     expect(config.items[1]).toMatchObject({liftImageUrl:'/ball-only.webp',liftOriginX:0,liftOriginY:100});
   });
+  it('preserves both independently edited scene formats in the same page metadata',()=>{
+    const learning=normalizeStoryLearning({
+      imageVocabulary:{enabled:true,liftEnabled:true,liftSceneUrl:'/sami-clean.webp',items:[
+        {id:'ball',word:'كُرَةٌ',liftImageUrl:'/sami-ball.webp',audioUrl:'/sami-ball.mp3',liftOriginX:54,liftOriginY:87},
+      ]},
+      imageScene:{enabled:true,backgroundUrl:'/noor-clean.webp',items:[
+        {id:'rabbit',word:'أَرْنَبٌ',imageUrl:'/noor-rabbit.webp',audioUrl:'/noor-rabbit.mp3',x:51,y:37,width:35,height:35},
+      ]},
+    });
+    const saved=writeStoryLearning(html,learning);
+    const restored=readStoryLearning(saved);
+    expect(restored.imageVocabulary).toEqual(learning.imageVocabulary);
+    expect(restored.imageScene).toEqual(learning.imageScene);
+    expect(htmlToText(saved)).toBe(htmlToText(html));
+  });
 });

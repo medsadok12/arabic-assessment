@@ -1,0 +1,70 @@
+{
+  "page": 3,
+  "config": {
+    "enabled": true,
+    "backgroundUrl": "/story-scenes/noor-rabbit/page-03-base-v1.webp",
+    "backgroundEnabled": true,
+    "audioEnabled": true,
+    "motionEnabled": true,
+    "labelEnabled": true,
+    "items": [
+      {
+        "id": "box",
+        "enabled": true,
+        "word": "صُنْدُوقٌ",
+        "imageUrl": "/story-scenes/noor-rabbit/page-03-box-v1.webp",
+        "imageEnabled": true,
+        "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/noor-and-the-rabbit-level-1/word-01-37c45b6a390a7299.mp3",
+        "audioEnabled": true,
+        "motionEnabled": true,
+        "labelEnabled": true,
+        "x": 44,
+        "y": 50,
+        "width": 44,
+        "height": 44,
+        "zIndex": 1,
+        "foregroundZ": 3,
+        "foreground": [
+          [
+            0,
+            30
+          ],
+          [
+            71,
+            32
+          ],
+          [
+            100,
+            18
+          ],
+          [
+            100,
+            100
+          ],
+          [
+            0,
+            100
+          ]
+        ]
+      },
+      {
+        "id": "rabbit",
+        "enabled": true,
+        "word": "أَرْنَبٌ",
+        "imageUrl": "/story-scenes/noor-rabbit/rabbit-v1.webp",
+        "imageEnabled": true,
+        "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/noor-and-the-rabbit-level-1/word-03-90d9241e789a0c1a.mp3",
+        "audioEnabled": true,
+        "motionEnabled": true,
+        "labelEnabled": true,
+        "x": 51,
+        "y": 37,
+        "width": 35,
+        "height": 35,
+        "zIndex": 2,
+        "foregroundZ": 4,
+        "foreground": []
+      }
+    ]
+  }
+}
