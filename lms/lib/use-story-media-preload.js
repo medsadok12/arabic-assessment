@@ -29,6 +29,14 @@ export function storyMediaWindow(pages, pageAudio, learning, current, sound=true
     const imageWords=page?.imageVocabulary;
     if(page?.imageEnabled!==false && imageWords?.enabled) {
       if(imageWords.handEnabled && imageWords.handImageUrl)images.add(imageWords.handImageUrl);
+      if(imageWords.liftEnabled) {
+        if(imageWords.liftSceneUrl)images.add(imageWords.liftSceneUrl);
+        // تبقى كل القصاصات جزءًا من المشهد، حتى إن عُطلت كلمة أو حركة قصاصتها.
+        // خلفية الرفع خالية منها؛ حذف قصاصة معطّلة سيحذف الشيء من الصورة.
+        for(const word of imageWords.items || []) {
+          if(word.liftImageUrl)images.add(word.liftImageUrl);
+        }
+      }
       if(sound && imageWords.audioEnabled) {
         for(const word of imageWords.items || []) {
           if(word.enabled && word.audioEnabled && word.audioUrl)audio.add(word.audioUrl);

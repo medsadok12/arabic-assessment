@@ -1,6 +1,6 @@
 'use client';
-import { useEffect, useMemo, useRef, useState } from 'react';
-import { imageVocabularyItems, storyImageTargetRect, storyVocabularyWordVisible } from '../lib/story-image-vocabulary';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
+import { containedStoryImageRect, imageVocabularyItems, storyImageTargetRect, storyVocabularyWordVisible } from '../lib/story-image-vocabulary';
 import { useStoryWordAudio } from '../lib/use-story-word-audio';
 
 export const STORY_IMAGE_VOCABULARY_CSS = `
@@ -20,15 +20,40 @@ export const STORY_IMAGE_VOCABULARY_CSS = `
     white-space:nowrap;}
   .story-image-vocabulary-error{position:absolute;bottom:4px;left:12px;right:12px;margin:0;padding:5px 8px;
     border-radius:8px;background:#fffdf5;color:#1A2B4A;text-align:center;font:700 14px/1.6 Cairo,Tajawal,sans-serif;}
+  .story-image-lift-scene{position:absolute;overflow:hidden;isolation:isolate;pointer-events:none;}
+  .story-image-lift-background,.story-image-lift-sprite{position:absolute;inset:0;display:block;width:100%;height:100%;
+    object-fit:fill;pointer-events:none;user-select:none;}
+  .story-image-lift-sprite{transition:transform .28s cubic-bezier(.2,.8,.25,1),filter .28s ease;}
+  .story-image-lift-sprite.is-active{transform:translateY(-2px) scale(1.1);filter:drop-shadow(0 5px 4px #1A2B4A44);}
+  .story-image-lift-hit{position:absolute;padding:0;border:0;background:transparent;color:inherit;
+    min-width:44px;min-height:44px;pointer-events:auto;cursor:pointer;-webkit-tap-highlight-color:transparent;}
+  .story-image-lift-hit:focus-visible{outline:2px solid #1A2B4A;outline-offset:3px;border-radius:6px;}
+  .story-image-lift-label{position:absolute;transform:translate(-50%,-100%);padding:2px 10px;
+    border-radius:8px;background:#fffdf5;color:#1A2B4A;white-space:nowrap;pointer-events:none;
+    font:700 clamp(18px,3vw,28px)/1.7 var(--font-naskh),'Noto Naskh Arabic',serif;}
+  @media(prefers-reduced-motion:reduce){.story-image-lift-sprite{transition:none;}
+    .story-image-lift-sprite.is-active{transform:none;filter:none;}}
 `;
 
 const sameBox = (a,b) => a === b || (!!a && !!b && a.targetId === b.targetId && ['left','top','width','height'].every(key=>Math.abs(a[key]-b[key])<.1));
+const useClientLayoutEffect = typeof window === 'undefined' ? useEffect : useLayoutEffect;
 
 export default function StoryImageVocabulary({ contentRef, contentKey, config, active = true, sound = true,
   onInteract, onAudioStop, seen, resolveAudioSource }) {
   const items = useMemo(() => imageVocabularyItems(config), [config]);
   const enabled = !!(active && config?.enabled && items.length);
-  const layerRef = useRef(null), handRef = useRef(null), localSeen = useRef(new Set());
+  // Every sprite remains in the static composition, even if its vocabulary button is disabled.
+  const sprites = useMemo(() => (Array.isArray(config?.items) ? config.items : []).filter(item=>item?.id && item.liftImageUrl), [config]);
+  const liftRequested = !!(enabled && config?.liftEnabled && config?.liftSceneUrl && sprites.length);
+  const liftSources = useMemo(() => liftRequested ? [...new Set([config.liftSceneUrl,...sprites.map(item=>item.liftImageUrl)])] : [], [liftRequested,config,sprites]);
+  const liftKey = JSON.stringify([contentKey || '',liftSources]);
+  const liftKeyRef = useRef(liftKey); liftKeyRef.current = liftKey;
+  const [liftAssets, setLiftAssets] = useState({key:'',loaded:[],failed:false});
+  const [liftBox, setLiftBox] = useState(null), [liftSelection, setLiftSelection] = useState(null);
+  const liftReady = liftRequested && liftAssets.key === liftKey && !liftAssets.failed
+    && liftSources.every(source=>liftAssets.loaded.includes(source));
+  const layerRef = useRef(null), handRef = useRef(null), liftSceneRef = useRef(null), localSeen = useRef(new Set());
+  const selectImageRef = useRef(null);
   const interactRef = useRef(onInteract); interactRef.current = onInteract;
   const { play, stop, failed, playingId } = useStoryWordAudio({
     enabled: enabled && sound && config?.audioEnabled !== false,
@@ -38,6 +63,44 @@ export default function StoryImageVocabulary({ contentRef, contentKey, config, a
   const stopRef = useRef(stop); stopRef.current = stop;
   const [ring, setRing] = useState(null), [hand, setHand] = useState(null);
 
+  const recordLiftAsset = (image, source, key = liftKey) => {
+    if (!image || key !== liftKeyRef.current) return;
+    const picture = contentRef.current?.querySelector('.story-page-illustrations img') || contentRef.current?.querySelector('img');
+    if (!picture?.complete || !(picture.naturalWidth > 0 && picture.naturalHeight > 0)
+      || !image.complete || !(image.naturalWidth > 0 && image.naturalHeight > 0)) return;
+    if (Math.abs(image.naturalWidth/image.naturalHeight-picture.naturalWidth/picture.naturalHeight)>=.02) {
+      failLiftAsset(key); return;
+    }
+    setLiftAssets(previous => {
+      const state = previous.key === key ? previous : {key,loaded:[],failed:false};
+      return state.loaded.includes(source) ? state : {...state,loaded:[...state.loaded,source]};
+    });
+  };
+  const failLiftAsset = (key = liftKey) => {
+    if (key !== liftKeyRef.current) return;
+    setLiftAssets(previous => ({key,loaded:previous.key === key ? previous.loaded : [],failed:true}));
+  };
+
+  useEffect(() => {
+    if (!liftRequested) {
+      setLiftAssets(previous=>previous.key === liftKey && !previous.loaded.length && !previous.failed
+        ? previous : {key:liftKey,loaded:[],failed:false});
+      return;
+    }
+    liftSceneRef.current?.querySelectorAll('img[data-story-lift-source]').forEach(image=>{
+      recordLiftAsset(image,image.getAttribute('src'),liftKey);
+    });
+  }, [liftKey,liftRequested]);
+
+  useClientLayoutEffect(() => {
+    if (!liftReady || !liftBox) return;
+    const picture = contentRef.current?.querySelector('.story-page-illustrations img') || contentRef.current?.querySelector('img');
+    if (!picture) return;
+    const previous = picture.style.visibility;
+    picture.style.visibility = 'hidden';
+    return () => { picture.style.visibility = previous; };
+  }, [contentRef,contentKey,liftReady,!!liftBox]);
+
   useEffect(() => {
     onAudioStop?.(stop);
     return () => onAudioStop?.(null);
@@ -45,7 +108,7 @@ export default function StoryImageVocabulary({ contentRef, contentKey, config, a
 
   useEffect(() => {
     const root = contentRef.current, layer = layerRef.current;
-    setRing(null); setHand(null);
+    setRing(null); setHand(null); setLiftSelection(null); setLiftBox(null);
     if (!enabled || !root || !layer) return;
     const view = root.ownerDocument.defaultView;
     const picture = root.querySelector('.story-page-illustrations img') || root.querySelector('img');
@@ -85,10 +148,12 @@ export default function StoryImageVocabulary({ contentRef, contentKey, config, a
       selection = item;
       clearPressed();
       buttons().filter(button=>button.dataset.storyImageWord===item.id).forEach(button=>button.setAttribute('aria-pressed','true'));
-      setRing(positionRing(item));
+      const lifted = liftReady && sprites.some(sprite=>sprite.id===item.id);
+      setLiftSelection(liftReady ? {id:item.id,version} : null);
+      setRing(lifted ? null : positionRing(item));
       schedule(() => {
         if (version !== selectionVersion) return;
-        selection = null; clearPressed(); setRing(null);
+        selection = null; clearPressed(); setRing(null); setLiftSelection(null);
       },2200);
     };
     const cancelGuide = () => {
@@ -104,6 +169,12 @@ export default function StoryImageVocabulary({ contentRef, contentKey, config, a
       event.preventDefault(); event.stopPropagation();
       cancelGuide(); interactRef.current?.(); showTarget(item); playRef.current(item);
     };
+    selectImageRef.current = id => {
+      if (!liftReady || config.imageClickEnabled === false) return;
+      const item = items.find(entry=>entry.id===id);
+      if (!item || !sprites.some(sprite=>sprite.id===id) || root.closest('[hidden],[aria-hidden="true"]')) return;
+      cancelGuide(); interactRef.current?.(); showTarget(item); playRef.current(item);
+    };
     const positionHand = button => {
       let box = button.getBoundingClientRect();
       const range = root.ownerDocument.createRange();
@@ -113,17 +184,25 @@ export default function StoryImageVocabulary({ contentRef, contentKey, config, a
       const point = localPoint(box.left + box.width/2,box.top + 2);
       return { left:point.left,top:point.top,size:64 };
     };
+    const positionImageHand = item => {
+      const box = picture.getBoundingClientRect();
+      const target = storyImageTargetRect(box,picture.naturalWidth,picture.naturalHeight,item);
+      if (!target) return null;
+      const point = localPoint(target.left,target.top-target.height*.28);
+      return {left:point.left,top:point.top,size:64,image:true};
+    };
     const guide = () => {
       if (guideStarted || config.handEnabled === false || !config.handImageUrl || seenWords.has('story-image-vocabulary-hand')) return;
       if (!picture.complete || !(picture.naturalWidth > 0) || !handRef.current?.complete || !(handRef.current.naturalWidth > 0)) return;
       if (!(picture.getBoundingClientRect().width > 0 && picture.getBoundingClientRect().height > 0)) return;
-      const button = buttons().find(button=>storyVocabularyWordVisible(button,root));
-      const item = items.find(item=>item.id===button?.dataset.storyImageWord);
-      if (!button || !item) return;
+      const imageItem = liftReady && config.imageClickEnabled !== false ? items.find(item=>sprites.some(sprite=>sprite.id===item.id)) : null;
+      const button = imageItem ? null : buttons().find(button=>storyVocabularyWordVisible(button,root));
+      const item = imageItem || items.find(item=>item.id===button?.dataset.storyImageWord);
+      if ((!button && !imageItem) || !item) return;
       guideStarted = true; guideArrived = false;
       const version = ++guideVersion;
       seenWords.add('story-image-vocabulary-hand');
-      setHand(positionHand(button));
+      setHand(imageItem ? positionImageHand(imageItem) : positionHand(button));
       const arrive = () => {
         if (version !== guideVersion || disposed || guideArrived) return;
         guideArrived = true; showTarget(item);
@@ -148,14 +227,27 @@ export default function StoryImageVocabulary({ contentRef, contentKey, config, a
         pictureBox.left,pictureBox.top,pictureBox.width,pictureBox.height].join(',');
       if (geometryKey !== undefined && nextGeometry !== geometryKey) cancelGuide();
       geometryKey = nextGeometry;
+      if (liftRequested) {
+        // A cached sprite may finish before the original picture supplies its dimensions.
+        // Validate it again on the original image's load, before hiding that original.
+        liftSceneRef.current?.querySelectorAll('img[data-story-lift-source]').forEach(image=>{
+          recordLiftAsset(image,image.getAttribute('src'),liftKey);
+        });
+        const contained = containedStoryImageRect(pictureBox,picture.naturalWidth,picture.naturalHeight);
+        const point = contained && localPoint(contained.left,contained.top);
+        const next = contained && {left:point.left,top:point.top,width:contained.width/point.scaleX,
+          height:contained.height/point.scaleY,borderRadius:view?.getComputedStyle(picture).borderRadius || '0px'};
+        setLiftBox(previous => sameBox(previous,next) ? previous : next);
+      }
       const nextPart = root.querySelector('.story-page-reading')?.dataset.readingPart;
       if (nextPart !== part) {
         part = nextPart; cancelGuide(); selectionVersion += 1; selection=null;
-        clearPressed(); setRing(null); stopRef.current();
+        clearPressed(); setRing(null); setLiftSelection(null); stopRef.current();
       }
       if (selection) {
-        if (!visibleButton(selection.id)) { selectionVersion += 1; selection=null; clearPressed(); setRing(null); }
-        else setRing(previous => { const next = positionRing(selection); return sameBox(previous,next) ? previous : next; });
+        const imageSelection = liftReady && config.imageClickEnabled !== false && sprites.some(sprite=>sprite.id===selection.id);
+        if (!imageSelection && !visibleButton(selection.id)) { selectionVersion += 1; selection=null; clearPressed(); setRing(null); setLiftSelection(null); }
+        else if (!liftReady || !sprites.some(sprite=>sprite.id===selection.id)) setRing(previous => { const next = positionRing(selection); return sameBox(previous,next) ? previous : next; });
       }
       guide();
     };
@@ -171,25 +263,50 @@ export default function StoryImageVocabulary({ contentRef, contentKey, config, a
     measure(); schedule(measure,250);
     return () => {
       disposed = true; guideVersion += 1; selectionVersion += 1;
+      selectImageRef.current = null;
       timers.forEach(clearTimeout); motion?.cancel(); clearPressed(); stopRef.current();
       root.removeEventListener('click',click); picture.removeEventListener('load',measure);
       handImage?.removeEventListener('load',measure); view?.removeEventListener('resize',resized);
       resize?.disconnect(); mutations?.disconnect();
     };
-  }, [contentRef,contentKey,config,enabled,items,seen]);
+  }, [contentRef,contentKey,config,enabled,items,seen,liftReady,liftRequested,sprites]);
 
   if (!enabled) return null;
   return <>
-    <style>{STORY_IMAGE_VOCABULARY_CSS}</style>
+    <style dangerouslySetInnerHTML={{__html:STORY_IMAGE_VOCABULARY_CSS}} />
     <div ref={layerRef} className="story-image-vocabulary-layer" data-story-image-vocabulary
-      data-story-image-playing={playingId || undefined} data-story-word-audio-playing={playingId || undefined} aria-hidden={failed ? undefined : true}>
+      data-story-image-playing={playingId || undefined} data-story-word-audio-playing={playingId || undefined}
+      aria-hidden={failed || liftReady ? undefined : true}>
+      {liftRequested && <div key={liftKey} ref={liftSceneRef} className="story-image-lift-scene" data-story-image-lift
+        data-story-lift-ready={String(liftReady)} data-story-image-lift-ready={String(liftReady)} data-story-lift-selected={liftSelection?.id || undefined}
+        style={{left:liftBox?.left || 0,top:liftBox?.top || 0,width:liftBox?.width || 0,height:liftBox?.height || 0,
+          borderRadius:liftBox?.borderRadius,visibility:liftReady && liftBox ? 'visible' : 'hidden'}}>
+        <img className="story-image-lift-background" data-story-lift-source src={config.liftSceneUrl} alt="" draggable="false"
+          onLoad={event=>recordLiftAsset(event.currentTarget,config.liftSceneUrl)} onError={()=>failLiftAsset()} />
+        {sprites.map(item=><img key={item.id} className={`story-image-lift-sprite${liftSelection?.id===item.id && config.liftMotionEnabled !== false && item.liftEnabled !== false ? ' is-active' : ''}`}
+          data-story-lift-source data-story-lift-sprite={item.id} data-story-lift-object={item.id} data-story-lift-press={liftSelection?.id===item.id ? liftSelection.version : undefined}
+          src={item.liftImageUrl} alt="" draggable="false"
+          style={{transformOrigin:`${item.liftOriginX ?? item.x}% ${item.liftOriginY ?? Math.min(100,item.y+item.height/2)}%`}}
+          onLoad={event=>recordLiftAsset(event.currentTarget,item.liftImageUrl)} onError={()=>failLiftAsset()} />)}
+        {liftReady && config.imageClickEnabled !== false && items.filter(item=>sprites.some(sprite=>sprite.id===item.id)).map(item=><button key={item.id}
+          type="button" className="story-image-lift-hit" data-story-lift-hit={item.id}
+          aria-label={`${item.word}، سماع الاسم وتكبير العنصر`} aria-pressed={liftSelection?.id===item.id}
+          style={{right:`${100-item.x-item.width/2}%`,bottom:`${100-item.y-item.height/2}%`,width:`${item.width}%`,height:`${item.height}%`}}
+          onPointerDown={event=>{if(event.isPrimary !== false)event.preventDefault();}}
+          onClick={event=>{event.preventDefault();event.stopPropagation();selectImageRef.current?.(item.id);}} />)}
+        {liftReady && liftSelection && config.liftLabelEnabled !== false && (()=>{
+          const item=items.find(item=>item.id===liftSelection.id);
+          return item ? <span className="story-image-lift-label" data-story-lift-label aria-live="polite"
+            style={{left:`${Math.max(10,Math.min(90,item.x))}%`,top:`${Math.max(10,item.y-item.height/2-2)}%`}}>{item.word}</span> : null;
+        })()}
+      </div>}
       {ring && <span className="story-image-vocabulary-ring" data-story-image-ring data-story-image-target={ring.targetId}
         style={{left:ring.left,top:ring.top,width:ring.width,height:ring.height}} />}
       {config.handEnabled !== false && config.handImageUrl && <span className="story-image-vocabulary-hand"
         style={{left:hand?.left || 0,top:hand?.top || 0,width:64,height:64,visibility:hand ? 'visible' : 'hidden'}}>
         <img ref={handRef} src={config.handImageUrl} alt="" width="144" height="144" draggable="false" />
       </span>}
-      {hand && <span className="story-image-vocabulary-hint" style={{left:hand.left,top:Math.max(0,hand.top-85)}}>المس الكلمة الملوّنة</span>}
+      {hand && <span className="story-image-vocabulary-hint" style={{left:hand.left,top:Math.max(0,hand.top-85)}}>{hand.image ? 'المس العنصر داخل الصورة' : 'المس الكلمة الملوّنة'}</span>}
       {failed && <p className="story-image-vocabulary-error" role="status">المس الكلمة مرة أخرى لسماع اسمها.</p>}
     </div>
   </>;

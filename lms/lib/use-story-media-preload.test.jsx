@@ -62,6 +62,57 @@ describe('bounded preparation of nearby story media',()=>{
     expect(disabled[0].imageVocabulary.items[0].audioUrl).toBe('/story-vocabulary/kuratun.mp3');
     expect(storyMediaWindow(pages,[],pageLearning,0,false).audio).toEqual([]);
   });
+  it('prepares only nearby lift scenes and every sprite needed to compose them, including disabled word sprites',()=>{
+    const pageLearning=pages.map((_,index)=>({imageEnabled:true,imageVocabulary:{
+      enabled:true,handEnabled:false,liftEnabled:true,liftSceneUrl:`/lift/scene-${index}.webp`,
+      liftMotionEnabled:false,liftLabelEnabled:false,imageClickEnabled:false,items:[
+        {id:'ball',enabled:true,liftEnabled:true,liftImageUrl:`/lift/ball-${index}.webp`},
+        {id:'cat',enabled:false,liftEnabled:false,liftImageUrl:`/lift/cat-${index}.webp`},
+      ],
+    }}));
+    const before=JSON.stringify(pageLearning);
+    const prepared=storyMediaWindow(pages,[],pageLearning,1,false);
+    for(const index of [0,1,2]) {
+      expect(prepared.images).toContain(`/lift/scene-${index}.webp`);
+      expect(prepared.images).toContain(`/lift/ball-${index}.webp`);
+      expect(prepared.images).toContain(`/lift/cat-${index}.webp`);
+    }
+    expect(prepared.images.some(url=>url.includes('-3.webp'))).toBe(false);
+    expect(prepared.images).toHaveLength(12);
+    expect(prepared.audio).toEqual([]);
+    expect(JSON.stringify(pageLearning)).toBe(before);
+    const noLift=pageLearning.map(page=>({...page,imageVocabulary:{...page.imageVocabulary,liftEnabled:false}}));
+    expect(storyMediaWindow(pages,[],noLift,1,false).images).toEqual([
+      'https://media.test/page-1.webp','https://media.test/page-2.webp','https://media.test/page-0.webp',
+    ]);
+    expect(noLift[0].imageVocabulary.items[1].liftImageUrl).toBe('/lift/cat-0.webp');
+    const noVocabulary=pageLearning.map(page=>({...page,imageVocabulary:{...page.imageVocabulary,enabled:false}}));
+    expect(storyMediaWindow(pages,[],noVocabulary,1,false).images).toHaveLength(3);
+    const noImages=pageLearning.map(page=>({...page,imageEnabled:false}));
+    expect(storyMediaWindow(pages,[],noImages,1,false).images).toEqual([]);
+  });
+  it('releases prepared lift images when the effect is disabled and retains their saved URLs',async()=>{
+    const images=[];
+    class PreparedImage {
+      constructor(){this.removeAttribute=vi.fn();images.push(this);}
+      decode(){return Promise.resolve();}
+    }
+    vi.stubGlobal('Image',PreparedImage);
+    const pageLearning=pages.map(()=>({imageEnabled:true,imageVocabulary:{enabled:true,handEnabled:false,
+      liftEnabled:true,liftSceneUrl:'/lift/scene.webp',items:[
+        {id:'ball',enabled:true,liftImageUrl:'/lift/ball.webp'},
+        {id:'cat',enabled:false,liftImageUrl:'/lift/cat.webp'},
+      ],
+    }}));
+    await render({pageLearning,sound:false});
+    const liftImages=images.filter(image=>image.src.startsWith('/lift/'));
+    expect(liftImages).toHaveLength(3);
+    const disabled=pageLearning.map(page=>({...page,imageVocabulary:{...page.imageVocabulary,liftEnabled:false}}));
+    await render({pageLearning:disabled,sound:false});
+    expect(liftImages.every(image=>image.removeAttribute.mock.calls.some(([attribute])=>attribute==='src'))).toBe(true);
+    expect(disabled[0].imageVocabulary.liftSceneUrl).toBe('/lift/scene.webp');
+    expect(disabled[0].imageVocabulary.items[1].liftImageUrl).toBe('/lift/cat.webp');
+  });
   it('falls back to the saved URL for oversized files, without blocking reading',async()=>{
     fetcher.mockImplementation(async()=>({ok:true,headers:new Headers({'content-type':'audio/mpeg','content-length':String(4*1024*1024)})}));
     await render();await render({nonce:1});

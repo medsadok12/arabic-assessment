@@ -259,10 +259,14 @@
         "audioUrl": "/story-vocabulary/kuratun.mp3",
         "audioEnabled": true,
         "highlightEnabled": true,
-        "x": 54.3,
+        "x": 53.5,
         "y": 80.7,
-        "width": 11.5,
-        "height": 15.34
+        "width": 11,
+        "height": 15.34,
+        "liftImageUrl": "/story-vocabulary/sami-page-07/ball-only.webp",
+        "liftEnabled": true,
+        "liftOriginX": 54,
+        "liftOriginY": 87.3
       },
       {
         "id": "cat",
@@ -274,10 +278,14 @@
         "audioUrl": "/story-vocabulary/qittatun.mp3",
         "audioEnabled": true,
         "highlightEnabled": true,
-        "x": 72.5,
-        "y": 71.6,
-        "width": 32.5,
-        "height": 33
+        "x": 73.5,
+        "y": 71.5,
+        "width": 29,
+        "height": 33,
+        "liftImageUrl": "/story-vocabulary/sami-page-07/cat-only.webp",
+        "liftEnabled": true,
+        "liftOriginX": 74.6,
+        "liftOriginY": 86.6
       },
       {
         "id": "grass",
@@ -309,7 +317,15 @@
         "width": 11,
         "height": 8.5
       }
-    ]
+    ],
+    "lift": {
+      "liftEnabled": true,
+      "liftMotionEnabled": true,
+      "liftLabelEnabled": true,
+      "imageClickEnabled": true,
+      "liftSceneUrl": "/story-vocabulary/sami-page-07/scene-background.webp",
+      "highlightEnabled": false
+    }
   },
   {
     "pageNumber": 8,

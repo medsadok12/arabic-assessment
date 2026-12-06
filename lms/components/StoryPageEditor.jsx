@@ -231,6 +231,20 @@ export default function StoryPageEditor({
     } finally {trackAudioJob(-1);}
   }
 
+  async function uploadImageVocabularyLayer(uid, itemId, file) {
+    trackAudioJob(1);
+    try {
+      const form=new FormData();form.append('file',file);
+      const response=await fetch('/api/stories/upload-image',{method:'POST',body:form});
+      const data=await response.json();
+      if(!response.ok || !data.url)throw new Error(data.error || 'تعذّر حفظ صورة العنصر المنفصل');
+      patchLearningByUid(uid,current=>({...current,imageVocabulary:itemId == null
+        ? {...current.imageVocabulary,liftSceneUrl:data.url}
+        : {...current.imageVocabulary,items:current.imageVocabulary.items.map(item=>item.id===itemId ? {...item,liftImageUrl:data.url} : item)}}));
+      return data.url;
+    } finally {trackAudioJob(-1);}
+  }
+
   /* ── صوت الصفحة: رفع ← يوضع في صفحته ← يُحفظ في القصة على الخادم فوراً ── */
   function trackAudioJob(delta) {
     audioJobsRef.current += delta;
@@ -589,6 +603,8 @@ export default function StoryPageEditor({
           pageImageUrl={cur.imageUrl}
           uploadHandImage={file => uploadVocabularyHand(cur.uid,file)}
           uploadImageWordAudio={(itemId,blob,onProgress) => uploadImageWordAudio(cur.uid,sel,itemId,blob,onProgress)}
+          uploadLiftSceneImage={file => uploadImageVocabularyLayer(cur.uid,null,file)}
+          uploadImageWordImage={(itemId,file) => uploadImageVocabularyLayer(cur.uid,itemId,file)}
           uploadImage={file => uploadVocabularyImage(cur.uid,file)}
           uploadAudio={(blob,onProgress) => uploadVocabularyAudio(cur.uid,sel,blob,onProgress)} />
 

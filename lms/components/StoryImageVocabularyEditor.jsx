@@ -8,7 +8,8 @@ const inputStyle = { display:'block', width:'100%', boxSizing:'border-box', minH
 const buttonStyle = { minHeight:44, border:'1px solid #EDE5D8', borderRadius:10, padding:'8px 14px', font:'inherit', color:'#1A2B4A', background:'#F4EFE6', cursor:'pointer' };
 const makeId = () => `image-word-${globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`}`;
 
-export default function StoryImageVocabularyEditor({ value, onChange, pageImageUrl, uploadHandImage, uploadImageWordAudio }) {
+export default function StoryImageVocabularyEditor({ value, onChange, pageImageUrl, uploadHandImage, uploadImageWordAudio,
+  uploadLiftSceneImage, uploadImageWordImage }) {
   const config = normalizeStoryImageVocabulary(value);
   const [selectedId, setSelectedId] = useState(config.items[0]?.id || '');
   const [busy, setBusy] = useState(false), [error, setError] = useState('');
@@ -32,12 +33,40 @@ export default function StoryImageVocabularyEditor({ value, onChange, pageImageU
     [items[from], items[to]] = [items[to], items[from]];
     return { ...current, items };
   });
+  const uploadLiftImage = async (event, upload, save) => {
+    const file = event.target.files?.[0]; event.target.value = ''; if (!file) return;
+    setBusy(true); setError('');
+    try {
+      const result = await upload(file);
+      const url = typeof result === 'string' ? result : result?.url;
+      if (!url) throw new Error('لم تُحفظ الصورة');
+      save(url);
+    } catch (cause) { setError(cause.message || 'تعذّر حفظ الصورة'); }
+    finally { setBusy(false); }
+  };
   return <section data-story-image-vocabulary-editor style={{ borderTop:'1px solid #EDE5D8', marginTop:20, paddingTop:18 }}>
     <h3 style={{ fontSize:18, margin:'0 0 8px' }}>كلمات مرتبطة بصورة الصفحة</h3>
     <label style={control}><input type="checkbox" checked={config.enabled} onChange={event => patch({ enabled:event.target.checked })} />تفعيل لمس الكلمات داخل القصة</label>
     <label style={control}><input type="checkbox" checked={config.handEnabled} onChange={event => patch({ handEnabled:event.target.checked })} />إظهار تلميح اليد</label>
     <label style={control}><input type="checkbox" checked={config.highlightEnabled} onChange={event => patch({ highlightEnabled:event.target.checked })} />تحديد العنصر بدائرة داخل الصورة</label>
     <label style={control}><input type="checkbox" checked={config.audioEnabled} onChange={event => patch({ audioEnabled:event.target.checked })} />نطق اسم العنصر عند كل ضغطة</label>
+    <fieldset style={{ border:'1px solid #EDE5D8', borderRadius:12, padding:14, margin:'14px 0', minWidth:0 }} data-story-lift-settings>
+      <legend style={{ fontWeight:700, padding:'0 6px' }}>عناصر الصورة المنفصلة</legend>
+      <label style={control}><input type="checkbox" checked={config.liftEnabled} onChange={event => patch({ liftEnabled:event.target.checked })} />تفعيل العناصر المنفصلة داخل الصورة</label>
+      <label style={control}><input type="checkbox" checked={config.liftMotionEnabled} onChange={event => patch({ liftMotionEnabled:event.target.checked })} />تكبير العنصر قليلًا عند اختياره</label>
+      <label style={control}><input type="checkbox" checked={config.imageClickEnabled} onChange={event => patch({ imageClickEnabled:event.target.checked })} />السماح بلمس العنصر مباشرة في الصورة</label>
+      <label style={control}><input type="checkbox" checked={config.liftLabelEnabled} onChange={event => patch({ liftLabelEnabled:event.target.checked })} />إظهار اسم العنصر عند اختياره</label>
+      <label style={{ display:'block', fontSize:14, fontWeight:700, marginTop:10 }}>خلفية المشهد دون العناصر المتحركة
+        <input key={`lift-scene-${config.liftSceneUrl}`} defaultValue={config.liftSceneUrl} maxLength={2048}
+          onBlur={event => patch({ liftSceneUrl:event.target.value })} style={inputStyle} />
+      </label>
+      {uploadLiftSceneImage && <label style={{ ...control, flexWrap:'wrap' }}>استبدال خلفية المشهد المنفصل
+        <input type="file" accept="image/png,image/jpeg,image/webp" disabled={busy}
+          onChange={event => uploadLiftImage(event, uploadLiftSceneImage, url => patch({ liftSceneUrl:url }))} />
+      </label>}
+      {config.liftSceneUrl && <img src={config.liftSceneUrl} alt="خلفية المشهد دون العناصر المنفصلة" style={{ display:'block', width:'100%', maxHeight:180, objectFit:'contain', margin:'10px auto' }} />}
+      <p style={{ fontSize:14, lineHeight:1.8, margin:'6px 0 0' }}>تُرفع خلفية خالية من العناصر المنفصلة، ولكل عنصر صورة شفافة بحجم المشهد نفسه وفي موضعه الأصلي. يجب ألا تحتوي صورة القطة مثلًا على الكرة. صورة الصفحة الأصلية تبقى محفوظة.</p>
+    </fieldset>
     <label style={{ display:'block', fontSize:14, fontWeight:700, marginTop:10 }}>صورة اليد
       <input key={`hand-${config.handImageUrl}`} defaultValue={config.handImageUrl} maxLength={2048} onBlur={event => patch({ handImageUrl:event.target.value })} style={inputStyle} />
     </label>
@@ -55,7 +84,7 @@ export default function StoryImageVocabularyEditor({ value, onChange, pageImageU
         finally { setBusy(false); }
       }} />
     </label>}
-    {busy && <p role="status">جارٍ حفظ صورة اليد…</p>}
+    {busy && <p role="status">جارٍ حفظ الصورة…</p>}
     {error && <p role="alert">{error}</p>}
     {pageImageUrl && selected && <div style={{ margin:'16px 0' }}>
       <label style={control}>تحديد موضع الكلمة في الصورة
@@ -82,7 +111,7 @@ export default function StoryImageVocabularyEditor({ value, onChange, pageImageU
       </div>
       <p style={{ fontSize:14, lineHeight:1.8, margin:0 }}>اختر الكلمة ثم المس عنصرها داخل الصورة. يمكنك ضبط حجم الدائرة ومكانها بالأرقام أيضًا.</p>
     </div>}
-    {config.items.map((item, index) => <fieldset key={item.id} style={{ border:'1px solid #EDE5D8', borderRadius:12, padding:14, margin:'14px 0', minWidth:0 }}>
+    {config.items.map((item, index) => <fieldset key={item.id} data-story-image-word-editor={item.id} style={{ border:'1px solid #EDE5D8', borderRadius:12, padding:14, margin:'14px 0', minWidth:0 }}>
       <legend style={{ fontWeight:700, padding:'0 6px' }}>{item.word || `كلمة ${index + 1}`}</legend>
       <label style={control}><input type="checkbox" checked={item.enabled} onChange={event => patchItem(item.id, { enabled:event.target.checked })} />تفعيل هذه الكلمة</label>
       <label style={{ display:'block', fontSize:14, fontWeight:700 }}>اسم العنصر المنطوق
@@ -100,6 +129,22 @@ export default function StoryImageVocabularyEditor({ value, onChange, pageImageU
         </label>)}
       </div>
       <label style={control}><input type="checkbox" checked={item.highlightEnabled} onChange={event => patchItem(item.id, { highlightEnabled:event.target.checked })} />إظهار دائرة هذه الكلمة</label>
+      <label style={control}><input type="checkbox" checked={item.liftEnabled} onChange={event => patchItem(item.id, { liftEnabled:event.target.checked })} />تكبير صورة هذا العنصر المنفصل</label>
+      <label style={{ display:'block', fontSize:14, fontWeight:700 }}>صورة شفافة لهذا العنصر وحده
+        <input key={`lift-image-${item.id}-${item.liftImageUrl}`} defaultValue={item.liftImageUrl} maxLength={2048}
+          onBlur={event => patchItem(item.id, { liftImageUrl:event.target.value })} style={inputStyle} />
+      </label>
+      {uploadImageWordImage && <label style={{ ...control, flexWrap:'wrap' }}>استبدال صورة العنصر المنفصل
+        <input type="file" accept="image/png,image/webp" disabled={busy}
+          onChange={event => uploadLiftImage(event, file => uploadImageWordImage(item.id, file), url => patchItem(item.id, { liftImageUrl:url }))} />
+      </label>}
+      {item.liftImageUrl && <img src={item.liftImageUrl} alt={`الصورة المنفصلة: ${item.word || 'العنصر'}`} style={{ display:'block', width:'100%', maxHeight:160, objectFit:'contain', margin:'10px auto' }} />}
+      <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(150px,1fr))', gap:10, marginTop:10 }}>
+        {[['liftOriginX','مركز التكبير الأفقي (%)'], ['liftOriginY','مركز التكبير العمودي (%)']].map(([name,label]) => <label key={name} style={{ fontSize:14, fontWeight:700 }}>{label}
+          <input key={`${item.id}-${name}-${item[name]}`} type="number" min={0} max={100} step="0.1" defaultValue={item[name]}
+            onBlur={event => patchItem(item.id, { [name]:event.target.value })} style={inputStyle} />
+        </label>)}
+      </div>
       <label style={control}><input type="checkbox" checked={item.audioEnabled} onChange={event => patchItem(item.id, { audioEnabled:event.target.checked })} />تشغيل تسجيل هذه الكلمة</label>
       <label style={{ display:'block', fontSize:14, fontWeight:700 }}>رابط تسجيل الكلمة
         <input key={`audio-${item.id}-${item.audioUrl}`} defaultValue={item.audioUrl} maxLength={2048} onBlur={event => patchItem(item.id, { audioUrl:event.target.value })} style={inputStyle} />

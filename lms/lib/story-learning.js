@@ -28,14 +28,18 @@ export function normalizeStoryImageVocabulary(value) {
     const forms = (Array.isArray(item.forms) ? item.forms : typeof item.forms === 'string' ? item.forms.split(/[,،\n]+/) : [])
       .filter(form => typeof form === 'string').map(form => form.trim().slice(0, 120)).filter(Boolean);
     const width = percent(item.width, 16, 1), height = percent(item.height, 20, 1);
+    const x = Math.max(width / 2, Math.min(100 - width / 2, percent(item.x, 50)));
+    const y = Math.max(height / 2, Math.min(100 - height / 2, percent(item.y, 50)));
     return {
       id, enabled: item.enabled !== false,
       word: typeof item.word === 'string' ? item.word.slice(0, 120) : '',
       forms: [...new Set(forms)].slice(0, 12),
       audioUrl: mediaUrl(item.audioUrl), audioEnabled: item.audioEnabled !== false,
       highlightEnabled: item.highlightEnabled !== false,
-      x: Math.max(width / 2, Math.min(100 - width / 2, percent(item.x, 50))),
-      y: Math.max(height / 2, Math.min(100 - height / 2, percent(item.y, 50))),
+      liftImageUrl: mediaUrl(item.liftImageUrl), liftEnabled: item.liftEnabled !== false,
+      liftOriginX: percent(item.liftOriginX, x),
+      liftOriginY: percent(item.liftOriginY, Math.min(100, y + height / 2)),
+      x, y,
       width, height,
     };
   });
@@ -45,6 +49,11 @@ export function normalizeStoryImageVocabulary(value) {
     handImageUrl: typeof source.handImageUrl === 'string' ? mediaUrl(source.handImageUrl) : DEFAULT_STORY_VOCABULARY_HAND,
     highlightEnabled: source.highlightEnabled !== false,
     audioEnabled: source.audioEnabled !== false,
+    liftEnabled: source.liftEnabled === true,
+    liftMotionEnabled: source.liftMotionEnabled !== false,
+    liftLabelEnabled: source.liftLabelEnabled !== false,
+    imageClickEnabled: source.imageClickEnabled !== false,
+    liftSceneUrl: mediaUrl(source.liftSceneUrl),
     items,
   };
 }

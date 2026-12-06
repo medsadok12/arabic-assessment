@@ -28,6 +28,15 @@ beforeEach(()=>{
 afterEach(()=>{act(()=>root.unmount());host.remove();vi.useRealTimers();delete globalThis.IS_REACT_ACT_ENVIRONMENT;});
 const mount=props=>act(()=>root.render(<StoryImageVocabulary contentRef={contentRef} config={config} {...props}/>));
 const click=id=>act(()=>content.querySelector(`[data-story-image-word="${id}"]`).click());
+const liftConfig = changes => ({...config,highlightEnabled:false,liftEnabled:true,liftSceneUrl:'/clean-scene.webp',
+  liftMotionEnabled:true,liftLabelEnabled:true,imageClickEnabled:true,
+  items:config.items.map(entry=>({...entry,liftEnabled:true,liftImageUrl:`/${entry.id}-only.webp`,liftOriginX:entry.x,liftOriginY:60})),...changes});
+const loaded = (image,width=1000,height=800) => {
+  Object.defineProperties(image,{naturalWidth:{configurable:true,value:width},naturalHeight:{configurable:true,value:height},complete:{configurable:true,value:true}});
+  image.dispatchEvent(new Event('load'));
+};
+const loadLift = () => act(()=>host.querySelectorAll('[data-story-lift-source]').forEach(image=>loaded(image)));
+const clickImage=id=>act(()=>host.querySelector(`[data-story-lift-hit="${id}"]`).click());
 
 describe('التفاعل داخل صفحة القصة دون نافذة',()=>{
   it('يحدد الشيء الحقيقي ويعيد الاسم في كل ضغطة ويوقف السرد قبلها',()=>{
@@ -120,5 +129,123 @@ describe('إرشاد اليد مرة واحدة',()=>{
     } finally {
       Object.defineProperty(proto,'complete',complete);Object.defineProperty(proto,'naturalWidth',natural);Element.prototype.animate=animate;
     }
+  });
+});
+
+describe('تكبير العنصر المنفصل داخل الصورة',()=>{
+  it('يبقي الصورة الأصلية إلى أن تجهز الخلفية وكل العناصر، ويعرض كل عنصر مرة واحدة',()=>{
+    mount({config:liftConfig()});
+    const original=content.querySelector('img');
+    expect(original.style.visibility).toBe('');
+    expect(host.querySelector('[data-story-image-lift]').dataset.storyImageLiftReady).toBe('false');
+    const images=host.querySelectorAll('[data-story-lift-source]');
+    act(()=>{loaded(images[0]);loaded(images[1]);});
+    expect(original.style.visibility).toBe('');
+    expect(host.querySelector('[data-story-lift-hit]')).toBe(null);
+    act(()=>loaded(images[2]));
+    const scene=host.querySelector('[data-story-image-lift]');
+    expect(scene.dataset.storyImageLiftReady).toBe('true');
+    expect(scene.style.visibility).toBe('visible');
+    expect(original.style.visibility).toBe('hidden');
+    expect(host.querySelectorAll('[data-story-lift-object="ball"]')).toHaveLength(1);
+    expect(host.querySelectorAll('[data-story-lift-object="cat"]')).toHaveLength(1);
+    expect(host.querySelector('[data-story-lift-object="cat"]').getAttribute('src')).toBe('/cat-only.webp');
+    expect(host.querySelector('svg,clipPath')).toBe(null);
+  });
+
+  it('يحرّك القطة وحدها في الضغط المتكرر ويعيد الصوت نفسه دون نسخة كرة أخرى',()=>{
+    const interact=vi.fn();mount({config:liftConfig(),onInteract:interact});loadLift();
+    const ball=host.querySelector('[data-story-lift-object="ball"]');
+    const cat=host.querySelector('[data-story-lift-object="cat"]');
+    const initialBall=ball.outerHTML;
+    clickImage('cat');clickImage('cat');
+    expect(ball.outerHTML).toBe(initialBall);
+    expect(cat.classList.contains('is-active')).toBe(true);
+    expect(host.querySelector('[data-story-lift-label]').textContent).toBe('القطة');
+    expect(host.querySelector('[data-story-image-ring]')).toBe(null);
+    expect(audio.play.mock.calls.map(([word])=>word.id)).toEqual(['cat','cat']);
+    expect(interact).toHaveBeenCalledTimes(2);
+    click('ball');
+    expect(cat.classList.contains('is-active')).toBe(false);
+    expect(ball.classList.contains('is-active')).toBe(true);
+    expect(audio.play.mock.calls.map(([word])=>word.id)).toEqual(['cat','cat','ball']);
+    expect(host.querySelectorAll('[data-story-lift-object="ball"]')).toHaveLength(1);
+    expect(host.querySelector('dialog')).toBe(null);
+  });
+
+  it('يبقي العنصر المعطل في المشهد ويعطّل زره فقط، ويتيح الصوت والاسم دون حركة أو لمس الصورة',()=>{
+    const configured=liftConfig({liftMotionEnabled:false,imageClickEnabled:false});
+    configured.items[1].enabled=false;
+    mount({config:configured});loadLift();
+    expect(host.querySelectorAll('[data-story-lift-object]')).toHaveLength(2);
+    expect(host.querySelector('[data-story-lift-hit]')).toBe(null);
+    click('ball');
+    expect(host.querySelector('[data-story-lift-label]').textContent).toBe('الكرة');
+    expect(host.querySelector('[data-story-image-vocabulary]').hasAttribute('aria-hidden')).toBe(false);
+    expect(host.querySelector('.story-image-lift-sprite.is-active')).toBe(null);
+    expect(audio.play).toHaveBeenCalledTimes(1);
+  });
+
+  it('يبقي مفردة بلا مجسم قابلة للسماع وعرض الاسم دون تحريك أي عنصر أو رسم دائرة',()=>{
+    const configured=liftConfig();
+    configured.items.push(item('grass','العشب',40));
+    const word=document.createElement('span');word.className='story-read-word';word.dataset.storyWord='2';word.textContent='العشب';
+    content.querySelector('.story-page-reading').append(word);decorateStoryImageVocabulary(content,configured);
+    content.querySelector('[data-story-image-word="grass"]').getBoundingClientRect=()=>box(340,240,80,40);
+    mount({config:configured});loadLift();click('grass');
+    expect(host.querySelector('[data-story-lift-label]').textContent).toBe('العشب');
+    expect(host.querySelector('.story-image-lift-sprite.is-active')).toBe(null);
+    expect(host.querySelector('[data-story-image-ring]')).toBe(null);
+    expect(audio.play).toHaveBeenCalledWith(expect.objectContaining({id:'grass'}));
+  });
+
+  it('يحافظ على إطار الصورة عند التدوير ويلغي التحديد والصوت عند تغيير مقطع القراءة أو تعطيل الميزة',async()=>{
+    const configured=liftConfig();mount({config:configured});loadLift();clickImage('cat');
+    content.querySelector('img').getBoundingClientRect=()=>box(50,20,300,400);
+    act(()=>window.dispatchEvent(new Event('resize')));
+    const scene=host.querySelector('[data-story-image-lift]');
+    expect(scene.style.left).toBe('50px');expect(scene.style.top).toBe('100px');
+    expect(scene.style.width).toBe('300px');expect(scene.style.height).toBe('240px');
+    expect(scene.dataset.storyLiftSelected).toBe('cat');
+    await act(async()=>{content.querySelector('.story-page-reading').dataset.readingPart='1';await Promise.resolve();});
+    expect(scene.hasAttribute('data-story-lift-selected')).toBe(false);
+    expect(audio.stop).toHaveBeenCalled();
+    act(()=>root.render(<StoryImageVocabulary contentRef={contentRef} config={{...configured,liftEnabled:false}} />));
+    expect(host.querySelector('[data-story-image-lift]')).toBe(null);
+    expect(content.querySelector('img').style.visibility).toBe('');
+    expect(configured.liftSceneUrl).toBe('/clean-scene.webp');
+    expect(configured.items[1].liftImageUrl).toBe('/cat-only.webp');
+  });
+
+  it('يرجع للصورة الأصلية إذا أخفق ملف من المشهد ولا يمنع نطق الكلمات',()=>{
+    mount({config:liftConfig()});loadLift();
+    expect(content.querySelector('img').style.visibility).toBe('hidden');
+    act(()=>host.querySelector('[data-story-lift-object="cat"]').dispatchEvent(new Event('error')));
+    expect(content.querySelector('img').style.visibility).toBe('');
+    expect(host.querySelector('[data-story-image-lift]').dataset.storyImageLiftReady).toBe('false');
+    expect(host.querySelector('[data-story-lift-hit]')).toBe(null);
+    click('cat');expect(audio.play).toHaveBeenCalledTimes(1);
+  });
+
+  it('ينتظر أبعاد الصورة الأصلية ثم يرفض اختلاف نسب الأبعاد دون إخفائها',()=>{
+    const oldOriginal=content.querySelector('img');
+    const original=oldOriginal.cloneNode();oldOriginal.replaceWith(original);
+    original.getBoundingClientRect=()=>box(0,0,500,200);
+    mount({config:liftConfig()});loadLift();
+    expect(host.querySelector('[data-story-image-lift]').dataset.storyImageLiftReady).toBe('false');
+    act(()=>loaded(original,1600,900));
+    expect(host.querySelector('[data-story-image-lift]').dataset.storyImageLiftReady).toBe('false');
+    expect(original.style.visibility).toBe('');
+  });
+
+  it('يبقي إطار التركيز للوحة المفاتيح ويتجنب تركه بعد لمس العنصر',()=>{
+    mount({config:liftConfig()});loadLift();
+    const button=host.querySelector('[data-story-lift-hit="cat"]');
+    const down=new Event('pointerdown',{bubbles:true,cancelable:true});
+    act(()=>button.dispatchEvent(down));
+    expect(down.defaultPrevented).toBe(true);
+    button.focus();expect(document.activeElement).toBe(button);
+    clickImage('cat');expect(audio.play).toHaveBeenCalledTimes(1);
+    expect(button.style.right).toBe('10%');
   });
 });

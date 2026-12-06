@@ -1,0 +1,31 @@
+{
+  "pageNumber": 7,
+  "sourceImageUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/where-is-the-red-ball/page-07-b3ea62ad644362ac.webp",
+  "approvedBehavior": "Independent transparent cat and ball; only selected object scales, one copy per object; original narration and story markup retained.",
+  "assets": [
+    {
+      "url": "/story-vocabulary/sami-page-07/scene-background.webp",
+      "sha256": "fd67cfe88d6fe8160740988a398fd0411f7cf8c3e94ee36f8845b5fdd4baff0f",
+      "bytes": 297132,
+      "width": 1448,
+      "height": 1086,
+      "alpha": false
+    },
+    {
+      "url": "/story-vocabulary/sami-page-07/cat-only.webp",
+      "sha256": "ed0eb8535de931a1b1a983e4d3fb955b1bc803052cc89871244a0f86cb0ad3c7",
+      "bytes": 60312,
+      "width": 1448,
+      "height": 1086,
+      "alpha": true
+    },
+    {
+      "url": "/story-vocabulary/sami-page-07/ball-only.webp",
+      "sha256": "209618efb97db6d0886b12ca3f5a20cc2456d5988264a1a47a6414cc6f6b4371",
+      "bytes": 10744,
+      "width": 1448,
+      "height": 1086,
+      "alpha": true
+    }
+  ]
+}

@@ -36,7 +36,7 @@ describe('story page learning metadata',()=>{
     const imageVocabulary={enabled:false,handEnabled:false,handImageUrl:'/hands/chosen.webp',highlightEnabled:false,audioEnabled:false,
       items:[{id:'ball',enabled:false,word:'كُرَةٌ',forms:['الكرة','كرته'],audioUrl:'https://example.test/ball.mp3',audioEnabled:false,highlightEnabled:false,x:70.5,y:78.5,width:11,height:15}]};
     const saved=writeStoryLearning(html,{...settings,imageVocabulary});
-    expect(readStoryLearning(saved).imageVocabulary).toEqual(imageVocabulary);
+    expect(readStoryLearning(saved).imageVocabulary).toEqual(normalizeStoryImageVocabulary(imageVocabulary));
     expect(htmlToText(saved)).toBe(htmlToText(html));
     expect(hasStoryImageVocabulary(readStoryLearning(saved))).toBe(false);
     const enabled={...readStoryLearning(saved),imageEnabled:true,imageVocabulary:{...imageVocabulary,enabled:true,items:[{...imageVocabulary.items[0],enabled:true}]}};
@@ -58,5 +58,23 @@ describe('story page learning metadata',()=>{
     const saved=writeStoryLearning(html,{imageVocabulary});
     expect(/data-sp-learning="([^"]*)"/.exec(saved)[1].length).toBeGreaterThan(30_000);
     expect(readStoryLearning(saved).imageVocabulary).toEqual(normalizeStoryImageVocabulary(imageVocabulary));
+  });
+  it('round-trips disabled isolated-object effects and assets without changing story content',()=>{
+    const imageVocabulary={enabled:false,liftEnabled:false,liftMotionEnabled:false,liftLabelEnabled:false,imageClickEnabled:false,
+      liftSceneUrl:'/scene/clean.webp',items:[{id:'cat',word:'قِطَّةٌ',forms:['القطة'],enabled:false,liftEnabled:false,
+        liftImageUrl:'https://example.test/cat-only.webp',liftOriginX:72.5,liftOriginY:86,x:72.5,y:70,width:30,height:32,audioUrl:'/voices/cat.mp3'}]};
+    const saved=writeStoryLearning(html,{imageVocabulary});
+    expect(readStoryLearning(saved).imageVocabulary).toEqual(normalizeStoryImageVocabulary(imageVocabulary));
+    expect(htmlToText(saved)).toBe(htmlToText(html));
+    expect(readStoryLearning(saved).imageVocabulary.items[0]).toMatchObject({liftImageUrl:'https://example.test/cat-only.webp',liftEnabled:false,liftOriginX:72.5,liftOriginY:86});
+  });
+  it('defaults legacy pages to their original presentation and bounds lift origins and media',()=>{
+    const config=normalizeStoryImageVocabulary({liftSceneUrl:'javascript:alert(1)',items:[
+      {id:'cat',word:'قِطَّةٌ',x:72,y:70,width:30,height:32,liftImageUrl:'data:image/png;base64,x'},
+      {id:'ball',word:'كُرَةٌ',x:50,y:80,width:10,height:15,liftImageUrl:'/ball-only.webp',liftOriginX:-8,liftOriginY:900},
+    ]});
+    expect(config).toMatchObject({liftEnabled:false,liftMotionEnabled:true,liftLabelEnabled:true,imageClickEnabled:true,liftSceneUrl:''});
+    expect(config.items[0]).toMatchObject({liftImageUrl:'',liftEnabled:true,liftOriginX:72,liftOriginY:86});
+    expect(config.items[1]).toMatchObject({liftImageUrl:'/ball-only.webp',liftOriginX:0,liftOriginY:100});
   });
 });
