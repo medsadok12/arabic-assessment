@@ -360,4 +360,29 @@ describe('تكبير العنصر المنفصل داخل الصورة',()=>{
     expect(host.querySelector('.story-image-vocabulary-hint').textContent).toBe('المس العنصر داخل الصورة');
     expect(host.querySelector('[data-story-image-ring]')).toBe(null);
   });
+
+  it('يحفظ الاسم كاملًا داخل الصورة عند عنصر قريب من الحافة العليا وعند قصر الصورة',()=>{
+    vi.spyOn(HTMLElement.prototype,'offsetHeight','get').mockImplementation(function(){return this.hasAttribute('data-story-lift-label') ? 52 : 0;});
+    vi.spyOn(HTMLElement.prototype,'offsetWidth','get').mockImplementation(function(){return this.hasAttribute('data-story-lift-label') ? 90 : 0;});
+    const configured=liftConfig();
+    configured.items[1]={...configured.items[1],x:3,y:3,width:6,height:6};
+    mount({config:configured});loadLift();clickImage('cat');
+    const label=host.querySelector('[data-story-lift-label]');
+    const contained=()=>{
+      const scene=host.querySelector('[data-story-image-lift]'),width=parseFloat(scene.style.width),height=parseFloat(scene.style.height);
+      const scale=Number(label.style.getPropertyValue('--story-lift-label-scale'));
+      const left=parseFloat(label.style.left),top=parseFloat(label.style.top);
+      expect(top-52*scale).toBeGreaterThanOrEqual(4-1e-6);
+      expect(top).toBeLessThanOrEqual(height-4+1e-6);
+      expect(left-90*scale/2).toBeGreaterThanOrEqual(4-1e-6);
+      expect(left+90*scale/2).toBeLessThanOrEqual(width-4+1e-6);
+    };
+    expect(label.style.top).toBe('56px');contained();
+    content.querySelector('img').getBoundingClientRect=()=>box(0,0,100,80);
+    act(()=>window.dispatchEvent(new Event('resize')));contained();
+    content.querySelector('img').getBoundingClientRect=()=>box(0,0,75,60);
+    act(()=>window.dispatchEvent(new Event('resize')));contained();
+    expect(Number(label.style.getPropertyValue('--story-lift-label-scale'))).toBeLessThan(1);
+    expect(label.textContent).toBe('القطة');
+  });
 });

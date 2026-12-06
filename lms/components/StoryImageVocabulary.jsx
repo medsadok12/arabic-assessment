@@ -29,8 +29,8 @@ export const STORY_IMAGE_VOCABULARY_CSS = `
   .story-image-lift-hit{position:absolute;padding:0;border:0;background:transparent;color:inherit;
     min-width:44px;min-height:44px;pointer-events:none;-webkit-tap-highlight-color:transparent;}
   .story-image-lift-hit:focus-visible{outline:2px solid #1A2B4A;outline-offset:3px;border-radius:6px;}
-  .story-image-lift-label{position:absolute;transform:translate(-50%,-100%);padding:2px 10px;
-    border-radius:8px;background:#fffdf5;color:#1A2B4A;white-space:nowrap;pointer-events:none;
+  .story-image-lift-label{position:absolute;width:max-content;transform:translate(-50%,-100%) scale(var(--story-lift-label-scale,1));transform-origin:50% 100%;padding:2px 10px;box-sizing:border-box;
+    border-radius:8px;background:#fffdf5;color:#1A2B4A;white-space:normal;overflow-wrap:anywhere;text-align:center;pointer-events:none;
     font:700 clamp(18px,3vw,28px)/1.7 var(--font-naskh),'Noto Naskh Arabic',serif;}
   @media(prefers-reduced-motion:reduce){.story-image-lift-sprite{transition:none;}
     .story-image-lift-sprite.is-active{transform:none;filter:none;}}
@@ -63,7 +63,7 @@ export default function StoryImageVocabulary({ contentRef, contentKey, config, a
   const liftMasksReady = liftMasks.current.key === liftKey && sprites.every(item=>liftMasks.current.items.has(item.id));
   const liftReady = liftRequested && liftAssets.key === liftKey && !liftAssets.failed && liftMasksReady
     && liftSources.every(source=>liftAssets.loaded.includes(source));
-  const layerRef = useRef(null), handRef = useRef(null), liftSceneRef = useRef(null), localSeen = useRef(new Set());
+  const layerRef = useRef(null), handRef = useRef(null), liftSceneRef = useRef(null), labelRef = useRef(null), localSeen = useRef(new Set());
   const selectImageRef = useRef(null);
   const interactRef = useRef(onInteract); interactRef.current = onInteract;
   const { play, stop, failed, playingId } = useStoryWordAudio({
@@ -126,6 +126,27 @@ export default function StoryImageVocabulary({ contentRef, contentKey, config, a
     picture.style.visibility = 'hidden';
     return () => { picture.style.visibility = previous; };
   }, [contentRef,contentKey,liftReady,!!liftBox]);
+
+  useClientLayoutEffect(() => {
+    const label=labelRef.current,item=items.find(entry=>entry.id===liftSelection?.id);
+    if(!liftReady || !liftBox || !label || !item)return;
+    const position=()=>{
+      const {width,height}=liftBox,gap=Math.min(4,width/4,height/4);
+      label.style.maxWidth=`${Math.max(1,width-gap*2)}px`;
+      const measuredWidth=label.offsetWidth || Math.min(96,width-gap*2);
+      const measuredHeight=label.offsetHeight || 52;
+      const scale=Math.min(1,(width-gap*2)/measuredWidth,(height-gap*2)/measuredHeight);
+      const visualWidth=measuredWidth*scale,visualHeight=measuredHeight*scale;
+      const wantedTop=(item.y-item.height/2-2)/100*height,wantedLeft=item.x/100*width;
+      label.style.setProperty('--story-lift-label-scale',String(scale));
+      label.style.top=`${Math.max(visualHeight+gap,Math.min(height-gap,wantedTop))}px`;
+      label.style.left=`${Math.max(visualWidth/2+gap,Math.min(width-visualWidth/2-gap,wantedLeft))}px`;
+    };
+    position();
+    const resize=typeof ResizeObserver!=='undefined' ? new ResizeObserver(position) : null;
+    resize?.observe(label);
+    return ()=>resize?.disconnect();
+  }, [liftReady,liftSelection,liftBox,items,config?.liftLabelEnabled]);
 
   useEffect(() => {
     onAudioStop?.(stop);
@@ -356,7 +377,7 @@ export default function StoryImageVocabulary({ contentRef, contentKey, config, a
           onClick={event=>{event.preventDefault();event.stopPropagation();if(!event.detail)selectImageRef.current?.(item.id);}} />)}
         {liftReady && liftSelection && config.liftLabelEnabled !== false && (()=>{
           const item=items.find(item=>item.id===liftSelection.id);
-          return item ? <span className="story-image-lift-label" data-story-lift-label aria-live="polite"
+          return item ? <span ref={labelRef} className="story-image-lift-label" data-story-lift-label aria-live="polite"
             style={{left:`${Math.max(10,Math.min(90,item.x))}%`,top:`${Math.max(10,item.y-item.height/2-2)}%`}}>{item.word}</span> : null;
         })()}
       </div>}
