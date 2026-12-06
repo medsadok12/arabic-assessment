@@ -12,10 +12,10 @@ const CSS=`
 .story-scene-background{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;}
 button.story-scene-object{position:absolute;margin:0;padding:0;border:0;background:transparent;display:block;cursor:pointer;transform-origin:center center;-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
 .story-scene-object img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;user-select:none;pointer-events:none;}
-.story-scene-modal{position:absolute;inset:0;z-index:70;background:rgba(255,253,245,.94);direction:rtl;color:#1A2B4A;font-family:var(--font-naskh),'Noto Naskh Arabic',serif;}
+.story-scene-modal{position:absolute;inset:0;z-index:70;background:rgba(255,253,245,.88);direction:rtl;color:#1A2B4A;font-family:var(--font-naskh),'Noto Naskh Arabic',serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px;box-sizing:border-box;}
 .story-scene-modal button.story-scene-object{filter:drop-shadow(0 12px 12px rgba(76,51,26,.16));}
-.story-scene-label{position:absolute;inset:auto 8px 20%;margin:0;text-align:center;font-size:clamp(42px,7vw,72px);font-weight:700;line-height:1.35;pointer-events:none;}
-.story-scene-actions{position:absolute;inset:auto 12px 5%;display:flex;align-items:center;justify-content:center;gap:12px;}
+.story-scene-label{margin:0;text-align:center;font-size:clamp(42px,7vw,72px);font-weight:700;line-height:1.35;pointer-events:none;flex-shrink:0;}
+.story-scene-actions{display:flex;align-items:center;justify-content:center;gap:12px;flex-shrink:0;}
 .story-scene-actions button{min-height:48px;padding:9px 22px;border-radius:14px;border:1px solid #EDE5D8;font:700 22px/1.5 var(--font-naskh),'Noto Naskh Arabic',serif;cursor:pointer;}
 .story-scene-replay{background:#1A2B4A;color:#fff;}.story-scene-return{background:#F4E4B7;color:#1A2B4A;}
 .story-scene-status{position:absolute;bottom:0;left:8px;right:8px;margin:0;text-align:center;font:700 14px/1.7 Cairo,Tajawal,sans-serif;color:#1A2B4A;background:#fffdf5;}
@@ -43,8 +43,8 @@ function LiftDialog({target,selection,config,sound,play,stop,failed,onRestore,so
   layoutEffect(()=>{
     const measure=()=>{
       motion.current?.cancel();returning.current=false;
-      const width=target.clientWidth,height=target.clientHeight,size=Math.min(width*.68,height*.56,360);
-      setBox({left:(width-size)/2,top:height*.045,width:size,height:size});
+      const width=target.clientWidth,height=target.clientHeight,size=Math.min(width*.68,Math.max(70,height-200),360);
+      setBox({width:size,height:size,labelSize:Math.min(72,Math.max(32,height*.12))});
     };
     measure();const resize=typeof ResizeObserver!=='undefined'?new ResizeObserver(measure):null;resize?.observe(target);
     return()=>{resize?.disconnect();motion.current?.cancel();};
@@ -91,8 +91,8 @@ function LiftDialog({target,selection,config,sound,play,stop,failed,onRestore,so
   return createPortal(<div ref={dialog} role="dialog" aria-modal="true" aria-label={item.word}
     className="story-scene-modal" data-story-scene-modal data-story-word-audio-playing={undefined}
     onKeyDown={keyDown} onClick={event=>{if(!event.target.closest('button'))close();}}>
-    {box&&<SceneObject item={item} lifted buttonRef={object} style={{...box,zIndex:1}} onClick={event=>{event.stopPropagation();play(item);}} />}
-    {config.labelEnabled&&item.labelEnabled&&<p className="story-scene-label">{item.word}</p>}
+    {box&&<SceneObject item={item} lifted buttonRef={object} style={{position:'relative',left:'auto',top:'auto',width:box.width,height:box.height,zIndex:1,flex:'0 0 auto'}} onClick={event=>{event.stopPropagation();play(item);}} />}
+    {config.labelEnabled&&item.labelEnabled&&<p className="story-scene-label" style={{fontSize:box?.labelSize}}>{item.word}</p>}
     <div className="story-scene-actions">
       {canPlay&&<button ref={replay} type="button" className="story-scene-replay" onClick={()=>play(item)}>استمع</button>}
       <button ref={back} type="button" className="story-scene-return" onClick={close}>إرجاع</button>
