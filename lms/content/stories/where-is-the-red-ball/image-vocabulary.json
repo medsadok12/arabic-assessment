@@ -17,6 +17,21 @@
         "y": 74.32,
         "width": 11.2,
         "height": 14.94
+      },
+      {
+        "id": "garden",
+        "enabled": true,
+        "word": "حَدِيقَةٌ",
+        "forms": [
+          "الحديقة"
+        ],
+        "audioUrl": "/story-vocabulary/hadiqatun.mp3",
+        "audioEnabled": true,
+        "highlightEnabled": true,
+        "x": 54.5,
+        "y": 54.5,
+        "width": 89,
+        "height": 89
       }
     ]
   },
@@ -38,6 +53,66 @@
         "y": 69.38,
         "width": 10,
         "height": 13.33
+      },
+      {
+        "id": "mother",
+        "enabled": true,
+        "word": "أُمٌّ",
+        "forms": [
+          "أمه"
+        ],
+        "audioUrl": "/story-vocabulary/ummun.mp3",
+        "audioEnabled": true,
+        "highlightEnabled": true,
+        "x": 10.5,
+        "y": 34,
+        "width": 21,
+        "height": 53
+      },
+      {
+        "id": "water",
+        "enabled": true,
+        "word": "مَاءٌ",
+        "forms": [
+          "الماء"
+        ],
+        "audioUrl": "/story-vocabulary/maaun.mp3",
+        "audioEnabled": true,
+        "highlightEnabled": true,
+        "x": 8.4,
+        "y": 29,
+        "width": 5.8,
+        "height": 9.5
+      },
+      {
+        "id": "tree",
+        "enabled": true,
+        "word": "شَجَرَةٌ",
+        "forms": [
+          "الشجرة"
+        ],
+        "audioUrl": "/story-vocabulary/shajaratun.mp3",
+        "audioEnabled": true,
+        "highlightEnabled": true,
+        "x": 88.5,
+        "y": 36,
+        "width": 23,
+        "height": 72
+      },
+      {
+        "id": "house",
+        "enabled": true,
+        "word": "بَيْتٌ",
+        "forms": [
+          "البيت"
+        ],
+        "audioUrl": "/story-vocabulary/baytun.mp3",
+        "audioEnabled": true,
+        "highlightEnabled": true,
+        "x": 30,
+        "y": 31,
+        "width": 59,
+        "height": 61
       }
     ]
   },
@@ -49,7 +124,38 @@
   {
     "pageNumber": 4,
     "imageUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/where-is-the-red-ball/page-04-4e6f8a6308a3f037.webp",
-    "items": []
+    "items": [
+      {
+        "id": "chair",
+        "enabled": true,
+        "word": "كُرْسِيٌّ",
+        "forms": [
+          "الكرسي"
+        ],
+        "audioUrl": "/story-vocabulary/kursiyyun.mp3",
+        "audioEnabled": true,
+        "highlightEnabled": true,
+        "x": 75.6,
+        "y": 55.4,
+        "width": 37.5,
+        "height": 51.5
+      },
+      {
+        "id": "tree",
+        "enabled": true,
+        "word": "شَجَرَةٌ",
+        "forms": [
+          "الشجرة"
+        ],
+        "audioUrl": "/story-vocabulary/shajaratun.mp3",
+        "audioEnabled": true,
+        "highlightEnabled": true,
+        "x": 89,
+        "y": 35.5,
+        "width": 22,
+        "height": 71
+      }
+    ]
   },
   {
     "pageNumber": 5,
@@ -69,6 +175,36 @@
         "y": 65.43,
         "width": 8.4,
         "height": 11.2
+      },
+      {
+        "id": "leaves",
+        "enabled": true,
+        "word": "أَوْرَاقٌ",
+        "forms": [
+          "أوراق"
+        ],
+        "audioUrl": "/story-vocabulary/awraqun.mp3",
+        "audioEnabled": true,
+        "highlightEnabled": true,
+        "x": 62,
+        "y": 50.2,
+        "width": 14,
+        "height": 16
+      },
+      {
+        "id": "shrub",
+        "enabled": true,
+        "word": "شُجَيْرَةٌ",
+        "forms": [
+          "شجيرة"
+        ],
+        "audioUrl": "/story-vocabulary/shujayratun.mp3",
+        "audioEnabled": true,
+        "highlightEnabled": true,
+        "x": 60.2,
+        "y": 49.8,
+        "width": 32,
+        "height": 29
       }
     ]
   },
@@ -142,6 +278,36 @@
         "y": 71.6,
         "width": 32.5,
         "height": 33
+      },
+      {
+        "id": "grass",
+        "enabled": true,
+        "word": "عُشْبٌ",
+        "forms": [
+          "العشب"
+        ],
+        "audioUrl": "/story-vocabulary/ushbun.mp3",
+        "audioEnabled": true,
+        "highlightEnabled": true,
+        "x": 48.5,
+        "y": 94,
+        "width": 34,
+        "height": 9
+      },
+      {
+        "id": "cat-leg",
+        "enabled": true,
+        "word": "رِجْلٌ",
+        "forms": [
+          "برجلها"
+        ],
+        "audioUrl": "/story-vocabulary/rijlun.mp3",
+        "audioEnabled": true,
+        "highlightEnabled": true,
+        "x": 63.1,
+        "y": 76.7,
+        "width": 11,
+        "height": 8.5
       }
     ]
   },
@@ -163,6 +329,36 @@
         "y": 78.6,
         "width": 11.5,
         "height": 15.34
+      },
+      {
+        "id": "mother",
+        "enabled": true,
+        "word": "أُمٌّ",
+        "forms": [
+          "أمه"
+        ],
+        "audioUrl": "/story-vocabulary/ummun.mp3",
+        "audioEnabled": true,
+        "highlightEnabled": true,
+        "x": 46.5,
+        "y": 22.7,
+        "width": 15.5,
+        "height": 24.5
+      },
+      {
+        "id": "window",
+        "enabled": true,
+        "word": "نَافِذَةٌ",
+        "forms": [
+          "النافذة"
+        ],
+        "audioUrl": "/story-vocabulary/naafidhatun.mp3",
+        "audioEnabled": true,
+        "highlightEnabled": true,
+        "x": 48.1,
+        "y": 20.7,
+        "width": 28,
+        "height": 31.5
       }
     ]
   }

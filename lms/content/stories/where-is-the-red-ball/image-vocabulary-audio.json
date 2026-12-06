@@ -1,0 +1,97 @@
+{
+  "provider": "ElevenLabs",
+  "voice": "Hamid - Friendly, Natural and Positive",
+  "model": "Eleven v4",
+  "prepared": "2026-12-06",
+  "words": [
+    {
+      "id": "garden",
+      "word": "حَدِيقَةٌ",
+      "audioUrl": "/story-vocabulary/hadiqatun.mp3",
+      "duration": 1.671837,
+      "sha256": "14de42533660c4a2217730e146841ee295741cc0f61418feab72312d0c571036",
+      "bytes": 27210
+    },
+    {
+      "id": "mother",
+      "word": "أُمٌّ",
+      "audioUrl": "/story-vocabulary/ummun.mp3",
+      "duration": 1.645714,
+      "sha256": "e139821c0a5520cb2d16b8d062c0cc72eb6a2085768faebde48d7741cdda3883",
+      "bytes": 26792
+    },
+    {
+      "id": "water",
+      "word": "مَاءٌ",
+      "audioUrl": "/story-vocabulary/maaun.mp3",
+      "duration": 1.724082,
+      "sha256": "560b28e3d409acfe41a84625e0a07c4172d74b2a9ad744c07463f4e3a44c0f4b",
+      "bytes": 28046
+    },
+    {
+      "id": "tree",
+      "word": "شَجَرَةٌ",
+      "audioUrl": "/story-vocabulary/shajaratun.mp3",
+      "duration": 1.619592,
+      "sha256": "1634fe378c31ff69042e00b41e8966b9de80f2d7a8de49ebd7a329b177d8729e",
+      "bytes": 26374
+    },
+    {
+      "id": "house",
+      "word": "بَيْتٌ",
+      "audioUrl": "/story-vocabulary/baytun.mp3",
+      "duration": 1.48898,
+      "sha256": "48f8a8ff0762d2dc2053c5ea49ce99a61ebabe5810f82fc04449c5eab493d98a",
+      "bytes": 24284
+    },
+    {
+      "id": "chair",
+      "word": "كُرْسِيٌّ",
+      "audioUrl": "/story-vocabulary/kursiyyun.mp3",
+      "duration": 1.671837,
+      "sha256": "617929947e5b153c91797fe491a0c4507987b1b451154d4ad76574b1b3d2c3af",
+      "bytes": 27210
+    },
+    {
+      "id": "leaves",
+      "word": "أَوْرَاقٌ",
+      "audioUrl": "/story-vocabulary/awraqun.mp3",
+      "duration": 1.593469,
+      "sha256": "e8d44c41238f5dcd335d3f288f7b3129c0fa214df8b1b75e0a4e1d7004df79d9",
+      "bytes": 25956
+    },
+    {
+      "id": "shrub",
+      "word": "شُجَيْرَةٌ",
+      "audioUrl": "/story-vocabulary/shujayratun.mp3",
+      "duration": 1.724082,
+      "sha256": "b88c21a12de3c1f92c1d5551f1ef8874851d620681c486f38064a4ff1c71a610",
+      "bytes": 28046
+    },
+    {
+      "id": "grass",
+      "word": "عُشْبٌ",
+      "audioUrl": "/story-vocabulary/ushbun.mp3",
+      "duration": 1.436735,
+      "sha256": "2c52194efba4c2b7ccf899814481fa7cac04c3c36ce9c2e16b1576ac7266b346",
+      "bytes": 23448
+    },
+    {
+      "id": "cat-leg",
+      "word": "رِجْلٌ",
+      "audioUrl": "/story-vocabulary/rijlun.mp3",
+      "duration": 1.358367,
+      "sha256": "203afef6b06c7562d72fe94b13ba0c2cc705a979446c9bbae44924c3df9e15f2",
+      "bytes": 22194
+    },
+    {
+      "id": "window",
+      "word": "نَافِذَةٌ",
+      "audioUrl": "/story-vocabulary/naafidhatun.mp3",
+      "duration": 1.567347,
+      "sha256": "77e287a3c6272935f03f281fd358502e5b7102ed31c92c85cb95b01a405ff33c",
+      "bytes": 25538
+    }
+  ],
+  "review": "Source order and eleven distinct speech regions verified; word cuts lie in silence, without trimming phonetic endings. No ASR or listening claim."
+}
