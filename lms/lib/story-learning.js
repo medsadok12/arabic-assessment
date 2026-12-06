@@ -75,6 +75,7 @@ export function normalizeStoryImageVocabulary(value) {
     liftEnabled: source.liftEnabled === true,
     liftMotionEnabled: source.liftMotionEnabled !== false,
     liftLabelEnabled: source.liftLabelEnabled !== false,
+    liftArrowEnabled: source.liftArrowEnabled !== false,
     imageClickEnabled: source.imageClickEnabled !== false,
     liftSceneUrl: mediaUrl(source.liftSceneUrl),
     liftForegroundUrl: mediaUrl(source.liftForegroundUrl),

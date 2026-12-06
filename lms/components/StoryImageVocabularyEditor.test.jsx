@@ -96,11 +96,11 @@ describe('story image vocabulary controls', () => {
   });
   it('retains the clean scene and independent object images when every new effect is disabled', async () => {
     await render();
-    for (const text of ['تفعيل العناصر المنفصلة داخل الصورة','تكبير العنصر قليلًا عند اختياره','السماح بلمس العنصر مباشرة في الصورة','إظهار اسم العنصر عند اختياره']) {
+    for (const text of ['تفعيل العناصر المنفصلة داخل الصورة','تكبير العنصر قليلًا عند اختياره','السماح بلمس العنصر مباشرة في الصورة','إظهار اسم العنصر عند اختياره','إظهار سهم من الاسم إلى العنصر']) {
       await act(async () => field(text).click());
     }
     await act(async () => field('تكبير هذا العنصر عند اختياره', wordEditor()).click());
-    expect(latest).toMatchObject({ liftEnabled:false, liftMotionEnabled:false, imageClickEnabled:false, liftLabelEnabled:false, liftSceneUrl:'/layers/background.webp' });
+    expect(latest).toMatchObject({ liftEnabled:false, liftMotionEnabled:false, imageClickEnabled:false, liftLabelEnabled:false, liftArrowEnabled:false, liftSceneUrl:'/layers/background.webp' });
     expect(latest.items[0]).toEqual({ ...initial.items[0], liftEnabled:false });
     expect(latest.items[1]).toEqual(initial.items[1]);
     await blurValue(field('مركز التكبير الأفقي (%)', wordEditor()), '54.25');
@@ -165,6 +165,18 @@ describe('story image vocabulary controls', () => {
     expect(uploadForeground).toHaveBeenCalledTimes(1);
     expect(uploadScene).not.toHaveBeenCalled();
     expect(latest).toMatchObject({liftForegroundUrl:'/layers/replacement-fixed.webp',liftForegroundEnabled:false,liftSceneUrl:'/layers/background.webp'});
+    expect(latest.items).toEqual(initial.items);
+  });
+  it('toggles the arrow and word label independently without replacing scene, sprite or recording URLs', async () => {
+    await render();
+    await act(async()=>field('إظهار سهم من الاسم إلى العنصر').click());
+    expect(latest.liftArrowEnabled).toBe(false);
+    expect(latest.liftLabelEnabled).toBe(true);
+    expect(latest.items).toEqual(initial.items);
+    await act(async()=>field('إظهار اسم العنصر عند اختياره').click());
+    await act(async()=>field('إظهار سهم من الاسم إلى العنصر').click());
+    expect(latest).toMatchObject({liftLabelEnabled:false,liftArrowEnabled:true,liftSceneUrl:initial.liftSceneUrl,
+      liftForegroundUrl:initial.liftForegroundUrl,audioEnabled:initial.audioEnabled});
     expect(latest.items).toEqual(initial.items);
   });
 });

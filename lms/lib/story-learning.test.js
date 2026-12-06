@@ -131,4 +131,16 @@ describe('story page learning metadata',()=>{
     expect(normalizeStoryImageVocabulary({liftForegroundUrl:'javascript:alert(1)',liftForegroundZ:400})).toMatchObject({liftForegroundUrl:'',liftForegroundEnabled:true,liftForegroundZ:100});
     expect(normalizeStoryImageVocabulary()).toMatchObject({liftForegroundUrl:'',liftForegroundEnabled:true,liftForegroundZ:90});
   });
+  it('keeps the word arrow independent from its label while preserving all configured media',()=>{
+    const imageVocabulary=normalizeStoryImageVocabulary({enabled:true,liftEnabled:true,liftLabelEnabled:false,liftArrowEnabled:false,
+      liftSceneUrl:'/clean.webp',liftForegroundUrl:'/fixed.webp',items:[
+        {id:'ball',word:'كُرَةٌ',forms:['الكرة'],audioUrl:'/ball.mp3',liftImageUrl:'/ball.webp',liftZ:3,liftScale:1.1},
+      ]});
+    const saved=writeStoryLearning(html,{imageVocabulary});
+    expect(readStoryLearning(saved).imageVocabulary).toEqual(imageVocabulary);
+    expect(htmlToText(saved)).toBe(htmlToText(html));
+    expect(normalizeStoryImageVocabulary({...imageVocabulary,liftArrowEnabled:true})).toEqual({...imageVocabulary,liftArrowEnabled:true});
+    expect(normalizeStoryImageVocabulary({...imageVocabulary,liftLabelEnabled:true})).toEqual({...imageVocabulary,liftLabelEnabled:true});
+    expect(normalizeStoryImageVocabulary().liftArrowEnabled).toBe(true);
+  });
 });

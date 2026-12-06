@@ -14,7 +14,13 @@ let host,root,content,contentRef,alphaSample;
 beforeEach(()=>{
   vi.useFakeTimers(); vi.clearAllMocks(); audio.failed=false;
   globalThis.IS_REACT_ACT_ENVIRONMENT=true;
-  alphaSample=()=>255;
+  alphaSample=(image,x,y,width,height)=>{
+    const id=image?.dataset.storyLiftSprite,px=x/width,py=y/height;
+    if(id==='ball')return px>=.4 && px<.6 && py>=.4 && py<.6 ? 255 : 0;
+    if(id==='cat')return px>=.7 && px<.9 && py>=.4 && py<.6 ? 255 : 0;
+    if(id==='leg')return px>=.65 && px<.75 && py>=.45 && py<.55 ? 255 : 0;
+    return 255;
+  };
   vi.spyOn(HTMLCanvasElement.prototype,'getContext').mockImplementation(()=>{
     let source;
     return {drawImage:image=>{source=image;},getImageData:(_x,_y,width,height)=>{
@@ -279,6 +285,7 @@ describe('تكبير العنصر المنفصل داخل الصورة',()=>{
   });
 
   it('يحترم ترتيب الطبقات ويحجب العنصر الخلفي إذا عُطّل العنصر الأمامي',()=>{
+    alphaSample=()=>255;
     const configured=liftConfig();
     configured.items[0].liftZ=20;configured.items[1].liftZ=10;
     configured.items[0].enabled=false;
@@ -361,28 +368,60 @@ describe('تكبير العنصر المنفصل داخل الصورة',()=>{
     expect(host.querySelector('[data-story-image-ring]')).toBe(null);
   });
 
-  it('يحفظ الاسم كاملًا داخل الصورة عند عنصر قريب من الحافة العليا وعند قصر الصورة',()=>{
+  it('يضع اسم الأم بجانب جسمها دون تغطيته ويوجه السهم إليها لا إلى كأس الماء، ويعيد الحساب عموديًا',()=>{
     vi.spyOn(HTMLElement.prototype,'offsetHeight','get').mockImplementation(function(){return this.hasAttribute('data-story-lift-label') ? 52 : 0;});
     vi.spyOn(HTMLElement.prototype,'offsetWidth','get').mockImplementation(function(){return this.hasAttribute('data-story-lift-label') ? 90 : 0;});
-    const configured=liftConfig();
-    configured.items[1]={...configured.items[1],x:3,y:3,width:6,height:6};
-    mount({config:configured});loadLift();clickImage('cat');
-    const label=host.querySelector('[data-story-lift-label]');
-    const contained=()=>{
-      const scene=host.querySelector('[data-story-image-lift]'),width=parseFloat(scene.style.width),height=parseFloat(scene.style.height);
-      const scale=Number(label.style.getPropertyValue('--story-lift-label-scale'));
-      const left=parseFloat(label.style.left),top=parseFloat(label.style.top);
-      expect(top-52*scale).toBeGreaterThanOrEqual(4-1e-6);
-      expect(top).toBeLessThanOrEqual(height-4+1e-6);
-      expect(left-90*scale/2).toBeGreaterThanOrEqual(4-1e-6);
-      expect(left+90*scale/2).toBeLessThanOrEqual(width-4+1e-6);
+    alphaSample=(image,x,y,width,height)=>{
+      const px=x/width,py=y/height,id=image?.dataset.storyLiftSprite;
+      const water=px>=.12 && px<.18 && py>=.18 && py<.28;
+      if(id==='mother')return px>=.04 && px<.22 && py>=.02 && py<.45 && !water ? 255 : 0;
+      if(id==='water')return water ? 255 : 0;
+      return px>=.4 && px<.6 && py>=.4 && py<.6 ? 255 : 0;
     };
-    expect(label.style.top).toBe('56px');contained();
-    content.querySelector('img').getBoundingClientRect=()=>box(0,0,100,80);
-    act(()=>window.dispatchEvent(new Event('resize')));contained();
-    content.querySelector('img').getBoundingClientRect=()=>box(0,0,75,60);
-    act(()=>window.dispatchEvent(new Event('resize')));contained();
-    expect(Number(label.style.getPropertyValue('--story-lift-label-scale'))).toBeLessThan(1);
-    expect(label.textContent).toBe('القطة');
+    const configured=liftConfig();
+    configured.items[1]={...configured.items[1],id:'mother',word:'أُمٌّ',x:13,y:23.5,width:18,height:43,liftImageUrl:'/mother-only.webp',liftOriginX:13,liftOriginY:44,liftScale:1.08};
+    configured.items.push({...item('water','مَاءٌ',15),liftImageUrl:'/water-only.webp',liftParentId:'mother',liftZ:3});
+    mount({config:configured});loadLift();clickImage('mother');
+    const label=host.querySelector('[data-story-lift-label]');
+    const check=()=>{
+      const scene=host.querySelector('[data-story-image-lift]'),x=parseFloat(scene.style.left),y=parseFloat(scene.style.top),width=parseFloat(scene.style.width),height=parseFloat(scene.style.height);
+      const left=parseFloat(label.style.left),top=parseFloat(label.style.top);
+      const current={left:x+.04*width,top:y+.02*height,right:x+.22*width,bottom:y+.45*height};
+      const ex=x+width*.13+(x-(x+width*.13))*1.08,ey=y+height*.44+(y-(y+height*.44))*1.08-2;
+      const target={left:Math.min(current.left,ex+.04*width*1.08),top:Math.min(current.top,ey+.02*height*1.08),
+        right:Math.max(current.right,ex+.22*width*1.08),bottom:Math.max(current.bottom,ey+.45*height*1.08)};
+      const overlap=Math.max(0,Math.min(left+90,target.right)-Math.max(left,target.left))*Math.max(0,Math.min(top+52,target.bottom)-Math.max(top,target.top));
+      expect(label.style.visibility).toBe('visible');expect(overlap).toBe(0);
+      expect(label.closest('[data-story-image-lift]')).toBe(null);
+      const line=host.querySelector('[data-story-lift-arrow-line]');expect(line).not.toBe(null);
+      const x1=Number(line.getAttribute('x1')),y1=Number(line.getAttribute('y1')),x2=Number(line.getAttribute('x2')),y2=Number(line.getAttribute('y2'));
+      expect(Math.min(Math.abs(x1-left),Math.abs(x1-left-90),Math.abs(y1-top),Math.abs(y1-top-52))).toBeLessThan(1e-6);
+      const px=(x2-x)/width,py=(y2-y)/height;
+      const mx=Math.floor(px*512),my=Math.floor(py*410);
+      expect(alphaSample({dataset:{storyLiftSprite:'mother'}},mx,my,512,410)).toBe(255);
+      expect(alphaSample({dataset:{storyLiftSprite:'water'}},mx,my,512,410)).toBe(0);
+      const cx=x+.13*width,cy=y+.235*height;
+      expect(Math.hypot(x2-cx,y2-cy)).toBeLessThan(Math.hypot(x1-cx,y1-cy));
+      expect(host.querySelector('[data-story-image-ring]')).toBe(null);
+    };
+    check();
+    content.getBoundingClientRect=()=>box(0,0,220,500);
+    content.querySelector('img').getBoundingClientRect=()=>box(0,20,220,176);
+    content.querySelector('.story-page-reading').getBoundingClientRect=()=>box(0,260,220,240);
+    act(()=>window.dispatchEvent(new Event('resize')));check();
+    expect(label.textContent).toBe('أُمٌّ');
+  });
+
+  it('يبقي الاسم والسهم مستقلين في الإعدادات ولا يرسم سهمًا حين يُخفى الاسم',()=>{
+    const configured=liftConfig({liftArrowEnabled:false});
+    mount({config:configured});loadLift();clickImage('cat');
+    expect(host.querySelector('[data-story-lift-label]').style.visibility).toBe('visible');
+    expect(host.querySelector('[data-story-lift-arrow]')).toBe(null);
+    const withoutLabel={...configured,liftArrowEnabled:true,liftLabelEnabled:false};
+    mount({config:withoutLabel});clickImage('cat');
+    expect(host.querySelector('[data-story-lift-label]')).toBe(null);
+    expect(host.querySelector('[data-story-lift-arrow]')).toBe(null);
+    expect(host.querySelector('[data-story-lift-object="cat"]').classList.contains('is-active')).toBe(true);
+    expect(withoutLabel.liftArrowEnabled).toBe(true);
   });
 });

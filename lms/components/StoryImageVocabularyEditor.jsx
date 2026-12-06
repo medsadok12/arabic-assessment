@@ -66,6 +66,7 @@ export default function StoryImageVocabularyEditor({ value, onChange, pageImageU
       <label style={control}><input type="checkbox" checked={config.liftMotionEnabled} onChange={event => patch({ liftMotionEnabled:event.target.checked })} />تكبير العنصر قليلًا عند اختياره</label>
       <label style={control}><input type="checkbox" checked={config.imageClickEnabled} onChange={event => patch({ imageClickEnabled:event.target.checked })} />السماح بلمس العنصر مباشرة في الصورة</label>
       <label style={control}><input type="checkbox" checked={config.liftLabelEnabled} onChange={event => patch({ liftLabelEnabled:event.target.checked })} />إظهار اسم العنصر عند اختياره</label>
+      <label style={control}><input type="checkbox" checked={config.liftArrowEnabled} onChange={event => patch({ liftArrowEnabled:event.target.checked })} />إظهار سهم من الاسم إلى العنصر</label>
       <label style={{ display:'block', fontSize:14, fontWeight:700, marginTop:10 }}>خلفية المشهد دون العناصر المتحركة
         <input key={`lift-scene-${config.liftSceneUrl}`} defaultValue={config.liftSceneUrl} maxLength={2048}
           onBlur={event => patch({ liftSceneUrl:event.target.value })} style={inputStyle} />

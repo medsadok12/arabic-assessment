@@ -3,6 +3,7 @@ import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { containedStoryImageRect, imageVocabularyItems, storyImageTargetRect, storyVocabularyWordVisible } from '../lib/story-image-vocabulary';
 import { useStoryWordAudio } from '../lib/use-story-word-audio';
 import { createStoryLiftAlphaMask, pickStoryLiftTarget, storyLiftMotionItem } from '../lib/story-lift-hit';
+import { layoutStoryVocabularyCallout, storyLiftAlphaBounds, storyVocabularyCalloutArrow } from '../lib/story-vocabulary-callout';
 
 export const STORY_IMAGE_VOCABULARY_CSS = `
   button.story-image-word{font:inherit;line-height:inherit;color:#765307;background:transparent;border:0;padding:0;
@@ -29,9 +30,10 @@ export const STORY_IMAGE_VOCABULARY_CSS = `
   .story-image-lift-hit{position:absolute;padding:0;border:0;background:transparent;color:inherit;
     min-width:44px;min-height:44px;pointer-events:none;-webkit-tap-highlight-color:transparent;}
   .story-image-lift-hit:focus-visible{outline:2px solid #1A2B4A;outline-offset:3px;border-radius:6px;}
-  .story-image-lift-label{position:absolute;width:max-content;transform:translate(-50%,-100%) scale(var(--story-lift-label-scale,1));transform-origin:50% 100%;padding:2px 10px;box-sizing:border-box;
+  .story-image-lift-label{position:absolute;z-index:2;width:max-content;padding:2px 10px;box-sizing:border-box;
     border-radius:8px;background:#fffdf5;color:#1A2B4A;white-space:normal;overflow-wrap:anywhere;text-align:center;pointer-events:none;
     font:700 clamp(18px,3vw,28px)/1.7 var(--font-naskh),'Noto Naskh Arabic',serif;}
+  .story-image-lift-arrow{position:absolute;inset:0;z-index:1;width:100%;height:100%;overflow:visible;pointer-events:none;}
   @media(prefers-reduced-motion:reduce){.story-image-lift-sprite{transition:none;}
     .story-image-lift-sprite.is-active{transform:none;filter:none;}}
 `;
@@ -60,6 +62,7 @@ export default function StoryImageVocabulary({ contentRef, contentKey, config, a
   const [liftAssets, setLiftAssets] = useState({key:'',loaded:[],failed:false});
   const liftMasks = useRef({key:'',items:new Map()});
   const [liftBox, setLiftBox] = useState(null), [liftSelection, setLiftSelection] = useState(null);
+  const [callout, setCallout] = useState(null);
   const liftMasksReady = liftMasks.current.key === liftKey && sprites.every(item=>liftMasks.current.items.has(item.id));
   const liftReady = liftRequested && liftAssets.key === liftKey && !liftAssets.failed && liftMasksReady
     && liftSources.every(source=>liftAssets.loaded.includes(source));
@@ -128,25 +131,93 @@ export default function StoryImageVocabulary({ contentRef, contentKey, config, a
   }, [contentRef,contentKey,liftReady,!!liftBox]);
 
   useClientLayoutEffect(() => {
-    const label=labelRef.current,item=items.find(entry=>entry.id===liftSelection?.id);
-    if(!liftReady || !liftBox || !label || !item)return;
-    const position=()=>{
-      const {width,height}=liftBox,gap=Math.min(4,width/4,height/4);
-      label.style.maxWidth=`${Math.max(1,width-gap*2)}px`;
-      const measuredWidth=label.offsetWidth || Math.min(96,width-gap*2);
-      const measuredHeight=label.offsetHeight || 52;
-      const scale=Math.min(1,(width-gap*2)/measuredWidth,(height-gap*2)/measuredHeight);
-      const visualWidth=measuredWidth*scale,visualHeight=measuredHeight*scale;
-      const wantedTop=(item.y-item.height/2-2)/100*height,wantedLeft=item.x/100*width;
-      label.style.setProperty('--story-lift-label-scale',String(scale));
-      label.style.top=`${Math.max(visualHeight+gap,Math.min(height-gap,wantedTop))}px`;
-      label.style.left=`${Math.max(visualWidth/2+gap,Math.min(width-visualWidth/2-gap,wantedLeft))}px`;
+    const label=labelRef.current,layer=layerRef.current,scene=liftSceneRef.current,root=contentRef.current;
+    const item=items.find(entry=>entry.id===liftSelection?.id);
+    if(!liftReady || !liftBox || !label || !item || !layer || !scene || !root || config.liftLabelEnabled===false){
+      setCallout(previous=>previous ? null : previous);return;
+    }
+    const view=root.ownerDocument.defaultView,byId=new Map(sprites.map(sprite=>[sprite.id,sprite]));
+    const selectedParts=sprites.filter(sprite=>{
+      const visited=new Set();let current=sprite;
+      while(current && !visited.has(current.id)){
+        if(current.id===item.id)return true;
+        visited.add(current.id);current=byId.get(current.liftParentId);
+      }
+      return false;
+    });
+    const groupIds=new Set(selectedParts.map(sprite=>sprite.id)),reading=root.querySelector('.story-page-reading');
+    let disposed=false,frame,finish,stable=null;
+    const position=(keepCard=false)=>{
+      if(disposed)return;
+      const layerBox=layer.getBoundingClientRect(),rootBox=root.getBoundingClientRect();
+      const width=layer.offsetWidth || layerBox.width || rootBox.width,height=layer.offsetHeight || layerBox.height || rootBox.height;
+      if(!(width>0 && height>0))return;
+      const sx=layerBox.width>0 ? layerBox.width/width : 1,sy=layerBox.height>0 ? layerBox.height/height : 1;
+      const local=box=>({left:(box.left-layerBox.left)/sx,top:(box.top-layerBox.top)/sy,width:box.width/sx,height:box.height/sy});
+      const observed=scene.getBoundingClientRect(),base=observed.width>0 && observed.height>0 ? local(observed) : {...liftBox};
+      const rootBounds={left:0,top:0,width,height};
+      label.style.maxWidth=`${Math.max(1,Math.min(width-16,Math.max(120,base.width-16)))}px`;
+      const labelSize={width:label.offsetWidth || Math.min(96,width-16),height:label.offsetHeight || 52};
+      const layers=sprites.map(sprite=>{
+        const cached=liftMasks.current.items.get(sprite.id),observed=cached?.image.getBoundingClientRect();
+        return {id:sprite.id,enabled:items.some(entry=>entry.id===sprite.id),mask:cached?.mask,
+          rect:observed?.width>0 && observed?.height>0 ? local(observed) : base};
+      });
+      const targetMasks=layers.filter(entry=>entry.id===item.id);
+      const inside=(point,box)=>point.x>=box.left && point.x<=box.left+box.width && point.y>=box.top && point.y<=box.top+box.height;
+      const isPointVisible=(x,y)=>inside({x,y},base) && inside({x,y},rootBounds) && pickStoryLiftTarget(layers,x,y)===item.id;
+      const collisionMasks=[];
+      const reduced=view?.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
+      for(const part of selectedParts){
+        const current=layers.find(entry=>entry.id===part.id);if(!current?.mask)continue;
+        const motion=!reduced && config.liftMotionEnabled!==false ? storyLiftMotionItem(part,item.id,sprites) : null;
+        const number=Number(motion?.liftScale),scale=motion ? (Number.isFinite(number)?Math.max(1.02,Math.min(1.15,number)):1.1) : 1;
+        const ox=base.left+base.width*(motion?.liftOriginX ?? motion?.x ?? 50)/100;
+        const oy=base.top+base.height*(motion?.liftOriginY ?? Math.min(100,(motion?.y ?? 50)+(motion?.height ?? 0)/2))/100;
+        const end=motion ? {left:ox+(base.left-ox)*scale,top:oy+(base.top-oy)*scale-2,width:base.width*scale,height:base.height*scale} : base;
+        collisionMasks.push(current);
+        // حجز المساحة التي تمرّ بها الأجزاء أثناء التكبير، قبل اختيار موضع الاسم.
+        for(const t of [0,.25,.5,.75,1])collisionMasks.push({mask:current.mask,rect:{left:base.left+(end.left-base.left)*t,
+          top:base.top+(end.top-base.top)*t,width:base.width+(end.width-base.width)*t,height:base.height+(end.height-base.height)*t}});
+      }
+      const boxes=collisionMasks.map(entry=>storyLiftAlphaBounds(entry.mask,entry.rect)).filter(Boolean);
+      const targetBounds=boxes.length ? {left:Math.min(...boxes.map(box=>box.left)),top:Math.min(...boxes.map(box=>box.top)),
+        width:Math.max(...boxes.map(box=>box.right))-Math.min(...boxes.map(box=>box.left)),
+        height:Math.max(...boxes.map(box=>box.bottom))-Math.min(...boxes.map(box=>box.top))}
+        : {left:base.left+(item.x-item.width/2)/100*base.width,top:base.top+(item.y-item.height/2)/100*base.height,
+          width:item.width/100*base.width,height:item.height/100*base.height};
+      const observedReading=reading?.getBoundingClientRect(),avoidRects=observedReading?.width>0 && observedReading?.height>0 ? [local(observedReading)] : [];
+      let layout;
+      if(keepCard && stable && stable.width===width && stable.height===height && stable.labelWidth===labelSize.width && stable.labelHeight===labelSize.height){
+        const arrow=targetMasks.length ? storyVocabularyCalloutArrow({card:stable.layout.card,sceneBounds:base,targetMasks,isPointVisible}) : null;
+        layout=arrow || !targetMasks.length ? {...stable.layout,arrow} : null;
+      }else{
+        layout=layoutStoryVocabularyCallout({rootBounds,sceneBounds:base,targetBounds,labelSize,avoidRects,
+          softAvoidRects:layers.filter(entry=>!groupIds.has(entry.id)).map(entry=>storyLiftAlphaBounds(entry.mask,entry.rect)).filter(Boolean),
+          targetMasks,collisionMasks,isPointVisible,requireArrow:targetMasks.length>0});
+        stable=layout ? {layout,width,height,labelWidth:labelSize.width,labelHeight:labelSize.height} : null;
+      }
+      const next=layout ? {...layout,targetId:item.id,width,height,targetBounds} : null;
+      setCallout(previous=>JSON.stringify(previous)===JSON.stringify(next) ? previous : next);
     };
     position();
-    const resize=typeof ResizeObserver!=='undefined' ? new ResizeObserver(position) : null;
-    resize?.observe(label);
-    return ()=>resize?.disconnect();
-  }, [liftReady,liftSelection,liftBox,items,config?.liftLabelEnabled]);
+    const resize=typeof ResizeObserver!=='undefined' ? new ResizeObserver(()=>position()) : null;
+    [label,layer,reading].filter(Boolean).forEach(node=>resize?.observe(node));
+    const transitioned=()=>position(true);
+    selectedParts.forEach(part=>liftMasks.current.items.get(part.id)?.image.addEventListener('transitionend',transitioned));
+    if(typeof view?.requestAnimationFrame==='function'){
+      let start;
+      const tick=time=>{if(disposed)return;position(true);start ??= time;if(time-start<320)frame=view.requestAnimationFrame(tick);};
+      frame=view.requestAnimationFrame(tick);
+    }
+    finish=view?.setTimeout(()=>position(true),340);
+    view?.addEventListener('resize',transitioned);
+    return ()=>{
+      disposed=true;resize?.disconnect();view?.cancelAnimationFrame?.(frame);view?.clearTimeout(finish);
+      view?.removeEventListener('resize',transitioned);
+      selectedParts.forEach(part=>liftMasks.current.items.get(part.id)?.image.removeEventListener('transitionend',transitioned));
+    };
+  }, [liftReady,liftSelection,liftBox,items,sprites,contentRef,config?.liftLabelEnabled,config?.liftMotionEnabled]);
 
   useEffect(() => {
     onAudioStop?.(stop);
@@ -327,6 +398,15 @@ export default function StoryImageVocabulary({ contentRef, contentKey, config, a
       return {id:item.id,enabled:enabledIds.has(item.id),mask:cached?.mask,rect:cached?.image.getBoundingClientRect()};
     }),clientX,clientY);
   };
+  const labelItem=items.find(item=>item.id===liftSelection?.id);
+  const visibleCallout=callout?.targetId===liftSelection?.id ? callout : null;
+  const arrow=visibleCallout?.arrow;
+  let arrowHead='';
+  if(arrow){
+    const dx=arrow.x2-arrow.x1,dy=arrow.y2-arrow.y1,length=Math.hypot(dx,dy)||1,ux=dx/length,uy=dy/length;
+    const x=arrow.x2-ux*9,y=arrow.y2-uy*9;
+    arrowHead=`M ${arrow.x2} ${arrow.y2} L ${x-uy*4} ${y+ux*4} L ${x+uy*4} ${y-ux*4} Z`;
+  }
 
   if (!enabled) return null;
   return <>
@@ -375,12 +455,18 @@ export default function StoryImageVocabulary({ contentRef, contentKey, config, a
           style={{right:`${100-item.x-item.width/2}%`,bottom:`${100-item.y-item.height/2}%`,width:`${item.width}%`,height:`${item.height}%`}}
           onPointerDown={event=>{if(event.isPrimary !== false)event.preventDefault();}}
           onClick={event=>{event.preventDefault();event.stopPropagation();if(!event.detail)selectImageRef.current?.(item.id);}} />)}
-        {liftReady && liftSelection && config.liftLabelEnabled !== false && (()=>{
-          const item=items.find(item=>item.id===liftSelection.id);
-          return item ? <span ref={labelRef} className="story-image-lift-label" data-story-lift-label aria-live="polite"
-            style={{left:`${Math.max(10,Math.min(90,item.x))}%`,top:`${Math.max(10,item.y-item.height/2-2)}%`}}>{item.word}</span> : null;
-        })()}
       </div>}
+      {liftReady && labelItem && config.liftLabelEnabled!==false && <>
+        {visibleCallout && arrow && config.liftArrowEnabled!==false && <svg className="story-image-lift-arrow" data-story-lift-arrow
+          data-story-arrow-target={labelItem.id} viewBox={`0 0 ${visibleCallout.width} ${visibleCallout.height}`} aria-hidden="true">
+          <line x1={arrow.x1} y1={arrow.y1} x2={arrow.x2} y2={arrow.y2} stroke="#fffdf5" strokeWidth="5" strokeLinecap="round" />
+          <line data-story-lift-arrow-line x1={arrow.x1} y1={arrow.y1} x2={arrow.x2} y2={arrow.y2} stroke="#1A2B4A" strokeWidth="2.25" strokeLinecap="round" />
+          <path d={arrowHead} fill="#1A2B4A" stroke="#fffdf5" strokeWidth="3" strokeLinejoin="round" paintOrder="stroke" />
+        </svg>}
+        <span ref={labelRef} className="story-image-lift-label" data-story-lift-label data-story-callout-target={labelItem.id}
+          data-story-callout-placement={visibleCallout?.placement} aria-live="polite" aria-hidden={visibleCallout ? undefined : true}
+          style={{left:visibleCallout?.card.x || 0,top:visibleCallout?.card.y || 0,visibility:visibleCallout ? 'visible' : 'hidden'}}>{labelItem.word}</span>
+      </>}
       {ring && <span className="story-image-vocabulary-ring" data-story-image-ring data-story-image-target={ring.targetId}
         style={{left:ring.left,top:ring.top,width:ring.width,height:ring.height}} />}
       {config.handEnabled !== false && config.handImageUrl && <span className="story-image-vocabulary-hand"
