@@ -8,6 +8,9 @@ export function storySceneUrl(value) {
   if(url.startsWith('/') && !url.startsWith('//') && !url.includes('\\'))return url;
   try{return new URL(url).protocol==='https:' ? url : '';}catch{return '';}
 }
+export function storySceneColor(value) {
+  return typeof value==='string' && /^#(?:[a-f\d]{3}|[a-f\d]{6})$/i.test(value.trim()) ? value.trim() : '#FFF5DF';
+}
 export function normalizeStoryScene(value) {
   const source=value && typeof value==='object' && !Array.isArray(value) ? value : {};
   const ids=new Set();
@@ -31,7 +34,7 @@ export function normalizeStoryScene(value) {
       foreground:foreground.length>=3?foreground:[],
     };
   });
-  return {enabled:source.enabled===true,backgroundUrl:storySceneUrl(source.backgroundUrl),
+  return {enabled:source.enabled===true,backgroundUrl:storySceneUrl(source.backgroundUrl),backgroundColor:storySceneColor(source.backgroundColor),
     backgroundEnabled:source.backgroundEnabled!==false,audioEnabled:source.audioEnabled!==false,
     motionEnabled:source.motionEnabled!==false,labelEnabled:source.labelEnabled!==false,items};
 }
@@ -41,6 +44,31 @@ export function storySceneItems(config) {
 export function storySceneItemRect(rect,item) {
   return {left:rect.left+rect.width*item.x/100,top:rect.top+rect.height*item.y/100,
     width:rect.width*item.width/100,height:rect.height*item.height/100};
+}
+// object-fit:contain يترك فراغًا داخل إطار الصورة غير المربعة؛ لا يُعد هذا الفراغ جزءًا من الجسم.
+export function storySceneContainedRect(frame,width,height) {
+  if(!(frame?.width>0 && frame?.height>0 && width>0 && height>0))return null;
+  const scale=Math.min(frame.width/width,frame.height/height),paintWidth=width*scale,paintHeight=height*scale;
+  return {left:frame.left+(frame.width-paintWidth)/2,top:frame.top+(frame.height-paintHeight)/2,width:paintWidth,height:paintHeight};
+}
+export function storySceneMaskContains(frame,mask,x,y) {
+  if(!mask)return false;
+  const paint=storySceneContainedRect(frame,mask.width,mask.height);
+  if(!paint || x<paint.left || y<paint.top || x>=paint.left+paint.width || y>=paint.top+paint.height)return false;
+  const px=Math.min(mask.width-1,Math.floor((x-paint.left)/paint.width*mask.width));
+  const py=Math.min(mask.height-1,Math.floor((y-paint.top)/paint.height*mask.height));
+  return mask.pixels?.[(py*mask.width+px)*4+3]>28;
+}
+export function storyScenePick(layers,x,y) {
+  const candidates=[];
+  layers.forEach(({item,rect,mask},order)=>{
+    if(!storySceneMaskContains(rect,mask,x,y))return;
+    candidates.push({item,z:item.zIndex,order});
+    if(item.foreground.length && storyScenePointInside(item.foreground,(x-rect.left)/rect.width*100,(y-rect.top)/rect.height*100))
+      candidates.push({item,z:item.foregroundZ,order});
+  });
+  // عند تساوي الطبقات يرسم المتصفح العنصر اللاحق فوق السابق.
+  return candidates.sort((a,b)=>b.z-a.z || b.order-a.order)[0]?.item;
 }
 export function storyScenePolygon(points) {
   return points?.length>=3?`polygon(${points.map(point=>`${point[0]}% ${point[1]}%`).join(',')})`:undefined;

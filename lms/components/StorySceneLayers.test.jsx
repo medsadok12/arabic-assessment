@@ -35,7 +35,7 @@ describe('فصل عنصر واحد دون نسخة أو حلقة حوله',()=>{
     expect(host.querySelectorAll('[data-story-scene-object="rabbit"]')).toHaveLength(1);
     expect(host.querySelector('[data-story-scene-modal] [data-story-scene-object="rabbit"]')).not.toBeNull();
     expect(host.querySelector('.story-scene-picture [data-story-scene-object="rabbit"]')).toBeNull();
-    expect(host.querySelector('[data-story-image-ring]')).toBeNull();expect(interact).toHaveBeenCalled();
+    expect(host.querySelector('[data-story-image-ring]')).toBeNull();expect(interact).toHaveBeenCalledTimes(1);
     expect(audio.play).toHaveBeenCalledWith(expect.objectContaining({id:'rabbit',word:'أَرْنَبٌ'}));
     expect(register).toHaveBeenCalledWith(audio.stop);
     act(()=>[...host.querySelectorAll('button')].find(button=>button.textContent==='إرجاع').click());
@@ -57,5 +57,26 @@ describe('فصل عنصر واحد دون نسخة أو حلقة حوله',()=>{
     expect(host.querySelector('[role="status"]').textContent).toContain('تعذّر');
     act(()=>root.unmount());root=createRoot(host.appendChild(document.createElement('div')));
     expect(content.querySelector('img').style.visibility).toBe('collapse');
+  });
+  it('لا يستبدل قناع الشفافية بإطار مستطيل عندما يمنع المتصفح قراءة البكسلات',()=>{
+    HTMLCanvasElement.prototype.getContext.mockImplementation(()=>{throw new Error('Canvas blocked');});
+    mount();ready();clickRabbit();
+    expect(audio.play).not.toHaveBeenCalled();expect(host.querySelector('[data-story-scene-modal]')).toBeNull();
+    expect(content.querySelector('img').style.visibility).toBe('collapse');
+    expect(host.querySelector('[role="status"]').textContent).toContain('تعذّر');
+  });
+  it('يعرض لون الخلفية المحفوظ عندما تخلو الخلفية من صورة',()=>{
+    mount({config:{...config,backgroundUrl:'',backgroundColor:'#fff2d6'}});ready();
+    expect(host.querySelector('.story-scene-picture').style.backgroundColor).toBe('rgb(255, 242, 214)');
+  });
+  it('ينقر الجسم داخل الصورة غير المربعة ويتجاهل فراغ contain حوله',()=>{
+    vi.spyOn(HTMLImageElement.prototype,'naturalWidth','get').mockReturnValue(2);
+    HTMLCanvasElement.prototype.getContext.mockReturnValue({drawImage(){},getImageData(){return{data:new Uint8ClampedArray([0,0,0,255,0,0,0,255])};}});
+    mount();ready();
+    const picture=host.querySelector('.story-scene-picture');
+    act(()=>picture.dispatchEvent(new MouseEvent('click',{bubbles:true,detail:1,clientX:670,clientY:165})));
+    expect(host.querySelector('[data-story-scene-modal]')).toBeNull();expect(audio.play).not.toHaveBeenCalled();
+    act(()=>picture.dispatchEvent(new MouseEvent('click',{bubbles:true,detail:1,clientX:670,clientY:220})));
+    expect(host.querySelector('[data-story-scene-modal]')).not.toBeNull();expect(audio.play).toHaveBeenCalledTimes(1);
   });
 });

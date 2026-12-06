@@ -1,0 +1,712 @@
+{
+  "storyId": "82640465-8936-430a-b459-80fe0cf147cd",
+  "slug": "noor-and-the-rabbit-level-1",
+  "pages": [
+    {
+      "number": 1,
+      "config": {
+        "enabled": true,
+        "backgroundUrl": "",
+        "backgroundColor": "#FBEDD4",
+        "backgroundEnabled": true,
+        "audioEnabled": true,
+        "motionEnabled": true,
+        "labelEnabled": true,
+        "items": [
+          {
+            "id": "noor",
+            "enabled": true,
+            "word": "نُورٌ",
+            "imageUrl": "/story-scenes/noor-rabbit/all-pages/noor-kneeling.webp",
+            "imageEnabled": true,
+            "audioUrl": "/story-scenes/noor-rabbit/all-pages/audio/noor.mp3",
+            "audioEnabled": true,
+            "motionEnabled": true,
+            "labelEnabled": true,
+            "x": 4.8828,
+            "y": 7.2266,
+            "width": 44.7266,
+            "height": 79.2969,
+            "zIndex": 0,
+            "foregroundZ": 10,
+            "foreground": []
+          },
+          {
+            "id": "box",
+            "enabled": true,
+            "word": "صُنْدُوقٌ",
+            "imageUrl": "/story-scenes/noor-rabbit/all-pages/box-open-wide.webp",
+            "imageEnabled": true,
+            "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/noor-and-the-rabbit-level-1/word-01-37c45b6a390a7299.mp3",
+            "audioEnabled": true,
+            "motionEnabled": true,
+            "labelEnabled": true,
+            "x": 49.5117,
+            "y": 59.4727,
+            "width": 40.8203,
+            "height": 28.8086,
+            "zIndex": 1,
+            "foregroundZ": 11,
+            "foreground": []
+          },
+          {
+            "id": "lid",
+            "enabled": true,
+            "word": "غِطَاءٌ",
+            "imageUrl": "/story-scenes/noor-rabbit/all-pages/lid-closed-matched.webp",
+            "imageEnabled": true,
+            "audioUrl": "/story-scenes/noor-rabbit/all-pages/audio/ghitaa.mp3",
+            "audioEnabled": true,
+            "motionEnabled": true,
+            "labelEnabled": true,
+            "x": 48.9258,
+            "y": 59.082,
+            "width": 41.9922,
+            "height": 8.5938,
+            "zIndex": 2,
+            "foregroundZ": 12,
+            "foreground": []
+          }
+        ]
+      }
+    },
+    {
+      "number": 2,
+      "config": {
+        "enabled": true,
+        "backgroundUrl": "",
+        "backgroundColor": "#FBEDD4",
+        "backgroundEnabled": true,
+        "audioEnabled": true,
+        "motionEnabled": true,
+        "labelEnabled": true,
+        "items": [
+          {
+            "id": "box",
+            "enabled": true,
+            "word": "صُنْدُوقٌ",
+            "imageUrl": "/story-scenes/noor-rabbit/all-pages/box-open-wide.webp",
+            "imageEnabled": true,
+            "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/noor-and-the-rabbit-level-1/word-01-37c45b6a390a7299.mp3",
+            "audioEnabled": true,
+            "motionEnabled": true,
+            "labelEnabled": true,
+            "x": 42.7734,
+            "y": 60.6445,
+            "width": 39.5508,
+            "height": 27.9297,
+            "zIndex": 1,
+            "foregroundZ": 11,
+            "foreground": []
+          },
+          {
+            "id": "lid",
+            "enabled": true,
+            "word": "غِطَاءٌ",
+            "imageUrl": "/story-scenes/noor-rabbit/all-pages/p02-lid-raised.webp",
+            "imageEnabled": true,
+            "audioUrl": "/story-scenes/noor-rabbit/all-pages/audio/ghitaa.mp3",
+            "audioEnabled": true,
+            "motionEnabled": true,
+            "labelEnabled": true,
+            "x": 42.2852,
+            "y": 51.7578,
+            "width": 39.8438,
+            "height": 14.5508,
+            "zIndex": 2,
+            "foregroundZ": 12,
+            "foreground": []
+          },
+          {
+            "id": "noor",
+            "enabled": true,
+            "word": "نُورٌ",
+            "imageUrl": "/story-scenes/noor-rabbit/all-pages/p02-noor-opening.webp",
+            "imageEnabled": true,
+            "audioUrl": "/story-scenes/noor-rabbit/all-pages/audio/noor.mp3",
+            "audioEnabled": true,
+            "motionEnabled": true,
+            "labelEnabled": true,
+            "x": 5.7617,
+            "y": 7.3242,
+            "width": 76.0742,
+            "height": 79.4922,
+            "zIndex": 3,
+            "foregroundZ": 13,
+            "foreground": []
+          }
+        ]
+      }
+    },
+    {
+      "number": 3,
+      "config": {
+        "enabled": true,
+        "backgroundUrl": "",
+        "backgroundEnabled": true,
+        "audioEnabled": true,
+        "motionEnabled": true,
+        "labelEnabled": true,
+        "items": [
+          {
+            "enabled": true,
+            "imageEnabled": true,
+            "audioEnabled": true,
+            "motionEnabled": true,
+            "labelEnabled": true,
+            "audioUrl": "/story-scenes/noor-rabbit/all-pages/audio/noor.mp3",
+            "foreground": [],
+            "id": "noor",
+            "word": "نُورٌ",
+            "imageUrl": "/story-scenes/noor-rabbit/all-pages/noor-kneeling.webp",
+            "x": 4.9,
+            "y": 7.2,
+            "width": 44.7,
+            "height": 79.3,
+            "zIndex": 0,
+            "foregroundZ": 0
+          },
+          {
+            "enabled": true,
+            "imageEnabled": true,
+            "audioEnabled": true,
+            "motionEnabled": true,
+            "labelEnabled": true,
+            "audioUrl": "/story-scenes/noor-rabbit/all-pages/audio/ghitaa.mp3",
+            "foreground": [],
+            "id": "lid",
+            "word": "غِطَاءٌ",
+            "imageUrl": "/story-scenes/noor-rabbit/all-pages/lid-flat-trim.webp",
+            "x": 71.8,
+            "y": 54.8,
+            "width": 25.4,
+            "height": 12,
+            "zIndex": 0,
+            "foregroundZ": 0
+          },
+          {
+            "id": "box",
+            "enabled": true,
+            "word": "صُنْدُوقٌ",
+            "imageUrl": "/story-scenes/noor-rabbit/page-03-box-v1.webp",
+            "imageEnabled": true,
+            "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/noor-and-the-rabbit-level-1/word-01-37c45b6a390a7299.mp3",
+            "audioEnabled": true,
+            "motionEnabled": true,
+            "labelEnabled": true,
+            "x": 44,
+            "y": 50,
+            "width": 44,
+            "height": 44,
+            "zIndex": 1,
+            "foregroundZ": 3,
+            "foreground": [
+              [
+                0,
+                30
+              ],
+              [
+                71,
+                32
+              ],
+              [
+                100,
+                18
+              ],
+              [
+                100,
+                100
+              ],
+              [
+                0,
+                100
+              ]
+            ]
+          },
+          {
+            "id": "rabbit",
+            "enabled": true,
+            "word": "أَرْنَبٌ",
+            "imageUrl": "/story-scenes/noor-rabbit/rabbit-v1.webp",
+            "imageEnabled": true,
+            "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/noor-and-the-rabbit-level-1/word-03-90d9241e789a0c1a.mp3",
+            "audioEnabled": true,
+            "motionEnabled": true,
+            "labelEnabled": true,
+            "x": 51,
+            "y": 37,
+            "width": 35,
+            "height": 35,
+            "zIndex": 2,
+            "foregroundZ": 4,
+            "foreground": []
+          }
+        ],
+        "backgroundColor": "#FDEDD2"
+      }
+    },
+    {
+      "number": 4,
+      "config": {
+        "enabled": true,
+        "backgroundUrl": "",
+        "backgroundColor": "#FFF1DA",
+        "backgroundEnabled": true,
+        "audioEnabled": true,
+        "motionEnabled": true,
+        "labelEnabled": true,
+        "items": [
+          {
+            "id": "lid",
+            "word": "غِطَاءٌ",
+            "imageUrl": "/story-scenes/noor-rabbit/all-pages/lid-flat-trim.webp",
+            "enabled": true,
+            "imageEnabled": true,
+            "audioEnabled": true,
+            "motionEnabled": true,
+            "labelEnabled": true,
+            "audioUrl": "/story-scenes/noor-rabbit/all-pages/audio/ghitaa.mp3",
+            "zIndex": 0,
+            "foregroundZ": 2,
+            "foreground": [],
+            "x": 70.006,
+            "y": 42.974,
+            "width": 24.82,
+            "height": 11.699
+          },
+          {
+            "id": "box",
+            "word": "صُنْدُوقٌ",
+            "imageUrl": "/story-scenes/noor-rabbit/page-03-box-v1.webp",
+            "enabled": true,
+            "imageEnabled": true,
+            "audioEnabled": true,
+            "motionEnabled": true,
+            "labelEnabled": true,
+            "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/noor-and-the-rabbit-level-1/word-01-37c45b6a390a7299.mp3",
+            "zIndex": 1,
+            "foregroundZ": 3,
+            "foreground": [],
+            "x": 46.43,
+            "y": 34.413,
+            "width": 32.29,
+            "height": 32.29
+          },
+          {
+            "id": "noor",
+            "word": "نُورٌ",
+            "imageUrl": "/story-scenes/noor-rabbit/all-pages/noor-kneeling.webp",
+            "enabled": true,
+            "imageEnabled": true,
+            "audioEnabled": true,
+            "motionEnabled": true,
+            "labelEnabled": true,
+            "audioUrl": "/story-scenes/noor-rabbit/all-pages/audio/noor.mp3",
+            "zIndex": 2,
+            "foregroundZ": 4,
+            "foreground": [],
+            "x": 4.9,
+            "y": 7.2,
+            "width": 44.7,
+            "height": 79.3
+          },
+          {
+            "id": "rabbit",
+            "word": "أَرْنَبٌ",
+            "imageUrl": "/story-scenes/noor-rabbit/all-pages/page-04-rabbit-trim.webp",
+            "enabled": true,
+            "imageEnabled": true,
+            "audioEnabled": true,
+            "motionEnabled": true,
+            "labelEnabled": true,
+            "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/noor-and-the-rabbit-level-1/word-03-90d9241e789a0c1a.mp3",
+            "zIndex": 3,
+            "foregroundZ": 5,
+            "foreground": [],
+            "x": 61.038,
+            "y": 45.789,
+            "width": 27.307,
+            "height": 39.421
+          },
+          {
+            "id": "plate",
+            "word": "صَحْنٌ",
+            "imageUrl": "/story-scenes/noor-rabbit/all-pages/page-04-plate-trim.webp",
+            "enabled": true,
+            "imageEnabled": true,
+            "audioEnabled": true,
+            "motionEnabled": true,
+            "labelEnabled": true,
+            "audioUrl": "/story-scenes/noor-rabbit/all-pages/audio/sahn.mp3",
+            "zIndex": 4,
+            "foregroundZ": 6,
+            "foreground": [],
+            "x": 46.768,
+            "y": 77.868,
+            "width": 17.786,
+            "height": 10.144
+          }
+        ]
+      }
+    },
+    {
+      "number": 5,
+      "config": {
+        "enabled": true,
+        "backgroundUrl": "",
+        "backgroundColor": "#FFF1DA",
+        "backgroundEnabled": true,
+        "audioEnabled": true,
+        "motionEnabled": true,
+        "labelEnabled": true,
+        "items": [
+          {
+            "id": "lid",
+            "word": "غِطَاءٌ",
+            "imageUrl": "/story-scenes/noor-rabbit/all-pages/lid-flat-trim.webp",
+            "enabled": true,
+            "imageEnabled": true,
+            "audioEnabled": true,
+            "motionEnabled": true,
+            "labelEnabled": true,
+            "audioUrl": "/story-scenes/noor-rabbit/all-pages/audio/ghitaa.mp3",
+            "zIndex": 0,
+            "foregroundZ": 2,
+            "foreground": [],
+            "x": 69.789,
+            "y": 55.954,
+            "width": 26.956,
+            "height": 12.706
+          },
+          {
+            "id": "box",
+            "word": "صُنْدُوقٌ",
+            "imageUrl": "/story-scenes/noor-rabbit/page-03-box-v1.webp",
+            "enabled": true,
+            "imageEnabled": true,
+            "audioEnabled": true,
+            "motionEnabled": true,
+            "labelEnabled": true,
+            "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/noor-and-the-rabbit-level-1/word-01-37c45b6a390a7299.mp3",
+            "zIndex": 1,
+            "foregroundZ": 4,
+            "foreground": [
+              [
+                0,
+                30
+              ],
+              [
+                71,
+                32
+              ],
+              [
+                100,
+                18
+              ],
+              [
+                100,
+                100
+              ],
+              [
+                0,
+                100
+              ]
+            ],
+            "x": 43.752,
+            "y": 49.893,
+            "width": 41.931,
+            "height": 41.931
+          },
+          {
+            "id": "noor",
+            "word": "نُورٌ",
+            "imageUrl": "/story-scenes/noor-rabbit/all-pages/page-05-noor-trim.webp",
+            "enabled": true,
+            "imageEnabled": true,
+            "audioEnabled": true,
+            "motionEnabled": true,
+            "labelEnabled": true,
+            "audioUrl": "/story-scenes/noor-rabbit/all-pages/audio/noor.mp3",
+            "zIndex": 2,
+            "foregroundZ": 4,
+            "foreground": [],
+            "x": 4.167,
+            "y": 6.567,
+            "width": 49.873,
+            "height": 80.467
+          },
+          {
+            "id": "rabbit",
+            "word": "أَرْنَبٌ",
+            "imageUrl": "/story-scenes/noor-rabbit/all-pages/page-05-rabbit-trim.webp",
+            "enabled": true,
+            "imageEnabled": true,
+            "audioEnabled": true,
+            "motionEnabled": true,
+            "labelEnabled": true,
+            "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/noor-and-the-rabbit-level-1/word-03-90d9241e789a0c1a.mp3",
+            "zIndex": 3,
+            "foregroundZ": 5,
+            "foreground": [],
+            "x": 56.964,
+            "y": 38.612,
+            "width": 22.586,
+            "height": 37.224
+          },
+          {
+            "id": "carrot",
+            "word": "جَزَرَةٌ",
+            "imageUrl": "/story-scenes/noor-rabbit/all-pages/page-05-carrot-trim.webp",
+            "enabled": true,
+            "imageEnabled": true,
+            "audioEnabled": true,
+            "motionEnabled": true,
+            "labelEnabled": true,
+            "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/noor-and-the-rabbit-level-1/word-05-94025984129e5480.mp3",
+            "zIndex": 5,
+            "foregroundZ": 7,
+            "foreground": [],
+            "x": 37.452,
+            "y": 46.228,
+            "width": 18.895,
+            "height": 7.775
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "config": {
+        "enabled": true,
+        "backgroundColor": "#FFF1DA",
+        "backgroundEnabled": true,
+        "audioEnabled": true,
+        "motionEnabled": true,
+        "labelEnabled": true,
+        "items": [
+          {
+            "id": "box",
+            "name": "صُنْدُوقٌ",
+            "word": "صُنْدُوقٌ",
+            "imageUrl": "/story-scenes/noor-rabbit/all-pages/box-open-wide.webp",
+            "x": 53,
+            "y": 41,
+            "width": 30.8,
+            "height": 21.714,
+            "zIndex": 1,
+            "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/noor-and-the-rabbit-level-1/word-01-37c45b6a390a7299.mp3"
+          },
+          {
+            "id": "lid",
+            "name": "غِطَاءٌ",
+            "word": "غِطَاءٌ",
+            "imageUrl": "/story-scenes/noor-rabbit/all-pages/lid-closed-matched.webp",
+            "x": 52.547,
+            "y": 40.698,
+            "width": 31.706,
+            "height": 6.5,
+            "zIndex": 2,
+            "audioUrl": "/story-scenes/noor-rabbit/all-pages/audio/ghitaa.mp3"
+          },
+          {
+            "id": "noor",
+            "name": "نُورٌ",
+            "word": "نُورٌ",
+            "imageUrl": "/story-scenes/noor-rabbit/all-pages/page-06-noor-v1.webp",
+            "x": 6,
+            "y": 7.4,
+            "width": 45,
+            "height": 81.45,
+            "zIndex": 3,
+            "audioUrl": "/story-scenes/noor-rabbit/all-pages/audio/noor.mp3"
+          },
+          {
+            "id": "rabbit",
+            "name": "أَرْنَبٌ",
+            "word": "أَرْنَبٌ",
+            "imageUrl": "/story-scenes/noor-rabbit/all-pages/page-06-rabbit-v1.webp",
+            "x": 58.5,
+            "y": 47.5,
+            "width": 29,
+            "height": 43.123,
+            "zIndex": 4,
+            "foreground": [
+              [
+                6,
+                51
+              ],
+              [
+                19,
+                49.7
+              ],
+              [
+                23,
+                53.5
+              ],
+              [
+                32,
+                53.8
+              ],
+              [
+                36,
+                59
+              ],
+              [
+                33,
+                63
+              ],
+              [
+                22,
+                63.5
+              ],
+              [
+                18,
+                61
+              ],
+              [
+                8,
+                60
+              ]
+            ],
+            "foregroundZ": 6,
+            "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/noor-and-the-rabbit-level-1/word-03-90d9241e789a0c1a.mp3"
+          },
+          {
+            "id": "carrot",
+            "name": "جَزَرَةٌ",
+            "word": "جَزَرَةٌ",
+            "imageUrl": "/story-scenes/noor-rabbit/all-pages/page-06-carrot-v1.webp",
+            "x": 52.75,
+            "y": 66.8,
+            "width": 13.5,
+            "height": 17.447,
+            "zIndex": 5,
+            "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/noor-and-the-rabbit-level-1/word-05-94025984129e5480.mp3"
+          }
+        ]
+      }
+    },
+    {
+      "number": 7,
+      "config": {
+        "enabled": true,
+        "backgroundColor": "#FFF1DA",
+        "backgroundEnabled": true,
+        "audioEnabled": true,
+        "motionEnabled": true,
+        "labelEnabled": true,
+        "items": [
+          {
+            "id": "box",
+            "name": "صُنْدُوقٌ",
+            "word": "صُنْدُوقٌ",
+            "imageUrl": "/story-scenes/noor-rabbit/all-pages/box-open-wide.webp",
+            "x": 68.7,
+            "y": 48.2,
+            "width": 29.5,
+            "height": 20.799,
+            "zIndex": 1,
+            "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/noor-and-the-rabbit-level-1/word-01-37c45b6a390a7299.mp3"
+          },
+          {
+            "id": "lid",
+            "name": "غِطَاءٌ",
+            "word": "غِطَاءٌ",
+            "imageUrl": "/story-scenes/noor-rabbit/all-pages/lid-closed-matched.webp",
+            "x": 68.266,
+            "y": 47.911,
+            "width": 30.367,
+            "height": 6.225,
+            "zIndex": 2,
+            "audioUrl": "/story-scenes/noor-rabbit/all-pages/audio/ghitaa.mp3"
+          },
+          {
+            "id": "noor",
+            "name": "نُورٌ",
+            "word": "نُورٌ",
+            "imageUrl": "/story-scenes/noor-rabbit/all-pages/page-06-noor-v1.webp",
+            "x": 5.5,
+            "y": 7.3,
+            "width": 44.2,
+            "height": 80,
+            "zIndex": 3,
+            "audioUrl": "/story-scenes/noor-rabbit/all-pages/audio/noor.mp3"
+          },
+          {
+            "id": "rabbit",
+            "name": "أَرْنَبٌ",
+            "word": "أَرْنَبٌ",
+            "imageUrl": "/story-scenes/noor-rabbit/all-pages/page-07-rabbit-v1.webp",
+            "x": 46,
+            "y": 30.8,
+            "width": 29,
+            "height": 44.36,
+            "zIndex": 4,
+            "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/noor-and-the-rabbit-level-1/word-03-90d9241e789a0c1a.mp3"
+          }
+        ]
+      }
+    },
+    {
+      "number": 8,
+      "config": {
+        "enabled": true,
+        "backgroundColor": "#FFF1DA",
+        "backgroundEnabled": true,
+        "audioEnabled": true,
+        "motionEnabled": true,
+        "labelEnabled": true,
+        "items": [
+          {
+            "id": "lid",
+            "name": "غِطَاءٌ",
+            "word": "غِطَاءٌ",
+            "imageUrl": "/story-scenes/noor-rabbit/all-pages/lid-flat-trim.webp",
+            "x": 73.7,
+            "y": 39.45,
+            "width": 22.1,
+            "height": 10.417,
+            "zIndex": 1,
+            "audioUrl": "/story-scenes/noor-rabbit/all-pages/audio/ghitaa.mp3"
+          },
+          {
+            "id": "box",
+            "name": "صُنْدُوقٌ",
+            "word": "صُنْدُوقٌ",
+            "imageUrl": "/story-scenes/noor-rabbit/page-03-box-v1.webp",
+            "x": 52.2,
+            "y": 32,
+            "width": 29,
+            "height": 29,
+            "zIndex": 2,
+            "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/noor-and-the-rabbit-level-1/word-01-37c45b6a390a7299.mp3"
+          },
+          {
+            "id": "noor",
+            "name": "نُورٌ",
+            "word": "نُورٌ",
+            "imageUrl": "/story-scenes/noor-rabbit/all-pages/page-08-noor-v1.webp",
+            "x": 7.2,
+            "y": 6.8,
+            "width": 50,
+            "height": 84.21,
+            "zIndex": 3,
+            "audioUrl": "/story-scenes/noor-rabbit/all-pages/audio/noor.mp3"
+          },
+          {
+            "id": "rabbit",
+            "name": "أَرْنَبٌ",
+            "word": "أَرْنَبٌ",
+            "imageUrl": "/story-scenes/noor-rabbit/all-pages/page-08-rabbit-v1.webp",
+            "x": 57.2,
+            "y": 47,
+            "width": 28,
+            "height": 32.893,
+            "zIndex": 4,
+            "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/noor-and-the-rabbit-level-1/word-03-90d9241e789a0c1a.mp3"
+          }
+        ]
+      }
+    }
+  ]
+}

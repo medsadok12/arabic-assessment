@@ -28,6 +28,10 @@ export default function StorySceneEditor({value,onChange,uploadImage,uploadAudio
       ['backgroundEnabled','إظهار خلفية المشهد'],['audioEnabled','تشغيل أصوات العناصر'],
       ['motionEnabled','تحريك خروج العناصر وعودتها'],['labelEnabled','إظهار أسماء العناصر'],
     ].map(([key,label])=><label key={key} style={control}><input type="checkbox" checked={config[key]} onChange={event=>patch({[key]:event.target.checked})}/>{label}</label>)}
+    <label style={control}>لون الخلفية عند عدم استخدام صورة
+      <input type="color" value={config.backgroundColor.length===4?'#'+[...config.backgroundColor.slice(1)].map(c=>c+c).join(''):config.backgroundColor}
+        onChange={event=>patch({backgroundColor:event.target.value})} style={{width:64,height:44,padding:3,border:'1px solid #EDE5D8',borderRadius:8}}/>
+    </label>
     <label style={{display:'block',fontSize:14,fontWeight:700,marginTop:10}}>رابط الخلفية بعد فصل العناصر
       <input key={config.backgroundUrl} style={input} defaultValue={config.backgroundUrl} maxLength={2048} dir="ltr" onBlur={event=>patch({backgroundUrl:event.target.value})}/>
     </label>
