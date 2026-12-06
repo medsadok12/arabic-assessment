@@ -150,6 +150,40 @@ describe('إرشاد اليد مرة واحدة',()=>{
 });
 
 describe('تكبير العنصر المنفصل داخل الصورة',()=>{
+  it('يبقي المشهد مركبًا أثناء قفل القراءة ويمنع لمس الصورة والكلمة ولوحة المفاتيح واليد إلى أن يفتح القفل',()=>{
+    const configured=liftConfig({handEnabled:true}),seen=new Set(),interact=vi.fn();
+    mount({config:configured,locked:true,seen,onInteract:interact});loadLift();spriteBoxes();
+    const scene=host.querySelector('[data-story-image-lift]');
+    expect(scene.dataset.storyImageLiftReady).toBe('true');
+    expect(scene.style.visibility).toBe('visible');expect(scene.style.pointerEvents).toBe('none');
+    expect(content.querySelector('img').style.visibility).toBe('hidden');
+    expect(host.querySelector('[data-story-lift-hit="cat"]').disabled).toBe(true);
+    click('ball');clickImage('cat');clickPaint(250,200);
+    expect(audio.play).not.toHaveBeenCalled();expect(interact).not.toHaveBeenCalled();
+    expect(host.querySelector('[data-story-lift-label],[data-story-lift-arrow],[data-story-image-ring]')).toBe(null);
+    expect(host.querySelector('.story-image-vocabulary-hand')).toBe(null);
+    expect(seen.has('story-image-vocabulary-hand')).toBe(false);
+    mount({config:configured,locked:false,seen,onInteract:interact});
+    expect(host.querySelector('[data-story-image-lift]')).toBe(scene);
+    expect(scene.style.pointerEvents).toBe('auto');
+    expect(host.querySelector('[data-story-lift-hit="cat"]').disabled).toBe(false);
+    clickImage('cat');expect(audio.play).toHaveBeenCalledTimes(1);expect(interact).toHaveBeenCalledTimes(1);
+    expect(scene.dataset.storyLiftSelected).toBe('cat');
+  });
+
+  it('يعيد القفل فور إعادة القراءة فيخفي الاسم والسهم ويوقف الصوت ويحفظ تركيب الصورة',()=>{
+    const configured=liftConfig();mount({config:configured});loadLift();spriteBoxes();clickImage('cat');
+    const scene=host.querySelector('[data-story-image-lift]'),sprite=host.querySelector('[data-story-lift-object="cat"]');
+    expect(sprite.classList.contains('is-active')).toBe(true);
+    audio.stop.mockClear();mount({config:configured,locked:true});
+    expect(audio.stop).toHaveBeenCalled();expect(host.querySelector('[data-story-image-lift]')).toBe(scene);
+    expect(sprite.classList.contains('is-active')).toBe(false);
+    expect(host.querySelector('[data-story-lift-label],[data-story-lift-arrow]')).toBe(null);
+    expect(content.querySelector('[data-story-image-word="cat"]').getAttribute('aria-pressed')).toBe('false');
+    clickImage('cat');click('cat');expect(audio.play).toHaveBeenCalledTimes(1);
+    mount({config:configured,locked:false});clickImage('cat');expect(audio.play).toHaveBeenCalledTimes(2);
+  });
+
   it('يبقي الصورة الأصلية إلى أن تجهز الخلفية وكل العناصر، ويعرض كل عنصر مرة واحدة',()=>{
     mount({config:liftConfig()});
     const original=content.querySelector('img');

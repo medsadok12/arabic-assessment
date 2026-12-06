@@ -21,13 +21,21 @@ const makePages=(wordAudioEnabled=true)=>['جَزَرَةٌ','أَرْنَبٌ']
 beforeEach(()=>{
   globalThis.IS_REACT_ACT_ENVIRONMENT=true;localStorage.clear();
   vi.stubGlobal('fetch',vi.fn(async()=>({ok:false})));
-  play=vi.spyOn(HTMLMediaElement.prototype,'play').mockImplementation(function(){Object.defineProperty(this,'paused',{value:false,configurable:true});this.dispatchEvent(new Event('play'));return Promise.resolve();});
+  play=vi.spyOn(HTMLMediaElement.prototype,'play').mockImplementation(function(){Object.defineProperty(this,'paused',{value:false,configurable:true});this.dispatchEvent(new Event('play'));this.dispatchEvent(new Event('playing'));return Promise.resolve();});
   pause=vi.spyOn(HTMLMediaElement.prototype,'pause').mockImplementation(function(){Object.defineProperty(this,'paused',{value:true,configurable:true});this.dispatchEvent(new Event('pause'));});
   vi.stubGlobal('requestAnimationFrame',()=>1);vi.stubGlobal('cancelAnimationFrame',()=>{});
   host=document.createElement('div');document.body.append(host);root=createRoot(host);
 });
 afterEach(()=>{act(()=>root.unmount());host.remove();vi.restoreAllMocks();vi.unstubAllGlobals();delete globalThis.IS_REACT_ACT_ENVIRONMENT;});
 const named=(parent,text)=>[...parent.querySelectorAll('button')].find(button=>button.textContent===text);
+const finishNarration=audio=>{
+  Object.defineProperties(audio,{
+    duration:{value:10,configurable:true},ended:{value:true,configurable:true},paused:{value:true,configurable:true},
+    played:{value:{length:1,start:()=>0,end:()=>10},configurable:true},
+  });
+  audio.currentTime=10;
+  audio.dispatchEvent(new Event('ended'));
+};
 async function begin(pages=makePages()){
   await act(async()=>root.render(<StoryFlipBook pages={pages} pageAudio={audioUrls} title="قصة" mode="quiet" immersive isTeacher/>));
   await act(async()=>named(host,'ابدأ القراءة').click());
@@ -43,7 +51,7 @@ describe('native story vocabulary flow',()=>{
     const narration=host.querySelector('audio[data-story-narration-page]');
     expect(narration.getAttribute('src')).toMatch(/^blob:prepared-/);
     expect(narration.dataset.storyAudioSource).toBe(audioUrls[0]);
-    await act(async()=>narration.dispatchEvent(new Event('ended')));
+    await act(async()=>finishNarration(narration));
     const card=host.querySelector('[data-story-vocabulary]'),wordAudio=card.querySelector('audio');
     expect(wordAudio.getAttribute('src')).toMatch(/^blob:prepared-/);
     expect(wordAudio.dataset.storyAudioSource).toBe('https://example.test/word-0.mp3');
@@ -58,7 +66,7 @@ describe('native story vocabulary flow',()=>{
     expect(host.querySelector('[data-story-vocabulary]')).toBeNull();
     expect(named(host.querySelector('footer'),'التالي').disabled).toBe(true);
     const narration=host.querySelector('audio[data-story-narration-page]');
-    await act(async()=>narration.dispatchEvent(new Event('ended')));
+    await act(async()=>finishNarration(narration));
     const card=host.querySelector('[data-story-vocabulary]');
     expect(card.textContent).toContain('جَزَرَةٌ');
     const wordAudio=card.querySelector('audio');
@@ -73,7 +81,7 @@ describe('native story vocabulary flow',()=>{
   });
   it('does not play a disabled word recording and leaves navigation usable',async()=>{
     await begin(makePages(false));
-    await act(async()=>host.querySelector('audio[data-story-narration-page]').dispatchEvent(new Event('ended')));
+    await act(async()=>finishNarration(host.querySelector('audio[data-story-narration-page]')));
     const card=host.querySelector('[data-story-vocabulary]');
     expect(card.querySelector('audio')).toBeNull();
     expect(named(card,'التالي').disabled).toBe(false);
@@ -81,7 +89,7 @@ describe('native story vocabulary flow',()=>{
   });
   it('allows an explicit continuation after blocked word playback and stops it on close',async()=>{
     await begin();
-    await act(async()=>host.querySelector('audio[data-story-narration-page]').dispatchEvent(new Event('ended')));
+    await act(async()=>finishNarration(host.querySelector('audio[data-story-narration-page]')));
     let card=host.querySelector('[data-story-vocabulary]');
     await act(async()=>card.querySelector('audio').dispatchEvent(new Event('error')));
     expect(named(card,'متابعة دون صوت').disabled).toBe(false);
@@ -95,8 +103,12 @@ describe('native story vocabulary flow',()=>{
     const pages=makePages(false).map((html)=>html);
     await act(async()=>root.render(<StoryFlipBook pages={pages} pageAudio={[]} title="قصة" mode="quiet" immersive isTeacher onComplete={onComplete}/>));
     await act(async()=>named(host,'ابدأ القراءة').click());
+    await act(async()=>named(host.querySelector('footer'),'أنهيت القراءة').click());
+    expect(host.querySelector('[data-story-vocabulary]')).toBeNull();
     await act(async()=>named(host.querySelector('footer'),'التالي').click());
     await act(async()=>named(host.querySelector('[data-story-vocabulary]'),'التالي').click());
+    await act(async()=>named(host.querySelector('footer'),'أنهيت القراءة').click());
+    expect(host.querySelector('[data-story-vocabulary]')).toBeNull();
     const lastNext=named(host.querySelector('footer'),'التالي');
     expect(lastNext.disabled).toBe(false);
     await act(async()=>lastNext.click());

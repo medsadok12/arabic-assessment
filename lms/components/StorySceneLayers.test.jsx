@@ -11,7 +11,7 @@ const box=(left,top,width,height)=>({left,top,width,height,right:left+width,bott
 const config=normalizeStoryScene({enabled:true,backgroundUrl:'/base.webp',items:[{id:'rabbit',word:'أَرْنَبٌ',imageUrl:'/rabbit.webp',audioUrl:'/rabbit.mp3',x:51,y:37,width:35,height:35}]});
 let host,root,content,contentRef;
 beforeEach(()=>{
-  vi.clearAllMocks();audio.options=[];audio.failed=false;globalThis.IS_REACT_ACT_ENVIRONMENT=true;
+  vi.clearAllMocks();audio.options=[];audio.failed=false;audio.playingId=null;globalThis.IS_REACT_ACT_ENVIRONMENT=true;
   host=document.createElement('div');host.className='sfb-fullscreen';document.body.append(host);
   Object.defineProperties(host,{clientWidth:{value:800},clientHeight:{value:600}});
   content=document.createElement('div');host.append(content);
@@ -29,6 +29,56 @@ const ready=()=>act(()=>host.querySelectorAll('.story-scene-picture img').forEac
 const clickRabbit=()=>act(()=>host.querySelector('[data-story-scene-object="rabbit"]').click());
 
 describe('فصل عنصر واحد دون نسخة أو حلقة حوله',()=>{
+  it('يبقي تركيب المشهد المحمّل ثابتًا أثناء القفل ويمنع اللمس ولوحة المفاتيح قبل القراءة',()=>{
+    const interact=vi.fn();mount({active:true,locked:true,onInteract:interact});ready();
+    const picture=host.querySelector('.story-scene-picture');
+    const rabbit=host.querySelector('[data-story-scene-object="rabbit"]');
+    const background=picture.querySelector('.story-scene-background'),sprite=rabbit.querySelector('img');
+    expect(picture.style.visibility).toBe('visible');expect(picture.style.pointerEvents).toBe('none');
+    expect(content.querySelector('img').style.visibility).toBe('hidden');
+    expect(rabbit.disabled).toBe(true);expect(audio.options.at(-1).enabled).toBe(false);
+    clickRabbit();
+    act(()=>picture.dispatchEvent(new MouseEvent('click',{bubbles:true,detail:1,clientX:670,clientY:220})));
+    act(()=>rabbit.dispatchEvent(new MouseEvent('click',{bubbles:true,detail:0})));
+    expect(audio.play).not.toHaveBeenCalled();expect(interact).not.toHaveBeenCalled();
+    expect(host.querySelector('[data-story-scene-modal]')).toBeNull();expect(host.querySelector('.story-scene-label')).toBeNull();
+    mount({active:true,locked:false,onInteract:interact});
+    expect(host.querySelector('.story-scene-background')).toBe(background);
+    expect(host.querySelector('[data-story-scene-object="rabbit"] img')).toBe(sprite);
+    expect(rabbit.disabled).toBe(false);expect(picture.style.pointerEvents).toBe('auto');
+    expect(audio.options.at(-1).enabled).toBe(true);clickRabbit();
+    expect(audio.play).toHaveBeenCalledTimes(1);expect(interact).toHaveBeenCalledTimes(1);
+    expect(host.querySelector('[data-story-scene-modal]')).not.toBeNull();
+  });
+  it('يغلق التعلم ويوقف التسجيل فور إعادة القفل دون فقد العنصر أو إعادة فتحه تلقائيًا',()=>{
+    const interact=vi.fn();mount({locked:false,onInteract:interact});ready();clickRabbit();
+    const replay=host.querySelector('.story-scene-replay');
+    expect(host.querySelector('[data-story-scene-modal]')).not.toBeNull();
+    expect(host.querySelectorAll('[data-story-scene-object="rabbit"]')).toHaveLength(1);
+    audio.stop.mockClear();audio.playingId='rabbit';
+    mount({locked:true,onInteract:interact});
+    expect(audio.stop).toHaveBeenCalled();expect(audio.options.at(-1).enabled).toBe(false);
+    expect(host.querySelector('[data-story-scene-modal]')).toBeNull();expect(host.querySelector('.story-scene-label')).toBeNull();
+    expect(host.querySelector('.story-scene-picture').style.visibility).toBe('visible');
+    expect(host.querySelectorAll('.story-scene-picture [data-story-scene-object="rabbit"]')).toHaveLength(1);
+    expect(host.querySelector('[data-story-scene-object="rabbit"]').disabled).toBe(true);
+    expect(host.querySelector('[data-story-scene-layer]').hasAttribute('data-story-word-audio-playing')).toBe(false);
+    expect(content.inert).not.toBe(true);
+    act(()=>replay.click());clickRabbit();
+    expect(audio.play).toHaveBeenCalledTimes(1);expect(interact).toHaveBeenCalledTimes(1);
+    mount({locked:false,onInteract:interact});
+    expect(host.querySelector('[data-story-scene-modal]')).toBeNull();
+    expect(audio.play).toHaveBeenCalledTimes(1);
+    clickRabbit();expect(audio.play).toHaveBeenCalledTimes(2);expect(interact).toHaveBeenCalledTimes(2);
+  });
+  it('لا يسمح فتح القفل وحده بالتفاعل مع صفحة غير نشطة',()=>{
+    mount({active:false,locked:true});ready();mount({active:false,locked:false});
+    const picture=host.querySelector('.story-scene-picture');
+    expect(picture.style.visibility).toBe('visible');expect(picture.style.pointerEvents).toBe('none');
+    expect(host.querySelector('[data-story-scene-object="rabbit"]').disabled).toBe(true);
+    act(()=>picture.dispatchEvent(new MouseEvent('click',{bubbles:true,detail:1,clientX:670,clientY:220})));
+    expect(audio.play).not.toHaveBeenCalled();expect(host.querySelector('[data-story-scene-modal]')).toBeNull();
+  });
   it('يقفل الجسم باللمس ولوحة المفاتيح مع بقاء الصورة، ثم يفتح التفاعل بعد القراءة',()=>{
     mount({active:false});ready();
     const rabbit=host.querySelector('[data-story-scene-object="rabbit"]');

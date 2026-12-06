@@ -37,13 +37,16 @@ vi.mock('./StoryReadAlong', async () => {
     }, [props.html, pager]);
     React.useEffect(()=>{props.onVocabularyAudioStop?.(harness.wordStop);return()=>props.onVocabularyAudioStop?.(null);},[props.onVocabularyAudioStop]);
     return <div style={props.style} data-test-reading-pane data-part={part} data-active-word={props.activeWord}
-      data-vocabulary-sound={String(props.vocabularySound)} data-vocabulary-active={String(props.imageVocabularyActive)}>
+      data-vocabulary-sound={String(props.vocabularySound)} data-vocabulary-active={String(props.imageVocabularyActive)} data-vocabulary-locked={String(props.imageVocabularyLocked)}>
       <div className="story-page-reading" tabIndex={0}>{htmlToText(props.html)}</div>
     </div>;
   } };
 });
 
 const pages = ['<p>أَنا أَعيشُ مَعَ عائِلَتي.</p>', '<p>أَنا أُحِبُّ عائِلَتي كَثيرًا.</p>'];
+const interactivePages=pages.map(html=>writeStoryLearning(`<img src="/family.webp">${html}`,{
+  imageVocabulary:{enabled:true,items:[{id:'family',word:'عائِلَةٌ',forms:['عائلتي'],audioUrl:'/family.mp3'}]},
+}));
 const sources = ['https://example.test/original-first.mp3', 'https://example.test/original-second.mp3'];
 const timings = [{ index: 0, start: .2, end: .45 }, { index: 1, start: .5, end: .9 },
   { index: 2, start: 1, end: 1.3 }, { index: 3, start: 1.5, end: 1.9 }];
@@ -88,11 +91,16 @@ beforeEach(() => {
   }));
   mediaPlay = vi.spyOn(HTMLMediaElement.prototype, 'play').mockImplementation(function () {
     Object.defineProperty(this, 'paused', { configurable: true, value: false });
+    Object.defineProperty(this, 'ended', { configurable: true, value: false });
     this.dispatchEvent(new Event('play')); this.dispatchEvent(new Event('playing'));
     return Promise.resolve();
   });
   mediaPause = vi.spyOn(HTMLMediaElement.prototype, 'pause').mockImplementation(function () {
     Object.defineProperty(this, 'paused', { configurable: true, value: true }); this.dispatchEvent(new Event('pause'));
+  });
+  vi.spyOn(HTMLMediaElement.prototype,'load').mockImplementation(function(){
+    this.currentTime=0;
+    Object.defineProperties(this,{ended:{configurable:true,value:false},played:{configurable:true,value:{length:0,start:()=>0,end:()=>0}}});
   });
   host = document.createElement('div'); document.body.append(host); root = createRoot(host);
 });
@@ -123,41 +131,49 @@ function expectOnlyReadingControls() {
   const controls = [...host.querySelectorAll('button,a')];
   expect(controls).toHaveLength(3);
   expect(controls.some(node => /خروج/.test(node.textContent))).toBe(true);
-  expect(button('التالي')).toBeDefined(); expect(button('رجوع')).toBeDefined();
+  expect(button('التالي') || button('أنهيت القراءة')).toBeDefined(); expect(button('رجوع')).toBeDefined();
 }
 
 describe('immersive story reader', () => {
   it('unlocks image and word interactions only on narration completion, then locks again for replay and each page',async()=>{
     await render();
-    expect(pane().dataset.vocabularyActive).toBe('false');
+    expect(pane().dataset.vocabularyLocked).toBe('true');
     await begin();
     const audio=host.querySelector('audio');
-    expect(pane().dataset.vocabularyActive).toBe('false');
+    expect(pane().dataset.vocabularyActive).toBe('true');
+    expect(pane().dataset.vocabularyLocked).toBe('true');
     await act(async()=>host.querySelector('.story-page-reading').click());
     expect(audio.paused).toBe(true);
-    expect(pane().dataset.vocabularyActive).toBe('false');
+    expect(pane().dataset.vocabularyLocked).toBe('true');
     await act(async()=>host.querySelector('.story-page-reading').click());
     await act(async()=>{audio.currentTime=99;audio.dispatchEvent(new Event('timeupdate'));});
-    expect(pane().dataset.vocabularyActive).toBe('false');
-    const finish=()=>act(async()=>{Object.defineProperty(audio,'paused',{configurable:true,value:true});audio.dispatchEvent(new Event('ended'));});
+    expect(pane().dataset.vocabularyLocked).toBe('true');
+    const finish=()=>act(async()=>{
+      Object.defineProperties(audio,{paused:{configurable:true,value:true},ended:{configurable:true,value:true},
+        duration:{configurable:true,value:10},played:{configurable:true,value:{length:1,start:()=>0,end:()=>10}}});
+      audio.currentTime=10;audio.dispatchEvent(new Event('timeupdate'));audio.dispatchEvent(new Event('ended'));
+    });
     await finish();
-    expect(pane().dataset.vocabularyActive).toBe('true');
+    expect(pane().dataset.vocabularyLocked).toBe('false');
     await act(async()=>host.querySelector('.story-page-reading').click());
-    expect(pane().dataset.vocabularyActive).toBe('false');
+    expect(pane().dataset.vocabularyLocked).toBe('true');
     await act(async()=>{Object.defineProperty(audio,'paused',{configurable:true,value:true});audio.dispatchEvent(new Event('error'));});
-    expect(pane().dataset.vocabularyActive).toBe('false');
+    expect(pane().dataset.vocabularyLocked).toBe('true');
     await act(async()=>host.querySelector('.story-page-reading').click());
     await finish();
-    expect(pane().dataset.vocabularyActive).toBe('true');
+    expect(pane().dataset.vocabularyLocked).toBe('false');
     await act(async()=>button('التالي').click());
-    expect(pane().dataset.vocabularyActive).toBe('false');
+    expect(pane().dataset.vocabularyLocked).toBe('true');
     await act(async()=>button('رجوع').click());
-    expect(pane().dataset.vocabularyActive).toBe('false');
+    expect(pane().dataset.vocabularyLocked).toBe('true');
   });
 
-  it('keeps interactions usable in explicitly silent reading and pages without a recording',async()=>{
-    await render({pageAudio:[]});await begin();
-    expect(pane().dataset.vocabularyActive).toBe('true');
+  it('requires explicit reading completion before interaction on pages without a recording',async()=>{
+    await render({pages:interactivePages,pageAudio:[]});await begin();
+    expect(pane().dataset.vocabularyLocked).toBe('true');
+    await act(async()=>button('أنهيت القراءة').click());
+    expect(page()).toBe('0');
+    expect(pane().dataset.vocabularyLocked).toBe('false');
   });
 
   it('offers the sound choice when image-word recordings are the only audio and propagates silence',async()=>{
@@ -270,12 +286,14 @@ describe('immersive story reader', () => {
   });
 
   it('keeps silent reading silent across text taps and page changes when sound is unchecked before starting', async () => {
-    await render();
+    await render({pages:interactivePages});
     const checkbox = host.querySelector('input[type="checkbox"]');
     expect(checkbox).not.toBeNull(); expect(checkbox.checked).toBe(true);
     await act(async () => checkbox.click()); await begin();
     expect(mediaPlay).not.toHaveBeenCalled();
     await act(async () => host.querySelector('.story-page-reading').click());
+    await act(async () => button('أنهيت القراءة').click());
+    expect(page()).toBe('0');
     await act(async () => button('التالي').click());
     expect(page()).toBe('1'); expect(mediaPlay).not.toHaveBeenCalled(); expectOnlyReadingControls();
   });

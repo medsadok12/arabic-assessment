@@ -12,6 +12,7 @@ const CSS=`
 .story-scene-picture button.story-scene-object{cursor:inherit;}
 .story-scene-background{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none;}
 button.story-scene-object{position:absolute;margin:0;padding:0;border:0;background:transparent;display:block;cursor:pointer;transform-origin:center center;-webkit-tap-highlight-color:transparent;touch-action:manipulation;}
+button.story-scene-object:disabled{opacity:1;cursor:default;}
 button.story-scene-object:focus:not(:focus-visible){outline:none;box-shadow:none;}
 .story-scene-object img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;user-select:none;pointer-events:none;}
 .story-scene-modal{position:absolute;inset:0;z-index:70;background:rgba(255,253,245,.88);direction:rtl;color:#1A2B4A;font-family:var(--font-naskh),'Noto Naskh Arabic',serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:12px;padding:12px;box-sizing:border-box;}
@@ -111,17 +112,21 @@ function LiftDialog({target,selection,config,sound,play,stop,failed,onRestore,so
   </div>,target);
 }
 
-export default function StorySceneLayers({contentRef,config,active=true,sound=true,onInteract,onAudioStop,resolveAudioSource}) {
+export default function StorySceneLayers({contentRef,config,active=true,locked=false,sound=true,onInteract,onAudioStop,resolveAudioSource}) {
   const items=useMemo(()=>storySceneItems(config),[config]);
   const layer=useRef(null),pictureRef=useRef(null),masks=useRef(new Map()),buttons=useRef(new Map()),pictureBox=useRef(null);
   const [geometry,setGeometry]=useState(null),[loaded,setLoaded]=useState(()=>new Set()),[assetError,setAssetError]=useState(false);
   const [selection,setSelection]=useState(null),[target,setTarget]=useState(null);
   const interaction=useRef(onInteract);interaction.current=onInteract;
   const enabled=!!(config.enabled&&items.length);
-  const {play:playAudio,stop,failed,playingId}=useStoryWordAudio({enabled:enabled&&active&&sound&&config.audioEnabled,resolveAudioSource});
-  const play=useCallback(item=>{interaction.current?.();return playAudio(item);},[playAudio]);
+  const canInteract=enabled&&active&&!locked;
+  const interactionAllowed=useRef(canInteract);interactionAllowed.current=canInteract;
+  // يبقى تركيب الصورة ثابتًا؛ القفل يمنع التعلم باللمس حتى اكتمال قراءة الصفحة.
+  const visibleSelection=canInteract?selection:null;
+  const {play:playAudio,stop,failed,playingId}=useStoryWordAudio({enabled:canInteract&&sound&&config.audioEnabled,resolveAudioSource});
+  const play=useCallback(item=>{if(!interactionAllowed.current)return;interaction.current?.();return playAudio(item);},[playAudio]);
   useEffect(()=>{onAudioStop?.(stop);return()=>onAudioStop?.(null);},[onAudioStop,stop]);
-  useEffect(()=>{if(!active){setSelection(null);stop();}},[active,stop]);
+  useEffect(()=>{if(!active||locked){setSelection(null);stop();}},[active,locked,stop]);
   const required=useMemo(()=>[...(config.backgroundEnabled&&config.backgroundUrl?[config.backgroundUrl]:[]),...items.map(item=>item.imageUrl)],[config,items]);
   const ready=required.every(url=>loaded.has(url));
   const imageReady=event=>{
@@ -168,7 +173,7 @@ export default function StorySceneLayers({contentRef,config,active=true,sound=tr
     return rect&&mask?storySceneContainedRect(rect,mask.width,mask.height):null;
   },[sourceRect]);
   const choose=(item,event)=>{
-    if(!active||!ready||assetError||selection)return;
+    if(!interactionAllowed.current||!ready||assetError||selection)return;
     event?.preventDefault();event?.stopPropagation();
     const rect=buttons.current.get(item.id)?.getBoundingClientRect(),mask=masks.current.get(item.id);
     const from=rect&&mask?storySceneContainedRect(rect,mask.width,mask.height):null;if(!from?.width)return;
@@ -176,26 +181,26 @@ export default function StorySceneLayers({contentRef,config,active=true,sound=tr
   };
   const hit=(x,y)=>storyScenePick(items.map(item=>({item,rect:sourceRect(item),mask:masks.current.get(item.id)})),x,y);
   const click=event=>{
-    if(selection)return;
+    if(!interactionAllowed.current||selection)return;
     if(event.detail===0){const id=event.target.closest('[data-story-scene-object]')?.dataset.storySceneObject;const item=items.find(item=>item.id===id);if(item)choose(item,event);return;}
     const item=hit(event.clientX,event.clientY);if(item)choose(item,event);
     else event.stopPropagation();
   };
-  const restore=id=>{stop();setSelection(null);setTimeout(()=>buttons.current.get(id)?.focus({preventScroll:true}),0);};
+  const restore=id=>{stop();setSelection(null);setTimeout(()=>{if(interactionAllowed.current)buttons.current.get(id)?.focus({preventScroll:true});},0);};
   if(!enabled)return null;
-  return <><style>{CSS}</style><div ref={layer} className="story-scene-layer" data-story-scene-layer data-story-word-audio-playing={playingId||undefined}>
-    {geometry&&<div className="story-scene-picture" style={{...geometry,backgroundColor:config.backgroundEnabled?config.backgroundColor:undefined,pointerEvents:active&&ready&&!assetError?'auto':'none',visibility:ready&&!assetError?'visible':'hidden'}}
-      role="group" aria-label="عناصر صورة القصة" onClick={click}
-      onPointerMove={event=>{event.currentTarget.style.cursor=hit(event.clientX,event.clientY)?'pointer':'default';}}
+  return <><style>{CSS}</style><div ref={layer} className="story-scene-layer" data-story-scene-layer data-story-scene-locked={locked||undefined} data-story-word-audio-playing={canInteract?playingId||undefined:undefined}>
+    {geometry&&<div className="story-scene-picture" style={{...geometry,backgroundColor:config.backgroundEnabled?config.backgroundColor:undefined,pointerEvents:canInteract&&ready&&!assetError?'auto':'none',visibility:ready&&!assetError?'visible':'hidden'}}
+      role="group" aria-label="عناصر صورة القصة" aria-disabled={!canInteract} onClick={click}
+      onPointerMove={event=>{event.currentTarget.style.cursor=canInteract&&hit(event.clientX,event.clientY)?'pointer':'default';}}
       onPointerLeave={event=>{event.currentTarget.style.cursor='';}}>
       {config.backgroundEnabled&&config.backgroundUrl&&<img crossOrigin="anonymous" className="story-scene-background" src={config.backgroundUrl} alt="" onLoad={imageReady} onError={()=>setAssetError(true)} />}
-      {items.filter(item=>item.id!==selection?.item.id).map(item=><SceneObject key={item.id} item={item} disabled={!active||!ready||assetError}
+      {items.filter(item=>item.id!==visibleSelection?.item.id).map(item=><SceneObject key={item.id} item={item} disabled={!canInteract||!ready||assetError}
         buttonRef={button=>{if(button)buttons.current.set(item.id,button);else buttons.current.delete(item.id);}}
         onLoad={imageReady} onError={()=>setAssetError(true)} />)}
     </div>}
     {assetError&&<p className="story-scene-status" role="status">تعذّر تحميل عناصر الصورة.</p>}
     {!ready&&!assetError&&<p className="story-scene-status" role="status">تجهيز الصورة…</p>}
   </div>
-  {selection&&target&&active&&<LiftDialog target={target} selection={selection} config={config} sound={sound} play={play} stop={stop} failed={failed} onRestore={restore} sourceRect={sourceSpriteRect} />}
+  {visibleSelection&&target&&<LiftDialog target={target} selection={visibleSelection} config={config} sound={sound} play={play} stop={stop} failed={failed} onRestore={restore} sourceRect={sourceSpriteRect} />}
   </>;
 }

@@ -15,7 +15,6 @@ const StoryNarrationContext = createContext(null);
 const StoryPage = forwardRef(function StoryPage({ html, pageNum, total, isRight, mirrorX }, ref) {
   const narr = useContext(StoryNarrationContext);
   const narration = narr?.stateOf(pageNum - 1);
-  const vocabularyReady = narr?.wordSound === false || !narration?.hasAudio || narration.ended;
   const receivePager = useCallback(controller => narr?.registerReadingPager?.(pageNum - 1, controller), [narr?.registerReadingPager, pageNum]);
   const receiveWordAudio = useCallback(stop => narr?.registerWordAudioStop?.(pageNum - 1, stop), [narr?.registerWordAudioStop, pageNum]);
   return (
@@ -43,7 +42,8 @@ const StoryPage = forwardRef(function StoryPage({ html, pageNum, total, isRight,
           initialReadingAnchor={narr?.getReadingAnchor?.(pageNum - 1) || 0}
           style={{ flex: '1 1 auto', minHeight: 0 }} html={html}
           enabled={narration?.readAlong} activeWord={narration?.activeWord ?? -1}
-          imageVocabularyActive={vocabularyReady && narr?.wordInteractionsActive !== false && (!narr?.wordVisiblePages || narr.wordVisiblePages.includes(pageNum - 1))}
+          imageVocabularyActive={narr?.wordInteractionsActive !== false && (!narr?.wordVisiblePages || narr.wordVisiblePages.includes(pageNum - 1))}
+          imageVocabularyLocked={!narr?.canInteract?.(pageNum - 1)}
           vocabularySound={narr?.wordSound !== false} onVocabularyInteract={narr?.pause}
           onVocabularyAudioStop={receiveWordAudio} vocabularySeen={narr?.imageVocabularySeen}
           resolveAudioSource={narr?.resolveAudioSource} />
@@ -234,6 +234,8 @@ export default function StoryFlipBook({
   }, []);
   const narrated = useRef(new Set());
   const learningKey = useMemo(()=>storedPages.join('\u0000') + storedAudio.join('\u0000'),[storedPages,storedAudio]);
+  const manualScope = JSON.stringify([storyId,shareToken,learningKey]);
+  const [manualRead, setManualRead] = useState({ scope:manualScope, pages:new Set() });
   useEffect(() => { vocabularyRead.current.clear(); imageVocabularySeen.current.clear(); narrated.current.clear(); setVocabularyPage(null); stopWordAudio(); }, [storyId,learningKey,stopWordAudio]);
   useEffect(() => { setVocabularyPage(null); }, [current]);
   useEffect(() => { if (isImmersive && !readingStarted) setVocabularyPage(null); }, [isImmersive,readingStarted]);
@@ -330,7 +332,13 @@ export default function StoryFlipBook({
     hasNext: current + step < totalPages,
     onAdvance: () => safeFlip('next'),
     allowAutoAdvance: !isImmersive,
+    onPageStarted: page => setManualRead(previous => {
+      if (previous.scope !== manualScope || !previous.pages.has(page)) return previous;
+      const next = new Set(previous.pages); next.delete(page);
+      return { scope:manualScope, pages:next };
+    }),
     onPageEnded: page => {
+      if (!narrationRef.current?.canInteract(page)) return false;
       narrated.current.add(page);
       if (!vocabularyMode || page !== currentRef.current || (isImmersive && !readingStarted) || !hasStoryVocabulary(learning[page])) return false;
       setVocabularyPage(page);
@@ -339,6 +347,20 @@ export default function StoryFlipBook({
   });
   const narrationRef = useRef(narr);
   narrationRef.current = narr;
+  const canInteract = page => narr.canInteract(page)
+    || (manualRead.scope === manualScope && manualRead.pages.has(page));
+  const hasInteractivePage = page => hasStoryVocabulary(learning[page]) || (learning[page]?.imageEnabled
+    && (learning[page].imageVocabulary?.enabled || learning[page].imageScene?.enabled));
+  const canConfirmRead = page => hasInteractivePage(page) && !canInteract(page)
+    && (!audioEnabled || !narr.stateOf(page).hasAudio || narr.stateOf(page).failed);
+  const manualConfirmationPending = (!quiet || !!currentReading) && !hasNextPart && visiblePages.some(canConfirmRead);
+  const confirmManualRead = () => {
+    if (!manualConfirmationPending) return false;
+    narr.pause();
+    setManualRead(previous => ({ scope:manualScope,
+      pages:new Set([...(previous.scope === manualScope ? previous.pages : []), ...visiblePages.filter(canConfirmRead)]) }));
+    return true;
+  };
   useEffect(() => {
     if (!isImmersive) return;
     if (fullscreen.fullscreen) { wasFullscreen.current = true; return; }
@@ -409,8 +431,9 @@ export default function StoryFlipBook({
         return;
       }
     }
+    if (dir === 'next' && confirmManualRead()) return;
     if (vocabularyMode && dir === 'next' && !confirmedVocabulary && hasStoryVocabulary(learning[current]) && !vocabularyRead.current.has(current)) {
-      if (audioEnabled && narr.stateOf(current).hasAudio && !narrated.current.has(current) && !narr.stateOf(current).failed) return;
+      if (!canInteract(current)) return;
       narr.pause();
       setVocabularyPage(current);
       return;
@@ -421,7 +444,7 @@ export default function StoryFlipBook({
       if (nextPage >= 0 && nextPage < totalPages && narr.stateOf(nextPage).hasAudio) narr.start(nextPage, true);
     }
     safeFlip(dir);
-  }, [quiet, current, narr, safeFlip, isImmersive, audioEnabled, totalPages, learning, vocabularyMode,stopWordAudio]);
+  }, [quiet, current, narr, safeFlip, isImmersive, audioEnabled, totalPages, learning, vocabularyMode,stopWordAudio,manualRead,manualScope,hasNextPart]);
   const continueVocabulary = () => {
     if (vocabularyPage !== current) { setVocabularyPage(null); return; }
     vocabularyRead.current.add(current);
@@ -437,15 +460,16 @@ export default function StoryFlipBook({
     || (page.imageEnabled && page.imageVocabulary?.enabled && page.imageVocabulary.audioEnabled
       && page.imageVocabulary.items.some(word=>word.enabled && word.audioEnabled && word.audioUrl)));
   const narrationPending = vocabularyPending && audioEnabled && narr.stateOf(current).hasAudio
-    && !narrated.current.has(current) && !narr.stateOf(current).failed && !hasNextPart;
+    && !canInteract(current) && !narr.stateOf(current).failed && !hasNextPart;
   const finishReading = () => {
+    if (confirmManualRead()) return;
     if (vocabularyPending) {
       if (!narrationPending) { narr.pause(); setVocabularyPage(current); }
       return;
     }
     onComplete?.();
   };
-  const narrationContext = { ...narr, quiet, registerReadingPager, getReadingAnchor,
+  const narrationContext = { ...narr, canInteract, quiet, registerReadingPager, getReadingAnchor,
     registerWordAudioStop, imageVocabularySeen:imageVocabularySeen.current,
     wordSound:audioEnabled, wordInteractionsActive:!isImmersive || readingStarted,
     wordVisiblePages:visiblePages, resolveAudioSource };
@@ -585,7 +609,12 @@ export default function StoryFlipBook({
             {narr.stateOf(current).hasAudio && listenBtn(current, 'round')}
           </div>}
 
-          {!isLastPage || hasNextPart ? (
+          {manualConfirmationPending ? (
+            <NavBtn kind="next" onClick={confirmManualRead}
+              style={{ flex:'1 1 0', maxWidth:isImmersive ? 104 : 160, minWidth:0, padding:'0 10px' }}>
+              أنهيت القراءة
+            </NavBtn>
+          ) : !isLastPage || hasNextPart ? (
             <NavBtn kind="next" onClick={() => navigateReading('next')} disabled={narrationPending}
               style={{ flex: '1 1 0', maxWidth: isImmersive ? 104 : 150, minWidth: 0, padding: '0 10px' }}>
               {quiet ? 'التالي' : 'التالي ◀'}
@@ -726,8 +755,10 @@ export default function StoryFlipBook({
             {narr.hasAudio && <AutoFlipToggle on={narr.autoFlip} onToggle={narr.toggleAuto} />}
           </span>
 
-          {!isLastPage ? (
-            <NavBtn kind="next" onClick={() => safeFlip('next')}>التالي ◀</NavBtn>
+          {manualConfirmationPending ? (
+            <NavBtn kind="next" onClick={confirmManualRead}>أنهيت القراءة</NavBtn>
+          ) : !isLastPage ? (
+            <NavBtn kind="next" onClick={() => navigateReading('next')}>التالي ◀</NavBtn>
           ) : isTeacher ? (
             <NavBtn kind="next" disabled>التالي ◀</NavBtn>
           ) : read ? (
@@ -792,8 +823,10 @@ export default function StoryFlipBook({
         }}>
           <NavBtn kind="prev" onClick={() => safeFlip('prev')} disabled={current === 0}>▶ رجوع</NavBtn>
           <span style={{ color: '#94a3b8', fontSize: '.8rem', fontWeight: 700, direction: 'ltr' }}>{totalPages} / {current+1}</span>
-          {!isLastPage ? (
-            <NavBtn kind="next" onClick={() => safeFlip('next')}>التالي ◀</NavBtn>
+          {manualConfirmationPending ? (
+            <NavBtn kind="next" onClick={confirmManualRead}>أنهيت القراءة</NavBtn>
+          ) : !isLastPage ? (
+            <NavBtn kind="next" onClick={() => navigateReading('next')}>التالي ◀</NavBtn>
           ) : isTeacher ? (
             <NavBtn kind="next" disabled>التالي ◀</NavBtn>
           ) : read ? (

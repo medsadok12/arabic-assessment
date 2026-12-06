@@ -17,6 +17,31 @@ import { readAlongActiveWord } from '../lib/story-read-along';
 
 const AUTO_KEY = 'aarem-story-autoflip';
 
+// A seek can reach `ended` without playing the words before it. Only native
+// played ranges describe what the student actually heard; allow 150 ms total
+// for browser rounding at the recording boundaries.
+export function hasCompleteStoryPlayback(audio) {
+  const duration = audio?.duration;
+  if (!audio?.ended || audio.seeking || !Number.isFinite(duration) || duration <= 0
+    || !Number.isFinite(audio.currentTime) || Math.abs(duration - audio.currentTime) > .15) return false;
+  try {
+    const ranges = [];
+    for (let index = 0; index < audio.played.length; index++) {
+      const start = audio.played.start(index), end = audio.played.end(index);
+      if (!Number.isFinite(start) || !Number.isFinite(end) || end < start) return false;
+      ranges.push([Math.max(0, Math.min(duration, start)), Math.max(0, Math.min(duration, end))]);
+    }
+    if (!ranges.length) return false;
+    ranges.sort((a, b) => a[0] - b[0]);
+    let covered = 0, edge = 0;
+    for (const [start, end] of ranges) {
+      covered += Math.max(0, end - Math.max(edge, start));
+      edge = Math.max(edge, end);
+    }
+    return duration - covered <= Math.min(.15, duration * .02) + 1e-7;
+  } catch { return false; }
+}
+
 /* ── أنماط الأزرار ثلاثية الأبعاد (لا تكفي الأنماط المضمَّنة لحالة :active) ── */
 const CSS = `
   .snb { position:relative; overflow:hidden; display:inline-flex; align-items:center; justify-content:center; gap:8px;
@@ -44,12 +69,18 @@ const CSS = `
 `;
 
 export function useStoryNarration({ pageAudio = [], visiblePages = [], hasNext = false, onAdvance,
-  storyId, shareToken, pages = [], allowAutoAdvance = true, onPageEnded, resolveAudioSource = source=>source }) {
+  storyId, shareToken, pages = [], allowAutoAdvance = true, onPageEnded, onPageStarted, resolveAudioSource = source=>source }) {
   const audioRef = useRef(null);
   const pageRef  = useRef(null);  // الصفحة المحمَّلة في العنصر الآن (متزامن فوراً بلا انتظار رسم)
   const autoRef  = useRef(false); // شغّل أول صفحة ظاهرة تلقائياً بعد القلب
   const sourceRef = useRef(null);
   const requestRef = useRef(0);
+  const readingRun = useRef(null);
+  const completedReading = useRef(new Map());
+  const [, refreshReadingCompletion] = useState(0);
+  const scopeKey = JSON.stringify([storyId ?? '', shareToken ?? '', pageAudio, pages]);
+  const canInteract = p => completedReading.current.get(p)?.scope === scopeKey
+    && completedReading.current.get(p)?.source === pageAudio[p];
 
   const [page,      setPage]      = useState(null);
   const [playing,   setPlaying]   = useState(false);
@@ -106,15 +137,22 @@ export function useStoryNarration({ pageAudio = [], visiblePages = [], hasNext =
     if (!el || !src) return false;
     autoRef.current = false;
     const request = ++requestRef.current;
-    if (pageRef.current !== p || sourceRef.current !== src) {
-      el.src = resolveAudioSource(src);
+    const freshRun = pageRef.current !== p || sourceRef.current !== src || fromStart
+      || endedPage === p || readingRun.current?.scope !== scopeKey;
+    completedReading.current.delete(p);
+    refreshReadingCompletion(value => value + 1);
+    onPageStarted?.(p);
+    if (freshRun) {
+      const resolvedSource = resolveAudioSource(src);
+      el.src = resolvedSource;
+      // Reloading the same resource starts a new `played` history on replay.
+      // Keep the same element so Safari retains the child's tap authorization.
+      if (pageRef.current === p && sourceRef.current === src) el.load();
+      try { el.currentTime = 0; } catch {}
+      readingRun.current = { scope:scopeKey, page:p, source:src, resolvedSource, started:false };
       pageRef.current = p;
       sourceRef.current = src;
       setPage(p);
-      setProgress(0);
-      setActiveWord({ page: null, index: -1 });
-    } else if (fromStart) {
-      el.currentTime = 0;
       setProgress(0);
       setActiveWord({ page: null, index: -1 });
     }
@@ -182,8 +220,13 @@ export function useStoryNarration({ pageAudio = [], visiblePages = [], hasNext =
   const sourceKey = pageAudio.join('\u0000');
   useEffect(() => {
     const p = pageRef.current;
-    if (p !== null && sourceRef.current !== pageAudio[p]) stop();
-  }, [sourceKey]); // eslint-disable-line react-hooks/exhaustive-deps
+    if (p !== null && (sourceRef.current !== pageAudio[p] || readingRun.current?.scope !== scopeKey)) {
+      completedReading.current.clear();
+      readingRun.current = null;
+      refreshReadingCompletion(value => value + 1);
+      stop();
+    }
+  }, [sourceKey, scopeKey]); // eslint-disable-line react-hooks/exhaustive-deps
 
   /* قلب الصفحة: أوقف صوت أي صفحة لم تعد ظاهرة، أو أكمل تلقائياً بعد قلب آلي */
   const visKey = visiblePages.join(',');
@@ -198,6 +241,20 @@ export function useStoryNarration({ pageAudio = [], visiblePages = [], hasNext =
 
   const handleEnded = () => {
     const p = pageRef.current;
+    const el = audioRef.current;
+    const run = readingRun.current;
+    let currentSourceMatches = false;
+    try {
+      currentSourceMatches = !el?.currentSrc || new URL(el.currentSrc, document.baseURI).href
+        === new URL(run?.resolvedSource, document.baseURI).href;
+    } catch {}
+    if (p !== null && run?.started && run.scope === scopeKey && run.page === p
+      && run.source === pageAudio[p] && sourceRef.current === pageAudio[p]
+      && el?.getAttribute('src') === run.resolvedSource && currentSourceMatches && visiblePages.includes(p)
+      && hasCompleteStoryPlayback(el)) {
+      completedReading.current.set(p, { scope:scopeKey, source:pageAudio[p] });
+      refreshReadingCompletion(value => value + 1);
+    }
     setPlaying(false);
     setProgress(1);
     setActiveWord({ page: null, index: -1 });
@@ -236,7 +293,7 @@ export function useStoryNarration({ pageAudio = [], visiblePages = [], hasNext =
       onPause={() => setPlaying(false)}
       onEmptied={() => { setPlaying(false); setActiveWord({ page: null, index: -1 }); }}
       onWaiting={() => setWaiting(true)}
-      onPlaying={() => { setPlaying(true); setWaiting(false); }}
+      onPlaying={() => { if (readingRun.current) readingRun.current.started = true; setPlaying(true); setWaiting(false); }}
       onEnded={handleEnded}
       onError={() => { if (pageRef.current !== null) { setPlaying(false); setWaiting(false); setFailedPage(pageRef.current); setActiveWord({ page: null, index: -1 }); } }}
       onTimeUpdate={(e) => {
@@ -257,12 +314,13 @@ export function useStoryNarration({ pageAudio = [], visiblePages = [], hasNext =
       progress: active ? progress : 0,
       ended:    endedPage === p,
       failed:   failedPage === p,
+      readingComplete: canInteract(p),
       readAlong: readAlong.enabledFor(p),
       activeWord: active && activeWord.page === p && readAlong.enabledFor(p) ? activeWord.index : -1,
     };
   };
 
-  return { audioElement, hasAudio, stateOf, start, startAtWord, pause, stop, toggle, autoFlip, toggleAuto };
+  return { audioElement, hasAudio, stateOf, canInteract, start, startAtWord, pause, stop, toggle, autoFlip, toggleAuto };
 }
 
 

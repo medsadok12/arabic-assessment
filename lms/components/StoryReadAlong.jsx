@@ -98,7 +98,7 @@ export function wrapReadAlongWords(root, originalHtml) {
 
 export default function StoryReadAlong({ html, enabled = false, activeWord = -1, balanced = false,
   paged = false, onReadingPager, initialReadingAnchor = 0, style, className,
-  imageVocabularyActive = true, vocabularySound = true, onVocabularyInteract,
+  imageVocabularyActive = true, imageVocabularyLocked = false, vocabularySound = true, onVocabularyInteract,
   onVocabularyAudioStop, vocabularySeen, resolveAudioSource, ...props }) {
   const rootRef = useRef(null);
   const lastScrollRef = useRef({ clean: null, index: -1 });
@@ -136,8 +136,12 @@ export default function StoryReadAlong({ html, enabled = false, activeWord = -1,
     const root = rootRef.current;
     if (!root) return;
     root.querySelectorAll('button[data-story-image-word]').forEach(word => {
-      word.disabled = !imageVocabularyActive;
+      word.disabled = !imageVocabularyActive || imageVocabularyLocked;
+      word.setAttribute('aria-disabled', String(word.disabled));
+      word.tabIndex = word.disabled ? -1 : 0;
+      if (word.disabled) word.setAttribute('aria-pressed', 'false');
     });
+    root.dataset.storyVocabularyLocked = String(imageVocabularyLocked);
     root.querySelectorAll('[data-story-word]').forEach(word => {
       word.classList.toggle('story-read-current', enabled && Number(word.dataset.storyWord) === activeWord);
     });
@@ -160,9 +164,9 @@ export default function StoryReadAlong({ html, enabled = false, activeWord = -1,
         : <div {...props} ref={rootRef} className={[className, useBalanced && 'story-balanced-content', paged && 'story-reading-paged'].filter(Boolean).join(' ') || undefined} data-story-balanced={String(useBalanced)} data-story-paged={String(paged)} data-story-active-word={enabled ? activeWord : -1}
             data-story-read-along={String(enabled)} style={readingStyle} dangerouslySetInnerHTML={safeMarkup} />}
       {clean !== null && imageScene?.enabled ? <StorySceneLayers key={clean} contentRef={rootRef} config={imageScene}
-        active={imageVocabularyActive} sound={vocabularySound} onInteract={onVocabularyInteract}
+        active={imageVocabularyActive} locked={imageVocabularyLocked} sound={vocabularySound} onInteract={onVocabularyInteract}
         onAudioStop={onVocabularyAudioStop} resolveAudioSource={resolveAudioSource} /> : clean !== null && imageVocabulary?.enabled && <StoryImageVocabulary contentKey={clean}
-        contentRef={rootRef} config={imageVocabulary} active={imageVocabularyActive}
+        contentRef={rootRef} config={imageVocabulary} active={imageVocabularyActive} locked={imageVocabularyLocked}
         sound={vocabularySound} onInteract={onVocabularyInteract}
         onAudioStop={onVocabularyAudioStop} seen={vocabularySeen} resolveAudioSource={resolveAudioSource} />}
     </>
