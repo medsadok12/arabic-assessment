@@ -2,9 +2,10 @@
 import { useState } from 'react';
 import AudioClipField from './AudioClipField';
 import StoryImageVocabularyEditor from './StoryImageVocabularyEditor';
+import StorySceneEditor from './StorySceneEditor';
 
 const control = { display:'flex', alignItems:'center', gap:8, minHeight:44, fontSize:14, fontWeight:700 };
-export default function StoryLearningEditor({ learning, onChange, uploadImage, uploadAudio, pageImageUrl, uploadHandImage, uploadImageWordAudio }) {
+export default function StoryLearningEditor({ learning, onChange, uploadImage, uploadAudio, pageImageUrl, uploadHandImage, uploadImageWordAudio, uploadSceneImage, uploadSceneAudio }) {
   const [busy, setBusy] = useState(false), [error, setError] = useState('');
   const word = learning.vocabulary;
   const patchWord = patch => onChange(current => ({ ...current, vocabulary:{ ...current.vocabulary, ...patch } }));
@@ -54,5 +55,7 @@ export default function StoryLearningEditor({ learning, onChange, uploadImage, u
     <StoryImageVocabularyEditor value={learning.imageVocabulary} pageImageUrl={pageImageUrl}
       uploadHandImage={uploadHandImage} uploadImageWordAudio={uploadImageWordAudio}
       onChange={update => onChange(current => ({ ...current, imageVocabulary:typeof update === 'function' ? update(current.imageVocabulary || {}) : update }))} />
+    <StorySceneEditor value={learning.imageScene} uploadImage={uploadSceneImage} uploadAudio={uploadSceneAudio}
+      onChange={update=>onChange(current=>({...current,imageScene:typeof update==='function'?update(current.imageScene||{}):update}))}/>
   </section>;
 }

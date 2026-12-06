@@ -1,5 +1,6 @@
 // إعدادات مستقلة لكل صفحة، محفوظة مع HTML الصفحة لتتحرك معها عند إعادة الترتيب.
 // لا تُضاف كلمة البطاقة إلى النص المقروء أو توقيتاته.
+import { normalizeStoryScene } from './story-scene.js';
 export const STORY_LEARNING_ATTR = 'data-sp-learning';
 
 function mediaUrl(value) {
@@ -56,6 +57,7 @@ export function normalizeStoryLearning(value) {
     readingFont: source.readingFont === 'naskh' ? 'naskh' : 'cairo',
     imageEnabled: source.imageEnabled !== false,
     audioEnabled: source.audioEnabled !== false,
+    imageScene: normalizeStoryScene(source.imageScene),
     imageVocabulary: normalizeStoryImageVocabulary(source.imageVocabulary),
     vocabulary: {
       enabled: word.enabled === true,

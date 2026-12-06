@@ -215,7 +215,7 @@ export default function StoryFlipBook({
   const touchStart = useRef(null);
   const pageAreaRef = useRef(null);
   const [current, setCurrent] = useState(0);
-  const prepareNearbyMedia=useMemo(()=>vocabularyMode && learning.some(page=>hasStoryVocabulary(page) || page.imageVocabulary?.enabled),[vocabularyMode,learning]);
+  const prepareNearbyMedia=useMemo(()=>vocabularyMode && learning.some(page=>hasStoryVocabulary(page) || page.imageVocabulary?.enabled || page.imageScene?.enabled),[vocabularyMode,learning]);
   const resolveAudioSource=useStoryMediaPreload({pages,pageAudio,learning,current,sound:audioEnabled,
     enabled:prepareNearbyMedia});
   const currentRef = useRef(current);
@@ -431,6 +431,8 @@ export default function StoryFlipBook({
   const vocabularyPending = vocabularyMode && hasStoryVocabulary(learning[current]) && !vocabularyRead.current.has(current);
   const hasReadingAudio = narr.hasAudio || learning.some(page =>
     (hasStoryVocabulary(page) && page.vocabulary.audioEnabled && page.vocabulary.audioUrl)
+    || (page.imageEnabled && page.imageScene?.enabled && page.imageScene.audioEnabled
+      && page.imageScene.items.some(item=>item.enabled && item.imageEnabled && item.audioEnabled && item.audioUrl))
     || (page.imageEnabled && page.imageVocabulary?.enabled && page.imageVocabulary.audioEnabled
       && page.imageVocabulary.items.some(word=>word.enabled && word.audioEnabled && word.audioUrl)));
   const narrationPending = vocabularyPending && audioEnabled && narr.stateOf(current).hasAudio
