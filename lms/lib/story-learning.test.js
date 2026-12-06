@@ -92,4 +92,43 @@ describe('story page learning metadata',()=>{
     expect(restored.imageScene).toEqual(learning.imageScene);
     expect(htmlToText(saved)).toBe(htmlToText(html));
   });
+  it('preserves composite parents, layer order and individual scale through disabled story saves',()=>{
+    const imageVocabulary=normalizeStoryImageVocabulary({enabled:false,liftEnabled:false,liftMotionEnabled:false,
+      liftSceneUrl:'/scene-clean.webp',items:[
+        {id:'cat-leg',word:'رِجْلٌ',enabled:false,liftEnabled:false,liftParentId:'cat',liftZ:4,liftScale:1.075,
+          liftImageUrl:'/leg.webp',audioUrl:'/leg.mp3'},
+        {id:'cat',word:'قِطَّةٌ',enabled:false,liftEnabled:false,liftZ:3,liftScale:1.05,liftImageUrl:'/cat.webp'},
+      ]});
+    const saved=writeStoryLearning(html,{imageVocabulary});
+    expect(readStoryLearning(saved).imageVocabulary).toEqual(imageVocabulary);
+    expect(readStoryLearning(saved).imageVocabulary.items[0]).toMatchObject({liftParentId:'cat',liftZ:4,liftScale:1.075,liftImageUrl:'/leg.webp',audioUrl:'/leg.mp3'});
+    expect(htmlToText(saved)).toBe(htmlToText(html));
+    expect(normalizeStoryImageVocabulary({...imageVocabulary,enabled:true,liftEnabled:true}).items).toEqual(imageVocabulary.items);
+  });
+  it('bounds scale and order and rejects unknown, self and cyclic composite parents without losing images',()=>{
+    const config=normalizeStoryImageVocabulary({items:[
+      {id:'root',word:'أُمٌّ',liftParentId:'root',liftZ:-2,liftScale:0,liftImageUrl:'/root.webp'},
+      {id:'child',word:'مَاءٌ',liftParentId:' root!? ',liftZ:800,liftScale:4,liftImageUrl:'/child.webp'},
+      {id:'unknown',liftParentId:'missing',liftScale:' ',liftZ:NaN},
+      {id:'cycle-a',liftParentId:'cycle-b',liftImageUrl:'/a.webp'},
+      {id:'cycle-b',liftParentId:'cycle-a',liftImageUrl:'/b.webp'},
+      {id:'leaf',liftParentId:'cycle-a',liftImageUrl:'/leaf.webp'},
+    ]});
+    expect(config.items[0]).toMatchObject({liftParentId:'',liftZ:0,liftScale:1.02,liftImageUrl:'/root.webp'});
+    expect(config.items[1]).toMatchObject({liftParentId:'root',liftZ:100,liftScale:1.15,liftImageUrl:'/child.webp'});
+    expect(config.items[2]).toMatchObject({liftParentId:'',liftZ:2,liftScale:1.1});
+    expect(config.items.slice(3,5).map(item=>item.liftParentId)).toEqual(['','']);
+    expect(config.items[5]).toMatchObject({liftParentId:'cycle-a',liftImageUrl:'/leaf.webp'});
+    expect(normalizeStoryImageVocabulary(config)).toEqual(config);
+  });
+  it('retains a disabled fixed foreground and its layer through save and rejects unsafe foreground media',()=>{
+    const imageVocabulary=normalizeStoryImageVocabulary({enabled:true,liftEnabled:true,liftSceneUrl:'/clean.webp',
+      liftForegroundUrl:'/fixed-boy.webp',liftForegroundEnabled:false,liftForegroundZ:87,
+      items:[{id:'house',word:'بَيْتٌ',liftImageUrl:'/house.webp',liftZ:1,liftScale:1.025}]});
+    const saved=writeStoryLearning(html,{imageVocabulary});
+    expect(readStoryLearning(saved).imageVocabulary).toEqual(imageVocabulary);
+    expect(htmlToText(saved)).toBe(htmlToText(html));
+    expect(normalizeStoryImageVocabulary({liftForegroundUrl:'javascript:alert(1)',liftForegroundZ:400})).toMatchObject({liftForegroundUrl:'',liftForegroundEnabled:true,liftForegroundZ:100});
+    expect(normalizeStoryImageVocabulary()).toMatchObject({liftForegroundUrl:'',liftForegroundEnabled:true,liftForegroundZ:90});
+  });
 });

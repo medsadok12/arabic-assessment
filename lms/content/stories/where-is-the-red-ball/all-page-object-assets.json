@@ -1,0 +1,473 @@
+{
+  "scope": "All selected visible concrete nouns in the eight-page Sami story; no rings; direct painted-pixel selection.",
+  "activeTargets": 20,
+  "distinctWords": 12,
+  "pagesWithTargets": [
+    1,
+    2,
+    4,
+    5,
+    6,
+    7,
+    8
+  ],
+  "garden": "Stored but disabled: context describes the scene; do not teach a grass patch as garden.",
+  "assets": [
+    {
+      "pageNumber": 1,
+      "url": "/story-vocabulary/sami-page-01/scene-background.webp",
+      "bytes": 204514,
+      "sha256": "37add23099c7c194e5c395bdbb23533030b2e48395da32154efc1b527d58602d",
+      "width": 1448,
+      "height": 1086,
+      "alpha": false
+    },
+    {
+      "pageNumber": 1,
+      "url": "/story-vocabulary/sami-page-01/ball-only.webp",
+      "bytes": 8914,
+      "sha256": "56241fb426629910c39570957e700c09de08ee58f4a8fb66e7f8b63580e83037",
+      "width": 1448,
+      "height": 1086,
+      "alpha": true
+    },
+    {
+      "pageNumber": 2,
+      "url": "/story-vocabulary/sami-page-02/scene-background.webp",
+      "bytes": 143242,
+      "sha256": "63419eb75a65a7defec6cb6c0c4d066854682721d22d2a7d984384aad802dd46",
+      "width": 1448,
+      "height": 1086,
+      "alpha": false
+    },
+    {
+      "pageNumber": 2,
+      "url": "/story-vocabulary/sami-page-02/house-only.webp",
+      "bytes": 124782,
+      "sha256": "acf10711501198c21e4183d30346e00cd0650879c3d5ca1c36c837ed1e7c6d1c",
+      "width": 1448,
+      "height": 1086,
+      "alpha": true
+    },
+    {
+      "pageNumber": 2,
+      "url": "/story-vocabulary/sami-page-02/tree-only.webp",
+      "bytes": 169712,
+      "sha256": "14b0a63cb2625dfea5ca5697b8748b3899dc386c559fdd7824bf854000bf7a9b",
+      "width": 1448,
+      "height": 1086,
+      "alpha": true
+    },
+    {
+      "pageNumber": 2,
+      "url": "/story-vocabulary/sami-page-02/fixed-foreground.webp",
+      "bytes": 128712,
+      "sha256": "ef849a8bb839760b52f1a574f107df248554412d37e96e7eb2cdeb12fe42adf0",
+      "width": 1448,
+      "height": 1086,
+      "alpha": true
+    },
+    {
+      "pageNumber": 2,
+      "url": "/story-vocabulary/sami-page-02/mother-only.webp",
+      "bytes": 30150,
+      "sha256": "da13dcb769c854c27ceb93853523477f1dc6e4e829e32f2dd9119ccb12c63193",
+      "width": 1448,
+      "height": 1086,
+      "alpha": true
+    },
+    {
+      "pageNumber": 2,
+      "url": "/story-vocabulary/sami-page-02/water-only.webp",
+      "bytes": 7054,
+      "sha256": "31802e4fffce35d821787a5c71a8fe631d8461855f35729d1e06a42340872e8f",
+      "width": 1448,
+      "height": 1086,
+      "alpha": true
+    },
+    {
+      "pageNumber": 2,
+      "url": "/story-vocabulary/sami-page-02/ball-only.webp",
+      "bytes": 8092,
+      "sha256": "15f62cd6d3d211e012537df6c80c51a762bc971493e21b55d71476745a9ffbea",
+      "width": 1448,
+      "height": 1086,
+      "alpha": true
+    },
+    {
+      "pageNumber": 4,
+      "url": "/story-vocabulary/sami-page-04/scene-background.webp",
+      "bytes": 192962,
+      "sha256": "bfa53a598c2858fec70f7e9a14d70732eca89c4887ed623a862097813a2c6333",
+      "width": 1448,
+      "height": 1086,
+      "alpha": false
+    },
+    {
+      "pageNumber": 4,
+      "url": "/story-vocabulary/sami-page-04/tree-only.webp",
+      "bytes": 158108,
+      "sha256": "441c8d89d14455b26c87572556c43aecbacb6bda99a4dafdc154fc61364e93d6",
+      "width": 1448,
+      "height": 1086,
+      "alpha": true
+    },
+    {
+      "pageNumber": 4,
+      "url": "/story-vocabulary/sami-page-04/chair-only.webp",
+      "bytes": 82680,
+      "sha256": "a70753f2977dd60288caa98d3e9a966432d38f705254d744ab1b0daf17648aef",
+      "width": 1448,
+      "height": 1086,
+      "alpha": true
+    },
+    {
+      "pageNumber": 4,
+      "url": "/story-vocabulary/sami-page-04/fixed-foreground.webp",
+      "bytes": 54536,
+      "sha256": "4c25fd53a85f52c4c6ed06126f87b0dd27f8c3e198668fcc0d5eb978d360c5c3",
+      "width": 1448,
+      "height": 1086,
+      "alpha": true
+    },
+    {
+      "pageNumber": 5,
+      "url": "/story-vocabulary/sami-page-05/scene-background.webp",
+      "bytes": 258378,
+      "sha256": "98a7e66eadf3a13a554afcdb60883a9de6c5f3da4e48f242dafe5fe181688017",
+      "width": 1448,
+      "height": 1086,
+      "alpha": false
+    },
+    {
+      "pageNumber": 5,
+      "url": "/story-vocabulary/sami-page-05/shrub-only.webp",
+      "bytes": 86526,
+      "sha256": "385107d91e3991770437e7cb1eeb8c51cbbdd5a4edef2fa6aaeb02757c957177",
+      "width": 1448,
+      "height": 1086,
+      "alpha": true
+    },
+    {
+      "pageNumber": 5,
+      "url": "/story-vocabulary/sami-page-05/leaves-only.webp",
+      "bytes": 23994,
+      "sha256": "61c00947574e7d877a3a3921543213c79234787a7586acd383b174512e615347",
+      "width": 1448,
+      "height": 1086,
+      "alpha": true
+    },
+    {
+      "pageNumber": 5,
+      "url": "/story-vocabulary/sami-page-05/ball-only.webp",
+      "bytes": 7294,
+      "sha256": "43fcb11c87655a4f37e9b86d49e20be3d20726d879ff0bfbda652ae5dc65918a",
+      "width": 1448,
+      "height": 1086,
+      "alpha": true
+    },
+    {
+      "pageNumber": 5,
+      "url": "/story-vocabulary/sami-page-05/fixed-foreground.webp",
+      "bytes": 42734,
+      "sha256": "cffe59229457afd95a21118faa6a336cf4da85e04009f2715ae7e0bb95a4c24d",
+      "width": 1448,
+      "height": 1086,
+      "alpha": true
+    },
+    {
+      "pageNumber": 6,
+      "url": "/story-vocabulary/sami-page-06/scene-background.webp",
+      "bytes": 298146,
+      "sha256": "aa47132e4952854682c8874556c3bcd7e2b2db9fb993db1918341e67bf77872e",
+      "width": 1448,
+      "height": 1086,
+      "alpha": false
+    },
+    {
+      "pageNumber": 6,
+      "url": "/story-vocabulary/sami-page-06/cat-only.webp",
+      "bytes": 27356,
+      "sha256": "662338d2b0d5f53604bfbe3d91e78361becdf446dd5dea8f6f39d2132db5fe84",
+      "width": 1448,
+      "height": 1086,
+      "alpha": true
+    },
+    {
+      "pageNumber": 6,
+      "url": "/story-vocabulary/sami-page-06/ball-only.webp",
+      "bytes": 10898,
+      "sha256": "818e33807eed528e7ea07dfe924bce0205e78059a53fe4af6d08a2e082da7dd0",
+      "width": 1448,
+      "height": 1086,
+      "alpha": true
+    },
+    {
+      "pageNumber": 7,
+      "url": "/story-vocabulary/sami-page-07/scene-background.webp",
+      "bytes": 297132,
+      "sha256": "fd67cfe88d6fe8160740988a398fd0411f7cf8c3e94ee36f8845b5fdd4baff0f",
+      "width": 1448,
+      "height": 1086,
+      "alpha": false
+    },
+    {
+      "pageNumber": 7,
+      "url": "/story-vocabulary/sami-page-07/grass-only.webp",
+      "bytes": 40984,
+      "sha256": "cf2752766afa2c08b5b0724f19cf8e47fdd9dee5f0cf7c32f2254db9de976746",
+      "width": 1448,
+      "height": 1086,
+      "alpha": true
+    },
+    {
+      "pageNumber": 7,
+      "url": "/story-vocabulary/sami-page-07/cat-body-only.webp",
+      "bytes": 52946,
+      "sha256": "4c70983b1a8ccb63e3135209d53de224af9de27fcad654e130efa2a8fa81a105",
+      "width": 1448,
+      "height": 1086,
+      "alpha": true
+    },
+    {
+      "pageNumber": 7,
+      "url": "/story-vocabulary/sami-page-07/leg-only.webp",
+      "bytes": 13956,
+      "sha256": "e8853c2eac2ed9fc2019649bf77dd71f866afc6963f962b816bfdfb9e05607cb",
+      "width": 1448,
+      "height": 1086,
+      "alpha": true
+    },
+    {
+      "pageNumber": 7,
+      "url": "/story-vocabulary/sami-page-07/ball-only.webp",
+      "bytes": 10744,
+      "sha256": "209618efb97db6d0886b12ca3f5a20cc2456d5988264a1a47a6414cc6f6b4371",
+      "width": 1448,
+      "height": 1086,
+      "alpha": true
+    },
+    {
+      "pageNumber": 8,
+      "url": "/story-vocabulary/sami-page-08/scene-background.webp",
+      "bytes": 231990,
+      "sha256": "20308dad8d361bf409f5c86b2c8d3d6cda1f2be16e906d8add75608ccf258d3d",
+      "width": 1448,
+      "height": 1086,
+      "alpha": false
+    },
+    {
+      "pageNumber": 8,
+      "url": "/story-vocabulary/sami-page-08/window-only.webp",
+      "bytes": 29400,
+      "sha256": "eddfa5e9381ba7e471240f5550b1d95aa6abdebdeb2dd90b8f40583752e5562a",
+      "width": 1448,
+      "height": 1086,
+      "alpha": true
+    },
+    {
+      "pageNumber": 8,
+      "url": "/story-vocabulary/sami-page-08/mother-only.webp",
+      "bytes": 19776,
+      "sha256": "e4d9853758bed6d66d46b1eecfc0a5f6b14e86ccec2fee7fde6e577060807cd6",
+      "width": 1448,
+      "height": 1086,
+      "alpha": true
+    },
+    {
+      "pageNumber": 8,
+      "url": "/story-vocabulary/sami-page-08/ball-only.webp",
+      "bytes": 9296,
+      "sha256": "e1aa73bcc0637041135cbfc5979d70856cd75e505c709006266686f4420b79d8",
+      "width": 1448,
+      "height": 1086,
+      "alpha": true
+    },
+    {
+      "pageNumber": 8,
+      "url": "/story-vocabulary/sami-page-08/fixed-foreground.webp",
+      "bytes": 11830,
+      "sha256": "bbd1a61144a13693fc4536f014589d22895acc2a9ab76883f56caea6f70242f1",
+      "width": 1448,
+      "height": 1086,
+      "alpha": true
+    }
+  ],
+  "pointerQa": [
+    {
+      "pageNumber": 1,
+      "targets": [
+        {
+          "id": "ball",
+          "x": 59.91022,
+          "y": 74.35543,
+          "clearancePx": 61.03,
+          "visiblePixels": 12085
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "targets": [
+        {
+          "id": "house",
+          "x": 23.65331,
+          "y": 16.52855,
+          "clearancePx": 144.09,
+          "visiblePixels": 498306
+        },
+        {
+          "id": "tree",
+          "x": 74.96547,
+          "y": 7.41252,
+          "clearancePx": 80.28,
+          "visiblePixels": 258595
+        },
+        {
+          "id": "mother",
+          "x": 6.11188,
+          "y": 44.15285,
+          "clearancePx": 65.92,
+          "visiblePixels": 59259
+        },
+        {
+          "id": "water",
+          "x": 7.70028,
+          "y": 29.05157,
+          "clearancePx": 25.32,
+          "visiblePixels": 3819
+        },
+        {
+          "id": "ball",
+          "x": 87.32735,
+          "y": 69.38306,
+          "clearancePx": 51.97,
+          "visiblePixels": 8777
+        }
+      ]
+    },
+    {
+      "pageNumber": 4,
+      "targets": [
+        {
+          "id": "tree",
+          "x": 73.51519,
+          "y": 10.4512,
+          "clearancePx": 114.0,
+          "visiblePixels": 266802
+        },
+        {
+          "id": "chair",
+          "x": 69.71685,
+          "y": 59.34622,
+          "clearancePx": 42.52,
+          "visiblePixels": 119293
+        }
+      ]
+    },
+    {
+      "pageNumber": 5,
+      "targets": [
+        {
+          "id": "shrub",
+          "x": 53.0732,
+          "y": 61.83241,
+          "clearancePx": 39.22,
+          "visiblePixels": 66442
+        },
+        {
+          "id": "leaves",
+          "x": 63.98481,
+          "y": 59.80663,
+          "clearancePx": 37.16,
+          "visiblePixels": 25602
+        },
+        {
+          "id": "ball",
+          "x": 59.56492,
+          "y": 65.23941,
+          "clearancePx": 41.79,
+          "visiblePixels": 5574
+        }
+      ]
+    },
+    {
+      "pageNumber": 6,
+      "targets": [
+        {
+          "id": "cat",
+          "x": 66.12569,
+          "y": 66.16022,
+          "clearancePx": 49.48,
+          "visiblePixels": 29968
+        },
+        {
+          "id": "ball",
+          "x": 76.20856,
+          "y": 76.28913,
+          "clearancePx": 55.36,
+          "visiblePixels": 9895
+        }
+      ]
+    },
+    {
+      "pageNumber": 7,
+      "targets": [
+        {
+          "id": "grass",
+          "x": 53.28039,
+          "y": 96.17864,
+          "clearancePx": 13.89,
+          "visiblePixels": 11367
+        },
+        {
+          "id": "cat",
+          "x": 78.62569,
+          "y": 74.17127,
+          "clearancePx": 72.53,
+          "visiblePixels": 61696
+        },
+        {
+          "id": "cat-leg",
+          "x": 69.23343,
+          "y": 74.90792,
+          "clearancePx": 33.11,
+          "visiblePixels": 10583
+        },
+        {
+          "id": "ball",
+          "x": 53.90193,
+          "y": 80.89319,
+          "clearancePx": 68.88,
+          "visiblePixels": 15249
+        }
+      ]
+    },
+    {
+      "pageNumber": 8,
+      "targets": [
+        {
+          "id": "window",
+          "x": 39.26105,
+          "y": 14.87109,
+          "clearancePx": 68.95,
+          "visiblePixels": 58911
+        },
+        {
+          "id": "mother",
+          "x": 45.54558,
+          "y": 26.10497,
+          "clearancePx": 80.06,
+          "visiblePixels": 37136
+        },
+        {
+          "id": "ball",
+          "x": 70.75276,
+          "y": 78.407,
+          "clearancePx": 57.22,
+          "visiblePixels": 10504
+        }
+      ]
+    }
+  ]
+}

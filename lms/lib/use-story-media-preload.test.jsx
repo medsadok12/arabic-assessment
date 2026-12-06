@@ -113,6 +113,17 @@ describe('bounded preparation of nearby story media',()=>{
     expect(disabled[0].imageVocabulary.liftSceneUrl).toBe('/lift/scene.webp');
     expect(disabled[0].imageVocabulary.items[1].liftImageUrl).toBe('/lift/cat.webp');
   });
+  it('prepares the fixed foreground and falls back to the original scene if that required occluder is disabled',()=>{
+    const pageLearning=pages.map(()=>({imageEnabled:true,imageVocabulary:{enabled:true,handEnabled:false,
+      liftEnabled:true,liftSceneUrl:'/lift/empty-house.webp',liftForegroundUrl:'/lift/fixed-child.webp',liftForegroundEnabled:true,
+      items:[{id:'house',enabled:true,liftImageUrl:'/lift/house.webp'}]}}));
+    const prepared=storyMediaWindow(pages,[],pageLearning,0,false);
+    expect(prepared.images).toContain('/lift/fixed-child.webp');
+    const disabled=pageLearning.map(page=>({...page,imageVocabulary:{...page.imageVocabulary,liftForegroundEnabled:false}}));
+    const fallback=storyMediaWindow(pages,[],disabled,0,false);
+    expect(fallback.images.some(url=>url.startsWith('/lift/'))).toBe(false);
+    expect(disabled[0].imageVocabulary.liftForegroundUrl).toBe('/lift/fixed-child.webp');
+  });
   it('falls back to the saved URL for oversized files, without blocking reading',async()=>{
     fetcher.mockImplementation(async()=>({ok:true,headers:new Headers({'content-type':'audio/mpeg','content-length':String(4*1024*1024)})}));
     await render();await render({nonce:1});

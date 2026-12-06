@@ -12,7 +12,7 @@ vi.mock('../lib/story-audio-client',()=>({
 }));
 vi.mock('./StoryReadAlong',()=>({default:()=>null}));
 let root,host,changed,busy;
-const first=writeStoryLearning('<div data-sp-layout="text-only"><p>نص</p></div>',{vocabulary:{enabled:true,word:'جَزَرَةٌ',imageUrl:'https://example.test/carrot.webp',audioUrl:'https://example.test/carrot.mp3'}});
+const first=writeStoryLearning('<div data-sp-layout="text-only"><p>نص</p></div>',{imageVocabulary:{liftSceneUrl:'/original-clean.webp'},vocabulary:{enabled:true,word:'جَزَرَةٌ',imageUrl:'https://example.test/carrot.webp',audioUrl:'https://example.test/carrot.mp3'}});
 const second=writeStoryLearning('<div data-sp-layout="text-only"><p>نص آخر</p></div>',{vocabulary:{enabled:true,word:'أَرْنَبٌ'}});
 beforeEach(()=>{
   globalThis.IS_REACT_ACT_ENVIRONMENT=true;changed=vi.fn();busy=vi.fn();
@@ -59,6 +59,23 @@ describe('editable vocabulary in the story page editor',()=>{
     const saved=changed.mock.lastCall[0].split('<!-- PAGE -->').map(readStoryLearning);
     expect(saved[0].vocabulary.audioUrl).toBe('https://example.test/new-carrot.mp3');
     expect(saved[1].vocabulary.audioUrl).toBe('');
+    expect(busy).toHaveBeenLastCalledWith(false);
+  });
+  it('keeps an asynchronous fixed foreground on its original page without replacing either background',async()=>{
+    let complete;
+    const fetch=vi.fn().mockImplementation(()=>new Promise(resolve=>{complete=resolve}));
+    vi.stubGlobal('fetch',fetch);
+    await render();
+    const input=[...host.querySelectorAll('label')].find(label=>label.textContent.includes('استبدال صورة العناصر الثابتة')).querySelector('input');
+    Object.defineProperty(input,'files',{configurable:true,value:[new File(['fixed'],'fixed.webp',{type:'image/webp'})]});
+    await act(async()=>input.dispatchEvent(new Event('change',{bubbles:true})));
+    expect(fetch).toHaveBeenCalledWith('/api/stories/upload-image',expect.objectContaining({method:'POST'}));
+    expect(busy).toHaveBeenLastCalledWith(true);
+    await act(async()=>host.querySelectorAll('.spe-thumb')[1].click());
+    await act(async()=>complete({ok:true,json:async()=>({url:'/new-fixed.webp'})}));
+    const saved=changed.mock.lastCall[0].split('<!-- PAGE -->').map(readStoryLearning);
+    expect(saved[0].imageVocabulary).toMatchObject({liftForegroundUrl:'/new-fixed.webp',liftSceneUrl:'/original-clean.webp'});
+    expect(saved[1].imageVocabulary).toMatchObject({liftForegroundUrl:'',liftSceneUrl:''});
     expect(busy).toHaveBeenLastCalledWith(false);
   });
 });

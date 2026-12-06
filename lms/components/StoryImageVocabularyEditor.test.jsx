@@ -6,11 +6,11 @@ import StoryImageVocabularyEditor from './StoryImageVocabularyEditor';
 import { normalizeStoryImageVocabulary } from '../lib/story-learning';
 
 vi.mock('./AudioClipField', () => ({ default:({ onChange, upload, texts }) => <button type="button" data-test-upload onClick={() => upload(new Blob(['voice']), () => {}).then(onChange)}>{texts.title}</button> }));
-const initial = normalizeStoryImageVocabulary({ enabled:true, handImageUrl:'/hands/selected.webp', liftEnabled:true, liftSceneUrl:'/layers/background.webp', items:[
+const initial = normalizeStoryImageVocabulary({ enabled:true, handImageUrl:'/hands/selected.webp', liftEnabled:true, liftSceneUrl:'/layers/background.webp', liftForegroundUrl:'/layers/fixed-boy.webp', liftForegroundZ:90, items:[
   {id:'ball',word:'كُرَةٌ',forms:['الكرة','كرته'],audioUrl:'/voices/ball.mp3',liftImageUrl:'/layers/ball.webp',liftOriginX:70,liftOriginY:86,x:70,y:78,width:12,height:16},
   {id:'cat',word:'قِطَّةٌ',forms:['القطة'],audioUrl:'/voices/cat.mp3',liftImageUrl:'/layers/cat.webp',liftOriginX:30,liftOriginY:80,x:30,y:65,width:20,height:30},
 ] });
-let host, root, latest, uploadAudio, uploadHand, uploadScene, uploadItem;
+let host, root, latest, uploadAudio, uploadHand, uploadScene, uploadForeground, uploadItem;
 const field = (text, within = host) => [...within.querySelectorAll('label')].find(label => label.textContent.includes(text)).querySelector('input');
 const button = (text, within = host) => [...within.querySelectorAll('button')].find(element => element.textContent === text);
 const wordEditor = (id = 'ball') => host.querySelector(`[data-story-image-word-editor="${id}"]`);
@@ -23,13 +23,13 @@ async function blurValue(element, value) {
 function Harness() {
   const [value, setValue] = useState(initial); latest = value;
   return <StoryImageVocabularyEditor value={value} pageImageUrl="/scene.webp" uploadHandImage={uploadHand} uploadImageWordAudio={uploadAudio}
-    uploadLiftSceneImage={uploadScene} uploadImageWordImage={uploadItem}
+    uploadLiftSceneImage={uploadScene} uploadLiftForegroundImage={uploadForeground} uploadImageWordImage={uploadItem}
     onChange={update => setValue(current => normalizeStoryImageVocabulary(typeof update === 'function' ? update(current) : update))} />;
 }
 beforeEach(() => {
   globalThis.IS_REACT_ACT_ENVIRONMENT = true;
   uploadAudio = vi.fn().mockResolvedValue('/voices/new.mp3'); uploadHand = vi.fn().mockResolvedValue('/hands/new.webp');
-  uploadScene = vi.fn().mockResolvedValue('/layers/new-background.webp'); uploadItem = vi.fn().mockResolvedValue('/layers/new-item.webp');
+  uploadScene = vi.fn().mockResolvedValue('/layers/new-background.webp'); uploadForeground = vi.fn().mockResolvedValue('/layers/new-fixed.webp'); uploadItem = vi.fn().mockResolvedValue('/layers/new-item.webp');
   host = document.createElement('div'); document.body.append(host); root = createRoot(host);
 });
 afterEach(() => { act(() => root.unmount()); host.remove(); vi.restoreAllMocks(); delete globalThis.IS_REACT_ACT_ENVIRONMENT; });
@@ -99,7 +99,7 @@ describe('story image vocabulary controls', () => {
     for (const text of ['تفعيل العناصر المنفصلة داخل الصورة','تكبير العنصر قليلًا عند اختياره','السماح بلمس العنصر مباشرة في الصورة','إظهار اسم العنصر عند اختياره']) {
       await act(async () => field(text).click());
     }
-    await act(async () => field('تكبير صورة هذا العنصر المنفصل', wordEditor()).click());
+    await act(async () => field('تكبير هذا العنصر عند اختياره', wordEditor()).click());
     expect(latest).toMatchObject({ liftEnabled:false, liftMotionEnabled:false, imageClickEnabled:false, liftLabelEnabled:false, liftSceneUrl:'/layers/background.webp' });
     expect(latest.items[0]).toEqual({ ...initial.items[0], liftEnabled:false });
     expect(latest.items[1]).toEqual(initial.items[1]);
@@ -126,5 +126,45 @@ describe('story image vocabulary controls', () => {
     expect(latest.items[0].liftImageUrl).toBe('/layers/replacement-ball.webp');
     expect(latest.items[1].liftImageUrl).toBe('/layers/cat.webp');
     expect(host.querySelector('img[alt="صورة الصفحة لتحديد مواضع الكلمات"]').getAttribute('src')).toBe('/scene.webp');
+  });
+  it('edits composite parent, layer order and scale independently and retains them while disabled and reordered', async () => {
+    await render();
+    const parent=[...wordEditor().querySelectorAll('label')].find(label=>label.textContent.includes('يتحرك مع العنصر')).querySelector('select');
+    await act(async () => { parent.value='cat'; parent.dispatchEvent(new Event('change',{bubbles:true})); });
+    await blurValue(field('ترتيب طبقة العنصر',wordEditor()),'5');
+    await blurValue(field('تكبير العنصر (×)',wordEditor()),'1.035');
+    const expected={...initial.items[0],liftParentId:'cat',liftZ:5,liftScale:1.035,liftEnabled:false};
+    await act(async () => field('تكبير هذا العنصر عند اختياره',wordEditor()).click());
+    await act(async () => field('تفعيل العناصر المنفصلة داخل الصورة').click());
+    expect(latest.items[0]).toEqual(expected);
+    const catParent=[...wordEditor('cat').querySelectorAll('label')].find(label=>label.textContent.includes('يتحرك مع العنصر')).querySelector('select');
+    expect([...catParent.options].map(option=>option.value)).not.toContain('ball');
+    await act(async () => button('تقديم الكلمة',wordEditor('cat')).click());
+    expect(latest.items.find(item=>item.id==='ball')).toEqual(expected);
+    expect(latest.items.find(item=>item.id==='cat')).toEqual(initial.items[1]);
+  });
+  it('keeps the fixed foreground image and layer when disabled independently from motion and sound', async () => {
+    await render();
+    await blurValue(field('صورة العناصر الثابتة أمام المشهد'),'/layers/fixed-child.webp');
+    await blurValue(field('ترتيب طبقة العناصر الثابتة'),'86');
+    await act(async () => field('إظهار العناصر الثابتة أمام المشهد').click());
+    expect(latest).toMatchObject({liftForegroundUrl:'/layers/fixed-child.webp',liftForegroundEnabled:false,liftForegroundZ:86,
+      liftEnabled:true,liftMotionEnabled:true,audioEnabled:true,liftSceneUrl:'/layers/background.webp'});
+    expect(latest.items).toEqual(initial.items);
+    await act(async () => field('إظهار العناصر الثابتة أمام المشهد').click());
+    expect(latest).toMatchObject({liftForegroundUrl:'/layers/fixed-child.webp',liftForegroundEnabled:true,liftForegroundZ:86});
+  });
+  it('uploads a fixed foreground independently and preserves the background while disabled', async () => {
+    let finish; uploadForeground.mockImplementation(()=>new Promise(resolve=>{finish=resolve}));
+    await render();
+    const input=field('استبدال صورة العناصر الثابتة');
+    Object.defineProperty(input,'files',{configurable:true,value:[new File(['fixed'],'fixed.webp',{type:'image/webp'})]});
+    await act(async()=>input.dispatchEvent(new Event('change',{bubbles:true})));
+    await act(async()=>field('إظهار العناصر الثابتة أمام المشهد').click());
+    await act(async()=>finish('/layers/replacement-fixed.webp'));
+    expect(uploadForeground).toHaveBeenCalledTimes(1);
+    expect(uploadScene).not.toHaveBeenCalled();
+    expect(latest).toMatchObject({liftForegroundUrl:'/layers/replacement-fixed.webp',liftForegroundEnabled:false,liftSceneUrl:'/layers/background.webp'});
+    expect(latest.items).toEqual(initial.items);
   });
 });

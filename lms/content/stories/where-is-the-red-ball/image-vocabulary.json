@@ -12,28 +12,52 @@
         ],
         "audioUrl": "/story-vocabulary/kuratun.mp3",
         "audioEnabled": true,
-        "highlightEnabled": true,
-        "x": 59.86,
-        "y": 74.32,
-        "width": 11.2,
-        "height": 14.94
+        "highlightEnabled": false,
+        "x": 59.84,
+        "y": 74.36,
+        "width": 8.63,
+        "height": 11.33,
+        "liftOriginX": 59.84,
+        "liftOriginY": 80.02,
+        "liftZ": 10,
+        "liftScale": 1.1,
+        "liftParentId": "",
+        "liftEnabled": true,
+        "liftImageUrl": "/story-vocabulary/sami-page-01/ball-only.webp",
+        "qaTapPoint": {
+          "x": 59.91022,
+          "y": 74.35543,
+          "clearancePx": 61.03,
+          "visiblePixels": 12085
+        }
       },
       {
         "id": "garden",
-        "enabled": true,
+        "enabled": false,
         "word": "حَدِيقَةٌ",
         "forms": [
           "الحديقة"
         ],
         "audioUrl": "/story-vocabulary/hadiqatun.mp3",
         "audioEnabled": true,
-        "highlightEnabled": true,
+        "highlightEnabled": false,
         "x": 54.5,
         "y": 54.5,
         "width": 89,
         "height": 89
       }
-    ]
+    ],
+    "lift": {
+      "liftEnabled": true,
+      "liftMotionEnabled": true,
+      "liftLabelEnabled": true,
+      "imageClickEnabled": true,
+      "liftSceneUrl": "/story-vocabulary/sami-page-01/scene-background.webp",
+      "liftForegroundUrl": "",
+      "liftForegroundEnabled": true,
+      "liftForegroundZ": 90,
+      "highlightEnabled": false
+    }
   },
   {
     "pageNumber": 2,
@@ -48,11 +72,24 @@
         ],
         "audioUrl": "/story-vocabulary/kuratun.mp3",
         "audioEnabled": true,
-        "highlightEnabled": true,
-        "x": 87.41,
-        "y": 69.38,
-        "width": 10,
-        "height": 13.33
+        "highlightEnabled": false,
+        "x": 87.36,
+        "y": 69.29,
+        "width": 7.32,
+        "height": 9.67,
+        "liftOriginX": 87.36,
+        "liftOriginY": 74.12,
+        "liftZ": 40,
+        "liftScale": 1.1,
+        "liftParentId": "",
+        "liftEnabled": true,
+        "liftImageUrl": "/story-vocabulary/sami-page-02/ball-only.webp",
+        "qaTapPoint": {
+          "x": 87.32735,
+          "y": 69.38306,
+          "clearancePx": 51.97,
+          "visiblePixels": 8777
+        }
       },
       {
         "id": "mother",
@@ -63,11 +100,24 @@
         ],
         "audioUrl": "/story-vocabulary/ummun.mp3",
         "audioEnabled": true,
-        "highlightEnabled": true,
-        "x": 10.5,
-        "y": 34,
-        "width": 21,
-        "height": 53
+        "highlightEnabled": false,
+        "x": 10.255524861878452,
+        "y": 34.11602209944751,
+        "width": 18.439226519337016,
+        "height": 48.34254143646409,
+        "liftOriginX": 8,
+        "liftOriginY": 58.3,
+        "liftZ": 30,
+        "liftScale": 1.08,
+        "liftParentId": "",
+        "liftEnabled": true,
+        "liftImageUrl": "/story-vocabulary/sami-page-02/mother-only.webp",
+        "qaTapPoint": {
+          "x": 6.11188,
+          "y": 44.15285,
+          "clearancePx": 65.92,
+          "visiblePixels": 59259
+        }
       },
       {
         "id": "water",
@@ -78,11 +128,24 @@
         ],
         "audioUrl": "/story-vocabulary/maaun.mp3",
         "audioEnabled": true,
-        "highlightEnabled": true,
-        "x": 8.4,
-        "y": 29,
-        "width": 5.8,
-        "height": 9.5
+        "highlightEnabled": false,
+        "x": 7.7,
+        "y": 30.43,
+        "width": 3.66,
+        "height": 7.46,
+        "liftOriginX": 7.7,
+        "liftOriginY": 34.2,
+        "liftZ": 31,
+        "liftScale": 1.12,
+        "liftParentId": "mother",
+        "liftEnabled": true,
+        "liftImageUrl": "/story-vocabulary/sami-page-02/water-only.webp",
+        "qaTapPoint": {
+          "x": 7.70028,
+          "y": 29.05157,
+          "clearancePx": 25.32,
+          "visiblePixels": 3819
+        }
       },
       {
         "id": "tree",
@@ -93,11 +156,24 @@
         ],
         "audioUrl": "/story-vocabulary/shajaratun.mp3",
         "audioEnabled": true,
-        "highlightEnabled": true,
-        "x": 88.5,
-        "y": 36,
-        "width": 23,
-        "height": 72
+        "highlightEnabled": false,
+        "x": 61.60220994475139,
+        "y": 37.84530386740331,
+        "width": 76.79558011049724,
+        "height": 75.69060773480662,
+        "liftOriginX": 95.5,
+        "liftOriginY": 75.6,
+        "liftZ": 10,
+        "liftScale": 1.035,
+        "liftParentId": "",
+        "liftEnabled": true,
+        "liftImageUrl": "/story-vocabulary/sami-page-02/tree-only.webp",
+        "qaTapPoint": {
+          "x": 74.96547,
+          "y": 7.41252,
+          "clearancePx": 80.28,
+          "visiblePixels": 258595
+        }
       },
       {
         "id": "house",
@@ -108,18 +184,46 @@
         ],
         "audioUrl": "/story-vocabulary/baytun.mp3",
         "audioEnabled": true,
-        "highlightEnabled": true,
-        "x": 30,
-        "y": 31,
-        "width": 59,
-        "height": 61
+        "highlightEnabled": false,
+        "x": 50.0,
+        "y": 32.826887661141804,
+        "width": 100.0,
+        "height": 65.65377532228361,
+        "liftOriginX": 50,
+        "liftOriginY": 61.5,
+        "liftZ": 0,
+        "liftScale": 1.025,
+        "liftParentId": "",
+        "liftEnabled": true,
+        "liftImageUrl": "/story-vocabulary/sami-page-02/house-only.webp",
+        "qaTapPoint": {
+          "x": 23.65331,
+          "y": 16.52855,
+          "clearancePx": 144.09,
+          "visiblePixels": 498306
+        }
       }
-    ]
+    ],
+    "lift": {
+      "liftEnabled": true,
+      "liftMotionEnabled": true,
+      "liftLabelEnabled": true,
+      "imageClickEnabled": true,
+      "liftSceneUrl": "/story-vocabulary/sami-page-02/scene-background.webp",
+      "liftForegroundUrl": "/story-vocabulary/sami-page-02/fixed-foreground.webp",
+      "liftForegroundEnabled": true,
+      "liftForegroundZ": 20,
+      "highlightEnabled": false
+    }
   },
   {
     "pageNumber": 3,
     "imageUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/where-is-the-red-ball/page-03-e28cb764031a0ab1.webp",
-    "items": []
+    "items": [],
+    "lift": {
+      "liftEnabled": false,
+      "highlightEnabled": false
+    }
   },
   {
     "pageNumber": 4,
@@ -134,11 +238,24 @@
         ],
         "audioUrl": "/story-vocabulary/kursiyyun.mp3",
         "audioEnabled": true,
-        "highlightEnabled": true,
-        "x": 75.6,
-        "y": 55.4,
-        "width": 37.5,
-        "height": 51.5
+        "highlightEnabled": false,
+        "x": 72.96,
+        "y": 55.57,
+        "width": 35.43,
+        "height": 47.79,
+        "liftOriginX": 73,
+        "liftOriginY": 79.5,
+        "liftZ": 20,
+        "liftScale": 1.08,
+        "liftParentId": "",
+        "liftEnabled": true,
+        "liftImageUrl": "/story-vocabulary/sami-page-04/chair-only.webp",
+        "qaTapPoint": {
+          "x": 69.71685,
+          "y": 59.34622,
+          "clearancePx": 42.52,
+          "visiblePixels": 119293
+        }
       },
       {
         "id": "tree",
@@ -149,13 +266,37 @@
         ],
         "audioUrl": "/story-vocabulary/shajaratun.mp3",
         "audioEnabled": true,
-        "highlightEnabled": true,
-        "x": 89,
-        "y": 35.5,
-        "width": 22,
-        "height": 71
+        "highlightEnabled": false,
+        "x": 94,
+        "y": 38,
+        "width": 12,
+        "height": 70,
+        "liftOriginX": 93,
+        "liftOriginY": 72.7,
+        "liftZ": 10,
+        "liftScale": 1.035,
+        "liftParentId": "",
+        "liftEnabled": true,
+        "liftImageUrl": "/story-vocabulary/sami-page-04/tree-only.webp",
+        "qaTapPoint": {
+          "x": 73.51519,
+          "y": 10.4512,
+          "clearancePx": 114.0,
+          "visiblePixels": 266802
+        }
       }
-    ]
+    ],
+    "lift": {
+      "liftEnabled": true,
+      "liftMotionEnabled": true,
+      "liftLabelEnabled": true,
+      "imageClickEnabled": true,
+      "liftSceneUrl": "/story-vocabulary/sami-page-04/scene-background.webp",
+      "liftForegroundUrl": "/story-vocabulary/sami-page-04/fixed-foreground.webp",
+      "liftForegroundEnabled": true,
+      "liftForegroundZ": 90,
+      "highlightEnabled": false
+    }
   },
   {
     "pageNumber": 5,
@@ -170,11 +311,24 @@
         ],
         "audioUrl": "/story-vocabulary/kuratun.mp3",
         "audioEnabled": true,
-        "highlightEnabled": true,
-        "x": 59.54,
-        "y": 65.43,
+        "highlightEnabled": false,
+        "x": 59.56,
+        "y": 65.24,
         "width": 8.4,
-        "height": 11.2
+        "height": 11.2,
+        "liftOriginX": 59.56,
+        "liftOriginY": 69.15,
+        "liftZ": 30,
+        "liftScale": 1.12,
+        "liftParentId": "",
+        "liftEnabled": true,
+        "liftImageUrl": "/story-vocabulary/sami-page-05/ball-only.webp",
+        "qaTapPoint": {
+          "x": 59.56492,
+          "y": 65.23941,
+          "clearancePx": 41.79,
+          "visiblePixels": 5574
+        }
       },
       {
         "id": "leaves",
@@ -185,11 +339,24 @@
         ],
         "audioUrl": "/story-vocabulary/awraqun.mp3",
         "audioEnabled": true,
-        "highlightEnabled": true,
-        "x": 62,
-        "y": 50.2,
-        "width": 14,
-        "height": 16
+        "highlightEnabled": false,
+        "x": 62.81,
+        "y": 56.54,
+        "width": 17.06,
+        "height": 18.23,
+        "liftOriginX": 64,
+        "liftOriginY": 57,
+        "liftZ": 20,
+        "liftScale": 1.08,
+        "liftParentId": "shrub",
+        "liftEnabled": true,
+        "liftImageUrl": "/story-vocabulary/sami-page-05/leaves-only.webp",
+        "qaTapPoint": {
+          "x": 63.98481,
+          "y": 59.80663,
+          "clearancePx": 37.16,
+          "visiblePixels": 25602
+        }
       },
       {
         "id": "shrub",
@@ -200,13 +367,37 @@
         ],
         "audioUrl": "/story-vocabulary/shujayratun.mp3",
         "audioEnabled": true,
-        "highlightEnabled": true,
-        "x": 60.2,
-        "y": 49.8,
-        "width": 32,
-        "height": 29
+        "highlightEnabled": false,
+        "x": 63.81,
+        "y": 53.08,
+        "width": 36.6,
+        "height": 29.37,
+        "liftOriginX": 63.81,
+        "liftOriginY": 67.8,
+        "liftZ": 10,
+        "liftScale": 1.055,
+        "liftParentId": "",
+        "liftEnabled": true,
+        "liftImageUrl": "/story-vocabulary/sami-page-05/shrub-only.webp",
+        "qaTapPoint": {
+          "x": 53.0732,
+          "y": 61.83241,
+          "clearancePx": 39.22,
+          "visiblePixels": 66442
+        }
       }
-    ]
+    ],
+    "lift": {
+      "liftEnabled": true,
+      "liftMotionEnabled": true,
+      "liftLabelEnabled": true,
+      "imageClickEnabled": true,
+      "liftSceneUrl": "/story-vocabulary/sami-page-05/scene-background.webp",
+      "liftForegroundUrl": "/story-vocabulary/sami-page-05/fixed-foreground.webp",
+      "liftForegroundEnabled": true,
+      "liftForegroundZ": 90,
+      "highlightEnabled": false
+    }
   },
   {
     "pageNumber": 6,
@@ -222,11 +413,24 @@
         ],
         "audioUrl": "/story-vocabulary/kuratun.mp3",
         "audioEnabled": true,
-        "highlightEnabled": true,
-        "x": 78.33,
-        "y": 76.42,
-        "width": 10.4,
-        "height": 13.87
+        "highlightEnabled": false,
+        "x": 76.243,
+        "y": 76.335,
+        "width": 7.873,
+        "height": 10.313,
+        "liftOriginX": 76.243,
+        "liftOriginY": 81.492,
+        "liftZ": 10,
+        "liftScale": 1.12,
+        "liftParentId": "",
+        "liftEnabled": true,
+        "liftImageUrl": "/story-vocabulary/sami-page-06/ball-only.webp",
+        "qaTapPoint": {
+          "x": 76.20856,
+          "y": 76.28913,
+          "clearancePx": 55.36,
+          "visiblePixels": 9895
+        }
       },
       {
         "id": "cat",
@@ -237,13 +441,37 @@
         ],
         "audioUrl": "/story-vocabulary/qittatun.mp3",
         "audioEnabled": true,
-        "highlightEnabled": true,
-        "x": 61.4,
-        "y": 67.4,
-        "width": 23.5,
-        "height": 27.5
+        "highlightEnabled": false,
+        "x": 61.395,
+        "y": 67.081,
+        "width": 18.646,
+        "height": 22.56,
+        "liftOriginX": 61.395,
+        "liftOriginY": 78.361,
+        "liftZ": 5,
+        "liftScale": 1.1,
+        "liftParentId": "",
+        "liftEnabled": true,
+        "liftImageUrl": "/story-vocabulary/sami-page-06/cat-only.webp",
+        "qaTapPoint": {
+          "x": 66.12569,
+          "y": 66.16022,
+          "clearancePx": 49.48,
+          "visiblePixels": 29968
+        }
       }
-    ]
+    ],
+    "lift": {
+      "liftEnabled": true,
+      "liftMotionEnabled": true,
+      "liftLabelEnabled": true,
+      "imageClickEnabled": true,
+      "liftSceneUrl": "/story-vocabulary/sami-page-06/scene-background.webp",
+      "liftForegroundUrl": "",
+      "liftForegroundEnabled": true,
+      "liftForegroundZ": 90,
+      "highlightEnabled": false
+    }
   },
   {
     "pageNumber": 7,
@@ -258,15 +486,24 @@
         ],
         "audioUrl": "/story-vocabulary/kuratun.mp3",
         "audioEnabled": true,
-        "highlightEnabled": true,
-        "x": 53.5,
-        "y": 80.7,
-        "width": 11,
-        "height": 15.34,
+        "highlightEnabled": false,
+        "x": 53.901933701657455,
+        "y": 80.89318600368324,
+        "width": 9.875690607734807,
+        "height": 12.79926335174954,
         "liftImageUrl": "/story-vocabulary/sami-page-07/ball-only.webp",
         "liftEnabled": true,
         "liftOriginX": 54,
-        "liftOriginY": 87.3
+        "liftOriginY": 87.3,
+        "liftZ": 30,
+        "liftScale": 1.1,
+        "liftParentId": "",
+        "qaTapPoint": {
+          "x": 53.90193,
+          "y": 80.89319,
+          "clearancePx": 68.88,
+          "visiblePixels": 15249
+        }
       },
       {
         "id": "cat",
@@ -277,15 +514,24 @@
         ],
         "audioUrl": "/story-vocabulary/qittatun.mp3",
         "audioEnabled": true,
-        "highlightEnabled": true,
-        "x": 73.5,
-        "y": 71.5,
-        "width": 29,
-        "height": 33,
-        "liftImageUrl": "/story-vocabulary/sami-page-07/cat-only.webp",
+        "highlightEnabled": false,
+        "x": 74.13674033149171,
+        "y": 71.27071823204419,
+        "width": 26.726519337016576,
+        "height": 30.018416206261513,
+        "liftImageUrl": "/story-vocabulary/sami-page-07/cat-body-only.webp",
         "liftEnabled": true,
         "liftOriginX": 74.6,
-        "liftOriginY": 86.6
+        "liftOriginY": 86.6,
+        "liftZ": 20,
+        "liftScale": 1.1,
+        "liftParentId": "",
+        "qaTapPoint": {
+          "x": 78.62569,
+          "y": 74.17127,
+          "clearancePx": 72.53,
+          "visiblePixels": 61696
+        }
       },
       {
         "id": "grass",
@@ -296,11 +542,24 @@
         ],
         "audioUrl": "/story-vocabulary/ushbun.mp3",
         "audioEnabled": true,
-        "highlightEnabled": true,
-        "x": 48.5,
-        "y": 94,
-        "width": 34,
-        "height": 9
+        "highlightEnabled": false,
+        "x": 48.0,
+        "y": 93.2,
+        "width": 34.1,
+        "height": 10.0,
+        "liftOriginX": 48.5,
+        "liftOriginY": 98.5,
+        "liftZ": 10,
+        "liftScale": 1.08,
+        "liftParentId": "",
+        "liftEnabled": true,
+        "liftImageUrl": "/story-vocabulary/sami-page-07/grass-only.webp",
+        "qaTapPoint": {
+          "x": 53.28039,
+          "y": 96.17864,
+          "clearancePx": 13.89,
+          "visiblePixels": 11367
+        }
       },
       {
         "id": "cat-leg",
@@ -311,11 +570,24 @@
         ],
         "audioUrl": "/story-vocabulary/rijlun.mp3",
         "audioEnabled": true,
-        "highlightEnabled": true,
-        "x": 63.1,
-        "y": 76.7,
-        "width": 11,
-        "height": 8.5
+        "highlightEnabled": false,
+        "x": 64.39917127071824,
+        "y": 75.1841620626151,
+        "width": 14.848066298342541,
+        "height": 9.116022099447514,
+        "liftOriginX": 70.5,
+        "liftOriginY": 74.5,
+        "liftZ": 21,
+        "liftScale": 1.08,
+        "liftParentId": "cat",
+        "liftEnabled": true,
+        "liftImageUrl": "/story-vocabulary/sami-page-07/leg-only.webp",
+        "qaTapPoint": {
+          "x": 69.23343,
+          "y": 74.90792,
+          "clearancePx": 33.11,
+          "visiblePixels": 10583
+        }
       }
     ],
     "lift": {
@@ -324,6 +596,9 @@
       "liftLabelEnabled": true,
       "imageClickEnabled": true,
       "liftSceneUrl": "/story-vocabulary/sami-page-07/scene-background.webp",
+      "liftForegroundUrl": "",
+      "liftForegroundEnabled": true,
+      "liftForegroundZ": 90,
       "highlightEnabled": false
     }
   },
@@ -340,11 +615,24 @@
         ],
         "audioUrl": "/story-vocabulary/kuratun.mp3",
         "audioEnabled": true,
-        "highlightEnabled": true,
-        "x": 70.55,
-        "y": 78.6,
-        "width": 11.5,
-        "height": 15.34
+        "highlightEnabled": false,
+        "x": 70.753,
+        "y": 78.453,
+        "width": 8.08,
+        "height": 10.681,
+        "liftOriginX": 70.753,
+        "liftOriginY": 83.794,
+        "liftZ": 10,
+        "liftScale": 1.12,
+        "liftParentId": "",
+        "liftEnabled": true,
+        "liftImageUrl": "/story-vocabulary/sami-page-08/ball-only.webp",
+        "qaTapPoint": {
+          "x": 70.75276,
+          "y": 78.407,
+          "clearancePx": 57.22,
+          "visiblePixels": 10504
+        }
       },
       {
         "id": "mother",
@@ -355,11 +643,24 @@
         ],
         "audioUrl": "/story-vocabulary/ummun.mp3",
         "audioEnabled": true,
-        "highlightEnabled": true,
-        "x": 46.5,
-        "y": 22.7,
-        "width": 15.5,
-        "height": 24.5
+        "highlightEnabled": false,
+        "x": 45.58,
+        "y": 22.928,
+        "width": 14.503,
+        "height": 22.652,
+        "liftOriginX": 45.58,
+        "liftOriginY": 34.254,
+        "liftZ": 5,
+        "liftScale": 1.08,
+        "liftParentId": "",
+        "liftEnabled": true,
+        "liftImageUrl": "/story-vocabulary/sami-page-08/mother-only.webp",
+        "qaTapPoint": {
+          "x": 45.54558,
+          "y": 26.10497,
+          "clearancePx": 80.06,
+          "visiblePixels": 37136
+        }
       },
       {
         "id": "window",
@@ -370,12 +671,36 @@
         ],
         "audioUrl": "/story-vocabulary/naafidhatun.mp3",
         "audioEnabled": true,
-        "highlightEnabled": true,
-        "x": 48.1,
-        "y": 20.7,
-        "width": 28,
-        "height": 31.5
+        "highlightEnabled": false,
+        "x": 48.032,
+        "y": 20.166,
+        "width": 27.141,
+        "height": 28.177,
+        "liftOriginX": 48.032,
+        "liftOriginY": 34.254,
+        "liftZ": 1,
+        "liftScale": 1.035,
+        "liftParentId": "",
+        "liftEnabled": true,
+        "liftImageUrl": "/story-vocabulary/sami-page-08/window-only.webp",
+        "qaTapPoint": {
+          "x": 39.26105,
+          "y": 14.87109,
+          "clearancePx": 68.95,
+          "visiblePixels": 58911
+        }
       }
-    ]
+    ],
+    "lift": {
+      "liftEnabled": true,
+      "liftMotionEnabled": true,
+      "liftLabelEnabled": true,
+      "imageClickEnabled": true,
+      "liftSceneUrl": "/story-vocabulary/sami-page-08/scene-background.webp",
+      "liftForegroundUrl": "/story-vocabulary/sami-page-08/fixed-foreground.webp",
+      "liftForegroundEnabled": true,
+      "liftForegroundZ": 90,
+      "highlightEnabled": false
+    }
   }
 ]

@@ -10,10 +10,19 @@ vi.mock('../lib/use-story-word-audio',()=>({useStoryWordAudio:()=>audio}));
 const box = (left,top,width,height)=>({left,top,width,height,right:left+width,bottom:top+height});
 const item=(id,word,x)=>({id,word,enabled:true,forms:[word],x,y:50,width:20,height:20,audioEnabled:true,audioUrl:`/${id}.mp3`});
 const config={enabled:true,handEnabled:false,highlightEnabled:true,audioEnabled:true,handImageUrl:'/hand.webp',items:[item('ball','الكرة',50),item('cat','القطة',80)]};
-let host,root,content,contentRef;
+let host,root,content,contentRef,alphaSample;
 beforeEach(()=>{
   vi.useFakeTimers(); vi.clearAllMocks(); audio.failed=false;
   globalThis.IS_REACT_ACT_ENVIRONMENT=true;
+  alphaSample=()=>255;
+  vi.spyOn(HTMLCanvasElement.prototype,'getContext').mockImplementation(()=>{
+    let source;
+    return {drawImage:image=>{source=image;},getImageData:(_x,_y,width,height)=>{
+      const data=new Uint8ClampedArray(width*height*4);
+      for(let y=0;y<height;y++)for(let x=0;x<width;x++)data[(y*width+x)*4+3]=alphaSample(source,x,y,width,height);
+      return {data};
+    }};
+  });
   host=document.createElement('div');document.body.append(host);
   content=document.createElement('div');host.append(content);
   content.innerHTML='<div class="story-page-illustrations"><img src="/scene.webp"></div><div class="story-page-reading" data-reading-part="0"><span class="story-read-word" data-story-word="0">الكرة</span> <span class="story-read-word" data-story-word="1">القطة</span></div>';
@@ -25,7 +34,7 @@ beforeEach(()=>{
   content.querySelectorAll('button').forEach((button,index)=>{button.getBoundingClientRect=()=>box(100+index*120,240,80,40);});
   const container=document.createElement('div');host.append(container);root=createRoot(container);contentRef={current:content};
 });
-afterEach(()=>{act(()=>root.unmount());host.remove();vi.useRealTimers();delete globalThis.IS_REACT_ACT_ENVIRONMENT;});
+afterEach(()=>{act(()=>root.unmount());host.remove();vi.restoreAllMocks();vi.useRealTimers();delete globalThis.IS_REACT_ACT_ENVIRONMENT;});
 const mount=props=>act(()=>root.render(<StoryImageVocabulary contentRef={contentRef} config={config} {...props}/>));
 const click=id=>act(()=>content.querySelector(`[data-story-image-word="${id}"]`).click());
 const liftConfig = changes => ({...config,highlightEnabled:false,liftEnabled:true,liftSceneUrl:'/clean-scene.webp',
@@ -37,6 +46,8 @@ const loaded = (image,width=1000,height=800) => {
 };
 const loadLift = () => act(()=>host.querySelectorAll('[data-story-lift-source]').forEach(image=>loaded(image)));
 const clickImage=id=>act(()=>host.querySelector(`[data-story-lift-hit="${id}"]`).click());
+const clickPaint=(x,y)=>act(()=>host.querySelector('[data-story-image-lift]').dispatchEvent(new MouseEvent('click',{bubbles:true,detail:1,clientX:x,clientY:y})));
+const spriteBoxes=(rect=box(0,0,500,400))=>host.querySelectorAll('[data-story-lift-sprite]').forEach(image=>{image.getBoundingClientRect=()=>rect;});
 
 describe('التفاعل داخل صفحة القصة دون نافذة',()=>{
   it('يحدد الشيء الحقيقي ويعيد الاسم في كل ضغطة ويوقف السرد قبلها',()=>{
@@ -245,7 +256,108 @@ describe('تكبير العنصر المنفصل داخل الصورة',()=>{
     act(()=>button.dispatchEvent(down));
     expect(down.defaultPrevented).toBe(true);
     button.focus();expect(document.activeElement).toBe(button);
+    act(()=>button.dispatchEvent(new MouseEvent('click',{bubbles:true,detail:1})));
+    expect(audio.play).not.toHaveBeenCalled();
     clickImage('cat');expect(audio.play).toHaveBeenCalledTimes(1);
     expect(button.style.right).toBe('10%');
+    act(()=>host.querySelector('[data-story-image-lift]').dispatchEvent(new Event('pointerdown',{bubbles:true,cancelable:true})));
+    expect(document.activeElement).not.toBe(button);
+  });
+
+  it('يختار البكسلات المرئية وحدها ويتجاهل الفراغ بين العناصر',()=>{
+    alphaSample=(image,x,y,width,height)=>image.dataset.storyLiftSprite==='ball'
+      ? (x<width/2 ? 255 : 0) : (x>width/2 && y<height/2 ? 255 : 0);
+    mount({config:liftConfig()});loadLift();spriteBoxes();
+    expect(host.querySelector('[data-story-image-lift]').dataset.storyLiftMaskReady).toBe('true');
+    clickPaint(125,200);
+    expect(audio.play).toHaveBeenLastCalledWith(expect.objectContaining({id:'ball'}));
+    clickPaint(400,100);
+    expect(audio.play).toHaveBeenLastCalledWith(expect.objectContaining({id:'cat'}));
+    clickPaint(450,350);
+    expect(audio.play).toHaveBeenCalledTimes(2);
+    expect(host.querySelector('[data-story-lift-hit="cat"]').className).toContain('story-image-lift-hit');
+  });
+
+  it('يحترم ترتيب الطبقات ويحجب العنصر الخلفي إذا عُطّل العنصر الأمامي',()=>{
+    const configured=liftConfig();
+    configured.items[0].liftZ=20;configured.items[1].liftZ=10;
+    configured.items[0].enabled=false;
+    mount({config:configured});loadLift();spriteBoxes();
+    expect([...host.querySelectorAll('[data-story-lift-sprite]')].map(image=>image.dataset.storyLiftSprite)).toEqual(['cat','ball']);
+    clickPaint(200,150);
+    expect(audio.play).not.toHaveBeenCalled();
+    const enabled={...configured,items:configured.items.map(entry=>({...entry,enabled:true}))};
+    mount({config:enabled});spriteBoxes();
+    clickPaint(200,150);
+    expect(audio.play).toHaveBeenLastCalledWith(expect.objectContaining({id:'ball'}));
+  });
+
+  it('يكبّر أجزاء القطة معًا بمركز واحد ويترك الكرة ثابتة، ثم يختار الرجل وحدها',()=>{
+    const configured=liftConfig();
+    configured.items[1]={...configured.items[1],liftScale:1.08,liftOriginX:75,liftOriginY:86};
+    configured.items.push({...item('leg','الرجل',70),liftImageUrl:'/leg-only.webp',liftParentId:'cat',liftScale:1.15,liftOriginX:70,liftOriginY:76,liftZ:3});
+    mount({config:configured});loadLift();
+    const ball=host.querySelector('[data-story-lift-object="ball"]'),before=ball.outerHTML;
+    const cat=host.querySelector('[data-story-lift-object="cat"]'),leg=host.querySelector('[data-story-lift-object="leg"]');
+    clickImage('cat');
+    expect(ball.outerHTML).toBe(before);
+    expect(cat.classList.contains('is-active')).toBe(true);expect(leg.classList.contains('is-active')).toBe(true);
+    expect(cat.style.transformOrigin).toBe('75% 86%');expect(leg.style.transformOrigin).toBe('75% 86%');
+    expect(leg.style.getPropertyValue('--story-lift-scale')).toBe('1.08');
+    clickImage('leg');
+    expect(cat.classList.contains('is-active')).toBe(false);expect(leg.classList.contains('is-active')).toBe(true);
+    expect(leg.style.transformOrigin).toBe('70% 76%');expect(leg.style.getPropertyValue('--story-lift-scale')).toBe('1.15');
+    expect(ball.outerHTML).toBe(before);
+  });
+
+  it('يتبع مساحة العنصر المكبّرة الحالية ولا يكتفي بمستطيل موضعه القديم',()=>{
+    alphaSample=image=>image.dataset.storyLiftSprite==='ball' ? 255 : 0;
+    mount({config:liftConfig()});loadLift();spriteBoxes(box(0,0,100,100));
+    clickPaint(50,50);
+    const ball=host.querySelector('[data-story-lift-object="ball"]');
+    ball.getBoundingClientRect=()=>box(-10,-10,120,120);
+    clickPaint(105,50);
+    expect(audio.play.mock.calls.map(([word])=>word.id)).toEqual(['ball','ball']);
+  });
+
+  it('يحتفظ بالأصل عند فشل قناع الشفافية ولا يعود إلى أي دائرة',()=>{
+    HTMLCanvasElement.prototype.getContext.mockReturnValue(null);
+    mount({config:liftConfig({highlightEnabled:true})});loadLift();
+    expect(content.querySelector('img').style.visibility).toBe('');
+    expect(host.querySelector('[data-story-image-lift]').dataset.storyImageLiftReady).toBe('false');
+    expect(host.querySelector('[data-story-lift-hit]')).toBe(null);
+    click('cat');
+    expect(audio.play).toHaveBeenCalledWith(expect.objectContaining({id:'cat'}));
+    expect(host.querySelector('[data-story-image-ring]')).toBe(null);
+  });
+
+  it('يضع المقدمة الثابتة فوق العناصر ويحجب لمس ما وراء الولد، ولا يحركها',()=>{
+    const configured=liftConfig({liftForegroundUrl:'/fixed-boy.webp',liftForegroundZ:90});
+    mount({config:configured});
+    const images=host.querySelectorAll('[data-story-lift-source]');
+    act(()=>{loaded(images[0]);loaded(images[1]);loaded(images[2]);});
+    expect(content.querySelector('img').style.visibility).toBe('');
+    act(()=>loaded(images[3]));spriteBoxes();
+    const fixed=host.querySelector('[data-story-lift-static-foreground]');
+    expect(fixed.getAttribute('src')).toBe('/fixed-boy.webp');
+    expect([...host.querySelectorAll('[data-story-lift-sprite]')].at(-1)).toBe(fixed);
+    clickPaint(200,150);expect(audio.play).not.toHaveBeenCalled();
+    clickImage('cat');expect(fixed.classList.contains('is-active')).toBe(false);
+    mount({config:{...configured,liftForegroundEnabled:false}});
+    expect(host.querySelector('[data-story-image-lift]')).toBe(null);
+    expect(content.querySelector('img').style.visibility).toBe('');
+    expect(configured.liftForegroundUrl).toBe('/fixed-boy.webp');
+  });
+
+  it('ينتظر جاهزية لمس المجسم قبل إرشاد اليد ولا يوجّه الطالب إلى النص أثناء التحميل',()=>{
+    const seen=new Set();mount({config:liftConfig({handEnabled:true}),seen});
+    const hand=host.querySelector('.story-image-vocabulary-hand img');
+    act(()=>loaded(hand,144,144));
+    expect(seen.has('story-image-vocabulary-hand')).toBe(false);
+    expect(host.querySelector('.story-image-vocabulary-hand').style.visibility).toBe('hidden');
+    loadLift();
+    expect(seen.has('story-image-vocabulary-hand')).toBe(true);
+    expect(host.querySelector('.story-image-vocabulary-hint').textContent).toBe('المس العنصر داخل الصورة');
+    expect(host.querySelector('[data-story-image-ring]')).toBe(null);
   });
 });

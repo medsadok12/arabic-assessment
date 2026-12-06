@@ -40,10 +40,32 @@ export function normalizeStoryImageVocabulary(value) {
       liftImageUrl: mediaUrl(item.liftImageUrl), liftEnabled: item.liftEnabled !== false,
       liftOriginX: percent(item.liftOriginX, x),
       liftOriginY: percent(item.liftOriginY, Math.min(100, y + height / 2)),
+      liftParentId: typeof item.liftParentId === 'string' ? item.liftParentId.replace(/[^a-z0-9_-]/gi, '').slice(0, 80) : '',
+      liftZ: percent(item.liftZ, index),
+      liftScale: percent(item.liftScale, 1.1, 1.02, 1.15),
       x, y,
       width, height,
     };
   });
+  const byId = new Map(items.map(item => [item.id, item]));
+  for (const item of items) {
+    if (item.liftParentId === item.id || !byId.has(item.liftParentId)) item.liftParentId = '';
+  }
+  // لا يُسمح لحلقة ارتباط أن تحرّك العناصر بعضها ببعض إلى ما لا نهاية.
+  const cyclic = new Set();
+  for (const item of items) {
+    const path = [], positions = new Map();
+    let id = item.id;
+    while (id && byId.has(id)) {
+      if (positions.has(id)) {
+        path.slice(positions.get(id)).forEach(member => cyclic.add(member));
+        break;
+      }
+      positions.set(id, path.length); path.push(id);
+      id = byId.get(id).liftParentId;
+    }
+  }
+  for (const item of items) if (cyclic.has(item.id)) item.liftParentId = '';
   return {
     enabled: source.enabled === true,
     handEnabled: source.handEnabled !== false,
@@ -55,6 +77,9 @@ export function normalizeStoryImageVocabulary(value) {
     liftLabelEnabled: source.liftLabelEnabled !== false,
     imageClickEnabled: source.imageClickEnabled !== false,
     liftSceneUrl: mediaUrl(source.liftSceneUrl),
+    liftForegroundUrl: mediaUrl(source.liftForegroundUrl),
+    liftForegroundEnabled: source.liftForegroundEnabled !== false,
+    liftForegroundZ: percent(source.liftForegroundZ, 90),
     items,
   };
 }

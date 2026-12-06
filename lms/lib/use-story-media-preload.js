@@ -37,8 +37,9 @@ export function storyMediaWindow(pages, pageAudio, learning, current, sound=true
     const imageWords=page?.imageVocabulary;
     if(page?.imageEnabled!==false && imageWords?.enabled) {
       if(imageWords.handEnabled && imageWords.handImageUrl)images.add(imageWords.handImageUrl);
-      if(imageWords.liftEnabled) {
+      if(imageWords.liftEnabled && !(imageWords.liftForegroundUrl && imageWords.liftForegroundEnabled===false)) {
         if(imageWords.liftSceneUrl)images.add(imageWords.liftSceneUrl);
+        if(imageWords.liftForegroundUrl)images.add(imageWords.liftForegroundUrl);
         // تبقى كل القصاصات جزءًا من المشهد، حتى إن عُطلت كلمة أو حركة قصاصتها.
         // خلفية الرفع خالية منها؛ حذف قصاصة معطّلة سيحذف الشيء من الصورة.
         for(const word of imageWords.items || []) {

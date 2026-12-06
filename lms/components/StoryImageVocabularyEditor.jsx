@@ -9,7 +9,7 @@ const buttonStyle = { minHeight:44, border:'1px solid #EDE5D8', borderRadius:10,
 const makeId = () => `image-word-${globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`}`;
 
 export default function StoryImageVocabularyEditor({ value, onChange, pageImageUrl, uploadHandImage, uploadImageWordAudio,
-  uploadLiftSceneImage, uploadImageWordImage }) {
+  uploadLiftSceneImage, uploadLiftForegroundImage, uploadImageWordImage }) {
   const config = normalizeStoryImageVocabulary(value);
   const [selectedId, setSelectedId] = useState(config.items[0]?.id || '');
   const [busy, setBusy] = useState(false), [error, setError] = useState('');
@@ -18,6 +18,16 @@ export default function StoryImageVocabularyEditor({ value, onChange, pageImageU
   const patchItem = (id, change) => onChange(current => ({ ...current,
     items:(current.items || []).map(item => item.id === id ? { ...item, ...change } : item),
   }));
+  const parentChoices = item => config.items.filter(candidate => {
+    const visited = new Set();
+    let current = candidate;
+    while (current && !visited.has(current.id)) {
+      if (current.id === item.id) return false;
+      visited.add(current.id);
+      current = config.items.find(entry => entry.id === current.liftParentId);
+    }
+    return true;
+  });
   const addWord = () => {
     if (config.items.length >= 20) return;
     const id = makeId();
@@ -65,6 +75,21 @@ export default function StoryImageVocabularyEditor({ value, onChange, pageImageU
           onChange={event => uploadLiftImage(event, uploadLiftSceneImage, url => patch({ liftSceneUrl:url }))} />
       </label>}
       {config.liftSceneUrl && <img src={config.liftSceneUrl} alt="خلفية المشهد دون العناصر المنفصلة" style={{ display:'block', width:'100%', maxHeight:180, objectFit:'contain', margin:'10px auto' }} />}
+      <label style={control}><input type="checkbox" checked={config.liftForegroundEnabled} onChange={event => patch({ liftForegroundEnabled:event.target.checked })} />إظهار العناصر الثابتة أمام المشهد</label>
+      <label style={{ display:'block', fontSize:14, fontWeight:700, marginTop:10 }}>صورة العناصر الثابتة أمام المشهد
+        <input key={`lift-foreground-${config.liftForegroundUrl}`} defaultValue={config.liftForegroundUrl} maxLength={2048}
+          onBlur={event => patch({ liftForegroundUrl:event.target.value })} style={inputStyle} />
+      </label>
+      {uploadLiftForegroundImage && <label style={{ ...control, flexWrap:'wrap' }}>استبدال صورة العناصر الثابتة
+        <input type="file" accept="image/png,image/webp" disabled={busy}
+          onChange={event => uploadLiftImage(event, uploadLiftForegroundImage, url => patch({ liftForegroundUrl:url }))} />
+      </label>}
+      <label style={{ display:'block', fontSize:14, fontWeight:700, marginTop:10 }}>ترتيب طبقة العناصر الثابتة
+        <input key={`lift-foreground-z-${config.liftForegroundZ}`} type="number" min={0} max={100} step={1} defaultValue={config.liftForegroundZ}
+          onBlur={event => patch({ liftForegroundZ:event.target.value })} style={inputStyle} />
+      </label>
+      {config.liftForegroundUrl && <img src={config.liftForegroundUrl} alt="العناصر الثابتة أمام المشهد" style={{ display:'block', width:'100%', maxHeight:180, objectFit:'contain', margin:'10px auto' }} />}
+      <p style={{ fontSize:14, lineHeight:1.8, margin:'6px 0 0' }}>تحافظ هذه الصورة على ظهور العناصر الأمامية في مكانها. عند تعطيلها تعود صورة الصفحة الأصلية، وتبقى الصور المحفوظة لإعادة تشغيلها.</p>
       <p style={{ fontSize:14, lineHeight:1.8, margin:'6px 0 0' }}>تُرفع خلفية خالية من العناصر المنفصلة، ولكل عنصر صورة شفافة بحجم المشهد نفسه وفي موضعه الأصلي. يجب ألا تحتوي صورة القطة مثلًا على الكرة. صورة الصفحة الأصلية تبقى محفوظة.</p>
     </fieldset>
     <label style={{ display:'block', fontSize:14, fontWeight:700, marginTop:10 }}>صورة اليد
@@ -129,7 +154,7 @@ export default function StoryImageVocabularyEditor({ value, onChange, pageImageU
         </label>)}
       </div>
       <label style={control}><input type="checkbox" checked={item.highlightEnabled} onChange={event => patchItem(item.id, { highlightEnabled:event.target.checked })} />إظهار دائرة هذه الكلمة</label>
-      <label style={control}><input type="checkbox" checked={item.liftEnabled} onChange={event => patchItem(item.id, { liftEnabled:event.target.checked })} />تكبير صورة هذا العنصر المنفصل</label>
+      <label style={control}><input type="checkbox" checked={item.liftEnabled} onChange={event => patchItem(item.id, { liftEnabled:event.target.checked })} />تكبير هذا العنصر عند اختياره</label>
       <label style={{ display:'block', fontSize:14, fontWeight:700 }}>صورة شفافة لهذا العنصر وحده
         <input key={`lift-image-${item.id}-${item.liftImageUrl}`} defaultValue={item.liftImageUrl} maxLength={2048}
           onBlur={event => patchItem(item.id, { liftImageUrl:event.target.value })} style={inputStyle} />
@@ -139,6 +164,23 @@ export default function StoryImageVocabularyEditor({ value, onChange, pageImageU
           onChange={event => uploadLiftImage(event, file => uploadImageWordImage(item.id, file), url => patchItem(item.id, { liftImageUrl:url }))} />
       </label>}
       {item.liftImageUrl && <img src={item.liftImageUrl} alt={`الصورة المنفصلة: ${item.word || 'العنصر'}`} style={{ display:'block', width:'100%', maxHeight:160, objectFit:'contain', margin:'10px auto' }} />}
+      <label style={{ display:'block', fontSize:14, fontWeight:700, marginTop:10 }}>يتحرك مع العنصر
+        <select value={item.liftParentId} onChange={event => patchItem(item.id, { liftParentId:event.target.value })} style={inputStyle}>
+          <option value="">عنصر مستقل</option>
+          {parentChoices(item).map(parent => <option key={parent.id} value={parent.id}>{parent.word || parent.id}</option>)}
+        </select>
+      </label>
+      <p style={{ fontSize:13, lineHeight:1.8, margin:'6px 0 0' }}>مثل: تتحرك رِجل القطة معها عند اختيار القطة، ويمكن اختيار الرِجل وحدها أيضًا.</p>
+      <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(150px,1fr))', gap:10, marginTop:10 }}>
+        <label style={{ fontSize:14, fontWeight:700 }}>ترتيب طبقة العنصر
+          <input key={`${item.id}-liftZ-${item.liftZ}`} type="number" min={0} max={100} step={1} defaultValue={item.liftZ}
+            onBlur={event => patchItem(item.id, { liftZ:event.target.value })} style={inputStyle} />
+        </label>
+        <label style={{ fontSize:14, fontWeight:700 }}>تكبير العنصر (×)
+          <input key={`${item.id}-liftScale-${item.liftScale}`} type="number" min={1.02} max={1.15} step={0.005} defaultValue={item.liftScale}
+            onBlur={event => patchItem(item.id, { liftScale:event.target.value })} style={inputStyle} />
+        </label>
+      </div>
       <div style={{ display:'grid', gridTemplateColumns:'repeat(auto-fit,minmax(150px,1fr))', gap:10, marginTop:10 }}>
         {[['liftOriginX','مركز التكبير الأفقي (%)'], ['liftOriginY','مركز التكبير العمودي (%)']].map(([name,label]) => <label key={name} style={{ fontSize:14, fontWeight:700 }}>{label}
           <input key={`${item.id}-${name}-${item[name]}`} type="number" min={0} max={100} step="0.1" defaultValue={item[name]}

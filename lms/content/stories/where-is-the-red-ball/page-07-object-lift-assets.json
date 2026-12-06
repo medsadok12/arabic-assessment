@@ -27,5 +27,7 @@
       "height": 1086,
       "alpha": true
     }
-  ]
+  ],
+  "historicalTrial": true,
+  "supersededBy": "all-page-object-assets.json"
 }

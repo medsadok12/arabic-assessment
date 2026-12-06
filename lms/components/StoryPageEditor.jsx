@@ -231,16 +231,18 @@ export default function StoryPageEditor({
     } finally {trackAudioJob(-1);}
   }
 
-  async function uploadImageVocabularyLayer(uid, itemId, file) {
+  async function uploadImageVocabularyLayer(uid, itemId, file, kind = 'scene') {
     trackAudioJob(1);
     try {
       const form=new FormData();form.append('file',file);
       const response=await fetch('/api/stories/upload-image',{method:'POST',body:form});
       const data=await response.json();
       if(!response.ok || !data.url)throw new Error(data.error || 'تعذّر حفظ صورة العنصر المنفصل');
-      patchLearningByUid(uid,current=>({...current,imageVocabulary:itemId == null
-        ? {...current.imageVocabulary,liftSceneUrl:data.url}
-        : {...current.imageVocabulary,items:current.imageVocabulary.items.map(item=>item.id===itemId ? {...item,liftImageUrl:data.url} : item)}}));
+      patchLearningByUid(uid,current=>({...current,imageVocabulary:kind === 'foreground'
+        ? {...current.imageVocabulary,liftForegroundUrl:data.url}
+        : itemId == null
+          ? {...current.imageVocabulary,liftSceneUrl:data.url}
+          : {...current.imageVocabulary,items:current.imageVocabulary.items.map(item=>item.id===itemId ? {...item,liftImageUrl:data.url} : item)}}));
       return data.url;
     } finally {trackAudioJob(-1);}
   }
@@ -627,6 +629,7 @@ export default function StoryPageEditor({
           uploadHandImage={file => uploadVocabularyHand(cur.uid,file)}
           uploadImageWordAudio={(itemId,blob,onProgress) => uploadImageWordAudio(cur.uid,sel,itemId,blob,onProgress)}
           uploadLiftSceneImage={file => uploadImageVocabularyLayer(cur.uid,null,file)}
+          uploadLiftForegroundImage={file => uploadImageVocabularyLayer(cur.uid,null,file,'foreground')}
           uploadImageWordImage={(itemId,file) => uploadImageVocabularyLayer(cur.uid,itemId,file)}
           uploadSceneImage={(itemId,file)=>uploadSceneImage(cur.uid,itemId,file)}
           uploadSceneAudio={(itemId,blob,onProgress)=>uploadSceneAudio(cur.uid,sel,itemId,blob,onProgress)}
