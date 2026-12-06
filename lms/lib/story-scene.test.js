@@ -1,5 +1,5 @@
 import {describe,it,expect} from 'vitest';
-import {normalizeStoryScene,storySceneItems,storySceneItemRect,storyScenePointInside,storySceneUrl} from './story-scene';
+import {normalizeStoryScene,storySceneItems,storySceneItemRect,storyScenePointInside,storySceneUrl,storySceneContainedRect,storySceneMaskContains,storyScenePick} from './story-scene';
 import {readStoryLearning,writeStoryLearning} from './story-learning';
 import {htmlToText} from './html-text';
 
@@ -30,5 +30,38 @@ describe('المشهد القابل لفصل عناصره',()=>{
     const front=[[0,30],[71,32],[100,18],[100,100],[0,100]];
     expect(storyScenePointInside(front,50,50)).toBe(true);
     expect(storyScenePointInside(front,50,10)).toBe(false);
+  });
+  it('لا يحوّل الفراغ الشفاف أو مساحة contain إلى مستطيل قابل للنقر',()=>{
+    const frame={left:10,top:20,width:200,height:200};
+    const mask={width:2,height:1,pixels:new Uint8ClampedArray([255,255,255,255,255,255,255,0])};
+    expect(storySceneContainedRect(frame,2,1)).toEqual({left:10,top:70,width:200,height:100});
+    expect(storySceneMaskContains(frame,mask,60,30)).toBe(false);
+    expect(storySceneMaskContains(frame,mask,60,100)).toBe(true);
+    expect(storySceneMaskContains(frame,mask,160,100)).toBe(false);
+    expect(storySceneMaskContains(frame,null,60,100)).toBe(false);
+  });
+  it('يختار الجسم المرئي الأعلى ويترك النقر ينفذ عبر شفافيته إلى الجسم خلفه',()=>{
+    const rect={left:0,top:0,width:100,height:100};
+    const opaque={width:2,height:1,pixels:new Uint8ClampedArray([0,0,0,255,0,0,0,255])};
+    const half={...opaque,pixels:new Uint8ClampedArray([0,0,0,255,0,0,0,0])};
+    const behind={id:'behind',zIndex:2,foreground:[]},later={id:'later',zIndex:2,foreground:[]};
+    const layers=[{item:behind,rect,mask:opaque},{item:later,rect,mask:half}];
+    expect(storyScenePick(layers,25,50)).toBe(later);
+    expect(storyScenePick(layers,75,50)).toBe(behind);
+    expect(storyScenePick(layers,25,5)).toBeUndefined();
+  });
+  it('يحجب وجه الصندوق جسم الأرنب خلفه فقط في حدود الجزء الأمامي',()=>{
+    const rect={left:0,top:0,width:100,height:100},mask={width:1,height:1,pixels:new Uint8ClampedArray([0,0,0,255])};
+    const box={id:'box',zIndex:1,foregroundZ:3,foreground:[[0,60],[100,60],[100,100],[0,100]]};
+    const rabbit={id:'rabbit',zIndex:2,foreground:[]};
+    const layers=[{item:box,rect,mask},{item:rabbit,rect,mask}];
+    expect(storyScenePick(layers,50,30)).toBe(rabbit);
+    expect(storyScenePick(layers,50,80)).toBe(box);
+  });
+  it('يحفظ اللون الكريمي دون السماح بقيم CSS تنفيذية',()=>{
+    const scene=normalizeStoryScene({enabled:true,backgroundColor:'#fff2d6'});
+    const saved=writeStoryLearning('<div><p>نُورٌ.</p></div>',{imageScene:scene});
+    expect(readStoryLearning(saved).imageScene.backgroundColor).toBe('#fff2d6');
+    expect(normalizeStoryScene({backgroundColor:'url(https://invalid.test/a)'}).backgroundColor).toBe('#FFF5DF');
   });
 });
