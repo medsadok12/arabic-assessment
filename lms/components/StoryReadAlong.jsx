@@ -135,6 +135,9 @@ export default function StoryReadAlong({ html, enabled = false, activeWord = -1,
   useClientLayoutEffect(() => {
     const root = rootRef.current;
     if (!root) return;
+    root.querySelectorAll('button[data-story-image-word]').forEach(word => {
+      word.disabled = !imageVocabularyActive;
+    });
     root.querySelectorAll('[data-story-word]').forEach(word => {
       word.classList.toggle('story-read-current', enabled && Number(word.dataset.storyWord) === activeWord);
     });

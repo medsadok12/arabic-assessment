@@ -15,6 +15,7 @@ const StoryNarrationContext = createContext(null);
 const StoryPage = forwardRef(function StoryPage({ html, pageNum, total, isRight, mirrorX }, ref) {
   const narr = useContext(StoryNarrationContext);
   const narration = narr?.stateOf(pageNum - 1);
+  const vocabularyReady = narr?.wordSound === false || !narration?.hasAudio || narration.ended;
   const receivePager = useCallback(controller => narr?.registerReadingPager?.(pageNum - 1, controller), [narr?.registerReadingPager, pageNum]);
   const receiveWordAudio = useCallback(stop => narr?.registerWordAudioStop?.(pageNum - 1, stop), [narr?.registerWordAudioStop, pageNum]);
   return (
@@ -42,7 +43,7 @@ const StoryPage = forwardRef(function StoryPage({ html, pageNum, total, isRight,
           initialReadingAnchor={narr?.getReadingAnchor?.(pageNum - 1) || 0}
           style={{ flex: '1 1 auto', minHeight: 0 }} html={html}
           enabled={narration?.readAlong} activeWord={narration?.activeWord ?? -1}
-          imageVocabularyActive={narr?.wordInteractionsActive !== false && (!narr?.wordVisiblePages || narr.wordVisiblePages.includes(pageNum - 1))}
+          imageVocabularyActive={vocabularyReady && narr?.wordInteractionsActive !== false && (!narr?.wordVisiblePages || narr.wordVisiblePages.includes(pageNum - 1))}
           vocabularySound={narr?.wordSound !== false} onVocabularyInteract={narr?.pause}
           onVocabularyAudioStop={receiveWordAudio} vocabularySeen={narr?.imageVocabularySeen}
           resolveAudioSource={narr?.resolveAudioSource} />

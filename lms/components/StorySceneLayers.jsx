@@ -22,9 +22,9 @@ button.story-scene-object:focus:not(:focus-visible){outline:none;box-shadow:none
 .story-scene-replay{background:#1A2B4A;color:#fff;}.story-scene-return{background:#F4E4B7;color:#1A2B4A;}
 .story-scene-status{position:absolute;bottom:0;left:8px;right:8px;margin:0;text-align:center;font:700 14px/1.7 Cairo,Tajawal,sans-serif;color:#1A2B4A;background:#fffdf5;}
 `;
-function SceneObject({item,lifted=false,onLoad,onError,buttonRef,style,onClick,onPointerMove}) {
+function SceneObject({item,lifted=false,disabled=false,onLoad,onError,buttonRef,style,onClick,onPointerMove}) {
   const split=item.foreground.length>=3;
-  return <button ref={buttonRef} type="button" className="story-scene-object" data-story-scene-object={item.id}
+  return <button ref={buttonRef} type="button" disabled={disabled} className="story-scene-object" data-story-scene-object={item.id}
     aria-label={`${item.word}، ${lifted?'إعادة سماع الاسم':'إخراج العنصر من الصورة وسماع اسمه'}`} aria-haspopup={lifted?undefined:'dialog'}
     style={{left:`${item.x}%`,top:`${item.y}%`,width:`${item.width}%`,height:`${item.height}%`,zIndex:split&&!lifted?undefined:item.zIndex,...style}}
     onClick={onClick} onPointerMove={onPointerMove}>
@@ -189,7 +189,7 @@ export default function StorySceneLayers({contentRef,config,active=true,sound=tr
       onPointerMove={event=>{event.currentTarget.style.cursor=hit(event.clientX,event.clientY)?'pointer':'default';}}
       onPointerLeave={event=>{event.currentTarget.style.cursor='';}}>
       {config.backgroundEnabled&&config.backgroundUrl&&<img crossOrigin="anonymous" className="story-scene-background" src={config.backgroundUrl} alt="" onLoad={imageReady} onError={()=>setAssetError(true)} />}
-      {items.filter(item=>item.id!==selection?.item.id).map(item=><SceneObject key={item.id} item={item}
+      {items.filter(item=>item.id!==selection?.item.id).map(item=><SceneObject key={item.id} item={item} disabled={!active||!ready||assetError}
         buttonRef={button=>{if(button)buttons.current.set(item.id,button);else buttons.current.delete(item.id);}}
         onLoad={imageReady} onError={()=>setAssetError(true)} />)}
     </div>}

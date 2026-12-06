@@ -29,6 +29,20 @@ const ready=()=>act(()=>host.querySelectorAll('.story-scene-picture img').forEac
 const clickRabbit=()=>act(()=>host.querySelector('[data-story-scene-object="rabbit"]').click());
 
 describe('فصل عنصر واحد دون نسخة أو حلقة حوله',()=>{
+  it('يقفل الجسم باللمس ولوحة المفاتيح مع بقاء الصورة، ثم يفتح التفاعل بعد القراءة',()=>{
+    mount({active:false});ready();
+    const rabbit=host.querySelector('[data-story-scene-object="rabbit"]');
+    expect(rabbit.disabled).toBe(true);
+    expect(host.querySelector('.story-scene-picture').style.visibility).toBe('visible');
+    clickRabbit();
+    act(()=>host.querySelector('.story-scene-picture').dispatchEvent(new MouseEvent('click',{bubbles:true,detail:1,clientX:670,clientY:220})));
+    expect(host.querySelector('[data-story-scene-modal]')).toBeNull();
+    expect(audio.play).not.toHaveBeenCalled();
+    mount({active:true});
+    expect(rabbit.disabled).toBe(false);clickRabbit();
+    expect(host.querySelector('[data-story-scene-modal]')).not.toBeNull();
+  });
+
   it('يخفي الأصل ويخرج نسخة العنصر الوحيدة، ويعيده مع إيقاف صوته',()=>{
     const interact=vi.fn(),register=vi.fn();mount({onInteract:interact,onAudioStop:register});ready();
     expect(content.querySelector('img').style.visibility).toBe('hidden');clickRabbit();

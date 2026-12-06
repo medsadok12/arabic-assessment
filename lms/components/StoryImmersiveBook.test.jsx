@@ -37,7 +37,7 @@ vi.mock('./StoryReadAlong', async () => {
     }, [props.html, pager]);
     React.useEffect(()=>{props.onVocabularyAudioStop?.(harness.wordStop);return()=>props.onVocabularyAudioStop?.(null);},[props.onVocabularyAudioStop]);
     return <div style={props.style} data-test-reading-pane data-part={part} data-active-word={props.activeWord}
-      data-vocabulary-sound={String(props.vocabularySound)}>
+      data-vocabulary-sound={String(props.vocabularySound)} data-vocabulary-active={String(props.imageVocabularyActive)}>
       <div className="story-page-reading" tabIndex={0}>{htmlToText(props.html)}</div>
     </div>;
   } };
@@ -127,6 +127,39 @@ function expectOnlyReadingControls() {
 }
 
 describe('immersive story reader', () => {
+  it('unlocks image and word interactions only on narration completion, then locks again for replay and each page',async()=>{
+    await render();
+    expect(pane().dataset.vocabularyActive).toBe('false');
+    await begin();
+    const audio=host.querySelector('audio');
+    expect(pane().dataset.vocabularyActive).toBe('false');
+    await act(async()=>host.querySelector('.story-page-reading').click());
+    expect(audio.paused).toBe(true);
+    expect(pane().dataset.vocabularyActive).toBe('false');
+    await act(async()=>host.querySelector('.story-page-reading').click());
+    await act(async()=>{audio.currentTime=99;audio.dispatchEvent(new Event('timeupdate'));});
+    expect(pane().dataset.vocabularyActive).toBe('false');
+    const finish=()=>act(async()=>{Object.defineProperty(audio,'paused',{configurable:true,value:true});audio.dispatchEvent(new Event('ended'));});
+    await finish();
+    expect(pane().dataset.vocabularyActive).toBe('true');
+    await act(async()=>host.querySelector('.story-page-reading').click());
+    expect(pane().dataset.vocabularyActive).toBe('false');
+    await act(async()=>{Object.defineProperty(audio,'paused',{configurable:true,value:true});audio.dispatchEvent(new Event('error'));});
+    expect(pane().dataset.vocabularyActive).toBe('false');
+    await act(async()=>host.querySelector('.story-page-reading').click());
+    await finish();
+    expect(pane().dataset.vocabularyActive).toBe('true');
+    await act(async()=>button('التالي').click());
+    expect(pane().dataset.vocabularyActive).toBe('false');
+    await act(async()=>button('رجوع').click());
+    expect(pane().dataset.vocabularyActive).toBe('false');
+  });
+
+  it('keeps interactions usable in explicitly silent reading and pages without a recording',async()=>{
+    await render({pageAudio:[]});await begin();
+    expect(pane().dataset.vocabularyActive).toBe('true');
+  });
+
   it('offers the sound choice when image-word recordings are the only audio and propagates silence',async()=>{
     const imagePage=writeStoryLearning('<img src="/scene.webp"><p>الْكُرَةُ.</p>',{imageVocabulary:{enabled:true,
       items:[{id:'ball',word:'كُرَةٌ',forms:['الكرة'],audioUrl:'/word.mp3'}]}});
@@ -136,6 +169,7 @@ describe('immersive story reader', () => {
     await act(async()=>option.querySelector('input').click());
     await begin();
     expect(pane().dataset.vocabularySound).toBe('false');
+    expect(pane().dataset.vocabularyActive).toBe('true');
     expect(mediaPlay).not.toHaveBeenCalled();
   });
 
