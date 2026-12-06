@@ -10,6 +10,15 @@ export default function StorySceneEditor({value,onChange,uploadImage,uploadAudio
   const config=normalizeStoryScene(value);
   const [selectedId,setSelectedId]=useState(config.items[0]?.id||''),[busy,setBusy]=useState(false),[error,setError]=useState('');
   const selected=config.items.find(item=>item.id===selectedId)||config.items[0];
+  const parents=config.items.filter(candidate=>{
+    const visited=new Set([selected?.id]);
+    let ancestor=candidate;
+    while(ancestor) {
+      if(visited.has(ancestor.id))return false;
+      visited.add(ancestor.id);ancestor=config.items.find(item=>item.id===ancestor.parentId);
+    }
+    return true;
+  });
   const patch=change=>onChange(current=>({...current,...change}));
   const patchItem=(id,change)=>onChange(current=>({...current,items:(current.items||[]).map(item=>item.id===id?{...item,...change}:item)}));
   const fileField=(label,id)=><label style={{...control,flexWrap:'wrap'}}>{label}<input type="file" accept="image/png,image/webp,image/jpeg" disabled={busy||!uploadImage}
@@ -26,7 +35,7 @@ export default function StorySceneEditor({value,onChange,uploadImage,uploadAudio
     {[
       ['enabled','تفعيل الضغط على العناصر وإخراجها من الصورة'],
       ['backgroundEnabled','إظهار خلفية المشهد'],['audioEnabled','تشغيل أصوات العناصر'],
-      ['motionEnabled','تحريك خروج العناصر وعودتها'],['labelEnabled','إظهار أسماء العناصر'],
+      ['motionEnabled','تحريك خروج العناصر وعودتها'],['labelEnabled','إظهار أسماء العناصر'],['arrowEnabled','إظهار الأسهم نحو العناصر'],
     ].map(([key,label])=><label key={key} style={control}><input type="checkbox" checked={config[key]} onChange={event=>patch({[key]:event.target.checked})}/>{label}</label>)}
     <label style={control}>لون الخلفية عند عدم استخدام صورة
       <input type="color" value={config.backgroundColor.length===4?'#'+[...config.backgroundColor.slice(1)].map(c=>c+c).join(''):config.backgroundColor}
@@ -49,9 +58,17 @@ export default function StorySceneEditor({value,onChange,uploadImage,uploadAudio
       <label style={{display:'block',fontSize:14,fontWeight:700}}>اسم العنصر
         <input style={input} value={selected.word} maxLength={120} onChange={event=>patchItem(selected.id,{word:event.target.value})}/>
       </label>
+      <label style={{display:'block',fontSize:14,fontWeight:700,marginTop:10}}>يتحرك مع العنصر الحامل
+        <select style={input} value={selected.parentId} onChange={event=>patchItem(selected.id,{parentId:event.target.value})}>
+          <option value="">بلا ارتباط</option>
+          {selected.parentId&&!parents.some(item=>item.id===selected.parentId)&&<option value={selected.parentId} disabled>ارتباط غير متاح: {selected.parentId}</option>}
+          {parents.map(item=><option key={item.id} value={item.id}>{item.word||item.id}</option>)}
+        </select>
+      </label>
+      <p style={{fontSize:13,lineHeight:1.7,margin:'6px 0'}}>عند إخراج الحامل ينتقل هذا العنصر معه. يبقى قابلًا للاختيار منفردًا من الصورة.</p>
       {[
         ['enabled','تفعيل هذا العنصر'],['imageEnabled','إظهار صورة هذا العنصر'],['audioEnabled','تشغيل صوته'],
-        ['motionEnabled','تحريك هذا العنصر'],['labelEnabled','إظهار اسمه'],
+        ['motionEnabled','تحريك هذا العنصر'],['labelEnabled','إظهار اسمه'],['arrowEnabled','إظهار سهمه'],
       ].map(([key,label])=><label key={key} style={control}><input type="checkbox" checked={selected[key]} onChange={event=>patchItem(selected.id,{[key]:event.target.checked})}/>{label}</label>)}
       {selected.imageUrl&&<img src={selected.imageUrl} alt={selected.word||'صورة العنصر'} style={{width:'100%',height:150,objectFit:'contain',background:'#fffdf5'}}/>}
       <label style={{display:'block',fontSize:14,fontWeight:700}}>رابط صورة العنصر الشفافة

@@ -1,0 +1,29 @@
+{
+  "format": "bird-source-parts-v1",
+  "sha256": "bea86673a18f5d3b49cd0c0d1f0712124a85dee3b303746b0f666a83e2d381d7",
+  "size": 2764560,
+  "parts": [
+    "source.part-001.bin",
+    "source.part-002.bin",
+    "source.part-003.bin",
+    "source.part-004.bin",
+    "source.part-005.bin",
+    "source.part-006.bin",
+    "source.part-007.bin",
+    "source.part-008.bin",
+    "source.part-009.bin",
+    "source.part-010.bin",
+    "source.part-011.bin",
+    "source.part-012.bin",
+    "source.part-013.bin",
+    "source.part-014.bin",
+    "source.part-015.bin",
+    "source.part-016.bin",
+    "source.part-017.bin",
+    "source.part-018.bin",
+    "source.part-019.bin",
+    "source.part-020.bin",
+    "source.part-021.bin",
+    "source.part-022.bin"
+  ]
+}

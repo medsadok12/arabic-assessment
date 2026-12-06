@@ -25,10 +25,11 @@ export function normalizeStoryScene(value) {
       .filter(point=>Array.isArray(point) && point.length===2 && point.every(v=>v!=='' && Number.isFinite(Number(v))))
       .map(point=>point.map(v=>number(v,0)));
     return {
-      id,enabled:item.enabled!==false,word:typeof item.word==='string'?item.word.slice(0,120):'',
+      id,parentId:typeof item.parentId==='string'?item.parentId.replace(/[^a-z0-9_-]/gi,'').slice(0,70):'',
+      enabled:item.enabled!==false,word:typeof item.word==='string'?item.word.slice(0,120):'',
       imageUrl:storySceneUrl(item.imageUrl),imageEnabled:item.imageEnabled!==false,
       audioUrl:storySceneUrl(item.audioUrl),audioEnabled:item.audioEnabled!==false,
-      motionEnabled:item.motionEnabled!==false,labelEnabled:item.labelEnabled!==false,
+      motionEnabled:item.motionEnabled!==false,labelEnabled:item.labelEnabled!==false,arrowEnabled:item.arrowEnabled!==false,
       x:number(item.x,35,0,100-width),y:number(item.y,35,0,100-height),width,height,
       zIndex:number(item.zIndex,index,0,40),foregroundZ:number(item.foregroundZ,index+2,0,40),
       foreground:foreground.length>=3?foreground:[],
@@ -36,10 +37,30 @@ export function normalizeStoryScene(value) {
   });
   return {enabled:source.enabled===true,backgroundUrl:storySceneUrl(source.backgroundUrl),backgroundColor:storySceneColor(source.backgroundColor),
     backgroundEnabled:source.backgroundEnabled!==false,audioEnabled:source.audioEnabled!==false,
-    motionEnabled:source.motionEnabled!==false,labelEnabled:source.labelEnabled!==false,items};
+    motionEnabled:source.motionEnabled!==false,labelEnabled:source.labelEnabled!==false,arrowEnabled:source.arrowEnabled===true,items};
 }
 export function storySceneItems(config) {
   return config?.enabled ? config.items.filter(item=>item.enabled && item.imageEnabled && item.imageUrl && item.word.trim()) : [];
+}
+// ينتقل التابع مع حامله فقط؛ اختياره وحده لا يسحب الأب أو الإخوة.
+// لا نعبر عنصرًا مخفيًا أو معطلًا، ونحتفظ بالروابط المحفوظة دون تصحيح هدّام للدورات.
+export function storySceneLinkedItems(items,id) {
+  const visible=(Array.isArray(items)?items:[]).filter(item=>item?.enabled!==false && item.imageEnabled!==false && item.imageUrl && typeof item.word==='string' && item.word.trim());
+  if(!visible.some(item=>item.id===id))return [];
+  const linked=new Set([id]);
+  let changed=true;
+  while(changed) {
+    changed=false;
+    for(const item of visible)if(!linked.has(item.id) && linked.has(item.parentId)) {
+      linked.add(item.id);changed=true;
+    }
+  }
+  return visible.filter(item=>linked.has(item.id));
+}
+export function storySceneBounds(rects) {
+  if(!rects?.length || rects.some(rect=>!(rect?.width>0 && rect?.height>0 && ['left','top','width','height'].every(key=>Number.isFinite(rect[key])))))return null;
+  const left=Math.min(...rects.map(rect=>rect.left)),top=Math.min(...rects.map(rect=>rect.top));
+  return {left,top,width:Math.max(...rects.map(rect=>rect.left+rect.width))-left,height:Math.max(...rects.map(rect=>rect.top+rect.height))-top};
 }
 export function storySceneItemRect(rect,item) {
   return {left:rect.left+rect.width*item.x/100,top:rect.top+rect.height*item.y/100,
@@ -69,6 +90,36 @@ export function storyScenePick(layers,x,y) {
   });
   // عند تساوي الطبقات يرسم المتصفح العنصر اللاحق فوق السابق.
   return candidates.sort((a,b)=>b.z-a.z || b.order-a.order)[0]?.item;
+}
+// رأس السهم داخل الجسم المسمّى المرئي، لا في فراغ إطاره أو فوق عضو آخر من المجموعة.
+export function storySceneArrowAnchor(layers,targetId) {
+  const bounds=storySceneBounds(layers.map(layer=>storySceneContainedRect(layer.rect,layer.mask?.width,layer.mask?.height)));
+  if(!bounds)return null;
+  const stepX=bounds.width/64,stepY=bounds.height/64,points=[];
+  for(let y=0;y<64;y++)for(let x=0;x<64;x++) {
+    const point={x:bounds.left+(x+.5)*stepX,y:bounds.top+(y+.5)*stepY};
+    const item=storyScenePick(layers,point.x,point.y);
+    if(item&&(!targetId||item.id===targetId))points.push({...point,id:item.id});
+  }
+  if(!points.length) {
+    // الأشكال الرفيعة قد تقع بين عينات الشبكة؛ لا نختلق لها نقطة شفافة.
+    for(const {item,rect,mask} of layers) {
+      if(targetId&&item.id!==targetId)continue;
+      const paint=storySceneContainedRect(rect,mask?.width,mask?.height);if(!paint)continue;
+      for(let py=mask.height-1;py>=0;py--)for(let px=0;px<mask.width;px++)if(mask.pixels?.[(py*mask.width+px)*4+3]>28) {
+        const point={x:paint.left+(px+.5)/mask.width*paint.width,y:paint.top+(py+.5)/mask.height*paint.height};
+        if(storyScenePick(layers,point.x,point.y)?.id===item.id)return point;
+      }
+    }
+    return null;
+  }
+  const visible=storySceneBounds(points.map(point=>({left:point.x,top:point.y,width:stepX,height:stepY})));
+  const target={x:visible.left+(visible.width-stepX)/2,y:visible.top+visible.height-Math.max(stepY*2,visible.height*.08)};
+  const interior=points.filter(point=>[[stepX/2,0],[-stepX/2,0],[0,stepY/2],[0,-stepY/2]]
+    .every(([dx,dy])=>storyScenePick(layers,point.x+dx,point.y+dy)?.id===point.id));
+  const candidates=interior.length?interior:points;
+  const best=candidates.reduce((nearest,point)=>(point.x-target.x)**2+(point.y-target.y)**2<(nearest.x-target.x)**2+(nearest.y-target.y)**2?point:nearest);
+  return {x:best.x,y:best.y};
 }
 export function storyScenePolygon(points) {
   return points?.length>=3?`polygon(${points.map(point=>`${point[0]}% ${point[1]}%`).join(',')})`:undefined;
