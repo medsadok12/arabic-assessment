@@ -188,7 +188,7 @@ export function useStoryNarration({ pageAudio = [], visiblePages = [], hasNext =
     return timing ? start(p, false, timing.start) : false;
   };
 
-  // Immersive reading can pause from the text itself without replacing the
+  // Explicit navigation or leaving the reader can pause without replacing the
   // recording or losing its playback clock. Ignore an older play() promise.
   const pause = () => {
     requestRef.current++;

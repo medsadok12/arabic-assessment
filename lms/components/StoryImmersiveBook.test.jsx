@@ -124,6 +124,15 @@ function startButton() { return host.querySelector('[data-story-start]'); }
 function page() { return host.querySelector('[data-story-page]')?.dataset.storyPage; }
 function pane() { return host.querySelector('[data-test-reading-pane]'); }
 async function begin() { await act(async () => startButton().click()); }
+async function finishNarration(audio = host.querySelector('audio'), ranges = [[0, 10]]) {
+  await act(async () => {
+    Object.defineProperties(audio, { paused: { configurable: true, value: true }, ended: { configurable: true, value: true },
+      duration: { configurable: true, value: 10 }, played: { configurable: true, value: {
+        length: ranges.length, start: index => ranges[index][0], end: index => ranges[index][1],
+      } } });
+    audio.currentTime = 10; audio.dispatchEvent(new Event('timeupdate')); audio.dispatchEvent(new Event('ended'));
+  });
+}
 
 function expectOnlyReadingControls() {
   expect(host.querySelector('[data-story-start]')).toBeNull();
@@ -143,24 +152,17 @@ describe('immersive story reader', () => {
     expect(pane().dataset.vocabularyActive).toBe('true');
     expect(pane().dataset.vocabularyLocked).toBe('true');
     await act(async()=>host.querySelector('.story-page-reading').click());
-    expect(audio.paused).toBe(true);
+    expect(audio.paused).toBe(false);
     expect(pane().dataset.vocabularyLocked).toBe('true');
     await act(async()=>host.querySelector('.story-page-reading').click());
     await act(async()=>{audio.currentTime=99;audio.dispatchEvent(new Event('timeupdate'));});
     expect(pane().dataset.vocabularyLocked).toBe('true');
-    const finish=()=>act(async()=>{
-      Object.defineProperties(audio,{paused:{configurable:true,value:true},ended:{configurable:true,value:true},
-        duration:{configurable:true,value:10},played:{configurable:true,value:{length:1,start:()=>0,end:()=>10}}});
-      audio.currentTime=10;audio.dispatchEvent(new Event('timeupdate'));audio.dispatchEvent(new Event('ended'));
-    });
-    await finish();
+    await finishNarration(audio);
     expect(pane().dataset.vocabularyLocked).toBe('false');
     await act(async()=>host.querySelector('.story-page-reading').click());
     expect(pane().dataset.vocabularyLocked).toBe('true');
-    await act(async()=>{Object.defineProperty(audio,'paused',{configurable:true,value:true});audio.dispatchEvent(new Event('error'));});
-    expect(pane().dataset.vocabularyLocked).toBe('true');
-    await act(async()=>host.querySelector('.story-page-reading').click());
-    await finish();
+    expect(audio.paused).toBe(false);
+    await finishNarration(audio);
     expect(pane().dataset.vocabularyLocked).toBe('false');
     await act(async()=>button('التالي').click());
     expect(pane().dataset.vocabularyLocked).toBe('true');
@@ -189,8 +191,8 @@ describe('immersive story reader', () => {
     expect(mediaPlay).not.toHaveBeenCalled();
   });
 
-  it('stops word playback before resuming the page recording or navigating',async()=>{
-    await render();await begin();harness.wordStop.mockClear();
+  it('stops word playback before replaying the completed page recording or navigating',async()=>{
+    await render();await begin();await finishNarration();harness.wordStop.mockClear();
     await act(async()=>host.querySelector('.story-page-reading').click());
     expect(harness.wordStop).toHaveBeenCalled();
     harness.wordStop.mockClear();
@@ -271,11 +273,25 @@ describe('immersive story reader', () => {
     expectOnlyReadingControls();
   });
 
-  it('lets a text tap pause and resume narration without adding a fourth visible control', async () => {
+  it('ignores accidental taps during reading and starts only one replay after verified completion', async () => {
     await render(); await begin();
     const audio = host.querySelector('audio'), text = host.querySelector('.story-page-reading');
-    await act(async () => text.click()); expect(audio.paused).toBe(true);
-    await act(async () => text.click()); expect(audio.paused).toBe(false);
+    const playCount = mediaPlay.mock.calls.length, pauseCount = mediaPause.mock.calls.length;
+    await act(async () => {
+      audio.currentTime = .7; audio.dispatchEvent(new Event('timeupdate'));
+      for (let i = 0; i < 8; i++) text.click();
+      for (const key of ['Enter', ' ']) text.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+      host.querySelector('.sfb-page-area-inner').click();
+    });
+    expect(audio.paused).toBe(false); expect(audio.currentTime).toBe(.7);
+    expect(mediaPlay).toHaveBeenCalledTimes(playCount); expect(mediaPause).toHaveBeenCalledTimes(pauseCount);
+    expectOnlyReadingControls();
+    await finishNarration(audio);
+    expect(pane().dataset.vocabularyLocked).toBe('false');
+    await act(async () => { for (let i = 0; i < 3; i++) text.click(); });
+    expect(mediaPlay).toHaveBeenCalledTimes(playCount + 1);
+    expect(audio.currentTime).toBe(0); expect(audio.paused).toBe(false);
+    expect(pane().dataset.vocabularyLocked).toBe('true');
     expectOnlyReadingControls();
     const exit = host.querySelector('[data-story-exit]');
     // Route navigation belongs to Next; suppress jsdom's unsupported native
@@ -284,6 +300,49 @@ describe('immersive story reader', () => {
     await act(async () => exit.click());
     expect(audio.paused).toBe(true); expect(exitFullscreen).toHaveBeenCalled();
   });
+
+  for (const state of ['waiting', 'paused', 'error']) {
+    it(`does not use a text tap or keyboard activation to resume or restart ${state} narration`, async () => {
+      await render(); await begin();
+      const audio = host.querySelector('audio'), text = host.querySelector('.story-page-reading');
+      await act(async () => {
+        audio.currentTime = .7;
+        if (state !== 'waiting') Object.defineProperty(audio, 'paused', { configurable: true, value: true });
+        audio.dispatchEvent(new Event(state === 'paused' ? 'pause' : state));
+      });
+      const playCount = mediaPlay.mock.calls.length, pauseCount = mediaPause.mock.calls.length;
+      await act(async () => {
+        text.click(); text.click();
+        for (const key of ['Enter', ' ']) text.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+      });
+      expect(mediaPlay).toHaveBeenCalledTimes(playCount); expect(mediaPause).toHaveBeenCalledTimes(pauseCount);
+      expect(audio.currentTime).toBe(.7); expect(audio.paused).toBe(state !== 'waiting');
+      expect(pane().dataset.vocabularyLocked).toBe('true'); expectOnlyReadingControls();
+    });
+  }
+
+  it('does not treat an ended event with skipped speech as permission to replay', async () => {
+    await render(); await begin();
+    await finishNarration(undefined, [[8, 10]]);
+    expect(pane().dataset.vocabularyLocked).toBe('true');
+    const playCount = mediaPlay.mock.calls.length;
+    await act(async () => host.querySelector('.story-page-reading').click());
+    expect(mediaPlay).toHaveBeenCalledTimes(playCount);
+    expect(host.querySelector('audio').currentTime).toBe(10);
+  });
+
+  for (const key of ['Enter', ' ']) {
+    it(`allows ${key === ' ' ? 'Space' : key} to replay the completed page once`, async () => {
+      await render(); await begin(); await finishNarration();
+      const text = host.querySelector('.story-page-reading'), playCount = mediaPlay.mock.calls.length;
+      await act(async () => {
+        for (let i = 0; i < 3; i++) text.dispatchEvent(new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true }));
+      });
+      expect(mediaPlay).toHaveBeenCalledTimes(playCount + 1);
+      expect(host.querySelector('audio').currentTime).toBe(0);
+      expect(pane().dataset.vocabularyLocked).toBe('true'); expectOnlyReadingControls();
+    });
+  }
 
   it('keeps silent reading silent across text taps and page changes when sound is unchecked before starting', async () => {
     await render({pages:interactivePages});

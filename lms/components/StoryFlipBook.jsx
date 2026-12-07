@@ -413,15 +413,15 @@ export default function StoryFlipBook({
     narr.stop();
     void fullscreen.exit();
   };
-  const toggleVisibleNarration = () => {
+  const replayCompletedNarration = () => {
+    const state = narr.stateOf(current);
+    // Screen taps never interrupt an unfinished recording. Starting a replay
+    // synchronously clears readingComplete, so repeated taps cannot restart it.
+    if (!state.hasAudio || !state.ended || !state.readingComplete
+      || state.playing || state.waiting || state.failed) return;
     stopWordAudio();
-    if (!narr.stateOf(current).hasAudio) return;
-    const pending = pendingPartNarration.current;
-    if (pending?.page === current && !narr.stateOf(current).playing) {
-      if (narr.startAtWord(current, pending.index)) pendingPartNarration.current = null;
-      return;
-    }
-    narr.toggle(current);
+    pendingPartNarration.current = null;
+    narr.start(current, true);
   };
   const exitLink = <Link href={backHref} className="sfb-exit" data-story-exit onClick={leaveReading}>
     خروج <span aria-hidden="true">×</span>
@@ -503,7 +503,7 @@ export default function StoryFlipBook({
       if (vocabularyPage !== null) return;
       if (isImmersive && audioEnabled && e.target?.closest?.('.story-page-reading') && ['Enter',' '].includes(e.key)) {
         e.preventDefault();
-        toggleVisibleNarration();
+        replayCompletedNarration();
         return;
       }
       if (!quiet && e.target?.closest?.('.story-page-reading')) return;
@@ -592,7 +592,7 @@ export default function StoryFlipBook({
           onClick={isImmersive ? event => {
             if (!readingStarted || !audioEnabled || !event.target.closest?.('.story-page-reading')
               || event.target.closest?.('a,button,input,select,textarea')) return;
-            toggleVisibleNarration();
+            replayCompletedNarration();
           } : undefined}
         >
           {quiet ? <StoryNarrationContext.Provider value={narrationContext}>
@@ -664,7 +664,7 @@ export default function StoryFlipBook({
             <h1>{title || 'قراءة هادئة'}</h1>
             {hasReadingAudio && <>
               <label><input type="checkbox" checked={audioEnabled} onChange={event => setAudioEnabled(event.target.checked)} />قراءة بصوت</label>
-              {audioEnabled && <p>المس النص لإيقاف الصوت أو متابعته.</p>}
+              {audioEnabled && <p>بعد اكتمال القراءة، المس النص لإعادتها.</p>}
             </>}
             {!fullscreen.supported && <p>إذا لم يدعم متصفحك ملء الشاشة، يمكنك متابعة القراءة هنا.</p>}
             {fullscreenFailed && <p role="status">تعذّر تفعيل ملء الشاشة. حاول مجددًا أو تابع القراءة.</p>}
