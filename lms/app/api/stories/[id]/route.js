@@ -87,7 +87,7 @@ export async function PUT(req, { params }) {
         .from('stories').select('cover_image_url').eq('id', id).maybeSingle();
       if (coverErr) throw coverErr;
       if (!cur) return NextResponse.json({ error: 'القصة غير موجودة' }, { status: 404 });
-      const cover = await resolveStoryCover(admin, cover_image_url, id);
+      const cover = await resolveStoryCover(admin, cover_image_url, id, { currentUrl: cur.cover_image_url });
       if (cover.error) return NextResponse.json({ error: cover.error }, { status: 400 });
       oldCover = cur.cover_image_url || null;
       updates.cover_image_url = cover.value;

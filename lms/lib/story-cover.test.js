@@ -37,6 +37,17 @@ describe('resolveStoryCover', () => {
     expect(admin.uploads).toHaveLength(0);
   });
 
+  it('يبقي غلاف المشهد المستورد فقط عندما يطابق الغلاف المحفوظ على الخادم', async () => {
+    const admin = fakeAdmin();
+    const imported = `${BASE}stories/noor-and-the-bird-level-1/scene-01-0123456789abcdef.webp`;
+    expect(await resolveStoryCover(admin, imported, 'bird', { currentUrl: imported })).toEqual({ value: imported });
+    expect(admin.uploads).toHaveLength(0);
+    expect((await resolveStoryCover(admin, imported, 'bird')).error).toBeTruthy();
+    const changed = imported.replace('0123456789abcdef', 'fedcba9876543210');
+    expect((await resolveStoryCover(admin, changed, 'bird', { currentUrl: imported })).error).toBeTruthy();
+    expect((await resolveStoryCover(admin, 'https://evil.example/x.png', 'bird', { currentUrl: imported })).error).toBeTruthy();
+  });
+
   it('يرفض روابط خارج مجلد الأغلفة ولا يحفظ base64 إن فشل الرفع', async () => {
     const admin = fakeAdmin();
     expect((await resolveStoryCover(admin, 'https://evil.example/x.png', 'x')).error).toBeTruthy();
@@ -51,8 +62,11 @@ describe('removeStoryCover', () => {
     const admin = fakeAdmin();
     await removeStoryCover(admin, `${BASE}stories/covers/a-1.webp`);
     await removeStoryCover(admin, `${BASE}stories/audio/a.mp3`);
+    const imported = `${BASE}stories/noor-and-the-bird-level-1/scene-01-0123456789abcdef.webp`;
+    await removeStoryCover(admin, imported);
     await removeStoryCover(admin, null);
     expect(admin.removed).toEqual(['stories/covers/a-1.webp']);
     expect(storyCoverPathFromUrl(`${BASE}stories/covers/a-1.webp`)).toBe('stories/covers/a-1.webp');
+    expect(storyCoverPathFromUrl(imported)).toBeNull();
   });
 });

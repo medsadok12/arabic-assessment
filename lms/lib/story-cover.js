@@ -18,9 +18,10 @@ export function storyCoverPathFromUrl(url) {
 
 /* يحوّل قيمة الغلاف الواردة من المحرر إلى قيمة تُحفظ:
    undefined → لا تغيير، null/'' → إزالة، data URL → يُرفع ويُعاد رابطه،
-   رابط غلاف عندنا → كما هو. أي شيء آخر يُرفض.
+   رابط غلاف عندنا أو الغلاف المحفوظ نفسه → كما هو. أي شيء آخر يُرفض.
+   currentUrl يأتي من صف القصة على الخادم، ولا يُؤخذ من جسم الطلب.
    يُرجع { value } أو { error } برسالة ودّية. */
-export async function resolveStoryCover(admin, value, key) {
+export async function resolveStoryCover(admin, value, key, { currentUrl } = {}) {
   if (value === undefined) return { value: undefined };
   if (value === null || value === '') return { value: null };
   if (isDataImage(value)) {
@@ -28,6 +29,9 @@ export async function resolveStoryCover(admin, value, key) {
     return url ? { value: url } : { error: 'تعذّر حفظ صورة الغلاف — جرّب صورة أخرى بصيغة JPG أو PNG' };
   }
   if (storyCoverPathFromUrl(value)) return { value };
+  // بعض القصص المستوردة تستخدم صورة المشهد غلافًا. حفظ تعديل آخر يجب أن
+  // يبقي رابطها الحالي دون رفعه أو توسيع مجلدات الأغلفة المسموح بحذفها.
+  if (typeof currentUrl === 'string' && value === currentUrl) return { value };
   return { error: 'رابط صورة الغلاف غير صالح' };
 }
 
