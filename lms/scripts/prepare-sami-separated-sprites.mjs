@@ -39,7 +39,11 @@ const content=pages.map((html,index)=>{
     if(item.id==='rug')Object.assign(item,{...box(38,548,263,615),liftFitToTarget:true,liftScale:1.09});
     if(item.id==='grass')Object.assign(item,{liftImageUrl:assets.grass,...metadata.grass.box,liftScale:1.035});
     if(item.id==='tree')Object.assign(item,{liftImageUrl:item.liftImageUrl || '/story-vocabulary/sami-page-02/tree-only.webp',liftScale:1.045});
-    if(item.id==='shrub'&&index!==6)Object.assign(item,{liftImageUrl:assets.shrub,liftFitToTarget:true});
+    if(item.id==='shrub'&&index!==6){
+      Object.assign(item,{liftImageUrl:assets.shrub,liftFitToTarget:true});
+      // The extracted foliage must meet the lawn rather than float against the wall.
+      item.y=Math.max(item.y,62.5-item.height/2);
+    }
     if(item.id==='sami')Object.assign(item,{liftImageUrl:assets['boy'+String(index+1).padStart(2,'0')],liftFitToTarget:true,liftScale:1.075});
     if(item.id==='cat'&&index===9)Object.assign(item,{liftImageUrl:assets.cat10,liftFitToTarget:true});
     if(item.id==='mother'&&index===9)item.liftParentId='window';
