@@ -25,14 +25,15 @@
     "boy10": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/1796651627612-9dwt3wn0nll.webp",
     "tableAudio": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/new-p1-1796651697456-sa0wke.mp3",
     "rugAudio": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/new-p1-1796651699258-n7vwzs.mp3",
-    "stepsAudio": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/new-p1-1796651700852-48yyw3.mp3"
+    "stepsAudio": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/new-p1-1796651700852-48yyw3.mp3",
+    "entryScene": "/story-vocabulary/sami-entry-20261207/page-04-entered-house-v2.webp",
+    "entryBoy": "/story-vocabulary/sami-entry-20261207/boy-back-inside-v2.webp"
   },
   "verification": {
-    "visibleTargets": 148,
+    "visibleTargets": 146,
     "pages": 10,
     "zeroHiddenTargets": true,
-    "identity": "Original page text, images and narration retained; fitted cutouts preserve pose and proportions.",
-    "livePointerChecks": 148,
+    "identity": "Page 4 shows Sami inside the doorway from behind, without the mother or cup. Other page illustrations, text and all narration retained.",
     "livePagesChecked": 10,
     "liveFailures": 0,
     "browser": "Desktop Chrome",
@@ -45,6 +46,18 @@
       5,
       6
     ],
-    "groupChecks": "Carried ball follows Sami; vase follows window; window mother follows window on page 10. Other targets activate independently."
+    "groupChecks": "Carried ball follows Sami; vase follows window; window mother follows window on page 10. Other targets activate independently.",
+    "previousFullLivePointerChecks": 148,
+    "entryCorrection": {
+      "page": 4,
+      "removedSceneObjects": [
+        "mother",
+        "water"
+      ],
+      "boyView": "strict back view inside the doorway",
+      "carrier": "house",
+      "expectedPageTargets": 14,
+      "verification": "Recheck all 14 page targets on the production URL after this deployment; unchanged pages retain the prior review."
+    }
   }
 }

@@ -9,6 +9,12 @@ let targets=0;
 for(const [index,page] of pages.entries()){
   const config=normalizeStoryImageVocabulary({...page.lift,items:page.items});
   const active=config.items.filter(item=>item.enabled);
+  if(index===3){
+    if(config.items.some(item=>['mother','water'].includes(item.id)))throw Error('The entry page must not show the mother or cup');
+    const boy=active.find(item=>item.id==='sami');
+    if(!boy?.liftImageUrl.endsWith('/sami-entry-20261207/boy-back-inside-v2.webp') || boy.liftParentId!=='house'
+      || !page.imageUrl.endsWith('/sami-entry-20261207/page-04-entered-house-v2.webp'))throw Error('Entry illustration and interactive boy must agree');
+  }
   if(page.pageNumber!==index+1 || !config.enabled || !config.liftEnabled || !config.liftMotionEnabled
     || !config.imageClickEnabled || !config.liftSceneUrl || config.liftForegroundUrl)throw Error(`Incomplete scene ${index+1}`);
   for(const id of required)if(!active.some(item=>item.id===id))throw Error(`Missing ${id} on page ${index+1}`);

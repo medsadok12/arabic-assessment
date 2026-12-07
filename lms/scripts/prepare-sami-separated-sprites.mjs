@@ -1,4 +1,4 @@
-// Prepare an exact settings-only update from a fresh story export; never contacts the DB.
+// Prepare sprite settings and the approved page-4 entry illustration; never contacts the DB.
 import { readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { normalizeStoryImageVocabulary } from '../lib/story-learning.js';
@@ -18,7 +18,7 @@ const manifest=[];
 const content=pages.map((html,index)=>{
   const learning=JSON.parse(decodeURIComponent(html.match(/data-sp-learning="([^"]*)"/)[1]));
   const current=learning.imageVocabulary;
-  const items=current.items.map(item=>({...item}));
+  const items=current.items.filter(item=>index!==3 || !['mother','water'].includes(item.id)).map(item=>({...item}));
   for(const [id,word] of [['table','طَاوِلَةٌ'],['rug','سَجَّادَةٌ'],['steps','دَرَجٌ']]){
     if(items.some(item=>item.id===id))throw Error(`An existing ${id} needs manual review`);
     items.push({id,word,forms:[word],enabled:true,audioEnabled:true,audioUrl:assets[id+'Audio'],liftImageUrl:assets[id],...metadata[id].box});
@@ -45,6 +45,7 @@ const content=pages.map((html,index)=>{
       item.y=Math.max(item.y,62.5-item.height/2);
     }
     if(item.id==='sami')Object.assign(item,{liftImageUrl:assets['boy'+String(index+1).padStart(2,'0')],liftFitToTarget:true,liftScale:1.075});
+    if(item.id==='sami'&&index===3)Object.assign(item,{liftImageUrl:assets.entryBoy,...box(66,248,183,595),liftFitToTarget:false,liftParentId:'house'});
     if(item.id==='cat'&&index===9)Object.assign(item,{liftImageUrl:assets.cat10,liftFitToTarget:true});
     if(item.id==='mother'&&index===9)item.liftParentId='window';
     if(item.id==='ball'&&index===0)item.liftParentId='sami';
@@ -60,12 +61,16 @@ const content=pages.map((html,index)=>{
   }
   learning.imageVocabulary=imageVocabulary;
   const {items:targets,...lift}=imageVocabulary;
-  manifest.push({pageNumber:index+1,imageUrl:html.match(/data-sp-img="([^"]*)"/)[1],items:targets,lift});
-  return html.replace(/data-sp-learning="[^"]*"/,'data-sp-learning="'+encodeURIComponent(JSON.stringify(learning))+'"');
+  const previousImage=html.match(/data-sp-img="([^"]*)"/)[1];
+  const imageUrl=index===3?assets.entryScene:previousImage;
+  if(!imageUrl)throw Error('Missing page illustration');
+  manifest.push({pageNumber:index+1,imageUrl,items:targets,lift});
+  return html.replaceAll(previousImage,imageUrl).replace(/data-sp-learning="[^"]*"/,'data-sp-learning="'+encodeURIComponent(JSON.stringify(learning))+'"');
 }).join('<!-- PAGE -->');
 const strip=value=>value.replace(/data-sp-learning="[^"]*"/g,'');
-if(strip(content)!==strip(story.content))throw Error('Changed story outside settings');
+const previousEntryImage=pages[3].match(/data-sp-img="([^"]*)"/)[1];
+if(strip(content).replaceAll(assets.entryScene,previousEntryImage)!==strip(story.content))throw Error('Changed story outside settings and the approved entry illustration');
 const hash=value=>createHash('md5').update(value).digest('hex');
 await writeFile(outputPath,JSON.stringify({...story,content,content_md5:hash(content),previousHash:hash(story.content)},null,2)+'\n');
 await writeFile(manifestPath,JSON.stringify(manifest,null,2)+'\n');
-console.log(JSON.stringify({pages:10,previousHash:hash(story.content),contentHash:hash(content),enabled:manifest.map(page=>page.items.filter(item=>item.enabled).length),preserved:'story text, page images, narration, word timings and other learning settings'}));
+console.log(JSON.stringify({pages:10,previousHash:hash(story.content),contentHash:hash(content),enabled:manifest.map(page=>page.items.filter(item=>item.enabled).length),preserved:'story text, other page images, narration, word timings and other learning settings'}));
