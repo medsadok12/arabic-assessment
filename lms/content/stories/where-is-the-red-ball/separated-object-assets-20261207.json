@@ -1,0 +1,36 @@
+{
+  "date": "2026-12-07",
+  "scope": "All visible objects in all ten Sami pages use independent transparent sprites, slight scaling, natural narration gate, separate label, arrow and approved voice. No recognition-only targets.",
+  "assets": {
+    "plate": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/1796651567315-9wl71rr27el.webp",
+    "house": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/1796651570063-kv0k8st6p1b.webp",
+    "door": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/1796651571624-yslz7ecmku.webp",
+    "window": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/1796651573491-n3wyl954rij.webp",
+    "plant": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/1796651574999-ct4r20q4ci5.webp",
+    "shrub": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/1796651576671-71yt6vsv0n.webp",
+    "grass": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/1796651590640-7zaztr7awi8.webp",
+    "table": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/1796651591947-jbk4tkovz4n.webp",
+    "rug": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/1796651593352-fphik7dm0vo.webp",
+    "steps": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/1796651594726-sgqdwzf2hmf.webp",
+    "cat10": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/1796651596216-dvbgtnsusd7.webp",
+    "boy01": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/1796651597800-jfikgvc2ie.webp",
+    "boy02": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/1796651599493-6oterqoke6f.webp",
+    "boy03": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/1796651614883-zc8wyda4kr.webp",
+    "boy04": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/1796651616496-r3i3qi5aujd.webp",
+    "boy05": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/1796651618415-emtwjremqvq.webp",
+    "boy06": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/1796651620298-oj381iwv71c.webp",
+    "boy07": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/1796651622173-jh4nx4t5obm.webp",
+    "boy08": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/1796651623850-rvfglszavt.webp",
+    "boy09": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/1796651625759-cnzt84ahqku.webp",
+    "boy10": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/1796651627612-9dwt3wn0nll.webp",
+    "tableAudio": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/new-p1-1796651697456-sa0wke.mp3",
+    "rugAudio": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/new-p1-1796651699258-n7vwzs.mp3",
+    "stepsAudio": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/new-p1-1796651700852-48yyw3.mp3"
+  },
+  "verification": {
+    "visibleTargets": 148,
+    "pages": 10,
+    "zeroHiddenTargets": true,
+    "identity": "Original page text, images and narration retained; fitted cutouts preserve pose and proportions."
+  }
+}

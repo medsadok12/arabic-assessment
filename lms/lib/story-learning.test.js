@@ -10,13 +10,13 @@ describe('story page learning metadata',()=>{
     const regions=[{points:[[0,60],[100,55],[100,100],[0,100]],holes:[[[40,65],[50,65],[50,90],[40,90]]]}];
     const imageVocabulary={enabled:true,liftEnabled:true,liftSceneUrl:'/clean.webp',items:[
       {id:'grass',word:'عُشْبٌ',audioUrl:'/grass.mp3',liftImageUrl:'/grass-tuft.webp',hitRegions:regions,
-        hitRegionsEnabled:false,recognitionOnly:true,hitPriority:0,liftOutlineEnabled:false,enabled:false,audioEnabled:false},
+        hitRegionsEnabled:false,recognitionOnly:true,hitPriority:0,liftOutlineEnabled:false,enabled:false,audioEnabled:false,liftFitToTarget:true},
     ]};
     const normalized=normalizeStoryImageVocabulary(imageVocabulary);
     const restored=readStoryLearning(writeStoryLearning(html,{imageVocabulary})).imageVocabulary;
     expect(restored).toEqual(normalized);
     expect(restored.items[0]).toMatchObject({hitRegions:regions,hitRegionsEnabled:false,recognitionOnly:true,
-      hitPriority:0,liftImageUrl:'/grass-tuft.webp',audioUrl:'/grass.mp3',enabled:false,audioEnabled:false});
+      hitPriority:0,liftImageUrl:'/grass-tuft.webp',audioUrl:'/grass.mp3',enabled:false,audioEnabled:false,liftFitToTarget:true});
     expect(normalizeStoryImageVocabulary({...restored,items:restored.items.map(item=>({...item,hitRegionsEnabled:true}))}).items[0].hitRegions).toEqual(regions);
     expect(normalizeStoryImageVocabulary({items:[{id:'legacy'}]}).items[0]).toMatchObject({hitRegions:[],hitRegionsEnabled:true,recognitionOnly:false,hitPriority:0});
   });

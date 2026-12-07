@@ -5,6 +5,7 @@ import { useStoryWordAudio } from '../lib/use-story-word-audio';
 import { createStoryLiftAlphaMask, createStoryRegionAlphaMask, pickStoryVocabularyTarget, storyLiftMotionItem } from '../lib/story-lift-hit';
 import { layoutStoryVocabularyCallout, storyLiftAlphaBounds, storyVocabularyCalloutArrow } from '../lib/story-vocabulary-callout';
 import { createStoryObjectOutline } from '../lib/story-object-outline';
+import { storyLiftSpriteFrame, storyLiftFrameOrigin } from '../lib/story-lift-frame';
 
 export const STORY_IMAGE_VOCABULARY_CSS = `
   button.story-image-word{font:inherit;line-height:inherit;color:#765307;background:transparent;border:0;padding:0;
@@ -99,6 +100,8 @@ export default function StoryImageVocabulary({ contentRef, contentKey, config, a
   const liftMasksReady = liftMasks.current.key === liftKey && sprites.every(item=>liftMasks.current.items.has(item.id));
   const liftReady = liftRequested && liftAssets.key === liftKey && !liftAssets.failed && liftMasksReady
     && liftSources.every(source=>liftAssets.loaded.includes(source));
+  const spriteFrames = useMemo(() => new Map(sprites.map(item=>[item.id,
+    storyLiftSpriteFrame(item,liftMasks.current.items.get(item.id)?.mask)])), [sprites,liftAssets]);
   const regionRequested = !!(enabled && config?.liftEnabled && regionMasks.size);
   const regionReady = !!(regionRequested && liftBox?.width > 0 && liftBox?.height > 0);
   const imageReady = liftReady || regionReady;
@@ -222,11 +225,14 @@ export default function StoryImageVocabulary({ contentRef, contentKey, config, a
         const number=Number(motion?.liftScale),scale=motion ? (Number.isFinite(number)?Math.max(1.02,Math.min(1.15,number)):1.1) : 1;
         const ox=base.left+base.width*(motion?.liftOriginX ?? motion?.x ?? 50)/100;
         const oy=base.top+base.height*(motion?.liftOriginY ?? Math.min(100,(motion?.y ?? 50)+(motion?.height ?? 0)/2))/100;
-        const end=motion ? {left:ox+(base.left-ox)*scale,top:oy+(base.top-oy)*scale-2,width:base.width*scale,height:base.height*scale} : base;
+        const frame=spriteFrames.get(part.id) || {left:0,top:0,width:100,height:100};
+        const rest={left:base.left+base.width*frame.left/100,top:base.top+base.height*frame.top/100,
+          width:base.width*frame.width/100,height:base.height*frame.height/100};
+        const end=motion ? {left:ox+(rest.left-ox)*scale,top:oy+(rest.top-oy)*scale-2,width:rest.width*scale,height:rest.height*scale} : rest;
         collisionMasks.push(current);
         // حجز المساحة التي تمرّ بها الأجزاء أثناء التكبير، قبل اختيار موضع الاسم.
-        for(const t of [0,.25,.5,.75,1])collisionMasks.push({mask:current.mask,rect:{left:base.left+(end.left-base.left)*t,
-          top:base.top+(end.top-base.top)*t,width:base.width+(end.width-base.width)*t,height:base.height+(end.height-base.height)*t}});
+        for(const t of [0,.25,.5,.75,1])collisionMasks.push({mask:current.mask,rect:{left:rest.left+(end.left-rest.left)*t,
+          top:rest.top+(end.top-rest.top)*t,width:rest.width+(end.width-rest.width)*t,height:rest.height+(end.height-rest.height)*t}});
       }
       const boxes=collisionMasks.map(entry=>storyLiftAlphaBounds(entry.mask,entry.rect)).filter(Boolean);
       const targetBounds=boxes.length ? {left:Math.min(...boxes.map(box=>box.left)),top:Math.min(...boxes.map(box=>box.top)),
@@ -266,7 +272,7 @@ export default function StoryImageVocabulary({ contentRef, contentKey, config, a
       view?.removeEventListener('resize',transitioned);
       selectedParts.forEach(part=>liftMasks.current.items.get(part.id)?.image?.removeEventListener('transitionend',transitioned));
     };
-  }, [liftReady,imageReady,liftSelection,liftBox,items,sprites,contentRef,config?.liftLabelEnabled,config?.liftMotionEnabled,regionItems,regionMasks]);
+  }, [liftReady,imageReady,liftSelection,liftBox,items,sprites,spriteFrames,contentRef,config?.liftLabelEnabled,config?.liftMotionEnabled,regionItems,regionMasks]);
 
   useEffect(() => {
     onAudioStop?.(stop);
@@ -503,7 +509,10 @@ export default function StoryImageVocabulary({ contentRef, contentKey, config, a
           const originItem=motionItem || item;
           const configuredScale=Number(originItem.liftScale);
           const scale=Number.isFinite(configuredScale) ? Math.max(1.02,Math.min(1.15,configuredScale)) : 1.1;
-          const transformStyle={transformOrigin:`${originItem.liftOriginX ?? originItem.x ?? 50}% ${originItem.liftOriginY ?? Math.min(100,(originItem.y ?? 50)+(originItem.height ?? 0)/2)}%`,
+          const frame=spriteFrames.get(item.id) || {left:0,top:0,width:100,height:100};
+          const transformStyle={left:`${frame.left}%`,top:`${frame.top}%`,width:`${frame.width}%`,height:`${frame.height}%`,right:'auto',bottom:'auto',
+            transformOrigin:storyLiftFrameOrigin(frame,originItem.liftOriginX ?? originItem.x ?? 50,
+              originItem.liftOriginY ?? Math.min(100,(originItem.y ?? 50)+(originItem.height ?? 0)/2)),
             '--story-lift-scale':scale};
           return <Fragment key={item.id}><img className={`story-image-lift-sprite${motionItem ? ' is-active' : ''}`}
             data-story-lift-source data-story-lift-sprite={item.id} data-story-lift-object={item.static ? undefined : item.id}

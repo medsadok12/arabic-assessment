@@ -161,6 +161,7 @@ export default function StoryImageVocabularyEditor({ value, onChange, pageImageU
         <p style={{ fontSize:13, lineHeight:1.8, margin:'6px 0 10px' }}>منطقة لمس محفوظة تتبع شكل العنصر. التعرّف في مكانه يُبقي الرسم ثابتًا عند سماع اسمه، مع حفظ صورة التكبير وإعداداتها.</p>
       </div>}
       <label style={control}><input type="checkbox" checked={item.liftEnabled} onChange={event => patchItem(item.id, { liftEnabled:event.target.checked })} />تكبير هذا العنصر عند اختياره</label>
+      <label style={control}><input type="checkbox" checked={item.liftFitToTarget} onChange={event => patchItem(item.id, { liftFitToTarget:event.target.checked })} />محاذاة القصاصة مع موضع العنصر وحجمه</label>
       <label style={control}><input type="checkbox" checked={item.liftOutlineEnabled} onChange={event => patchItem(item.id, { liftOutlineEnabled:event.target.checked })} />إبراز حدود رسم العنصر كاملًا</label>
       <label style={{ display:'block', fontSize:14, fontWeight:700 }}>لون حدود رسم العنصر
         <input type="color" value={item.liftOutlineColor}

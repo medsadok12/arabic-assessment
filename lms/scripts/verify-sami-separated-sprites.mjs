@@ -1,0 +1,22 @@
+import { readFile } from 'node:fs/promises';
+import { normalizeStoryImageVocabulary } from '../lib/story-learning.js';
+
+const path=process.argv[2] || new URL('../content/stories/where-is-the-red-ball/image-vocabulary.json',import.meta.url);
+const pages=JSON.parse(await readFile(path,'utf8'));
+const required=['house','door','window','plant','shrub','sami','tree','chair','vase','grass','table','rug','steps'];
+if(pages.length!==10)throw Error('Sami must keep the approved ten pages');
+let targets=0;
+for(const [index,page] of pages.entries()){
+  const config=normalizeStoryImageVocabulary({...page.lift,items:page.items});
+  const active=config.items.filter(item=>item.enabled);
+  if(page.pageNumber!==index+1 || !config.enabled || !config.liftEnabled || !config.liftMotionEnabled
+    || !config.imageClickEnabled || !config.liftSceneUrl || config.liftForegroundUrl)throw Error(`Incomplete scene ${index+1}`);
+  for(const id of required)if(!active.some(item=>item.id===id))throw Error(`Missing ${id} on page ${index+1}`);
+  for(const item of active){
+    if(!item.liftImageUrl || !item.audioUrl || !item.liftEnabled || item.recognitionOnly || item.hitRegionsEnabled
+      || item.liftScale<=1 || item.liftScale>1.15)throw Error(`Incomplete cutout ${index+1}:${item.id}`);
+    if(item.liftParentId && !active.some(parent=>parent.id===item.liftParentId))throw Error(`Missing carrier ${item.id}`);
+  }
+  targets+=active.length;
+}
+console.log(`Verified ${targets} independent speaking cutouts across all ${pages.length} Sami pages.`);

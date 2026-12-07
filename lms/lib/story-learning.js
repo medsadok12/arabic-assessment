@@ -49,6 +49,7 @@ export function normalizeStoryImageVocabulary(value) {
       audioUrl: mediaUrl(item.audioUrl), audioEnabled: item.audioEnabled !== false,
       highlightEnabled: item.highlightEnabled !== false,
       liftImageUrl: mediaUrl(item.liftImageUrl), liftEnabled: item.liftEnabled !== false,
+      liftFitToTarget: item.liftFitToTarget === true,
       liftOriginX: percent(item.liftOriginX, x),
       liftOriginY: percent(item.liftOriginY, Math.min(100, y + height / 2)),
       liftParentId: typeof item.liftParentId === 'string' ? item.liftParentId.replace(/[^a-z0-9_-]/gi, '').slice(0, 80) : '',
