@@ -1,0 +1,17 @@
+{
+  "date": "2026-12-07",
+  "provider": "ElevenLabs",
+  "voice": "Hamid - Friendly, Natural and Positive",
+  "voiceId": "A9ATTqUUQ6GHu0coCz8t",
+  "model": "Eleven v4",
+  "settings": {
+    "language": "Arabic",
+    "stability": 0.5,
+    "similarity": 0.75,
+    "cloneStrength": 0
+  },
+  "word": "مَزْهَرِيَّةٌ",
+  "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/new-p1-1796632878814-kw3dky.mp3",
+  "processing": "loudnorm I=-20 TP=-2 LRA=7, MP3 128kbps",
+  "review": "Generated in approved voice; fixed URL checked. No phonetic listening claim."
+}
