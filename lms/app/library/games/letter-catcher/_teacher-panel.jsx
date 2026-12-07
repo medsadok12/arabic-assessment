@@ -3,6 +3,7 @@
 import { useState, useRef, Fragment } from 'react';
 import { keepRowInPlace, returnRow, revealBelow, flashRow } from '../../../../lib/edit-scroll';
 import AudioUploadButton from '../../../../components/AudioUploadButton';
+import AudioPreview from '../../../../components/AudioPreview';
 import { OPTIONS_COUNT_CHOICES, LEN_NO_LIMIT, normalizeLcSettings } from '../../../../lib/letter-catcher';
 import { sortLcCategories, sortLcCategoryWords } from '../../../../lib/letter-catcher-categories';
 import { prepareLetterCatcherImageUpload } from '../../../../lib/letter-catcher-image-upload';
@@ -364,7 +365,7 @@ function WordManager({ dbWords, onRefresh, catMeta, onCatMetaRefresh }) {
               <div style={{ fontSize:'.78rem', color:'#16a34a', fontWeight:700, marginBottom:6, textAlign:'right' }}>
                 ✅ الصوت جاهز — سيُحفظ مع الكلمة عند الضغط على زر الحفظ
               </div>
-              <audio src={audioUrl} controls style={{ width:'100%', height:36, display:'block', borderRadius:6 }} />
+              <AudioPreview src={audioUrl} controls style={{ width:'100%', height:36, display:'block', borderRadius:6 }} />
               <div style={{ display:'flex', gap:6, marginTop:8, flexWrap:'wrap' }}>
                 <button type="button" onClick={recording ? stopRecording : startRecording} style={{
                   flex:1, minHeight:38, border:'none', borderRadius:8, padding:'7px', fontSize:'.8rem',

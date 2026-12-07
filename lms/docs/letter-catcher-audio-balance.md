@@ -31,3 +31,18 @@ pass when run separately on both versions.
 
 Do not attenuate the already-balanced MP3 again when making future edits.
 Measure new replacement assets against speech and version their URLs.
+
+## Word voice and upload previews — 2026-12-07
+
+Vocabulary recordings use the approved ElevenLabs voice "Hamid - Friendly,
+Natural and Positive" (`A9ATTqUUQ6GHu0coCz8t`). The current generation settings
+are Eleven v4, Arabic, stability 0.5, similarity 0.75, and clone strength 0.
+Preserve spoken dammatan /un/, including in نَمْلَةٌ، فَرَاشَةٌ، نَحْلَةٌ;
+the narrator's final-sukun transformation is inappropriate for these words.
+Keep teacher-provided recordings and store the replacement audio_url normally.
+
+The editor previously assigned upload data URLs directly to its media preview,
+although media-src permits blob: and https: but not data:. AudioPreview now
+previews the exact upload bytes through a temporary blob URL and releases it
+when the source changes or the editor unmounts. Stored media and upload payloads
+stay unchanged, and the content security policy stays unchanged.
