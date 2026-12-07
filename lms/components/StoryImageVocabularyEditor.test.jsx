@@ -3,7 +3,7 @@ import React, { act, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import StoryImageVocabularyEditor from './StoryImageVocabularyEditor';
-import { normalizeStoryImageVocabulary } from '../lib/story-learning';
+import { normalizeStoryImageVocabulary, readStoryLearning, writeStoryLearning } from '../lib/story-learning';
 
 vi.mock('./AudioClipField', () => ({ default:({ onChange, upload, texts }) => <button type="button" data-test-upload onClick={() => upload(new Blob(['voice']), () => {}).then(onChange)}>{texts.title}</button> }));
 const initial = normalizeStoryImageVocabulary({ enabled:true, handImageUrl:'/hands/selected.webp', liftEnabled:true, liftSceneUrl:'/layers/background.webp', liftForegroundUrl:'/layers/fixed-boy.webp', liftForegroundZ:90, items:[
@@ -20,8 +20,8 @@ async function blurValue(element, value) {
     element.dispatchEvent(new FocusEvent('focusout', { bubbles:true }));
   });
 }
-function Harness() {
-  const [value, setValue] = useState(initial); latest = value;
+function Harness({ startingValue = initial }) {
+  const [value, setValue] = useState(startingValue); latest = value;
   return <StoryImageVocabularyEditor value={value} pageImageUrl="/scene.webp" uploadHandImage={uploadHand} uploadImageWordAudio={uploadAudio}
     uploadLiftSceneImage={uploadScene} uploadLiftForegroundImage={uploadForeground} uploadImageWordImage={uploadItem}
     onChange={update => setValue(current => normalizeStoryImageVocabulary(typeof update === 'function' ? update(current) : update))} />;
@@ -33,9 +33,37 @@ beforeEach(() => {
   host = document.createElement('div'); document.body.append(host); root = createRoot(host);
 });
 afterEach(() => { act(() => root.unmount()); host.remove(); vi.restoreAllMocks(); delete globalThis.IS_REACT_ACT_ENVIRONMENT; });
-const render = async () => act(async () => root.render(<Harness />));
+const render = async startingValue => act(async () => root.render(<Harness startingValue={startingValue} />));
 
 describe('story image vocabulary controls', () => {
+  it('keeps traced shapes, holes and media when region recognition is disabled, reordered and saved', async () => {
+    const hitRegions=[{points:[[0,65],[100,65],[100,100],[0,100]],holes:[[[40,65],[60,65],[60,85],[40,85]]]}];
+    const startingValue=normalizeStoryImageVocabulary({...initial,items:[...initial.items,{
+      id:'grass',word:'عُشْبٌ',hitRegions,hitRegionsEnabled:true,hitPriority:0,recognitionOnly:true,
+      audioUrl:'/voices/grass.mp3',liftImageUrl:'/layers/grass.webp',liftOutlineEnabled:true,liftOutlineColor:'#4A8A57',
+    }]});
+    await render(startingValue);
+    const grass=wordEditor('grass');
+    expect(host.querySelector('[data-story-image-region-settings="ball"]')).toBeNull();
+    expect(field('تفعيل لمس كامل شكل العنصر',grass).checked).toBe(true);
+    expect(field('التعرّف في مكان العنصر',grass).checked).toBe(true);
+    await act(async()=>field('تفعيل لمس كامل شكل العنصر',grass).click());
+    await act(async()=>field('التعرّف في مكان العنصر',grass).click());
+    for(const label of ['تفعيل هذه الكلمة','تشغيل تسجيل هذه الكلمة','إبراز حدود رسم العنصر كاملًا']) {
+      await act(async()=>field(label,grass).click());
+    }
+    await act(async()=>button('تقديم الكلمة',grass).click());
+    const saved=readStoryLearning(writeStoryLearning('<p>نص الصفحة</p>',{imageVocabulary:latest})).imageVocabulary;
+    expect(saved.items.map(item=>item.id)).toEqual(['ball','grass','cat']);
+    expect(saved.items[1]).toEqual({...startingValue.items[2],hitRegionsEnabled:false,recognitionOnly:false,
+      enabled:false,audioEnabled:false,liftOutlineEnabled:false});
+    expect(saved.items[1].hitRegions).toEqual(hitRegions);
+    expect(saved.items[0]).toEqual(initial.items[0]);
+    expect(saved.items[2]).toEqual(initial.items[1]);
+    await act(async()=>field('تفعيل لمس كامل شكل العنصر',wordEditor('grass')).click());
+    expect(latest.items.find(item=>item.id==='grass')).toMatchObject({hitRegionsEnabled:true,hitRegions,
+      hitPriority:0,audioUrl:'/voices/grass.mp3',liftImageUrl:'/layers/grass.webp',recognitionOnly:false});
+  });
   it('disables each independent effect while retaining every configured asset and target', async () => {
     await render();
     for (const text of ['تفعيل لمس الكلمات داخل القصة','إظهار تلميح اليد','تحديد العنصر بدائرة داخل الصورة','نطق اسم العنصر عند كل ضغطة']) {

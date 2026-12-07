@@ -1,6 +1,7 @@
 // إعدادات مستقلة لكل صفحة، محفوظة مع HTML الصفحة لتتحرك معها عند إعادة الترتيب.
 // لا تُضاف كلمة البطاقة إلى النص المقروء أو توقيتاته.
 import { normalizeStoryScene } from './story-scene.js';
+import { normalizeStoryHitRegions } from './story-lift-hit.js';
 export const STORY_LEARNING_ATTR = 'data-sp-learning';
 
 function mediaUrl(value) {
@@ -57,6 +58,10 @@ export function normalizeStoryImageVocabulary(value) {
       liftOutlineColor: outlineColor(item.liftOutlineColor),
       liftArrowAnchorX: optionalPercent(item.liftArrowAnchorX),
       liftArrowAnchorY: optionalPercent(item.liftArrowAnchorY),
+      hitRegions: normalizeStoryHitRegions(item.hitRegions),
+      hitRegionsEnabled: item.hitRegionsEnabled !== false,
+      hitPriority: percent(item.hitPriority, 0, -1000, 1000),
+      recognitionOnly: item.recognitionOnly === true,
       x, y,
       width, height,
     };

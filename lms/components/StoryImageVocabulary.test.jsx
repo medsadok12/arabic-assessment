@@ -152,6 +152,74 @@ describe('إرشاد اليد مرة واحدة',()=>{
 });
 
 describe('تكبير العنصر المنفصل داخل الصورة',()=>{
+  it('يبقي التعرف الدقيق متاحًا على الصورة الأصلية إذا تأخرت قصاصات الحركة أو فشلت',()=>{
+    const configured=liftConfig();
+    configured.items.push({...item('grass','عُشْبٌ',50),recognitionOnly:true,
+      hitRegions:[{points:[[0,65],[100,65],[100,100],[0,100]],holes:[]}]});
+    mount({config:configured});
+    const original=content.querySelector('img'),scene=host.querySelector('[data-story-image-lift]');
+    scene.getBoundingClientRect=()=>box(125,0,250,200);
+    expect(scene.dataset.storyRegionReady).toBe('true');expect(scene.dataset.storyLiftReady).toBe('false');
+    expect(original.style.visibility).toBe('');
+    expect(host.querySelector('.story-image-lift-background').style.visibility).toBe('hidden');
+    clickPaint(150,180);expect(audio.play).toHaveBeenLastCalledWith(expect.objectContaining({id:'grass'}));
+    expect(host.querySelector('[data-story-lift-hit="cat"]')).toBe(null);
+    act(()=>host.querySelector('[data-story-lift-source]').dispatchEvent(new Event('error')));
+    clickPaint(350,180);expect(audio.play).toHaveBeenCalledTimes(2);
+    expect(scene.dataset.storyRegionReady).toBe('true');expect(original.style.visibility).toBe('');
+  });
+
+  it('يتعرف على كامل العشب والشجرة عبر الأشكال الدقيقة دون تحريك قصاصة عشب أو إضافة نسخة من الرسم',()=>{
+    vi.spyOn(HTMLElement.prototype,'offsetHeight','get').mockImplementation(function(){return this.hasAttribute('data-story-lift-label') ? 36 : 0;});
+    vi.spyOn(HTMLElement.prototype,'offsetWidth','get').mockImplementation(function(){return this.hasAttribute('data-story-lift-label') ? 70 : 0;});
+    const configured=liftConfig({liftForegroundUrl:'/foreground.webp'});
+    configured.items.push({...item('grass','عُشْبٌ',50),y:82,width:100,height:35,liftImageUrl:'/grass-tuft.webp',recognitionOnly:true,
+      hitPriority:0,hitRegions:[{points:[[0,65],[100,65],[100,100],[0,100]],holes:[[[40,70],[60,70],[60,100],[40,100]]]}]});
+    configured.items.push({...item('tree','شَجَرَةٌ',15),y:30,width:30,height:60,recognitionOnly:true,liftOutlineEnabled:true,
+      hitPriority:3,hitRegions:[{points:[[0,0],[30,0],[30,60],[0,60]],holes:[]}]});
+    mount({config:configured,locked:true});loadLift();
+    const scene=host.querySelector('[data-story-image-lift]');scene.getBoundingClientRect=()=>box(125,0,250,200);spriteBoxes(box(125,0,250,200));
+    clickPaint(150,180);clickImage('tree');expect(audio.play).not.toHaveBeenCalled();
+    mount({config:configured,locked:false});
+    clickPaint(150,180);clickPaint(350,180);
+    expect(audio.play.mock.calls.map(([word])=>word.id)).toEqual(['grass','grass']);
+    expect(scene.dataset.storyLiftSelected).toBe('grass');
+    expect(host.querySelector('[data-story-lift-object="grass"]').classList.contains('is-active')).toBe(false);
+    expect(host.querySelectorAll('[data-story-lift-object="grass"]')).toHaveLength(1);
+    clickPaint(250,180);expect(audio.play).toHaveBeenCalledTimes(2);
+    clickPaint(150,30);
+    expect(audio.play).toHaveBeenLastCalledWith(expect.objectContaining({id:'tree'}));
+    expect(scene.dataset.storyLiftSelected).toBe('tree');
+    expect(host.querySelector('[data-story-lift-object="tree"]')).toBe(null);
+    const outline=host.querySelector('[data-story-lift-outline="tree"]');
+    expect(outline.style.visibility).toBe('visible');expect(outline.classList.contains('is-active')).toBe(false);
+    const label=host.querySelector('[data-story-lift-label]');
+    expect(label.textContent).toBe('شَجَرَةٌ');expect(label.style.visibility).toBe('visible');
+    const line=host.querySelector('[data-story-lift-arrow-line]');expect(line).not.toBe(null);
+    expect(Number(line.getAttribute('x2'))).toBeGreaterThanOrEqual(125);
+    expect(Number(line.getAttribute('x2'))).toBeLessThan(200);
+    expect(Number(line.getAttribute('y2'))).toBeLessThan(120);
+    expect(host.querySelector('[data-story-image-ring]')).toBe(null);
+    mount({config:configured,locked:true});clickPaint(150,30);clickImage('grass');
+    expect(audio.play).toHaveBeenCalledTimes(3);expect(host.querySelector('[data-story-lift-label]')).toBe(null);
+  });
+
+  it('يعطل لمس الشكل الكامل وحده ويحفظ استقلال الصوت والاسم والسهم وبيانات الأشكال',()=>{
+    const configured=liftConfig({liftLabelEnabled:false,liftArrowEnabled:false});
+    const regions=[{points:[[0,65],[100,65],[100,100],[0,100]],holes:[]}];
+    configured.items.push({...item('grass','عُشْبٌ',50),recognitionOnly:true,hitRegions:regions,hitRegionsEnabled:false});
+    mount({config:configured});loadLift();
+    const scene=host.querySelector('[data-story-image-lift]');scene.getBoundingClientRect=()=>box(0,0,500,400);spriteBoxes();
+    expect(host.querySelector('[data-story-lift-hit="grass"]')).toBe(null);
+    clickPaint(20,350);expect(audio.play).not.toHaveBeenCalled();
+    const enabled={...configured,items:configured.items.map(entry=>({...entry,hitRegionsEnabled:true}))};
+    mount({config:enabled,sound:false});clickPaint(20,350);
+    expect(scene.dataset.storyLiftSelected).toBe('grass');
+    expect(host.querySelector('[data-story-lift-label],[data-story-lift-arrow]')).toBe(null);
+    expect(configured.items.at(-1).hitRegions).toEqual(regions);
+    expect(configured.items.at(-1).hitRegionsEnabled).toBe(false);
+  });
+
   it('يبقي المشهد مركبًا أثناء قفل القراءة ويمنع لمس الصورة والكلمة ولوحة المفاتيح واليد إلى أن يفتح القفل',()=>{
     const configured=liftConfig({handEnabled:true}),seen=new Set(),interact=vi.fn();
     mount({config:configured,locked:true,seen,onInteract:interact});loadLift();spriteBoxes();

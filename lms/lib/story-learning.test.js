@@ -6,6 +6,20 @@ const image='https://example.test/carrot.webp', audio='https://example.test/carr
 const html='<div data-sp-layout="img-top" data-sp-img="https://example.test/page.webp"><img src="https://example.test/page.webp"><div class="sp-text"><p>هَذِهِ جَزَرَةٌ.</p></div></div>';
 const settings={readingFont:'naskh',imageEnabled:false,audioEnabled:false,vocabulary:{enabled:true,word:'جَزَرَةٌ',imageUrl:image,imageEnabled:false,audioUrl:audio,audioEnabled:false}};
 describe('story page learning metadata',()=>{
+  it('preserves accurate semantic regions, holes and independent disabled controls through story saves',()=>{
+    const regions=[{points:[[0,60],[100,55],[100,100],[0,100]],holes:[[[40,65],[50,65],[50,90],[40,90]]]}];
+    const imageVocabulary={enabled:true,liftEnabled:true,liftSceneUrl:'/clean.webp',items:[
+      {id:'grass',word:'عُشْبٌ',audioUrl:'/grass.mp3',liftImageUrl:'/grass-tuft.webp',hitRegions:regions,
+        hitRegionsEnabled:false,recognitionOnly:true,hitPriority:0,liftOutlineEnabled:false,enabled:false,audioEnabled:false},
+    ]};
+    const normalized=normalizeStoryImageVocabulary(imageVocabulary);
+    const restored=readStoryLearning(writeStoryLearning(html,{imageVocabulary})).imageVocabulary;
+    expect(restored).toEqual(normalized);
+    expect(restored.items[0]).toMatchObject({hitRegions:regions,hitRegionsEnabled:false,recognitionOnly:true,
+      hitPriority:0,liftImageUrl:'/grass-tuft.webp',audioUrl:'/grass.mp3',enabled:false,audioEnabled:false});
+    expect(normalizeStoryImageVocabulary({...restored,items:restored.items.map(item=>({...item,hitRegionsEnabled:true}))}).items[0].hitRegions).toEqual(regions);
+    expect(normalizeStoryImageVocabulary({items:[{id:'legacy'}]}).items[0]).toMatchObject({hitRegions:[],hitRegionsEnabled:true,recognitionOnly:false,hitPriority:0});
+  });
   it('uses Naskh by default and preserves an explicit teacher font choice',()=>{
     expect(normalizeStoryLearning().readingFont).toBe('naskh');
     expect(readStoryLearning('<p>نُورٌ.</p>').readingFont).toBe('naskh');

@@ -161,6 +161,17 @@ const NAV_CSS = `
   @media(orientation:landscape) and (min-width:480px) {
     .sfb-fullscreen.sfb-immersive .story-page-reading { --story-reading-center:1; }
   }
+  /* A phone spread gives the scene slightly more room; a comma starts the next
+     reading line without changing the source text, speech or timed word spans. */
+  @media(orientation:landscape) and (min-width:480px) and (max-width:1023px) {
+    .sfb-fullscreen.sfb-immersive .sfb-fullscreen-header { padding-top:env(safe-area-inset-top,0px); }
+    .sfb-fullscreen.sfb-immersive .sfb-quiet-sheet { padding-block:0!important; }
+    .sfb-fullscreen.sfb-immersive .sfb-fullscreen-footer {
+      min-height:calc(54px + env(safe-area-inset-bottom,0px)); }
+    .sfb-fullscreen.sfb-immersive .story-page-frame[data-story-content-kind="mixed"] {
+      grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr); gap:16px; }
+    .sfb-fullscreen.sfb-immersive .story-phone-landscape-break { display:initial; }
+  }
   /* Approved desktop spread: one centered pair, illustration right and large
      centered reading left. Keep the existing phone layout and reading pager. */
   @media(orientation:landscape) and (min-width:1024px) {

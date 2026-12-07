@@ -155,6 +155,11 @@ export default function StoryImageVocabularyEditor({ value, onChange, pageImageU
         </label>)}
       </div>
       <label style={control}><input type="checkbox" checked={item.highlightEnabled} onChange={event => patchItem(item.id, { highlightEnabled:event.target.checked })} />إظهار دائرة هذه الكلمة</label>
+      {item.hitRegions?.length > 0 && <div data-story-image-region-settings={item.id}>
+        <label style={control}><input type="checkbox" checked={item.hitRegionsEnabled} onChange={event => patchItem(item.id, { hitRegionsEnabled:event.target.checked })} />تفعيل لمس كامل شكل العنصر</label>
+        <label style={control}><input type="checkbox" checked={item.recognitionOnly} onChange={event => patchItem(item.id, { recognitionOnly:event.target.checked })} />التعرّف في مكان العنصر</label>
+        <p style={{ fontSize:13, lineHeight:1.8, margin:'6px 0 10px' }}>منطقة لمس محفوظة تتبع شكل العنصر. التعرّف في مكانه يُبقي الرسم ثابتًا عند سماع اسمه، مع حفظ صورة التكبير وإعداداتها.</p>
+      </div>}
       <label style={control}><input type="checkbox" checked={item.liftEnabled} onChange={event => patchItem(item.id, { liftEnabled:event.target.checked })} />تكبير هذا العنصر عند اختياره</label>
       <label style={control}><input type="checkbox" checked={item.liftOutlineEnabled} onChange={event => patchItem(item.id, { liftOutlineEnabled:event.target.checked })} />إبراز حدود رسم العنصر كاملًا</label>
       <label style={{ display:'block', fontSize:14, fontWeight:700 }}>لون حدود رسم العنصر

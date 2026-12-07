@@ -13,6 +13,64 @@ const LAYOUT_PROPERTIES = [
   'transform', 'translate', 'scale', 'z-index', 'aspect-ratio',
 ];
 const PRESERVE_GEOMETRY = 'img,picture,source,video,audio,iframe,svg,canvas,table,thead,tbody,tfoot,tr,th,td,input,select,textarea,button';
+const READING_BLOCK = /^(?:P|DIV|SECTION|ARTICLE|MAIN|ASIDE|HEADER|FOOTER|FIGURE|FIGCAPTION|H[1-6]|LI|BLOCKQUOTE|UL|OL)$/;
+
+// A comma at the end of an authored paragraph/line already has a break. Only
+// add a landscape hint when the same inline flow continues after the comma.
+function hasFollowingInlineText(node, root) {
+  const inspect = candidate => {
+    if (candidate.nodeType === 3) return candidate.nodeValue.trim() ? 1 : 0;
+    if (candidate.nodeType !== 1) return 0;
+    if (/^(?:BR|HR)$/.test(candidate.tagName) || READING_BLOCK.test(candidate.tagName)) return -1;
+    if (candidate.matches('.story-read-word[data-story-word]')) return candidate.textContent.trim() ? 1 : 0;
+    if (candidate.matches(PRESERVE_GEOMETRY)) return 0;
+    for (const child of candidate.childNodes) {
+      const result = inspect(child);
+      if (result) return result;
+    }
+    return 0;
+  };
+  for (let current = node; current && current !== root; current = current.parentNode) {
+    for (let next = current.nextSibling; next; next = next.nextSibling) {
+      const result = inspect(next);
+      if (result) return result > 0;
+    }
+    if (current.parentElement !== root && READING_BLOCK.test(current.parentElement?.tagName)) return false;
+  }
+  return false;
+}
+
+function addPhoneLandscapeBreaks(reading) {
+  const document = reading.ownerDocument;
+  const createBreak = () => {
+    const br = document.createElement('br');
+    br.className = 'story-phone-landscape-break';
+    br.setAttribute('aria-hidden', 'true');
+    return br;
+  };
+  // Keep the timed word itself intact (including any colored/bold children).
+  // A break inside its inline-block would split/highlight the word incorrectly.
+  for (const word of reading.querySelectorAll('.story-read-word[data-story-word]')) {
+    if (/،\s*$/.test(word.textContent) && hasFollowingInlineText(word, reading)) word.after(createBreak());
+  }
+  // Silent previews need the same layout even when there are no timed spans.
+  const walker = document.createTreeWalker(reading, 4 /* SHOW_TEXT */);
+  const nodes = [];
+  for (let node = walker.nextNode(); node; node = walker.nextNode()) {
+    if (node.nodeValue.includes('،') && !node.parentElement.closest(`.story-read-word,${PRESERVE_GEOMETRY},script,style`)) nodes.push(node);
+  }
+  for (const node of nodes) {
+    const value = node.nodeValue, fragment = document.createDocumentFragment();
+    let start = 0;
+    for (let index = value.indexOf('،'); index >= 0; index = value.indexOf('،', index + 1)) {
+      fragment.append(document.createTextNode(value.slice(start, index + 1)));
+      if (value.slice(index + 1).trim() || hasFollowingInlineText(node, reading)) fragment.append(createBreak());
+      start = index + 1;
+    }
+    fragment.append(document.createTextNode(value.slice(start)));
+    node.replaceWith(fragment);
+  }
+}
 
 function safeIllustrationSource(value) {
   if (typeof value !== 'string' || !value.trim()) return null;
@@ -100,6 +158,7 @@ export function prepareBalancedStoryLayout(root) {
   reading.setAttribute('aria-label', 'نص الصفحة');
   reading.setAttribute('tabindex', '0');
   reading.append(...root.childNodes);
+  addPhoneLandscapeBreaks(reading);
 
   const frame = document.createElement('div');
   frame.className = 'story-page-frame';
@@ -151,6 +210,7 @@ export const BALANCED_STORY_CSS = `
     font-size:var(--story-reading-size,1.55rem); line-height:1.95; direction:rtl; text-align:right;
     scroll-padding-block:20px; -webkit-overflow-scrolling:touch; }
   .story-balanced-content .story-page-reading[hidden] { display:none!important; }
+  .story-balanced-content .story-phone-landscape-break { display:none; }
   .story-balanced-content .story-page-reading [data-story-empty-image-wrapper],
   .story-balanced-content .story-page-reading p:empty { display:none!important; }
   .story-balanced-content .story-page-reading :where(div,section,article,main,aside,header,footer,figure) {

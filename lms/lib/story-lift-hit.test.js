@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { createStoryLiftAlphaMask, pickStoryLiftTarget, storyLiftAlphaHit, storyLiftMotionItem } from './story-lift-hit';
+import { createStoryLiftAlphaMask, createStoryRegionAlphaMask, normalizeStoryHitRegions, pickStoryLiftTarget, pickStoryVocabularyTarget, storyLiftAlphaHit, storyLiftMotionItem } from './story-lift-hit';
 
 const rect=(left=0,top=0,width=100,height=100)=>({left,top,width,height});
 const solid={width:2,height:2,alpha:new Uint8Array([255,255,255,255])};
@@ -54,6 +54,45 @@ describe('لمس الصورة الشفافة نفسها',()=>{
     vi.spyOn(HTMLCanvasElement.prototype,'getContext').mockReturnValue(null);
     expect(()=>createStoryLiftAlphaMask(image)).toThrow();
     expect(pickStoryLiftTarget([{id:'cat',mask:null,rect:rect()}],50,50)).toBe(null);
+  });
+});
+
+describe('لمس السطوح المرئية وحدودها الدقيقة',()=>{
+  const square=[[0,0],[100,0],[100,100],[0,100]];
+  const center=[[35,35],[65,35],[65,65],[35,65]];
+  it('يرسم اتحاد الأشكال مع ثقوب الأجسام الحاجبة دون تحويله إلى مستطيل',()=>{
+    const regions=[{points:[[0,40],[100,60],[100,100],[0,100]],holes:[center]},
+      {points:[[0,0],[20,0],[0,20]],holes:[]}];
+    const mask=createStoryRegionAlphaMask(regions,100,100,100);
+    expect(storyLiftAlphaHit(mask,rect(),8,8)).toBe(true);
+    expect(storyLiftAlphaHit(mask,rect(),30,30)).toBe(false);
+    expect(storyLiftAlphaHit(mask,rect(),50,55)).toBe(false);
+    expect(storyLiftAlphaHit(mask,rect(),10,70)).toBe(true);
+    expect(storyLiftAlphaHit(mask,rect(),90,50)).toBe(false);
+    expect(storyLiftAlphaHit(mask,rect(),90,90)).toBe(true);
+    expect(normalizeStoryHitRegions(regions)).toEqual(regions);
+    expect(createStoryRegionAlphaMask([{points:[[0,0],[1,1]]}])).toBe(null);
+    expect(createStoryRegionAlphaMask([{points:square}],1600,900).width).toBe(512);
+    expect(createStoryRegionAlphaMask([{points:square}],1600,900).height).toBe(288);
+  });
+  it('يختار الشيء المحدد فوق العشب ويحترم أولوية الأشكال المعطلة دون أن تحجب المقدمة الثابتة العشب الظاهر',()=>{
+    const all=createStoryRegionAlphaMask([{points:square}],100,100,100);
+    const middle=createStoryRegionAlphaMask([{points:center}],100,100,100);
+    const regions=[{id:'tree',mask:middle,rect:rect(),hitPriority:3},
+      {id:'grass',mask:all,rect:rect(),hitPriority:0}];
+    expect(pickStoryVocabularyTarget([],regions,50,50)).toBe('tree');
+    expect(pickStoryVocabularyTarget([],regions,10,80)).toBe('grass');
+    expect(pickStoryVocabularyTarget([],[{...regions[0],enabled:false},regions[1]],50,50)).toBe(null);
+    const fixed={id:'@foreground',static:true,mask:all,rect:rect(),enabled:false};
+    expect(pickStoryVocabularyTarget([fixed],regions,10,80)).toBe('grass');
+    const chair={id:'chair',mask:middle,rect:rect()};
+    expect(pickStoryVocabularyTarget([chair],regions,50,50)).toBe('chair');
+    expect(pickStoryVocabularyTarget([{...chair,enabled:false}],regions,50,50)).toBe(null);
+    expect(pickStoryVocabularyTarget([{id:'grass',mask:middle,rect:rect()}],regions,50,50)).toBe('tree');
+  });
+  it('لا يحرك القصاصة الصغيرة عند التعرف على سطح كامل في مكانه',()=>{
+    const grass={id:'grass',recognitionOnly:true,liftEnabled:true};
+    expect(storyLiftMotionItem(grass,'grass',[grass])).toBe(null);
   });
 });
 

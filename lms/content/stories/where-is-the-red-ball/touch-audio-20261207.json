@@ -1,0 +1,46 @@
+{
+  "provider": "ElevenLabs",
+  "voice": "Hamid - Friendly, Natural and Positive",
+  "voiceId": "A9ATTqUUQ6GHu0coCz8t",
+  "model": "Eleven v4",
+  "settings": {
+    "language": "Arabic",
+    "stability": 0.5,
+    "similarity": 0.75,
+    "cloneStrength": 0
+  },
+  "date": "2026-12-07",
+  "words": [
+    {
+      "id": "door",
+      "word": "بابٌ",
+      "audioUrl": "/story-vocabulary/baabun.mp3",
+      "sha256": "aaf8162bcaaba174d6cb90b498e000c115386ae82dd938d3a3ac079c482f0bc5",
+      "bytes": 18433,
+      "sourceRange": [
+        0,
+        1.08
+      ]
+    },
+    {
+      "id": "sami",
+      "word": "وَلَدٌ",
+      "audioUrl": "/story-vocabulary/waladun.mp3",
+      "sha256": "4f255ad5da348c391d8c83113ed7f612a588b14ccabe8c9f173dad6d2ea1a309",
+      "bytes": 21358,
+      "sourceRange": [
+        1.72,
+        2.98
+      ]
+    },
+    {
+      "id": "plant",
+      "word": "نَباتٌ",
+      "audioUrl": "/story-vocabulary/nabaatun.mp3",
+      "sha256": "0ae8779a8456c5e6e301d5dd2da65cccbad03927e12b17ae86d15fe60d9b8e79",
+      "bytes": 20523
+    }
+  ],
+  "processing": "Cropped in inter-word silence; loudnorm I=-20 TP=-2 LRA=7; MP3 128kbps. Existing approved recordings retained for other objects.",
+  "review": "Recording generation and silence-separated cuts verified; no phonetic listening claim."
+}

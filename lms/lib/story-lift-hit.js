@@ -41,12 +41,77 @@ export function pickStoryLiftTarget(candidates, clientX, clientY) {
   return null;
 }
 
+// مناطق مرسومة على الأجزاء الظاهرة فعلًا، مستقلة عن مستطيل الصورة وعن قصاصة الحركة.
+// كل نقطة بنسبة مئوية من المشهد الأصلي؛ الثقوب تستثني الأجسام التي تحجب السطح.
+export function normalizeStoryHitRegions(value) {
+  const polygon = points => {
+    const result = (Array.isArray(points) ? points : []).slice(0, 512)
+      .filter(point => Array.isArray(point) && point.length >= 2
+        && point.slice(0, 2).every(number => typeof number === 'number' && Number.isFinite(number) && number >= 0 && number <= 100))
+      .map(point => point.slice(0, 2));
+    return result.length >= 3 ? result : null;
+  };
+  return (Array.isArray(value) ? value : []).slice(0, 32).flatMap(region => {
+    const points = polygon(region?.points);
+    return points ? [{ points, holes:(Array.isArray(region.holes) ? region.holes : []).slice(0, 32).map(polygon).filter(Boolean) }] : [];
+  });
+}
+
+export function createStoryRegionAlphaMask(regions, naturalWidth = 4, naturalHeight = 3, maxSize = 512) {
+  const normalized = normalizeStoryHitRegions(regions);
+  if (!normalized.length || !(naturalWidth > 0 && naturalHeight > 0)) return null;
+  const limit = Math.max(1, Math.min(512, Number(maxSize) || 512));
+  const scale = limit / Math.max(naturalWidth, naturalHeight);
+  const width = Math.max(1, Math.round(naturalWidth * scale));
+  const height = Math.max(1, Math.round(naturalHeight * scale));
+  const alpha = new Uint8Array(width * height);
+  const spans = (points, y) => {
+    const intersections = [];
+    for (let index = 0, previous = points.length - 1; index < points.length; previous = index++) {
+      const [x1, y1] = points[previous], [x2, y2] = points[index];
+      if ((y1 > y) !== (y2 > y)) intersections.push(x1 + (y-y1)*(x2-x1)/(y2-y1));
+    }
+    intersections.sort((a,b) => a-b);
+    const result = [];
+    for (let index = 0; index + 1 < intersections.length; index += 2)
+      result.push([Math.max(0, Math.ceil(intersections[index]/100*width-.5)), Math.min(width, Math.ceil(intersections[index+1]/100*width-.5))]);
+    return result;
+  };
+  for (const region of normalized) {
+    const row = new Uint8Array(width);
+    for (let y = 0; y < height; y += 1) {
+      row.fill(0);
+      const ordinate = (y+.5)/height*100;
+      for (const [start,end] of spans(region.points,ordinate)) row.fill(255,start,end);
+      for (const hole of region.holes) for (const [start,end] of spans(hole,ordinate)) row.fill(0,start,end);
+      for (let x = 0; x < width; x += 1) if (row[x]) alpha[y*width+x] = 255;
+    }
+  }
+  return {width,height,alpha};
+}
+
+// القصاصات المرئية المحددة أولى من السطوح الواسعة. لا يحجب قناع الزينة الثابت
+// منطقةً دلالية رُسمت على بكسلات مرئية؛ أما العنصر المعطل نفسه فيظل حاجبًا.
+export function pickStoryVocabularyTarget(sprites, regions, clientX, clientY) {
+  const semanticIds = new Set(regions.map(item => item.id));
+  for (let index = sprites.length - 1; index >= 0; index -= 1) {
+    const candidate = sprites[index];
+    if (!storyLiftAlphaHit(candidate.mask,candidate.rect,clientX,clientY)) continue;
+    if (candidate.static) break;
+    if (semanticIds.has(candidate.id)) continue;
+    return candidate.enabled === false ? null : candidate.id;
+  }
+  const ordered = regions.map((item,index) => ({...item,index})).sort((a,b) =>
+    (Number(a.hitPriority) || 0)-(Number(b.hitPriority) || 0) || a.index-b.index);
+  return pickStoryLiftTarget(ordered,clientX,clientY);
+}
+
 // تتحرّك أجزاء الجسم مع أصلها، بينما يمكن اختيار الجزء وحده أيضًا.
 export function storyLiftMotionItem(item, selectedId, sprites) {
   if (!item || !selectedId) return null;
   const byId = new Map(sprites.map(sprite => [sprite.id, sprite]));
   const selected = byId.get(selectedId);
-  if (!selected || selected.liftEnabled === false) return null;
+  if (!selected || selected.liftEnabled === false || selected.recognitionOnly) return null;
   const visited = new Set();
   let current = item;
   while (current && !visited.has(current.id)) {

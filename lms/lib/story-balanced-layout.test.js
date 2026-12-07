@@ -60,6 +60,40 @@ describe('balanced display of existing story pages', () => {
     expect(root.querySelector('.story-page-illustrations').style.getPropertyValue('--story-picture-columns')).toBe('2');
   });
 
+  it('adds a phone-landscape comma break outside timed words without changing text or indices', () => {
+    const html = '<p>خَرَجَ سَامِي إِلَى <strong>الْحَدِيقَةِ،</strong> وَمَعَهُ كُرَتُهُ الْحَمْرَاءُ.</p>';
+    const root = element(html), before = root.textContent;
+    const originalWords = readAlongWords(htmlToText(html)).map(word => word.text);
+    expect(wrapReadAlongWords(root, html)).toBe(true);
+    // Vocabulary buttons can follow a comma too; retain their identity and text.
+    const nextWord = root.querySelector('[data-story-word="4"]');
+    nextWord.innerHTML = `<button type="button">${nextWord.textContent}</button>`;
+    const vocabularyButton = nextWord.firstElementChild;
+    prepareBalancedStoryLayout(root);
+    const br = root.querySelector('.story-phone-landscape-break');
+    expect(root.querySelectorAll('.story-phone-landscape-break')).toHaveLength(1);
+    expect(br.tagName).toBe('BR');
+    expect(br.getAttribute('aria-hidden')).toBe('true');
+    expect(br.previousElementSibling.dataset.storyWord).toBe('3');
+    expect(br.closest('.story-read-word')).toBe(null);
+    expect(root.textContent).toBe(before);
+    expect([...root.querySelectorAll('[data-story-word]')].map(word => word.textContent)).toEqual(originalWords);
+    expect([...root.querySelectorAll('[data-story-word]')].map(word => word.dataset.storyWord)).toEqual(originalWords.map((_, index) => String(index)));
+    expect(nextWord.firstElementChild).toBe(vocabularyButton);
+    expect(root.querySelector('strong').textContent).toBe('الْحَدِيقَةِ،');
+  });
+
+  it('adds the same display hint in silent markup and preserves authored line/paragraph breaks', () => {
+    const root = element('<p>خَرَجَ سَامِي إِلَى <strong>الْحَدِيقَةِ،</strong> وَمَعَهُ كُرَتُهُ.</p><p>قَالَ سَامِي،<br>نَعَمْ.</p><p>ثُمَّ،</p><p>عَادَ.</p>');
+    const before = root.textContent;
+    prepareBalancedStoryLayout(root);
+    expect(root.textContent).toBe(before);
+    expect(root.querySelectorAll('.story-phone-landscape-break')).toHaveLength(1);
+    expect(root.querySelectorAll('br:not(.story-phone-landscape-break)')).toHaveLength(1);
+    expect(root.querySelector('strong').textContent).toBe('الْحَدِيقَةِ،');
+    expect(root.querySelector('strong > .story-phone-landscape-break')).not.toBe(null);
+  });
+
   it('preserves responsive picture sources and image links instead of breaking their original behavior', () => {
     const root = element('<a href="/full-picture"><picture><source srcset="/large.webp" media="(min-width:600px)"><img src="/small.webp" srcset="/retina.webp 2x" alt="حَديقَةٌ"></picture></a><p>حَديقَةٌ جَميلَةٌ.</p>');
     const originalPicture = root.querySelector('picture');

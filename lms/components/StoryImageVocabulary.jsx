@@ -2,7 +2,7 @@
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { containedStoryImageRect, imageVocabularyItems, storyImageTargetRect, storyVocabularyWordVisible } from '../lib/story-image-vocabulary';
 import { useStoryWordAudio } from '../lib/use-story-word-audio';
-import { createStoryLiftAlphaMask, pickStoryLiftTarget, storyLiftMotionItem } from '../lib/story-lift-hit';
+import { createStoryLiftAlphaMask, createStoryRegionAlphaMask, pickStoryVocabularyTarget, storyLiftMotionItem } from '../lib/story-lift-hit';
 import { layoutStoryVocabularyCallout, storyLiftAlphaBounds, storyVocabularyCalloutArrow } from '../lib/story-vocabulary-callout';
 import { createStoryObjectOutline } from '../lib/story-object-outline';
 
@@ -91,9 +91,18 @@ export default function StoryImageVocabulary({ contentRef, contentKey, config, a
   const liftMasks = useRef({key:'',items:new Map()});
   const [liftBox, setLiftBox] = useState(null), [liftSelection, setLiftSelection] = useState(null);
   const [callout, setCallout] = useState(null);
+  const regionItems = useMemo(() => (Array.isArray(config?.items) ? config.items : [])
+    .filter(item=>item?.id && item.hitRegionsEnabled !== false && item.hitRegions?.length), [config]);
+  const sceneAspect = liftBox?.width > 0 && liftBox?.height > 0 ? Math.round(liftBox.width/liftBox.height*1e6)/1e6 : 4/3;
+  const regionMasks = useMemo(() => new Map(regionItems.map(item=>[item.id,
+    createStoryRegionAlphaMask(item.hitRegions,sceneAspect,1)]).filter(([,mask])=>mask)), [regionItems,sceneAspect]);
   const liftMasksReady = liftMasks.current.key === liftKey && sprites.every(item=>liftMasks.current.items.has(item.id));
   const liftReady = liftRequested && liftAssets.key === liftKey && !liftAssets.failed && liftMasksReady
     && liftSources.every(source=>liftAssets.loaded.includes(source));
+  const regionRequested = !!(enabled && config?.liftEnabled && regionMasks.size);
+  const regionReady = !!(regionRequested && liftBox?.width > 0 && liftBox?.height > 0);
+  const imageReady = liftReady || regionReady;
+  const targetable = useMemo(() => items.filter(item=>regionMasks.has(item.id) || liftReady && sprites.some(sprite=>sprite.id===item.id)), [items,sprites,regionMasks,liftReady]);
   const layerRef = useRef(null), handRef = useRef(null), liftSceneRef = useRef(null), labelRef = useRef(null), localSeen = useRef(new Set());
   const selectImageRef = useRef(null);
   const interactRef = useRef(onInteract); interactRef.current = onInteract;
@@ -166,11 +175,11 @@ export default function StoryImageVocabulary({ contentRef, contentKey, config, a
   useClientLayoutEffect(() => {
     const label=labelRef.current,layer=layerRef.current,scene=liftSceneRef.current,root=contentRef.current;
     const item=items.find(entry=>entry.id===liftSelection?.id);
-    if(!liftReady || !liftBox || !label || !item || !layer || !scene || !root || config.liftLabelEnabled===false){
+    if(!imageReady || !liftBox || !label || !item || !layer || !scene || !root || config.liftLabelEnabled===false){
       setCallout(previous=>previous ? null : previous);return;
     }
     const view=root.ownerDocument.defaultView,byId=new Map(sprites.map(sprite=>[sprite.id,sprite]));
-    const selectedParts=sprites.filter(sprite=>{
+    const selectedParts=regionMasks.has(item.id) ? [item] : sprites.filter(sprite=>{
       const visited=new Set();let current=sprite;
       while(current && !visited.has(current.id)){
         if(current.id===item.id)return true;
@@ -191,17 +200,20 @@ export default function StoryImageVocabulary({ contentRef, contentKey, config, a
       const rootBounds={left:0,top:0,width,height};
       label.style.maxWidth=`${Math.max(1,Math.min(width-16,Math.max(120,base.width-16)))}px`;
       const labelSize={width:label.offsetWidth || Math.min(96,width-16),height:label.offsetHeight || 52};
-      const layers=sprites.map(sprite=>{
-        const cached=liftMasks.current.items.get(sprite.id),observed=cached?.image.getBoundingClientRect();
-        return {id:sprite.id,enabled:items.some(entry=>entry.id===sprite.id),mask:cached?.mask,
+      const nativeLayers=liftReady ? sprites.map(sprite=>{
+        const cached=liftMasks.current.items.get(sprite.id),observed=cached?.image?.getBoundingClientRect();
+        return {id:sprite.id,static:sprite.static,enabled:items.some(entry=>entry.id===sprite.id),mask:cached?.mask,
           rect:observed?.width>0 && observed?.height>0 ? local(observed) : base};
-      });
+      }) : [];
+      const semanticLayers=regionItems.map(entry=>({id:entry.id,enabled:items.some(item=>item.id===entry.id),
+        hitPriority:entry.hitPriority,mask:regionMasks.get(entry.id),rect:base}));
+      const layers=[...nativeLayers.filter(entry=>!regionMasks.has(entry.id)),...semanticLayers];
       const targetMasks=layers.filter(entry=>entry.id===item.id);
       const selectedRect=targetMasks[0]?.rect;
       const preferredTarget=selectedRect && Number.isFinite(item.liftArrowAnchorX) && Number.isFinite(item.liftArrowAnchorY)
         ? {x:selectedRect.left+selectedRect.width*item.liftArrowAnchorX/100,y:selectedRect.top+selectedRect.height*item.liftArrowAnchorY/100} : undefined;
       const inside=(point,box)=>point.x>=box.left && point.x<=box.left+box.width && point.y>=box.top && point.y<=box.top+box.height;
-      const isPointVisible=(x,y)=>inside({x,y},base) && inside({x,y},rootBounds) && pickStoryLiftTarget(layers,x,y)===item.id;
+      const isPointVisible=(x,y)=>inside({x,y},base) && inside({x,y},rootBounds) && pickStoryVocabularyTarget(nativeLayers,semanticLayers,x,y)===item.id;
       const collisionMasks=[];
       const reduced=view?.matchMedia?.('(prefers-reduced-motion: reduce)').matches;
       for(const part of selectedParts){
@@ -240,20 +252,21 @@ export default function StoryImageVocabulary({ contentRef, contentKey, config, a
     const resize=typeof ResizeObserver!=='undefined' ? new ResizeObserver(()=>position()) : null;
     [label,layer,reading].filter(Boolean).forEach(node=>resize?.observe(node));
     const transitioned=()=>position(true);
-    selectedParts.forEach(part=>liftMasks.current.items.get(part.id)?.image.addEventListener('transitionend',transitioned));
-    if(typeof view?.requestAnimationFrame==='function'){
+    selectedParts.forEach(part=>liftMasks.current.items.get(part.id)?.image?.addEventListener('transitionend',transitioned));
+    const moving=config.liftMotionEnabled!==false && selectedParts.some(part=>storyLiftMotionItem(part,item.id,sprites));
+    if(moving && typeof view?.requestAnimationFrame==='function'){
       let start;
       const tick=time=>{if(disposed)return;position(true);start ??= time;if(time-start<320)frame=view.requestAnimationFrame(tick);};
       frame=view.requestAnimationFrame(tick);
     }
-    finish=view?.setTimeout(()=>position(true),340);
+    if(moving)finish=view?.setTimeout(()=>position(true),340);
     view?.addEventListener('resize',transitioned);
     return ()=>{
       disposed=true;resize?.disconnect();view?.cancelAnimationFrame?.(frame);view?.clearTimeout(finish);
       view?.removeEventListener('resize',transitioned);
-      selectedParts.forEach(part=>liftMasks.current.items.get(part.id)?.image.removeEventListener('transitionend',transitioned));
+      selectedParts.forEach(part=>liftMasks.current.items.get(part.id)?.image?.removeEventListener('transitionend',transitioned));
     };
-  }, [liftReady,liftSelection,liftBox,items,sprites,contentRef,config?.liftLabelEnabled,config?.liftMotionEnabled]);
+  }, [liftReady,imageReady,liftSelection,liftBox,items,sprites,contentRef,config?.liftLabelEnabled,config?.liftMotionEnabled,regionItems,regionMasks]);
 
   useEffect(() => {
     onAudioStop?.(stop);
@@ -303,8 +316,8 @@ export default function StoryImageVocabulary({ contentRef, contentKey, config, a
       selection = item;
       clearPressed();
       buttons().filter(button=>button.dataset.storyImageWord===item.id).forEach(button=>button.setAttribute('aria-pressed','true'));
-      const lifted = liftReady && sprites.some(sprite=>sprite.id===item.id);
-      setLiftSelection(liftReady ? {id:item.id,version} : null);
+      const lifted = imageReady && targetable.some(target=>target.id===item.id);
+      setLiftSelection(imageReady ? {id:item.id,version} : null);
       setRing(lifted ? null : positionRing(item));
       schedule(() => {
         if (version !== selectionVersion) return;
@@ -326,9 +339,9 @@ export default function StoryImageVocabulary({ contentRef, contentKey, config, a
       cancelGuide(); interactRef.current?.(); showTarget(item); playRef.current(item);
     };
     selectImageRef.current = id => {
-      if (lockedRef.current || !liftReady || config.imageClickEnabled === false) return;
+      if (lockedRef.current || !imageReady || config.imageClickEnabled === false) return;
       const item = items.find(entry=>entry.id===id);
-      if (!item || !sprites.some(sprite=>sprite.id===id) || root.closest('[hidden],[aria-hidden="true"]')) return;
+      if (!item || !targetable.some(target=>target.id===id) || root.closest('[hidden],[aria-hidden="true"]')) return;
       cancelGuide(); interactRef.current?.(); showTarget(item); playRef.current(item);
     };
     const positionHand = button => {
@@ -349,10 +362,10 @@ export default function StoryImageVocabulary({ contentRef, contentKey, config, a
     };
     const guide = () => {
       if (lockedRef.current || guideStarted || config.handEnabled === false || !config.handImageUrl || seenWords.has('story-image-vocabulary-hand')) return;
-      if (config.liftEnabled && !liftReady) return;
+      if (config.liftEnabled && !imageReady) return;
       if (!picture.complete || !(picture.naturalWidth > 0) || !handRef.current?.complete || !(handRef.current.naturalWidth > 0)) return;
       if (!(picture.getBoundingClientRect().width > 0 && picture.getBoundingClientRect().height > 0)) return;
-      const imageItem = liftReady && config.imageClickEnabled !== false ? items.find(item=>sprites.some(sprite=>sprite.id===item.id)) : null;
+      const imageItem = imageReady && config.imageClickEnabled !== false ? targetable[0] : null;
       const button = imageItem ? null : buttons().find(button=>storyVocabularyWordVisible(button,root));
       const item = imageItem || items.find(item=>item.id===button?.dataset.storyImageWord);
       if ((!button && !imageItem) || !item) return;
@@ -384,7 +397,7 @@ export default function StoryImageVocabulary({ contentRef, contentKey, config, a
         pictureBox.left,pictureBox.top,pictureBox.width,pictureBox.height].join(',');
       if (geometryKey !== undefined && nextGeometry !== geometryKey) cancelGuide();
       geometryKey = nextGeometry;
-      if (liftRequested) {
+      if (liftRequested || regionRequested) {
         // A cached sprite may finish before the original picture supplies its dimensions.
         // Validate it again on the original image's load, before hiding that original.
         liftSceneRef.current?.querySelectorAll('img[data-story-lift-source]').forEach(image=>{
@@ -402,9 +415,9 @@ export default function StoryImageVocabulary({ contentRef, contentKey, config, a
         clearPressed(); setRing(null); setLiftSelection(null); stopRef.current();
       }
       if (selection) {
-        const imageSelection = liftReady && config.imageClickEnabled !== false && sprites.some(sprite=>sprite.id===selection.id);
+        const imageSelection = imageReady && config.imageClickEnabled !== false && targetable.some(target=>target.id===selection.id);
         if (!imageSelection && !visibleButton(selection.id)) { selectionVersion += 1; selection=null; clearPressed(); setRing(null); setLiftSelection(null); }
-        else if (!liftReady || !sprites.some(sprite=>sprite.id===selection.id)) setRing(previous => { const next = positionRing(selection); return sameBox(previous,next) ? previous : next; });
+        else if (!imageReady || !targetable.some(target=>target.id===selection.id)) setRing(previous => { const next = positionRing(selection); return sameBox(previous,next) ? previous : next; });
       }
       guide();
     };
@@ -426,27 +439,28 @@ export default function StoryImageVocabulary({ contentRef, contentKey, config, a
       handImage?.removeEventListener('load',measure); view?.removeEventListener('resize',resized);
       resize?.disconnect(); mutations?.disconnect();
     };
-  }, [contentRef,contentKey,config,enabled,items,seen,liftReady,liftRequested,sprites,locked]);
+  }, [contentRef,contentKey,config,enabled,items,seen,liftReady,imageReady,liftRequested,regionRequested,sprites,targetable,locked]);
 
   const pointerTarget = (clientX,clientY) => {
-    if (lockedRef.current || !liftReady || config.imageClickEnabled === false) return null;
+    if (lockedRef.current || !imageReady || config.imageClickEnabled === false) return null;
     const enabledIds = new Set(items.map(item=>item.id));
-    return pickStoryLiftTarget(sprites.map(item=>{
+    return pickStoryVocabularyTarget(liftReady ? sprites.map(item=>{
       const cached = liftMasks.current.items.get(item.id);
-      return {id:item.id,enabled:enabledIds.has(item.id),mask:cached?.mask,rect:cached?.image.getBoundingClientRect()};
-    }),clientX,clientY);
+      return {id:item.id,static:item.static,enabled:enabledIds.has(item.id),mask:cached?.mask,rect:cached?.image?.getBoundingClientRect()};
+    }) : [],regionItems.map(item=>({id:item.id,enabled:enabledIds.has(item.id),hitPriority:item.hitPriority,
+      mask:regionMasks.get(item.id),rect:liftSceneRef.current?.getBoundingClientRect()})),clientX,clientY);
   };
   const labelItem=items.find(item=>item.id===liftSelection?.id);
   const outlineColor=colorForOutline(labelItem);
   const contours=useMemo(()=>{
-    const sources=new Map();if(locked || !liftReady)return sources;
-    for(const item of sprites){
+    const sources=new Map();if(locked || !imageReady)return sources;
+    for(const item of [...sprites,...regionItems.filter(item=>!sprites.some(sprite=>sprite.id===item.id))]){
       if(!item.liftOutlineEnabled || item.static)continue;
-      const source=objectOutlineSource(liftMasks.current.items.get(item.id)?.mask,colorForOutline(item),liftBox,contentRef.current?.ownerDocument);
+      const source=objectOutlineSource(regionMasks.get(item.id) || liftMasks.current.items.get(item.id)?.mask,colorForOutline(item),liftBox,contentRef.current?.ownerDocument);
       if(source)sources.set(item.id,source);
     }
     return sources;
-  },[locked,liftReady,sprites,liftBox,contentRef]);
+  },[locked,liftReady,imageReady,sprites,liftBox,contentRef,regionItems,regionMasks]);
   const calloutColor=labelItem?.liftOutlineEnabled ? outlineColor : '#1A2B4A';
   const visibleCallout=!locked && callout?.targetId===liftSelection?.id ? callout : null;
   const arrow=visibleCallout?.arrow;
@@ -463,12 +477,12 @@ export default function StoryImageVocabulary({ contentRef, contentKey, config, a
     <div ref={layerRef} className="story-image-vocabulary-layer" data-story-image-vocabulary
       data-story-interactions-locked={String(locked)}
       data-story-image-playing={!locked && playingId || undefined} data-story-word-audio-playing={!locked && playingId || undefined}
-      aria-hidden={failed || liftReady ? undefined : true}>
-      {liftRequested && <div key={liftKey} ref={liftSceneRef} className="story-image-lift-scene" data-story-image-lift
-        data-story-lift-ready={String(liftReady)} data-story-image-lift-ready={String(liftReady)} data-story-lift-mask-ready={String(liftMasksReady)} data-story-lift-selected={!locked && liftSelection?.id || undefined}
+      aria-hidden={failed || imageReady ? undefined : true}>
+      {(liftRequested || regionRequested) && <div key={liftKey} ref={liftSceneRef} className="story-image-lift-scene" data-story-image-lift
+        data-story-region-ready={String(regionReady)} data-story-lift-ready={String(liftReady)} data-story-image-lift-ready={String(liftReady)} data-story-lift-mask-ready={String(liftMasksReady)} data-story-lift-selected={!locked && liftSelection?.id || undefined}
         style={{left:liftBox?.left || 0,top:liftBox?.top || 0,width:liftBox?.width || 0,height:liftBox?.height || 0,
-          borderRadius:liftBox?.borderRadius,visibility:liftReady && liftBox ? 'visible' : 'hidden',
-          pointerEvents:liftReady && !locked && config.imageClickEnabled !== false ? 'auto' : 'none'}}
+          borderRadius:liftBox?.borderRadius,visibility:imageReady && liftBox ? 'visible' : 'hidden',
+          pointerEvents:imageReady && !locked && config.imageClickEnabled !== false ? 'auto' : 'none'}}
         onPointerDown={event=>{
           if(event.isPrimary === false)return;
           event.preventDefault();
@@ -482,7 +496,7 @@ export default function StoryImageVocabulary({ contentRef, contentKey, config, a
           if (!id) return;
           event.preventDefault();event.stopPropagation();selectImageRef.current?.(id);
         }}>
-        <img className="story-image-lift-background" data-story-lift-source src={config.liftSceneUrl} alt="" draggable="false"
+        <img className="story-image-lift-background" data-story-lift-source src={config.liftSceneUrl} alt="" draggable="false" style={{visibility:liftReady ? 'visible' : 'hidden'}}
           onLoad={event=>recordLiftAsset(event.currentTarget,config.liftSceneUrl)} onError={()=>failLiftAsset()} />
         {sprites.map(item=>{
           const motionItem=!locked && !item.static && config.liftMotionEnabled !== false ? storyLiftMotionItem(item,liftSelection?.id,sprites) : null;
@@ -497,22 +511,26 @@ export default function StoryImageVocabulary({ contentRef, contentKey, config, a
             data-story-lift-motion-parent={motionItem?.id || undefined}
             crossOrigin={/^https:\/\//i.test(item.liftImageUrl) ? 'anonymous' : undefined}
             src={item.liftImageUrl} alt="" draggable="false"
-            style={transformStyle}
+            style={{...transformStyle,visibility:liftReady ? 'visible' : 'hidden'}}
             onLoad={event=>recordLiftAsset(event.currentTarget,item.liftImageUrl)} onError={()=>failLiftAsset()} />
             {!locked && contours.has(item.id) && <img className={`story-image-lift-sprite story-image-lift-outline${motionItem ? ' is-active' : ''}`}
               data-story-lift-outline={item.id===labelItem?.id ? item.id : undefined} data-story-lift-outline-layer={item.id}
               data-story-outline-color={colorForOutline(item)} src={contours.get(item.id)} alt="" aria-hidden="true"
-              draggable="false" style={{...transformStyle,visibility:item.id===labelItem?.id ? 'visible' : 'hidden'}} />}
+              draggable="false" style={{...transformStyle,visibility:item.id===labelItem?.id && (liftReady || regionMasks.has(item.id)) ? 'visible' : 'hidden'}} />}
           </Fragment>;
         })}
-        {liftReady && config.imageClickEnabled !== false && items.filter(item=>sprites.some(sprite=>sprite.id===item.id)).map(item=><button key={item.id}
+        {regionItems.filter(item=>!sprites.some(sprite=>sprite.id===item.id) && contours.has(item.id)).map(item=><img key={`contour-${item.id}`}
+          className="story-image-lift-sprite story-image-lift-outline" data-story-lift-outline={item.id===labelItem?.id ? item.id : undefined}
+          data-story-lift-outline-layer={item.id} data-story-outline-color={colorForOutline(item)} src={contours.get(item.id)}
+          alt="" aria-hidden="true" draggable="false" style={{visibility:item.id===labelItem?.id && !locked ? 'visible' : 'hidden'}} />)}
+        {imageReady && config.imageClickEnabled !== false && targetable.map(item=><button key={item.id}
           type="button" disabled={locked} className="story-image-lift-hit" data-story-lift-hit={item.id}
-          aria-label={`${item.word}، سماع الاسم وتكبير العنصر`} aria-pressed={!locked && liftSelection?.id===item.id}
+          aria-label={`${item.word}، سماع الاسم${item.recognitionOnly ? '' : ' وتكبير العنصر'}`} aria-pressed={!locked && liftSelection?.id===item.id}
           style={{right:`${100-item.x-item.width/2}%`,bottom:`${100-item.y-item.height/2}%`,width:`${item.width}%`,height:`${item.height}%`}}
           onPointerDown={event=>{if(event.isPrimary !== false)event.preventDefault();}}
           onClick={event=>{event.preventDefault();event.stopPropagation();if(!event.detail)selectImageRef.current?.(item.id);}} />)}
       </div>}
-      {!locked && liftReady && labelItem && config.liftLabelEnabled!==false && <>
+      {!locked && imageReady && labelItem && config.liftLabelEnabled!==false && <>
         {visibleCallout && arrow && config.liftArrowEnabled!==false && <svg className="story-image-lift-arrow" data-story-lift-arrow
           data-story-arrow-target={labelItem.id} viewBox={`0 0 ${visibleCallout.width} ${visibleCallout.height}`} aria-hidden="true">
           <line x1={arrow.x1} y1={arrow.y1} x2={arrow.x2} y2={arrow.y2} stroke="#fffdf5" strokeWidth="5" strokeLinecap="round" />
