@@ -2,7 +2,10 @@
 // cancelled to make room for our fallback; we wait for an idle speech queue.
 let activeWord = null;
 
-export const LC_SUCCESS_SOUND = '/sounds/letter-catcher-carnival-win.mp3';
+// The cue file itself is attenuated by 7 dB to sit just below word recordings,
+// including on devices that do not honor a media element's volume setting.
+export const LC_SUCCESS_SOUND = '/sounds/letter-catcher-carnival-win.mp3?v=balanced-20261207';
+export const LC_PLAYBACK_VOLUME = 0.9;
 
 // Start inside the answer tap. Reuse the unlocked element for pronunciation on
 // mobile. Only completing the word satisfies onComplete; the cue cannot unlock
@@ -32,6 +35,7 @@ export function playLetterCatcherSuccess({ audio, text, url, onComplete, onUnava
     if (audio.getAttribute('src') !== LC_SUCCESS_SOUND) audio.src = LC_SUCCESS_SOUND;
     audio.muted = false;
     audio.loop = false;
+    audio.volume = LC_PLAYBACK_VOLUME;
     try { audio.currentTime = 0; } catch {}
     audio.play()?.catch(readWord);
   } catch { readWord(); }
@@ -109,6 +113,7 @@ export function playLetterCatcherWord({ text, url, audio: prepared, onEnd, onSta
       const Utterance = window.SpeechSynthesisUtterance || globalThis.SpeechSynthesisUtterance;
       utterance = new Utterance(text);
       utterance.lang = 'ar-SA'; utterance.rate = 0.82;
+      utterance.volume = LC_PLAYBACK_VOLUME;
       const voice = synth.getVoices().find(v => v.lang?.startsWith('ar'));
       if (voice) utterance.voice = voice;
       utterance.onstart = () => { if (active && mode === 'speech') markStarted(); };
@@ -160,6 +165,8 @@ export function playLetterCatcherWord({ text, url, audio: prepared, onEnd, onSta
       audio = new AudioClass(url);
     }
     audio.muted = false; audio.loop = false;
+    // The cue and the word reuse this element; always restore the speech level.
+    audio.volume = LC_PLAYBACK_VOLUME;
     try { audio.currentTime = 0; } catch { needsRewind = true; }
     audio.addEventListener('playing', audioStarted);
     audio.addEventListener('ended', audioEnded);

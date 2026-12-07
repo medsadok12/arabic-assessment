@@ -1,10 +1,11 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { LC_SUCCESS_SOUND, playLetterCatcherSuccess, playLetterCatcherWord } from './letter-catcher-audio';
+import { LC_PLAYBACK_VOLUME, LC_SUCCESS_SOUND, playLetterCatcherSuccess, playLetterCatcherWord } from './letter-catcher-audio';
 
 function media() {
   const audio = new EventTarget();
   audio.getAttribute = key => audio[key];
   audio.currentTime = 2; audio.muted = true; audio.loop = true;
+  audio.volume = 0.2;
   audio.paused = true; audio.ended = false;
   audio.play = vi.fn(() => { audio.paused = false; return Promise.resolve(); });
   audio.pause = vi.fn(() => { audio.paused = true; });
@@ -36,14 +37,17 @@ describe('Letter Catcher correct-answer sound', () => {
   const word = { text: 'فِيلٌ', url: '/words/elephant.mp3' };
 
   it('starts Carnival immediately and then reads the word on the same unlocked player', () => {
-    const audio = media(), sources = [];
-    audio.play.mockImplementation(() => { sources.push(audio.src); return Promise.resolve(); });
+    const audio = media(), sources = [], levels = [];
+    audio.play.mockImplementation(() => { sources.push(audio.src); levels.push(audio.volume); return Promise.resolve(); });
     cancel = playLetterCatcherSuccess({ ...word, audio });
     expect(sources).toEqual([LC_SUCCESS_SOUND]);
     expect(audio.muted).toBe(false);
     expect(audio.loop).toBe(false);
+    expect(audio.volume).toBe(LC_PLAYBACK_VOLUME);
+    audio.volume = 0.1; // A reused element must not leave pronunciation quiet.
     audio.emit('ended');
     expect(sources).toEqual([LC_SUCCESS_SOUND, word.url]);
+    expect(levels).toEqual([LC_PLAYBACK_VOLUME, LC_PLAYBACK_VOLUME]);
     audio.emit('ended');
     expect(vi.getTimerCount()).toBe(0);
   });
@@ -77,6 +81,7 @@ describe('Letter Catcher correct-answer sound', () => {
     cancel = playLetterCatcherSuccess({ ...word, audio: null });
     expect(Audio).toHaveBeenCalledOnce();
     expect(Audio).toHaveBeenCalledWith(word.url);
+    expect(Audio.mock.results[0].value.volume).toBe(LC_PLAYBACK_VOLUME);
   });
 
   it('does not report pronunciation complete when only the Carnival cue ends', () => {
@@ -228,6 +233,7 @@ describe('Letter Catcher word audio', () => {
     cancel = playLetterCatcherWord({ text: 'فِيلٌ', audio, onStart, onEnd });
     expect(audio.play).toHaveBeenCalledOnce();
     expect(audio.currentTime).toBe(0); expect(audio.muted).toBe(false); expect(audio.loop).toBe(false);
+    expect(audio.volume).toBe(LC_PLAYBACK_VOLUME);
     audio.emit('playing'); await Promise.resolve();
     expect(onStart).toHaveBeenCalledOnce();
     audio.emit('ended'); audio.emit('ended'); audio.emit('error');
@@ -250,7 +256,7 @@ describe('Letter Catcher word audio', () => {
     cancel = playLetterCatcherWord({ text: 'فِيلٌ', audio, onEnd });
     audio.emit('error'); await Promise.resolve();
     expect(synth.speak).toHaveBeenCalledOnce(); expect(synth.cancel).not.toHaveBeenCalled();
-    expect(utterances[0]).toMatchObject({ text: 'فِيلٌ', lang: 'ar-SA', rate: .82 });
+    expect(utterances[0]).toMatchObject({ text: 'فِيلٌ', lang: 'ar-SA', rate: .82, volume: LC_PLAYBACK_VOLUME });
     synth.begin(); vi.advanceTimersByTime(20000);
     expect(onEnd).not.toHaveBeenCalled();
     synth.end(); expect(onEnd).toHaveBeenCalledOnce(); expect(synth.cancel).not.toHaveBeenCalled();

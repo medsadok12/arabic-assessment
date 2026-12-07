@@ -1,5 +1,7 @@
 # Arem Academy project instructions
 
+- Letter Catcher audio balance (Mohamed, 2026-12-07): keep victory music moderate and slightly below clear word pronunciation. The Carnival cue asset is attenuated by 7 dB (about -25 LUFS before the shared 0.9 playback level); do not restore its louder original. Version its URL when replacing it. Apply the same speech level to direct listening, pronunciation after the cue, teacher preview and device speech; reset reused media volume before each playback. Preserve the independent victory-sound toggle and pronunciation-completion gate.
+
 ## قواعد القصص المعتمدة — آخر تحديث 2026-12-07
 
 اقرأ [مرجع القصص الموحد](lms/docs/story-conventions.md) قبل أي إنشاء أو تعديل أو نشر قصة. هذه القواعد تسري على كل صفحات القصة، وتحدّث أي وصف تاريخي متعارض أدناه أو في CLAUDE.md. كل طلب جديد معتمد من محمد يُسجّل في المرجع بتاريخ ونطاق واضحين، وتُحدّث الإعدادات والاختبارات ذات الصلة في المهمة نفسها؛ لا تُترك القرارات في المحادثة وحدها. يجب مراجعة الفروق عن آخر قصة معتمدة قبل النشر.
