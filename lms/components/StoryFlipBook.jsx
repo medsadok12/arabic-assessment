@@ -152,6 +152,12 @@ const NAV_CSS = `
     padding:8px 14px; border-radius:12px; font-family:inherit; cursor:pointer; }
   .sfb-immersive .sfb-sr-only { position:absolute; width:1px; height:1px; padding:0; margin:-1px;
     overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0; }
+  /* Shared white canvas; transparent scene objects have no colored panel. */
+  .sfb-fullscreen.sfb-immersive,
+  .sfb-immersive .sfb-quiet-sheet,
+  .sfb-immersive .sfb-fullscreen-header,
+  .sfb-immersive .sfb-fullscreen-footer,
+  .sfb-immersive .sfb-reading-gate { background:#fff!important; }
   @media(orientation:landscape) and (min-width:480px) {
     .sfb-fullscreen.sfb-immersive .story-page-reading { --story-reading-center:1; }
   }

@@ -103,7 +103,7 @@ export function normalizeStoryLearning(value) {
   const source = value && typeof value === 'object' ? value : {};
   const word = source.vocabulary && typeof source.vocabulary === 'object' ? source.vocabulary : {};
   return {
-    readingFont: source.readingFont === 'naskh' ? 'naskh' : 'cairo',
+    readingFont: source.readingFont === 'cairo' ? 'cairo' : 'naskh',
     imageEnabled: source.imageEnabled !== false,
     audioEnabled: source.audioEnabled !== false,
     imageScene: normalizeStoryScene(source.imageScene),

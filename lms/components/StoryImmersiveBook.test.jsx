@@ -144,6 +144,22 @@ function expectOnlyReadingControls() {
 }
 
 describe('immersive story reader', () => {
+  it('keeps a white canvas from the start screen into reading and after changing pages', async () => {
+    await render();
+    const canvas = host.querySelector('[data-story-immersive]');
+    expect(getComputedStyle(canvas).backgroundColor).toBe('rgb(255, 255, 255)');
+    expect(getComputedStyle(host.querySelector('.sfb-reading-gate')).backgroundColor).toBe('rgb(255, 255, 255)');
+    await begin();
+    for (const selector of ['[data-story-immersive]', '[data-story-header]', '[data-story-footer]']) {
+      expect(getComputedStyle(host.querySelector(selector)).backgroundColor).toBe('rgb(255, 255, 255)');
+    }
+    await finishNarration();
+    await act(async () => button('التالي').click());
+    expect(page()).toBe('1');
+    expect(getComputedStyle(canvas).backgroundColor).toBe('rgb(255, 255, 255)');
+    expectOnlyReadingControls();
+  });
+
   it('unlocks image and word interactions only on narration completion, then locks again for replay and each page',async()=>{
     await render();
     expect(pane().dataset.vocabularyLocked).toBe('true');

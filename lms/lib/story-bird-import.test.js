@@ -20,6 +20,7 @@ describe('استيراد نور والعصفور دون تغيير المحتو�
       const native=readStoryLearning(pages[index]);
       expect(native.imageScene.items.map(item=>item.id)).toEqual(page.imageScene.items.map(item=>item.id));
       expect(native.imageScene.backgroundColor).toBe('#FFF0DB');
+      expect(native.imageScene.backgroundEnabled).toBe(false);
       page.imageScene.items.forEach((item,i)=>{
         expect(native.imageScene.items[i].parentId).toBe(item.parentId||'');
         expect(native.imageScene.items[i].word).toBe(item.word);
@@ -36,6 +37,7 @@ describe('استيراد نور والعصفور دون تغيير المحتو�
     pages.forEach((html,index)=>{
       expect(html).toContain(`<p>نص الصفحة ${index+1}.</p>`);
       const settings=readStoryLearning(html);expect(settings.readingFont).toBe('naskh');
+      expect(settings.imageScene.backgroundEnabled).toBe(false);
       expect(settings.vocabulary.word).toBe('عُصْفُورٌ');expect(settings.vocabulary.audioUrl).toMatch(/\.mp3$/);
       expect(settings.imageScene.items).toHaveLength(counts[index]);
       expect(settings.imageScene.items.at(-1).parentId).toBe('object-0');

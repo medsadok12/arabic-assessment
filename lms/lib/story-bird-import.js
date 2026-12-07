@@ -84,7 +84,7 @@ export function birdNativePayload(story,urls,{status='draft'}={}) {
   };
   const content=story.pages.map(page=>{
     const image=resolve(sourceKey(page,'scene'));
-    const imageScene={...page.imageScene,arrowEnabled:true,backgroundUrl:story.sceneBackgroundUrl||'',backgroundColor:story.backgroundColor||'#FFF3DD',
+    const imageScene={...page.imageScene,arrowEnabled:true,backgroundEnabled:false,backgroundUrl:story.sceneBackgroundUrl||'',backgroundColor:story.backgroundColor||'#FFFFFF',
       items:page.imageScene.items.map(item=>({...item,imageUrl:resolve(birdSceneAssetKey(item.asset)),audioUrl:resolve(birdObjectAudioKey(page,item))}))};
     const markup=`<div data-sp-layout="img-top" data-sp-img="${escape(image)}"><img src="${escape(image)}" style="width:100%;object-fit:contain;display:block" alt="${escape(page.image_alt||'')}"><div class="sp-text">${page.lines.map(text=>`<p>${escape(text)}</p>`).join('')}</div></div>`;
     return writeStoryLearning(markup,{readingFont:'naskh',imageEnabled:true,audioEnabled:true,imageScene,vocabulary:{enabled:true,word:page.word.text,imageEnabled:true,imageUrl:resolve(sourceKey(page,'word-image')),audioEnabled:true,audioUrl:resolve(sourceKey(page,'word-audio'))}});

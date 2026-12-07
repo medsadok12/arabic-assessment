@@ -9,7 +9,7 @@ export function storySceneUrl(value) {
   try{return new URL(url).protocol==='https:' ? url : '';}catch{return '';}
 }
 export function storySceneColor(value) {
-  return typeof value==='string' && /^#(?:[a-f\d]{3}|[a-f\d]{6})$/i.test(value.trim()) ? value.trim() : '#FFF5DF';
+  return typeof value==='string' && /^#(?:[a-f\d]{3}|[a-f\d]{6})$/i.test(value.trim()) ? value.trim() : '#FFFFFF';
 }
 export function normalizeStoryScene(value) {
   const source=value && typeof value==='object' && !Array.isArray(value) ? value : {};
@@ -36,7 +36,7 @@ export function normalizeStoryScene(value) {
     };
   });
   return {enabled:source.enabled===true,backgroundUrl:storySceneUrl(source.backgroundUrl),backgroundColor:storySceneColor(source.backgroundColor),
-    backgroundEnabled:source.backgroundEnabled!==false,audioEnabled:source.audioEnabled!==false,
+    backgroundEnabled:source.backgroundEnabled===true,audioEnabled:source.audioEnabled!==false,
     motionEnabled:source.motionEnabled!==false,labelEnabled:source.labelEnabled!==false,arrowEnabled:source.arrowEnabled===true,items};
 }
 export function storySceneItems(config) {

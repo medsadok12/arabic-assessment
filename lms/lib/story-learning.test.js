@@ -6,6 +6,11 @@ const image='https://example.test/carrot.webp', audio='https://example.test/carr
 const html='<div data-sp-layout="img-top" data-sp-img="https://example.test/page.webp"><img src="https://example.test/page.webp"><div class="sp-text"><p>هَذِهِ جَزَرَةٌ.</p></div></div>';
 const settings={readingFont:'naskh',imageEnabled:false,audioEnabled:false,vocabulary:{enabled:true,word:'جَزَرَةٌ',imageUrl:image,imageEnabled:false,audioUrl:audio,audioEnabled:false}};
 describe('story page learning metadata',()=>{
+  it('uses Naskh by default and preserves an explicit teacher font choice',()=>{
+    expect(normalizeStoryLearning().readingFont).toBe('naskh');
+    expect(readStoryLearning('<p>نُورٌ.</p>').readingFont).toBe('naskh');
+    expect(readStoryLearning(writeStoryLearning(html,{readingFont:'cairo'})).readingFont).toBe('cairo');
+  });
   it('round-trips disabled assets without deleting them or adding words to narration',()=>{
     const saved=writeStoryLearning(html,settings);
     expect(readStoryLearning(saved)).toEqual(normalizeStoryLearning(settings));

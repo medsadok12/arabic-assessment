@@ -4,6 +4,13 @@ import {readStoryLearning,writeStoryLearning} from './story-learning';
 import {htmlToText} from './html-text';
 
 describe('المشهد القابل لفصل عناصره',()=>{
+  it('يبدأ بأجزاء شفافة على الأبيض ويحفظ اختيار الإدارة الصريح للخلفية',()=>{
+    expect(normalizeStoryScene()).toMatchObject({backgroundEnabled:false,backgroundColor:'#FFFFFF'});
+    const configured={backgroundEnabled:true,backgroundColor:'#fff2d6',backgroundUrl:'/teacher-background.webp'};
+    expect(normalizeStoryScene(configured)).toMatchObject(configured);
+    const disabled=normalizeStoryScene({...configured,backgroundEnabled:false});
+    expect(readStoryLearning(writeStoryLearning('<p>نُورٌ.</p>',{imageScene:disabled})).imageScene).toMatchObject({...configured,backgroundEnabled:false});
+  });
   it('يحفظ جميع الوسائط والمواضع عند التعطيل وإعادة ترتيب الصفحات',()=>{
     const scene=normalizeStoryScene({enabled:false,backgroundEnabled:false,backgroundUrl:'/base.webp',motionEnabled:false,audioEnabled:false,labelEnabled:false,
       items:[{id:'rabbit',enabled:false,imageEnabled:false,audioEnabled:false,motionEnabled:false,labelEnabled:false,word:'أَرْنَبٌ',imageUrl:'/rabbit.webp',audioUrl:'/rabbit.mp3',x:51,y:37,width:35,height:35,foreground:[[0,30],[100,20],[100,100]]}]});
@@ -62,7 +69,7 @@ describe('المشهد القابل لفصل عناصره',()=>{
     const scene=normalizeStoryScene({enabled:true,backgroundColor:'#fff2d6'});
     const saved=writeStoryLearning('<div><p>نُورٌ.</p></div>',{imageScene:scene});
     expect(readStoryLearning(saved).imageScene.backgroundColor).toBe('#fff2d6');
-    expect(normalizeStoryScene({backgroundColor:'url(https://invalid.test/a)'}).backgroundColor).toBe('#FFF5DF');
+    expect(normalizeStoryScene({backgroundColor:'url(https://invalid.test/a)'}).backgroundColor).toBe('#FFFFFF');
   });
   it('يبقي الربط اختياريًا ويضم الأحفاد دون الأب والإخوة عند فصل تابع',()=>{
     const config=normalizeStoryScene({enabled:true,items:[

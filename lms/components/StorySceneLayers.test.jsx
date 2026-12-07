@@ -9,7 +9,7 @@ import {containedStoryImageRect} from '../lib/story-image-vocabulary';
 const audio=vi.hoisted(()=>({play:vi.fn(),stop:vi.fn(),failed:false,playingId:null,options:[]}));
 vi.mock('../lib/use-story-word-audio',()=>({useStoryWordAudio:options=>{audio.options.push(options);return audio;}}));
 const box=(left,top,width,height)=>({left,top,width,height,right:left+width,bottom:top+height});
-const config=normalizeStoryScene({enabled:true,backgroundUrl:'/base.webp',items:[{id:'rabbit',word:'أَرْنَبٌ',imageUrl:'/rabbit.webp',audioUrl:'/rabbit.mp3',x:51,y:37,width:35,height:35}]});
+const config=normalizeStoryScene({enabled:true,backgroundEnabled:true,backgroundUrl:'/base.webp',items:[{id:'rabbit',word:'أَرْنَبٌ',imageUrl:'/rabbit.webp',audioUrl:'/rabbit.mp3',x:51,y:37,width:35,height:35}]});
 let host,root,content,contentRef;
 beforeEach(()=>{
   vi.clearAllMocks();audio.options=[];audio.failed=false;audio.playingId=null;globalThis.IS_REACT_ACT_ENVIRONMENT=true;
