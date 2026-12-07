@@ -66,6 +66,36 @@ describe('read-along storage and actual recording alignment', () => {
     expect(fetcher).not.toHaveBeenCalled();
   });
 
+  it('aligns and caches the actual imported Bird page recording without replacing its URL', async () => {
+    const s = storage();
+    const importedSource = 'https://example.supabase.co/storage/v1/object/public/media/stories/noor-and-the-bird-level-1/page-audio-01-0123456789abcdef.mp3';
+    const importedHtml = '<p>هَذِهِ نُورٌ.</p><p>هَذَا عُصْفُورٌ.</p>';
+    const importedSpeech = { phrases: [{ words: ['هذه', 'نور', 'هذا', 'عصفور'].map((text, i) =>
+      ({ text, offsetMilliseconds: 200 + i * 500, durationMilliseconds: 300 })) }] };
+    const fetcher = vi.fn(async url => url === importedSource
+      ? new Response(new Uint8Array([1, 2, 3]), { headers: { 'Content-Type': 'audio/mpeg' } })
+      : new Response(JSON.stringify(importedSpeech), { headers: { 'Content-Type': 'application/json' } }));
+    vi.stubGlobal('fetch', fetcher);
+    const timings = await getPageReadAlong(s.admin, { source: importedSource, html: importedHtml });
+    expect(timings).toEqual([0, 1, 2, 3].map(index => ({ index, start: .2 + index * .5, end: .5 + index * .5 })));
+    expect(fetcher.mock.calls[0][0]).toBe(importedSource);
+    expect(fetcher).toHaveBeenCalledTimes(2);
+    expect(s.upload).toHaveBeenCalledTimes(1);
+    resetReadAlongCache();
+    expect(await getPageReadAlong(s.admin, { source: importedSource, html: importedHtml })).toEqual(timings);
+    expect(fetcher).toHaveBeenCalledTimes(2);
+  });
+
+  it('rejects malformed imported recording paths before fetching media or sending speech data', async () => {
+    const fetcher = vi.fn(); vi.stubGlobal('fetch', fetcher);
+    const base = 'https://example.supabase.co/storage/v1/object/public/media/stories/noor-and-the-bird-level-1/';
+    for (const path of ['word-audio-01-0123456789abcdef.mp3', 'page-audio-09-0123456789abcdef.mp3',
+      '%2e%2e/audio/x.mp3', 'page-audio-01-0123456789abcdef.webp']) {
+      await expect(transcribeReadAlong(base + path, 'هَذِهِ نُورٌ.')).rejects.toThrow('read_along_invalid_audio');
+    }
+    expect(fetcher).not.toHaveBeenCalled();
+  });
+
   it('falls back to real word offsets when fast transcription is unavailable on the resource tier', async () => {
     const s = storage();
     const wav = readAlongPcmToWav([new Float32Array(32000)], 16000);

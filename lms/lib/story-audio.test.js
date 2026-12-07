@@ -1,7 +1,7 @@
 import { describe, it, expect, beforeAll } from 'vitest';
 import {
   normalizeStoryAudioType, storyAudioPathFromUrl, storyAudioPublicUrl,
-  splitStoryPages, normalizePageAudio, setPageAudioAt,
+  splitStoryPages, normalizePageAudio, setPageAudioAt, pageAudioError,
 } from './story-audio.js';
 
 const SUPA = 'https://proj.supabase.co';
@@ -39,6 +39,33 @@ describe('storyAudioPathFromUrl', () => {
     expect(storyAudioPathFromUrl(`${SUPA}/storage/v1/object/public/media/stories/audio/../../promo.mp4`)).toBeNull();
     expect(storyAudioPathFromUrl('https://evil.example.com/stories/audio/x.mp3')).toBeNull();
     expect(storyAudioPathFromUrl(null)).toBeNull();
+  });
+
+  it('يقبل تسجيلات صفحات نور والعصفور الثماني في المجلد الأصلي للاستيراد والحفظ', () => {
+    const paths = Array.from({ length: 8 }, (_, i) =>
+      `stories/noor-and-the-bird-level-1/page-audio-0${i + 1}-0123456789abcdef.mp3`);
+    const urls = paths.map(storyAudioPublicUrl);
+    expect(urls.map(storyAudioPathFromUrl)).toEqual(paths);
+    expect(storyAudioPathFromUrl(`${urls[0]}?v=2`)).toBe(paths[0]);
+    expect(pageAudioError(urls)).toBeNull();
+  });
+
+  it('لا يوسع استثناء الاستيراد إلى مصادر أجنبية أو كلمات أو صور أو مسارات مشوهة', () => {
+    const directory = 'stories/noor-and-the-bird-level-1/';
+    const names = [
+      'word-audio-01-0123456789abcdef.mp3', 'object-audio-01-bird-0123456789abcdef.mp3',
+      'scene-01-0123456789abcdef.webp', 'page-audio-00-0123456789abcdef.mp3',
+      'page-audio-09-0123456789abcdef.mp3', 'page-audio-1-0123456789abcdef.mp3',
+      'page-audio-01-short.mp3', 'page-audio-01-0123456789abcdef.webp',
+      '../audio/x.mp3', '%2e%2e/audio/x.mp3', '%252e%252e%252faudio/x.mp3',
+      'page-audio-01-0123456789abcdef.mp3/extra',
+    ];
+    const urls = names.map(name => storyAudioPublicUrl(directory + name));
+    urls.push(storyAudioPublicUrl('stories/another-story/page-audio-01-0123456789abcdef.mp3'));
+    urls.push(`https://evil.example.com/storage/v1/object/public/media/${directory}page-audio-01-0123456789abcdef.mp3`);
+    urls.push(`${SUPA}/storage/v1/object/public/another-bucket/${directory}page-audio-01-0123456789abcdef.mp3`);
+    urls.forEach(url => expect(storyAudioPathFromUrl(url)).toBeNull());
+    expect(pageAudioError([urls[0]])).toBe('رابط صوت غير صالح');
   });
 });
 

@@ -101,7 +101,15 @@ export function pageAudioError(list) {
   return null;
 }
 
-/* يستخرج مسار التخزين من رابط عام — ويرفض أي رابط خارج مجلد صوت القصص */
+/* استيراد نور والعصفور يضع التسجيلات الأصلية غير القابلة للكتابة فوقها
+   في مجلد القصة. نقبل أصوات صفحاتها الثماني المسمّاة بعقد الاستيراد فقط؛
+   لا يشمل الاستثناء أصوات الكلمات أو العناصر أو صور القصة. */
+const BIRD_IMPORTED_PAGE_AUDIO = /^stories\/noor-and-the-bird-level-1\/page-audio-0[1-8]-[a-f0-9]{16}\.mp3$/;
+
+/* يستخرج مسار تسجيل صفحة موثوق من تخزين المشروع نفسه. */
 export function storyAudioPathFromUrl(url) {
-  return mediaPathFromUrl(url, STORY_AUDIO_PREFIX);
+  const uploaded = mediaPathFromUrl(url, STORY_AUDIO_PREFIX);
+  if (uploaded) return uploaded;
+  const imported = mediaPathFromUrl(url, 'stories/noor-and-the-bird-level-1/');
+  return imported && BIRD_IMPORTED_PAGE_AUDIO.test(imported) ? imported : null;
 }
