@@ -155,6 +155,20 @@ const NAV_CSS = `
   @media(orientation:landscape) and (min-width:480px) {
     .sfb-fullscreen.sfb-immersive .story-page-reading { --story-reading-center:1; }
   }
+  /* Approved desktop spread: one centered pair, illustration right and large
+     centered reading left. Keep the existing phone layout and reading pager. */
+  @media(orientation:landscape) and (min-width:1024px) {
+    .sfb-fullscreen.sfb-immersive { --story-reading-size:clamp(2.75rem,4.5vw,5.5rem); }
+    .sfb-fullscreen.sfb-immersive .sfb-quiet-sheet { border:0!important; }
+    .sfb-fullscreen.sfb-immersive .story-page-frame {
+      width:88%; max-width:1800px; margin-inline:auto; }
+    .sfb-fullscreen.sfb-immersive .story-page-frame[data-story-content-kind="mixed"] {
+      grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);
+      gap:clamp(36px,4vw,96px); }
+    .sfb-fullscreen.sfb-immersive .story-page-reading,
+    .sfb-fullscreen.sfb-immersive .story-page-reading :where(div,section,article,main,aside,header,footer,figure,p,h1,h2,h3,h4,h5,h6,blockquote) {
+      text-align:center!important; }
+  }
 `;
 
 function NavBtn({ kind = 'prev', onClick, disabled, href, children, style }) {
