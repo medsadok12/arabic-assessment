@@ -14,6 +14,8 @@ export const STORY_IMAGE_VOCABULARY_CSS = `
   button.story-image-word[aria-pressed="true"]{background:#ffdf83;color:#654100;}
   button.story-image-word:focus-visible{outline:2px solid #1A2B4A;outline-offset:3px;}
   button.story-image-word:disabled{color:inherit;cursor:default;text-decoration:none;background:transparent;}
+  /* A marked word gains its accent only after the reading gate unlocks it. */
+  [data-sp-vocabulary-accent="red"] button.story-image-word:not(:disabled){color:#C62828;}
   .story-image-vocabulary-layer{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:visible;}
   .story-image-vocabulary-ring{position:absolute;box-sizing:border-box;border:4px solid #E8B84B;
     border-radius:50%;box-shadow:0 0 0 2px #fffdf5,0 0 0 3px #654100;transform:translate(-50%,-50%);}
