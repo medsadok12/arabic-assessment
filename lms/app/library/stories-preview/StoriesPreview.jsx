@@ -7,19 +7,12 @@ import styles from './preview.module.css';
 
 
 const tidy = value => String(value || '').normalize('NFKD').replace(/[\u064b-\u065f\u0670\u0640]/g, '').replace(/[أإآ]/g, 'ا').replace(/ى/g, 'ي').toLowerCase();
-function invitation(story) {
-  const title = tidy(story.title);
-  if (title.includes('مريم') && title.includes('زهر')) return 'زهرة صغيرة، وأسئلة كثيرة… ما الحكاية التي تخبئها مريم؟';
-  if (title.includes('فهيم')) return 'رافق فهيم، وافتح باب الحكاية. أيّ كلمات جديدة ستكتشف؟';
-  if (title.includes('راشد')) return 'تعرّف إلى راشد، واكتشف حكايته كلمةً بعد كلمة.';
-  return 'وراء هذا الغلاف حكاية تنتظرك… افتحها، ودع خيالك يكمل الرحلة.';
-}
 function safeCover(url) { return typeof url === 'string' && /^(https?:\/\/|\/[^/])/.test(url) ? url : ''; }
 function Cover({ story, decorative = false }) {
   const [failed, setFailed] = useState(false);
   const src = safeCover(story.cover_image_url);
   return src && !failed ? <img src={src} alt={decorative ? '' : `غلاف قصة ${story.title}`} loading="lazy" onError={() => setFailed(true)} />
-    : <span className={styles.coverFallback} role={decorative ? undefined : 'img'} aria-label={decorative ? undefined : `قصة ${story.title}`}><span aria-hidden="true">{story.icon || '📖'}</span><b>{story.title}</b></span>;
+    : <span className={styles.coverFallback} role={decorative ? undefined : 'img'} aria-label={decorative ? undefined : `قصة ${story.title}`} aria-hidden={decorative || undefined}><span aria-hidden="true">{story.icon || '📖'}</span></span>;
 }
 
 export default function StoriesPreview({ stories, loadError = false, ownerId, embedded = false }) {
@@ -56,14 +49,8 @@ export default function StoriesPreview({ stories, loadError = false, ownerId, em
     try { sessionStorage.setItem(sessionScope, JSON.stringify(session)); }
     catch { setStorageAvailable(false); }
   }, [session, sessionScope]); // eslint-disable-line react-hooks/exhaustive-deps
-  function changeSession(update) {
-    if (!sessionScope || sessionScope !== scopeKey()) return;
-    setSession(prev => update(prev));
-  }
   const worldOf = proposedStoryWorld;
-  const blurbOf = invitation;
   const storyHref = story => `/library/stories/${encodeURIComponent(story.slug || story.id)}`;
-  function toggleFavorite(story) { changeSession(s => ({ ...s, favorites: s.favorites.includes(story.id) ? s.favorites.filter(id => id !== story.id) : [...s.favorites, story.id] })); }
   const levels = useMemo(() => [...new Set(stories.map(s => Number(s.level) || 1))].sort((a, b) => a - b), [stories]);
   useEffect(() => {
     let active = true;
@@ -106,13 +93,12 @@ export default function StoriesPreview({ stories, loadError = false, ownerId, em
         <div className={styles.resultLine}><p aria-live="polite">{loadError ? 'تعذّر تحميل الحكايات الآن.' : filtered.length === stories.length ? 'أغلفة جميلة، وحكايات أجمل. خذ وقتك في الاختيار.' : `تظهر الآن ${filtered.length} من ${stories.length} قصص.`}</p>{readingState === 'ready' && completed.size > 0 && <button type="button" aria-pressed={onlyRead} onClick={() => setOnlyRead(v => !v)}>✓ {onlyRead ? 'اعرض كل القصص' : 'قصص قرأتها'}</button>}</div>
         {readingState === 'unavailable' && <p className={styles.statusNote} role="status">تعذّر عرض حالة القراءة الآن؛ يمكنك اختيار قصة كالمعتاد.</p>}
         {loadError ? <div className={styles.empty}><span aria-hidden="true">📚</span><h3>حكاياتك تنتظرك</h3><p>تعذّر عرضها في هذه اللحظة. حاول تحديث الصفحة.</p><Link href="/library/stories-preview">أعد المحاولة ←</Link></div> : filtered.length ? <div className={styles.grid}>
-          {filtered.map((story, index) => {
-            const read = completed.has(story.id), favorite = session.favorites.includes(story.id);
-            return <article className={styles.story} key={story.id}>
-              <div className={styles.coverWrap}><Link href={storyHref(story)} className={`${styles.cover} ${styles[`tone${index % 4}`]}`} aria-label={`اقرأ قصة ${story.title}`}><Cover story={story} /><span className={styles.level}>المستوى {Number(story.level) || 1}</span><span className={styles.spine} aria-hidden="true" /></Link><button type="button" className={styles.favoriteButton} aria-label={`${favorite ? 'أزل' : 'أضف'} ${story.title} ${favorite ? 'من' : 'إلى'} المفضّلة`} aria-pressed={favorite} onClick={() => toggleFavorite(story)}>{favorite ? '♥' : '♡'}</button></div>
-              <div className={styles.storyText}><div className={styles.meta}><span><span aria-hidden="true">◷</span> حكاية {story.length || 'قصيرة'}</span><span>{STORY_WORLDS.find(w => w.id === worldOf(story))?.name}</span></div><h3>{story.title}</h3><p>{blurbOf(story)}</p><div className={styles.storyStatuses}>{read && <span className={styles.localDone}>✓ قرأتها في المنصة</span>}</div><Link className={styles.readButton} href={storyHref(story)}>{read ? 'أقرأها من جديد' : 'افتح الحكاية'}<span aria-hidden="true">←</span></Link></div>
-            </article>;
-          })}
+          {filtered.map(story => <article className={styles.bookItem} key={story.id}>
+            <Link className={styles.bookCover} href={storyHref(story)} aria-labelledby={`story-title-${story.id}`}>
+              <h3 className={styles.bookTitle} id={`story-title-${story.id}`}>{story.title}</h3>
+              <div className={styles.bookArt}><Cover story={story} decorative /></div>
+            </Link>
+          </article>)}
         </div> : <div className={styles.empty}><span aria-hidden="true">📖</span><h3>{stories.length ? 'لنبحث عن حكاية أخرى' : 'قريبًا… حكايات جديدة'}</h3><p>{stories.length ? 'جرّب عنوانًا آخر، أو استكشف كل المستويات.' : 'ستظهر القصص هنا عندما ينشرها معلمك.'}</p>{stories.length > 0 && <button type="button" onClick={chooseAll}>شاهد كل الحكايات ←</button>}</div>}
       </section>
       {!embedded && <footer className={styles.footer}><span>ع</span><p>كل حكاية تقرؤها، تفتح في خيالك نافذة جديدة.</p><Link href="/library">المكتبة التعليمية ←</Link></footer>}
