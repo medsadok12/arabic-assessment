@@ -13,5 +13,5 @@ export default async function SentencePage({searchParams}){
  try{const live=await loadSentences(createAdminClient());initialContent={...live,config:auth.staff?live.config:publicSentences(live.config)}}catch{}
  const englishPreview=auth.staff&&searchParams?.englishPreview==='1';
  const previewConfig=englishPreview&&initialContent?sentenceEnglishPreview(initialContent.config):null;
- return <><Navbar user={auth.user}/><main className="page-wrap">{englishPreview&&!previewConfig?<p role="status">مثال «هذا كتابي» غير متاح؛ افتح تحرير التدريب لإعداد سؤال إنجليزي بتسجيله.</p>:<Game staff={auth.staff} initialContent={initialContent} previewConfig={previewConfig} embedded={false}/>}</main></>;
+ return <><Navbar user={auth.user}/><main className="page-wrap">{englishPreview&&!previewConfig?<p role="status">معاينة الاستماع غير مكتملة؛ افتح تحرير التدريب وأكمل الترجمة والتسجيلين لكل جملة نشطة.</p>:<Game staff={auth.staff} initialContent={initialContent} previewConfig={previewConfig} embedded={false}/>}</main></>;
 }

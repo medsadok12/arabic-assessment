@@ -1,6 +1,6 @@
 import { beforeEach,describe,it,expect,vi } from 'vitest';
 import { randomUUID } from 'node:crypto';
-import {freshSentences,SENTENCE_ID} from './sentence-builder';
+import {freshSentences,newSentence,SENTENCE_ID} from './sentence-builder';
 const db=vi.hoisted(()=>({tables:{},user:null,child:null,fail:null,seq:0}));
 vi.mock('./supabase-server',()=>({createClient:()=>({auth:{getUser:async()=>({data:{user:db.user}})}})}));
 vi.mock('./active-child',()=>({resolveActiveIdentity:async u=>({effectiveUserId:db.child||u.id})}));
@@ -62,6 +62,14 @@ describe('«العب مجدداً» — جولة مراجعة بعد إكمال 
 });
 
 describe('السؤال الإنجليزي في المسودات والتحقق على الخادم',()=>{
+ it('يتحقق من جميع الجمل الست ثم جملة جديدة بنفس منهج السماع دون كشف العربية مبكرًا',async()=>{
+  const config=freshSentences(),added=newSentence();Object.assign(added,{enabled:true,words:['أَنَا','أَكْتُبُ'],bank:['أَكْتُبُ','أَنَا'],english_text:'I write.',english_audio_url:'/custom-en.mp3',audio_url:'/custom-ar.mp3',image_url:'/custom-picture.webp'});config.lessons.push(added);publishConfig(config);
+  for(const item of config.lessons){
+   const s=await start();expect(s.question.id).toBe(item.id);expect(s.question.prompt_language).toBe('en');expect(s.question.english_audio_url).toBe(item.english_audio_url);expect(s.question.audio_url).toBe('');expect(s.question.words).toBeUndefined();
+   const right=await call(answer(s,item.words.map(w=>item.bank.indexOf(w))));expect(right.body.right).toBe(true);expect(right.body.answerAudioUrl).toBe(item.audio_url);expect(right.body.sentence).toBe(item.words.join(' ')+item.end);
+  }
+  expect((await start()).finished).toBe(true);expect(balance()).toBe(61);expect(db.tables.game_results).toHaveLength(1);
+ });
  const bilingual=()=>{const c=freshSentences();c.lessons=c.lessons.slice(0,1);Object.assign(c.lessons[0],{prompt_language:'en',english_text:'This is my book.',english_audio_url:'/english-book.mp3',audio_url:'/arabic-book.mp3'});return c};
  it('يرسل السؤال الإنجليزي دون التسجيل العربي، ويكشفه بعد الإجابة الصحيحة فقط',async()=>{publishConfig(bilingual());const s=await start();expect(s.question.english_audio_url).toBe('/english-book.mp3');expect(s.question.audio_url).toBe('');expect(s.question.words).toBeUndefined();const wrong=await call(answer(s,[2,1]));expect(wrong.body.answerAudioUrl).toBe('');expect(balance()).toBe(40);const body=answer(s),right=await call(body);expect(right.body.answerAudioUrl).toBe('/arabic-book.mp3');expect(right.body.sentence).toBe('هٰذَا كِتَابِي.');expect(balance()).toBe(43);expect((await call(body)).body.answerAudioUrl).toBe('/arabic-book.mp3');expect(balance()).toBe(43)});
  it('يحفظ اللغتين والمفاتيح المستقلة خلال المسودة والنشر دون إسقاط الملفات',async()=>{db.user={id:teacher,app_metadata:{role:'teacher'}};const c=bilingual();Object.assign(c.lessons[0],{prompt_audio_enabled:false,answer_audio_enabled:false,show_english_text:true});const draft=await call({action:'draft',config:c,version:null,draftVersion:null},configApi,'PUT');expect(draft.status).toBe(200);const saved=(await call(null,configApi,'GET','?manage=1')).body;expect(saved.config.lessons[0]).toMatchObject(c.lessons[0]);const published=await call({...saved,action:'publish'},configApi,'PUT');expect(published.status).toBe(200);db.user={id:student,app_metadata:{role:'student'}};const s=await start();expect(s.question.english_audio_url).toBe('/english-book.mp3');expect(s.question.prompt_audio_enabled).toBe(false);expect((await call(answer(s))).body.answerAudioUrl).toBe('')});

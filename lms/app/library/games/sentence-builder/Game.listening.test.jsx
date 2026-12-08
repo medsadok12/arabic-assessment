@@ -2,7 +2,7 @@
 import React,{act} from 'react';
 import {createRoot} from 'react-dom/client';
 import {afterEach,beforeEach,describe,expect,it,vi} from 'vitest';
-import {freshSentences} from '../../../../lib/sentence-builder';
+import {freshSentences,newSentence} from '../../../../lib/sentence-builder';
 import Game from './Game';
 
 const sound=vi.hoisted(()=>({recording:vi.fn(),clip:vi.fn(),unlock:vi.fn(),preload:vi.fn(),stop:vi.fn(),dispose:vi.fn(),effect:vi.fn(),onEnd:null}));
@@ -34,6 +34,18 @@ async function click(selector){const el=host.querySelector(selector);expect(el).
 async function correct(){await click('.sb-bank [data-slot="1"]');await click('.sb-bank [data-slot="2"]');await click('.sb-cta')}
 
 describe('استمع بالإنجليزية ثم ابنِ الجملة العربية',()=>{
+ it('يواصل المنهج نفسه خلال الجمل الست وإضافة جديدة بصورتها وتسجيلاتها',async()=>{
+  const config=freshSentences(),added=newSentence();Object.assign(added,{enabled:true,words:['أَنَا','أَكْتُبُ'],bank:['أَكْتُبُ','أَنَا'],english_text:'I write.',english_audio_url:'/custom-en.mp3',audio_url:'/custom-ar.mp3',image_url:'/custom-picture.webp'});config.lessons.push(added);
+  await act(async()=>root.render(<Game staff previewConfig={config} initialContent={{config}}/>));
+  for(const [i,item] of config.lessons.entries()){
+   expect(host.textContent).toContain('Listen in English. Build the sentence in Arabic.');expect(host.textContent).not.toContain(item.english_text);
+   await click('[aria-label="Listen in English"]');expect(sound.recording.mock.calls.at(-1)[0]).toBe(item.english_audio_url);
+   for(const word of item.words)await click(`.sb-bank [data-slot="${item.bank.indexOf(word)}"]`);
+   await click('.sb-cta');expect(sound.clip.mock.calls.at(-1)[0]).toBe(item.audio_url);expect(sound.clip).toHaveBeenCalledTimes(i+1);expect(host.textContent).toContain(item.english_text);expect(host.querySelector('.sb-cta').disabled).toBe(true);
+   await act(async()=>sound.onEnd());await click('.sb-cta');
+  }
+  expect(host.textContent).toContain('أكملتَ جميع الجمل');expect(nativeFullscreen.request).not.toHaveBeenCalled();
+ });
  it('يعرض تعليمات مفهومة للناطق بالإنجليزية ويشغّل التسجيل الإنجليزي فقط قبل النجاح',async()=>{
   await render();expect(host.textContent).toContain('Listen in English. Build the sentence in Arabic.');expect(host.textContent).not.toContain('This is my book.');
   await click('[aria-label="Listen in English"]');expect(sound.recording.mock.calls[0][0]).toBe('/english-book.mp3');expect(sound.clip).not.toHaveBeenCalled();

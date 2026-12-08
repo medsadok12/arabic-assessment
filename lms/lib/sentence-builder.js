@@ -1,7 +1,9 @@
+import {sentenceListeningDefaults,sentenceListeningOptions} from './sentence-builder-english';
 export const SENTENCE_ID='sentence-builder';
 export const SENTENCE_STAFF=['teacher','admin','super_admin'];
 export const sentenceUuid=value=>typeof value==='string'&&/^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/i.test(value);
 export function sentenceRequestId(){if(globalThis.crypto?.randomUUID)return globalThis.crypto.randomUUID();const bytes=new Uint8Array(16);if(globalThis.crypto?.getRandomValues)globalThis.crypto.getRandomValues(bytes);else bytes.forEach((_,i)=>{bytes[i]=Math.floor(Math.random()*256)});bytes[6]=(bytes[6]&15)|64;bytes[8]=(bytes[8]&63)|128;const hex=[...bytes].map(n=>n.toString(16).padStart(2,'0')).join('');return `${hex.slice(0,8)}-${hex.slice(8,12)}-${hex.slice(12,16)}-${hex.slice(16,20)}-${hex.slice(20)}`}
+export function newSentence(){return {id:'sentence-'+sentenceRequestId(),enabled:false,topic:'جملة جديدة',level:1,emoji:'💬',alt:'صورة الجملة',words:[],bank:[],end:'.',image_url:'',audio_url:'',english_text:'',english_audio_url:'',...sentenceListeningOptions}}
 export function freshSentences(){
  const entries=[
   ['book','📘','كتاب أزرق',['هٰذَا','كِتَابِي'],['بَيْتِي','هٰذَا','كِتَابِي','هٰذِهِ'],'.',1],
@@ -11,7 +13,7 @@ export function freshSentences(){
   ['question-book','📕','كتاب أحمر',['هَلْ','هٰذَا','كِتَابُكَ'],['كِتَابُكَ','أَيْنَ','هٰذَا','هَلْ','بَيْتِي'],'؟',3],
   ['question-house','🏠','بيت',['أَيْنَ','بَيْتِي'],['هَلْ','بَيْتِي','أَيْنَ','كِتَابِي'],'؟',3],
  ];
- return {title:'استمع ورتّب الكلمات',subtitle:'',enabled:true,epoch:0,settings:{reward:3,helpCost:5,hintMode:'word',speed:1,sound:true,animate:true,pictureSize:120,wordSize:24,background:'#fffdf7',ink:'#1a2b4a',gold:'#f4d78f',selected:'#eee8f8',success:'#e6f4ea',successText:'أحسنت، جملة صحيحة!',retryText:'حاول ترتيبًا آخر',helpText:'ساعدني',nextText:'المتابعة',checkText:'تحقّق',finishText:'أكملتَ التدريب!',sounds:{tap:'',success:'',wrong:''}},lessons:entries.map(([id,emoji,alt,words,bank,end,level])=>({id,enabled:true,topic:level===1?'البدايات':level===2?'ماذا أفعل؟':'نسأل ونتعلّم',level,emoji,alt,words,bank,end,image_url:'',audio_url:''}))};
+ return {title:'استمع ورتّب الكلمات',subtitle:'',enabled:true,epoch:0,settings:{reward:3,helpCost:5,hintMode:'word',speed:1,sound:true,animate:true,pictureSize:120,wordSize:24,background:'#fffdf7',ink:'#1a2b4a',gold:'#f4d78f',selected:'#eee8f8',success:'#e6f4ea',successText:'أحسنت، جملة صحيحة!',retryText:'حاول ترتيبًا آخر',helpText:'ساعدني',nextText:'المتابعة',checkText:'تحقّق',finishText:'أكملتَ التدريب!',sounds:{tap:'',success:'',wrong:''}},lessons:entries.map(([id,emoji,alt,words,bank,end,level])=>{const item={id,enabled:true,topic:level===1?'البدايات':level===2?'ماذا أفعل؟':'نسأل ونتعلّم',level,emoji,alt,words,bank,end,image_url:'',audio_url:''};return {...item,...sentenceListeningDefaults(item)}})};
 }
 const text=(v,max,empty=false)=>typeof v==='string'&&v.length<=max&&(empty||v.trim().length>0)&&!/[\u0000-\u0008<>]/.test(v);
 function media(v){if(v==='')return true;if(typeof v!=='string'||v.length>1500||v.includes('..')||/[\s\\]/.test(v))return false;if(/^\/(?!\/)[a-z\d/_\-.]+$/i.test(v))return true;try{const url=new URL(v),base=process.env.NEXT_PUBLIC_SUPABASE_URL;return Boolean(base)&&url.origin===new URL(base).origin&&url.pathname.startsWith('/storage/v1/object/public/media/')}catch{return false}}
@@ -32,7 +34,7 @@ export function validateSentences(input){
  for(const item of input.lessons){
   if(!item||!text(item.id,80)||!/^[a-z\d_-]+$/i.test(item.id)||ids.has(item.id)||typeof item.enabled!=='boolean'||!text(item.topic,60)||!text(item.emoji,16)||!text(item.alt,100)||!Number.isInteger(item.level)||item.level<1||item.level>100)return bad('راجع بيانات الجملة ومستواها.');
   ids.add(item.id);
-  if(!['.','؟','!'].includes(item.end)||!Array.isArray(item.words)||!item.words.length||item.words.length>8||!item.words.every(w=>text(w,50)&&!/[\s.؟!?]/.test(w))||!Array.isArray(item.bank)||item.bank.length>16||!item.bank.every(w=>text(w,50)&&!/[\s.؟!?]/.test(w)))return bad('اكتب كلمات منفصلة دون علامات ترقيم؛ الجملة من 1 إلى 8 كلمات.');
+  if(!['.','؟','!'].includes(item.end)||!Array.isArray(item.words)||item.enabled&&!item.words.length||item.words.length>8||!item.words.every(w=>text(w,50)&&!/[\s.؟!?]/.test(w))||!Array.isArray(item.bank)||item.bank.length>16||!item.bank.every(w=>text(w,50)&&!/[\s.؟!?]/.test(w)))return bad('اكتب كلمات منفصلة دون علامات ترقيم؛ الجملة النشطة من 1 إلى 8 كلمات.');
   const bank=[...item.bank];for(const word of item.words){const at=bank.indexOf(word);if(at<0)return bad('كل كلمة صحيحة يجب أن تظهر في صندوق الاختيار، مع تكرارها إن تكررت في الجملة.');bank.splice(at,1)}
   const prompt_language=item.prompt_language??'ar',english_text=item.english_text??'',english_audio_url=item.english_audio_url??'';
   const prompt_audio_enabled=item.prompt_audio_enabled??true,answer_audio_enabled=item.answer_audio_enabled??true,show_english_text=item.show_english_text??false;

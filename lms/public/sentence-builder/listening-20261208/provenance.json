@@ -1,0 +1,130 @@
+{
+  "date": "2026-12-08",
+  "provider": "ElevenLabs",
+  "model": "Eleven v4",
+  "settings": {
+    "stability": 0.5,
+    "similarity": 0.75,
+    "clone_strength": 0,
+    "output": "MP3 44.1 kHz (128kbps)"
+  },
+  "voices": {
+    "ar": {
+      "name": "Hamid - Friendly, Natural and Positive",
+      "id": "A9ATTqUUQ6GHu0coCz8t"
+    },
+    "en": {
+      "name": "Alice - Gentle Storyteller",
+      "id": "rv30Fd6w5bnbL0kHzWlr",
+      "accent": "American"
+    }
+  },
+  "recordings": [
+    {
+      "file": "ar/cat.mp3",
+      "text": "هَذِهِ قِطَّةٌ.",
+      "language": "ar",
+      "duration_seconds": 1.802438,
+      "sha256": "f445bf38c2f017a69d52a726466fa88b70173332c5c80a125ff7e699f4f82c18",
+      "verified_transcript": "هذه قطة"
+    },
+    {
+      "file": "ar/read.mp3",
+      "text": "أَقْرَأُ كِتَابًا.",
+      "language": "ar",
+      "duration_seconds": 1.645688,
+      "sha256": "05c6d122d3c283a7842f042f2bf63c32f7d32a814fabfe33fa88f25202caa4f8",
+      "verified_transcript": "أقرأ كتابا"
+    },
+    {
+      "file": "ar/garden.mp3",
+      "text": "أَلْعَبُ فِي الْحَدِيقَةِ.",
+      "language": "ar",
+      "duration_seconds": 1.724063,
+      "sha256": "b5984c9698b4d6e19929e0e4ac890886e892b99e648402e9371142ab464580ef",
+      "verified_transcript": "ألعب في الحديقة"
+    },
+    {
+      "file": "ar/question-book.mp3",
+      "text": "هَلْ هَذَا كِتَابُكَ؟",
+      "language": "ar",
+      "duration_seconds": 1.645688,
+      "sha256": "41249939ed289d6101e6ba572c93901f344705aa0c4b81ee8208c9fb87adab81",
+      "verified_transcript": "هل هذا كتابك؟"
+    },
+    {
+      "file": "ar/question-house.mp3",
+      "text": "أَيْنَ بَيْتِي؟",
+      "language": "ar",
+      "duration_seconds": 1.22775,
+      "sha256": "d5a8dbee4b718ed57239774fe7738461bf1b96ebdfbce46db7627ab4f2f46a57",
+      "verified_transcript": "أين بيتي؟"
+    },
+    {
+      "file": "en/book.mp3",
+      "text": "This is my book.",
+      "language": "en",
+      "duration_seconds": 1.567313,
+      "sha256": "5ff5e3338de70d55332bc29a0685aea614b1682222595c53b638edb457563be1",
+      "verified_transcript": "This is my book."
+    },
+    {
+      "file": "en/cat.mp3",
+      "text": "This is a cat.",
+      "language": "en",
+      "duration_seconds": 1.724063,
+      "sha256": "aec5175e4d6d7966d9dc0be4db5d3dd60bff5d810fc68f310e94edce95b50a5d",
+      "verified_transcript": "This is a cat."
+    },
+    {
+      "file": "en/read.mp3",
+      "text": "I am reading a book.",
+      "language": "en",
+      "duration_seconds": 1.567313,
+      "sha256": "df480ed669a2d589260f490fe83c5cb5b4f9b25b1876c9f66e9f676180f26fce",
+      "verified_transcript": "I am reading a book."
+    },
+    {
+      "file": "en/garden.mp3",
+      "text": "I play in the garden.",
+      "language": "en",
+      "duration_seconds": 1.410563,
+      "sha256": "39ef03d58e0077687512f996d63b2efde721d0bf589082d423c4385afd3a3383",
+      "verified_transcript": "I play in the garden."
+    },
+    {
+      "file": "en/question-book.mp3",
+      "text": "Is this your book?",
+      "language": "en",
+      "duration_seconds": 1.410563,
+      "sha256": "6221778f8f8ad835686df0ad6dda8f6cb1e03586a8787f4fdb6131e3a4a73836",
+      "verified_transcript": "Is this your book?"
+    },
+    {
+      "file": "en/question-house.mp3",
+      "text": "Where is my house?",
+      "language": "en",
+      "duration_seconds": 1.645688,
+      "sha256": "947ab4b3bd710bb218d540110e20f4e8c6ed34ec7d09dbc83ca87377029ef76b",
+      "verified_transcript": "Where is my house?"
+    }
+  ],
+  "preserved_recordings": [
+    {
+      "file": "ar/book.mp3",
+      "text": "هٰذَا كِتَابِي.",
+      "source": "Existing teacher-approved Arabic recording, preserved without regeneration",
+      "source_url": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/sentence-builder/audio/f90877ee-4c49-43b7-ba36-2c44ed9e0357.mp3",
+      "sha256": "41730ca2682ce8df9a142474abdfbef7a0994d737b5f64f02509b60c0d91187a",
+      "verified_transcript": "هذا كتابي"
+    }
+  ],
+  "verification": {
+    "generated_english_clips": 6,
+    "generated_arabic_clips": 5,
+    "preserved_arabic_clips": 1,
+    "all_transcripts_match_without_diacritics_and_punctuation": true,
+    "english_asr": "Whisper base, local, unprompted",
+    "arabic_asr": "Whisper small, local, unprompted; preserved book checked with base"
+  }
+}
