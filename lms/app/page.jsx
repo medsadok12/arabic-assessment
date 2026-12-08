@@ -38,11 +38,11 @@ async function loadGameWords() {
     const admin = createCachedReadClient(READ_REVALIDATE);
     const { data } = await admin
       .from('letter_catcher_words')
-      .select('word, missing_letter, options, emoji, image_url, audio_url')
+      .select('word, missing_letter, options, emoji, image_url, audio_url, is_active')
       .not('image_url', 'is', null)
       .order('audio_url', { ascending: true, nullsFirst: false })
       .limit(40);
-    return pickGamePreviewWords(data);
+    return pickGamePreviewWords((data || []).filter(row => row.is_active !== false));
   } catch {
     return null;
   }

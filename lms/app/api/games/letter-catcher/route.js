@@ -4,7 +4,7 @@ import { createClient }      from '../../../../lib/supabase-server';
 import { getRole } from '../../../../lib/auth-role';
 import { storableAudioUrl, healAudioRows } from '../../../../lib/game-audio';
 import { LC_GAME_ID, letterCount, normalizeLcSettings } from '../../../../lib/letter-catcher';
-import { canonicalLcWord, lcCategoryMatchesWord } from '../../../../lib/letter-catcher-categories';
+import { canonicalLcWord, isLcWordActive, lcCategoryMatchesWord } from '../../../../lib/letter-catcher-categories';
 
 export const runtime = 'edge';
 // المعلم يعدّل الكلمات من لوحة اللعبة، فالقراءة حيّة دائماً (القسم 9.5):
@@ -43,7 +43,7 @@ export async function GET(request) {
     const admin = createAdminClient();
     let query = admin
       .from('letter_catcher_words')
-      .select('id, word, missing_letter, options, emoji, image_url, audio_url, topic, grade_level, category')
+      .select('id, word, missing_letter, options, emoji, image_url, audio_url, topic, grade_level, category, is_active')
       .order('id');
     if (grade > 0) query = query.eq('grade_level', grade);
 
@@ -58,9 +58,10 @@ export async function GET(request) {
       return NextResponse.json({ words: [], settings, source: 'error' }, { headers: NO_STORE });
     }
 
-    await healAudioRows(admin, 'letter_catcher_words', 'letter-catcher', data);
+    const active = data.filter(isLcWordActive);
+    await healAudioRows(admin, 'letter_catcher_words', 'letter-catcher', active);
 
-    const valid = data.map(canonicalLcWord).filter(w => {
+    const valid = active.map(canonicalLcWord).filter(w => {
       if (!w.word || !w.missing_letter) return false;
       if (!Array.isArray(w.options) || w.options.filter(Boolean).length === 0) return false;
       if (topic && !lcCategoryMatchesWord(w, topic)) return false;

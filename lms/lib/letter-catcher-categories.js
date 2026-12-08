@@ -1,14 +1,19 @@
 /* Stable identities for Letter Catcher's editable Arabic topic titles.
-   Display renames share their old results. A split keeps its old report separate:
-   completing «الأماكن والمدن» never invents results for its three new branches. */
+   Display renames share results; splits and the nature/weather content merge
+   preserve historical access without inventing completion of a new word set. */
 const folded = value => String(value ?? '').normalize('NFC')
   .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
   .replace(/[أإآٱ]/g, 'ا').replace(/\s+/g, ' ').trim();
 
+
+// Missing flags keep old cached rows readable; live database rows have the
+// non-null is_active column introduced with the nature content migration.
+export const isLcWordActive = row => row?.is_active !== false;
+
 export const LC_LEGACY_PLACES = 'الأماكن والمدن';
 export const LC_CATEGORIES = [
   { key: 'animals', name: 'الحيوانات', aliases: [], scene: 'savanna' },
-  { key: 'weather-seasons', name: 'الجوّ والفصول', aliases: ['الطقس', 'الطقس والفصول'], scene: 'weather' },
+  { key: 'nature', name: 'الطبيعة', aliases: ['الجوّ والفصول', 'الجو والفصول', 'الطقس', 'الطقس والفصول'], scene: 'meadow' },
   { key: 'sports-games', name: 'الرياضة والألعاب', aliases: ['الرّياضة والألعاب'], scene: 'sports' },
   { key: 'clothes-accessories', name: 'الملابس والزينة', aliases: ['الملابس والزّينة'], scene: 'clothes' },
   { key: 'jobs', name: 'المهن', aliases: ['مهن'], scene: 'jobs' },
@@ -20,7 +25,6 @@ export const LC_CATEGORIES = [
   { key: 'farm', name: 'المزرعة', aliases: ['الفلاحة'], scene: 'farm' },
   { key: 'places', name: 'أماكن من حولنا', aliases: [], scene: 'city' },
   { key: 'countries-cities', name: 'بلدان ومدن', aliases: [], scene: 'city' },
-  { key: 'nature', name: 'الطبيعة', aliases: [], scene: 'meadow' },
   { key: 'family', name: 'الأسرة', aliases: [], scene: 'family' },
   { key: 'shapes', name: 'الأشكال', aliases: [], scene: 'shapes' },
   { key: 'body', name: 'أعضاء الجسم', aliases: [], scene: 'family' },
@@ -71,7 +75,7 @@ const countries = new Set([
   'إيطاليا', 'الصين', 'العراق', 'الهند', 'تركيا', 'تونس', 'روسيا', 'فرنسا',
   'فلسطين', 'مصر', 'مكة المكرمة',
 ].map(folded));
-const naturalPlaces = new Set(['بحر', 'بحيرة', 'جبال', 'شاطئ', 'شلال', 'صحراء', 'نهر'].map(folded));
+const naturalPlaces = new Set(['بحر', 'بحيرة', 'جبل', 'جبال', 'شاطئ', 'شلال', 'صحراء', 'نهر'].map(folded));
 
 /* Reading an old cached row and reading a migrated row produce the same topic.
    Original records, media URLs, answers and IDs are retained unchanged. */
@@ -81,8 +85,6 @@ export function canonicalLcWord(row) {
   const word = folded(fullWord(row));
   if (folded(source) === folded(LC_LEGACY_PLACES)) {
     category = countries.has(word) ? 'بلدان ومدن' : naturalPlaces.has(word) ? 'الطبيعة' : 'أماكن من حولنا';
-  } else if (category === 'الجوّ والفصول' && ['بركان', 'شاطئ'].map(folded).includes(word)) {
-    category = 'الطبيعة';
   } else if (category === 'المهن' && word === folded('تلميذ')) {
     category = 'المدرسة';
   }
@@ -131,13 +133,35 @@ const movedOrigins = {
   'c9067b00-3b4e-4f20-8ba3-570776880968': 'الطقس', // بركان
   '63edf47e-498f-418a-83d2-73330383ec87': 'الطقس', // second شاطئ record
 };
+// Only these pre-merge records belonged to the weather selection. In particular,
+// newly added moon/sky cards cannot enter a cached teacher weather preview.
+const weatherOrigins = new Set([
+  '2934b2ef-e0d0-56a3-9b2c-323d49911661',
+  'f143f093-4096-4c1e-85ea-50e85ec7c9e7',
+  '496032c9-c2ee-4d4d-932b-ff067f9c4825',
+  '47476940-a99f-4f43-8acb-be5d229ffc96',
+  '001791d7-8fd3-405e-b404-482b86d2697b',
+  'bafe1600-243b-4661-a082-01a5d0b48d17',
+  'ca704e4b-d9a8-53e1-8918-82964428c1ec',
+  '8c330d6a-13fc-4933-bb29-6906a696d4b0',
+  '756f96c6-5a47-4ae6-87ae-7ee3722841fb',
+  '7e31b484-872e-46ef-acd1-513c9c3925ed',
+  '9b7fbc66-06bc-4288-99af-d7ebb23b45f3',
+  '584a18ff-52e3-564d-bfc2-f282c786c3a3',
+  'd5abde7e-6a56-4dba-bcb3-b3a5e2eef08d',
+  '259b4364-8949-44f3-8b99-5b4876802dbe',
+  'a3c845be-c6d2-5a55-a5c4-6d2d4c277335',
+  'e73a46da-0c8d-45d1-9c6c-d82ac38c30fa',
+]);
+const weatherAliases = new Set(['الجوّ والفصول', 'الجو والفصول', 'الطقس', 'الطقس والفصول'].map(folded));
 const legacyNames = {
-  'الجوّ والفصول': 'الطقس', 'الرياضة والألعاب': 'الرّياضة والألعاب',
+  'الرياضة والألعاب': 'الرّياضة والألعاب',
   'الملابس والزينة': 'الملابس والزّينة', 'المدرسة': 'أدوات',
   'الأعداد': 'الأرقام', 'الفواكه': 'الغلال', 'المزرعة': 'الفلاحة',
 };
 function legacyCategoryForWord(row) {
   if (movedOrigins[String(row?.id)]) return movedOrigins[String(row.id)];
+  if (weatherOrigins.has(String(row?.id))) return 'الطقس';
   const canonical = canonicalLcWord(row).category;
   if (canonical === 'الأعداد' && lcNumberValue(row) === 0) return null; // newly added, absent from the old nine-item pool
   if (splitNames.has(canonical)) return LC_LEGACY_PLACES;
@@ -146,13 +170,14 @@ function legacyCategoryForWord(row) {
 export function lcCategoryMatchesWord(row, requested, { legacy = false } = {}) {
   if (!requested || requested === '__all__') return true;
   if (legacy || folded(requested) === folded(LC_LEGACY_PLACES)) {
-    return folded(legacyCategoryForWord(row)) === folded(requested);
+    return folded(legacyCategoryForWord(row)) === (weatherAliases.has(folded(requested)) ? folded('الطقس') : folded(requested));
   }
   return canonicalLcWord(row).category === normalizeLcCategory(requested);
 }
 export function lcUsesLegacySelection(category, ids = []) {
   const canonical = normalizeLcCategory(category);
-  return folded(category) === folded(LC_LEGACY_PLACES)
+  return weatherAliases.has(folded(category))
+    || folded(category) === folded(LC_LEGACY_PLACES)
     || (canonical !== String(category ?? '').trim() && LC_LEGACY_CATEGORY_ORDER.includes(String(category ?? '').trim()))
     || ids.some(id => movedOrigins[String(id)] === category);
 }
@@ -174,7 +199,13 @@ export function normalizeLcCategoryResults(results) {
       ...(row.category !== category ? [row.category] : []),
     ].filter(alias => typeof alias === 'string' && alias !== category && normalizeLcCategory(alias) === category))];
     const date = Date.parse(row.played_at || ''), oldDate = Date.parse(old?.played_at || '');
-    const latest = !old || (Number.isFinite(date) && (!Number.isFinite(oldDate) || date > oldDate)) ? row : old;
+    const current = category === 'الطبيعة' && weatherAliases.has(folded(row.category)) ? { ...row, historical: true } : row;
+    // A weather result is valid history and access, never a result for all 24
+    // nature cards. Once a new nature result exists it remains the visible one.
+    let latest = old || current;
+    if (old && category === 'الطبيعة' && Boolean(old.historical) !== Boolean(current.historical)) {
+      latest = current.historical ? old : current;
+    } else if (Number.isFinite(date) && (!Number.isFinite(oldDate) || date > oldDate)) latest = current;
     normalized[category] = { ...latest, category, ...(legacyAliases.length ? { legacyAliases } : {}) };
   }
   return normalized;
@@ -188,22 +219,27 @@ export function isLcCategoryUnlocked(name, results, availableCategories) {
   if (index === 0 || lcCategoryAccessKeys(category).some(key => reports[normalizeLcCategory(key)])) return true;
   if (reports[categories[index - 1]]) return true;
   // Preserve the former mixed card's access only for old farm completions.
-  // A new learner still follows places -> countries/cities -> nature in order.
+  // New learners follow the canonical order; nature is now the second world.
   if (splitNames.has(category) && reports['المزرعة']?.legacyAliases?.some(alias => folded(alias) === folded('الفلاحة'))) return true;
   if (category === 'الأسرة' && reports[LC_LEGACY_PLACES]) return true;
   return false;
 }
 
 export function normalizeLcCategoryMeta(rows) {
-  const byName = new Map();
+  const byName = new Map(), sourceNames = new Map();
   for (const row of rows || []) {
     const name = normalizeLcCategory(row.name);
     const previous = byName.get(name);
+    const previousSource = sourceNames.get(name);
+    // Two existing worlds are merging. Prefer the explicit nature artwork to
+    // the retired weather card, independently of database return order.
+    const preserveNature = name === 'الطبيعة' && previousSource === name && String(row.name).trim() !== name;
     byName.set(name, {
-      ...previous, ...row, name,
-      image_url: row.image_url || previous?.image_url || null,
-      emoji: row.emoji || previous?.emoji || null,
+      ...(preserveNature ? row : previous), ...(preserveNature ? previous : row), name,
+      image_url: (preserveNature ? previous?.image_url || row.image_url : row.image_url || previous?.image_url) || null,
+      emoji: (preserveNature ? previous?.emoji || row.emoji : row.emoji || previous?.emoji) || null,
     });
+    if (!preserveNature) sourceNames.set(name, String(row.name).trim());
   }
   const rank = sortLcCategories([...byName.keys()]);
   return rank.map(name => byName.get(name));

@@ -1,6 +1,6 @@
 import { randomInt, randomUUID } from 'node:crypto';
 import { LC_GAME_ID } from './letter-catcher';
-import { canonicalLcWord } from './letter-catcher-categories';
+import { canonicalLcWord, isLcWordActive } from './letter-catcher-categories';
 import { applyDuelAction, createDuelState, duelQuestion, normalizeDuelSettings, publicDuelState } from './letter-catcher-duel';
 import { awardVerifiedPoints, deliverVerifiedEffect } from './verified-effects';
 
@@ -88,11 +88,11 @@ function shuffled(items) {
 
 async function animalQuestions(admin, settings) {
   const { data, error } = await admin.from('letter_catcher_words')
-    .select('id, word, missing_letter, options, emoji, image_url, audio_url, topic, grade_level, category').order('id');
+    .select('id, word, missing_letter, options, emoji, image_url, audio_url, topic, grade_level, category, is_active').order('id');
   if (error || !Array.isArray(data)) throw unavailable();
   const seenIds = new Set(), seenWords = new Set();
   const valid = [];
-  for (const source of data) {
+  for (const source of data.filter(isLcWordActive)) {
     const row = canonicalLcWord(source);
     if (row.category !== 'الحيوانات' || !duelQuestion(row, settings.optionsCount)) continue;
     const id = String(row.id);

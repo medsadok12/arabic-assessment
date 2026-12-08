@@ -43,7 +43,7 @@ describe('Letter Catcher live category metadata', () => {
     expect(result.cacheControl).toBe('no-store, max-age=0');
     expect(result.body.categories).toEqual([
       { name: 'الحيوانات', emoji: '🦁', image_url: '/savanna.png' },
-      { name: 'الجوّ والفصول', emoji: '☀️', image_url: '/weather.png' },
+      { name: 'الطبيعة', emoji: '☀️', image_url: '/weather.png' },
     ]);
     expect(db.reads).toHaveBeenCalledWith('lc_category_meta', '*');
     expect(db.auth).not.toHaveBeenCalled();

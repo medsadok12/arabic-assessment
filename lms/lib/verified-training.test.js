@@ -65,7 +65,7 @@ beforeEach(()=>{
 });
 
 describe('مواضيع صياد الحروف الكاملة', () => {
- const category='الحيوانات', nextCategory='الجوّ والفصول';
+ const category='الحيوانات', nextCategory='الطبيعة';
  const fixture=()=>{
   const animals=Array.from({length:31},(_,index)=>({id:`animal-${String(index).padStart(2,'0')}`,word:'قِطٌّ',missing_letter:'ق',options:['ق','ك','ب'],category}));
   db.tables.letter_catcher_words=animals.concat([{id:'weather',word:'شَمْسٌ',missing_letter:'ش',options:['ش','س','ب'],category:nextCategory}]);
@@ -167,6 +167,51 @@ describe('مواضيع صياد الحروف الكاملة', () => {
   expect(preview.status).toBe(200);expect(preview.body.preview).toBe(true);
   const shortened=await topic(animals.slice(0,5));expect(shortened.status).toBe(200);
   expect((await progress()).body.progress).toEqual({});expect(db.tables).toEqual(before);
+ });
+
+ it('يخفي الكلمات المؤرشفة من اللعب الجديد ويحافظ على الجولة المحفوظة قبل أرشفتها',async()=>{
+  const animals=fixture();
+  const old=await savedLcRound([animals[0].id],category);
+  db.tables.letter_catcher_words[0].is_active=false;
+  const active=animals.slice(1);
+  expect((await topic(animals)).status).toBe(409);
+  const current=await topic(active);expect(current.status).toBe(200);expect(current.body.items).toHaveLength(30);
+  const resumed=await call({action:'resume',game:'letter_catcher',roundId:old.roundId});expect(resumed.status).toBe(200);
+  expect((await call(answer(resumed.body,0,'ق'))).body.summary.complete).toBe(true);
+ });
+
+ it('يجمع الطقس والطبيعة في موضوع واحد ولا يحول الوصولات التاريخية إلى إتمام القائمة الجديدة',async()=>{
+  const rows=[
+   {id:'sun',word:'شَمْسٌ',missing_letter:'ش',options:['ش','س','ب'],category:'الجوّ والفصول'},
+   {id:'sea',word:'بَحْرٌ',missing_letter:'ح',options:['ح','خ','ج'],category:'الطبيعة'},
+   {id:'moon',word:'قَمَرٌ',missing_letter:'م',options:['م','ن','ب'],category:'الطبيعة'},
+   {id:'wind',word:'رِيحٌ',missing_letter:'ر',options:['ر','ز','ب'],category:'الجوّ والفصول',is_active:false},
+  ];
+  const sports={id:'ball',word:'كُرَةٌ',missing_letter:'ك',options:['ك','ق','ب'],category:'الرياضة والألعاب'};
+  db.tables.letter_catcher_words=[{id:'animal',word:'قِطٌّ',missing_letter:'ق',options:['ق','ك','ب'],category},...rows,sports,
+   {id:'family',word:'أَبٌ',missing_letter:'أ',options:['أ','ب','ت'],category:'الأسرة'}];
+  const legacy={category:'الجوّ والفصول',userId:'student',owner:'student',wordIds:['sun','wind'],total:2,correct:2,wrong:0,complete:true};
+  const oldKey=`lc-topic:student:${encodeURIComponent(legacy.category)}`;
+  db.tables.game_settings.push({game_id:oldKey,settings:legacy});
+  let state=await progress();expect(state.body.unlockedCategories).toEqual([category,'الطبيعة','الرياضة والألعاب']);
+  expect(state.body.topicProgress['الطبيعة']).toBeUndefined();
+  const nature=await topic(rows.filter(word=>word.is_active!==false),{category:'الطبيعة'});
+  expect(nature.status).toBe(200);expect(nature.body.items).toHaveLength(3);
+  await finish(nature.body);
+  state=await progress();expect(state.body.topicProgress['الطبيعة']).toMatchObject({complete:true,total:3});
+  expect(state.body.unlockedCategories).not.toContain('الأسرة');
+  const receipts=db.tables.game_settings.filter(row=>row.game_id.startsWith('lc-topic:'));
+  expect(receipts).toHaveLength(2);expect(receipts.find(row=>row.game_id===oldKey).settings).toEqual(legacy);
+  const replay=await topic(rows.filter(word=>word.is_active!==false).toReversed(),{category:'الطبيعة'});
+  expect(replay.status).toBe(200);expect((await finish(replay.body)).body.topicProgress).toBe('done');
+  expect(db.tables.game_settings.filter(row=>row.game_id.startsWith('lc-topic:'))).toHaveLength(2);
+  db.tables.letter_catcher_words.push({id:'star',word:'نَجْمَةٌ',missing_letter:'ج',options:['ج','ح','خ'],category:'الطبيعة'});
+  state=await progress();expect(state.body.topicProgress['الطبيعة']).toBeUndefined();
+  expect(state.body.unlockedCategories).toContain('الرياضة والألعاب');
+  const expanded=await topic([...rows.filter(word=>word.is_active!==false),{id:'star'}],{category:'الطبيعة'});
+  expect(expanded.status).toBe(200);await finish(expanded.body);
+  expect((await progress()).body.topicProgress['الطبيعة']).toMatchObject({complete:true,total:4});
+  expect(db.tables.game_settings.filter(row=>row.game_id.startsWith('lc-topic:'))).toHaveLength(3);
  });
 
  it('الأعداد في الموضوع الواحد تقبل التسلسل من الصفر',async()=>{

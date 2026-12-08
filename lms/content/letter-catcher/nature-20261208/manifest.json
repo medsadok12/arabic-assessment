@@ -1,0 +1,238 @@
+{
+  "approvedAt": "2026-12-08",
+  "category": "الطبيعة",
+  "total": 24,
+  "retainedIds": 15,
+  "addedIds": 9,
+  "archivedIds": [
+    "001791d7-8fd3-405e-b404-482b86d2697b",
+    "2934b2ef-e0d0-56a3-9b2c-323d49911661",
+    "47476940-a99f-4f43-8acb-be5d229ffc96",
+    "496032c9-c2ee-4d4d-932b-ff067f9c4825",
+    "584a18ff-52e3-564d-bfc2-f282c786c3a3",
+    "756f96c6-5a47-4ae6-87ae-7ee3722841fb",
+    "7e31b484-872e-46ef-acd1-513c9c3925ed",
+    "8c330d6a-13fc-4933-bb29-6906a696d4b0",
+    "d5abde7e-6a56-4dba-bcb3-b3a5e2eef08d",
+    "f143f093-4096-4c1e-85ea-50e85ec7c9e7",
+    "c9067b00-3b4e-4f20-8ba3-570776880968"
+  ],
+  "words": [
+    {
+      "key": "sun",
+      "word": "شمس",
+      "sourceText": "شَمْسٌ",
+      "id": "9b7fbc66-06bc-4288-99af-d7ebb23b45f3",
+      "existingId": true,
+      "imageUrl": "/games/letter-catcher/illustrations-v1/9b7fbc66-06bc-4288-99af-d7ebb23b45f3-01088c9ac309.webp",
+      "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1795101600895-6aj1vv.mp3"
+    },
+    {
+      "key": "moon",
+      "word": "قمر",
+      "sourceText": "قَمَرٌ",
+      "id": "11d4e09a-a7d6-52c2-9ba2-629711d2d1ba",
+      "existingId": false,
+      "imageUrl": "/games/letter-catcher/nature-20261208/moon.webp",
+      "audioUrl": "/games/letter-catcher/nature-20261208/audio/moon.mp3"
+    },
+    {
+      "key": "crescent",
+      "word": "هلال",
+      "sourceText": "هِلَالٌ",
+      "id": "96f5d571-03bb-5d59-8891-4eb069f88832",
+      "existingId": false,
+      "imageUrl": "/games/letter-catcher/nature-20261208/crescent.webp",
+      "audioUrl": "/games/letter-catcher/nature-20261208/audio/crescent.mp3"
+    },
+    {
+      "key": "star",
+      "word": "نجمة",
+      "sourceText": "نَجْمَةٌ",
+      "id": "9f93ea36-e7f0-593f-8037-b1879b112f41",
+      "existingId": false,
+      "imageUrl": "/games/letter-catcher/nature-20261208/star.webp",
+      "audioUrl": "/games/letter-catcher/nature-20261208/audio/star.mp3"
+    },
+    {
+      "key": "sky",
+      "word": "سماء",
+      "sourceText": "سَمَاءٌ",
+      "id": "70526be4-7e5d-55c0-858d-5ec37db7bf44",
+      "existingId": false,
+      "imageUrl": "/games/letter-catcher/nature-20261208/sky.webp",
+      "audioUrl": "/games/letter-catcher/nature-20261208/audio/sky.mp3"
+    },
+    {
+      "key": "cloud",
+      "word": "سحابة",
+      "sourceText": "سَحَابَةٌ",
+      "id": "259b4364-8949-44f3-8b99-5b4876802dbe",
+      "existingId": true,
+      "imageUrl": "/games/letter-catcher/nature-20261208/cloud.webp",
+      "audioUrl": "/games/letter-catcher/nature-20261208/audio/cloud.mp3"
+    },
+    {
+      "key": "rain",
+      "word": "مطر",
+      "sourceText": "مَطَرٌ",
+      "id": "e73a46da-0c8d-45d1-9c6c-d82ac38c30fa",
+      "existingId": true,
+      "imageUrl": "/games/letter-catcher/illustrations-v1/e73a46da-0c8d-45d1-9c6c-d82ac38c30fa-1757cf70e223.webp",
+      "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1795101749587-183agv.mp3"
+    },
+    {
+      "key": "snow",
+      "word": "ثلج",
+      "sourceText": "ثَلْجٌ",
+      "id": "ca704e4b-d9a8-53e1-8918-82964428c1ec",
+      "existingId": true,
+      "imageUrl": "/games/letter-catcher/review-20261126/s004-1.webp",
+      "audioUrl": "/games/letter-catcher/nature-20261208/audio/snow.mp3"
+    },
+    {
+      "key": "lightning",
+      "word": "برق",
+      "sourceText": "بَرْقٌ",
+      "id": "bafe1600-243b-4661-a082-01a5d0b48d17",
+      "existingId": true,
+      "imageUrl": "/games/letter-catcher/illustrations-v1/bafe1600-243b-4661-a082-01a5d0b48d17-0142ab8f4e45.webp",
+      "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1793554645781-s83uq6.mp3"
+    },
+    {
+      "key": "rainbow",
+      "word": "قوس قزح",
+      "sourceText": "قَوْسُ قُزَحَ",
+      "id": "a3c845be-c6d2-5a55-a5c4-6d2d4c277335",
+      "existingId": true,
+      "imageUrl": "/games/letter-catcher/review-20261126/s005-1.webp",
+      "audioUrl": "/games/letter-catcher/nature-20261208/audio/rainbow.mp3"
+    },
+    {
+      "key": "sea",
+      "word": "بحر",
+      "sourceText": "بَحْرٌ",
+      "id": "2f55ecf8-dce8-40e0-8342-e6575380f7b3",
+      "existingId": true,
+      "imageUrl": "/games/letter-catcher/illustrations-v1/2f55ecf8-dce8-40e0-8342-e6575380f7b3-f4ae1a3f7486.webp",
+      "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1792619928489-3zn6zr.mp3"
+    },
+    {
+      "key": "beach",
+      "word": "شاطئ",
+      "sourceText": "شَاطِئٌ",
+      "id": "2a6df070-7783-4225-b5af-06988ddfac19",
+      "existingId": true,
+      "imageUrl": "/games/letter-catcher/illustrations-v1/2a6df070-7783-4225-b5af-06988ddfac19-939259621d21.webp",
+      "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1795104941175-fguq3k.mp3"
+    },
+    {
+      "key": "river",
+      "word": "نهر",
+      "sourceText": "نَهْرٌ",
+      "id": "fd1e150c-2c9d-4952-b9e5-0c0a48c30bac",
+      "existingId": true,
+      "imageUrl": "/games/letter-catcher/illustrations-v1/fd1e150c-2c9d-4952-b9e5-0c0a48c30bac-097e51f165cf.webp",
+      "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1792619336790-w4d2gp.mp3"
+    },
+    {
+      "key": "lake",
+      "word": "بحيرة",
+      "sourceText": "بُحَيْرَةٌ",
+      "id": "5eccef4b-b6ca-42e8-8c2e-4bdcb6213f4d",
+      "existingId": true,
+      "imageUrl": "/games/letter-catcher/illustrations-v1/5eccef4b-b6ca-42e8-8c2e-4bdcb6213f4d-7f51a28fe631.webp",
+      "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1792619862751-1q8jyh.mp3"
+    },
+    {
+      "key": "waterfall",
+      "word": "شلال",
+      "sourceText": "شَلَّالٌ",
+      "id": "cafa9814-1d29-49c9-b18b-26e097d4423a",
+      "existingId": true,
+      "imageUrl": "/games/letter-catcher/illustrations-v1/cafa9814-1d29-49c9-b18b-26e097d4423a-71f89bf454ce.webp",
+      "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1792619584568-t79gwq.mp3"
+    },
+    {
+      "key": "mountain",
+      "word": "جبل",
+      "sourceText": "جَبَلٌ",
+      "id": "f1d09acc-d45e-4adf-8391-2c4caaaf5147",
+      "existingId": true,
+      "imageUrl": "/games/letter-catcher/nature-20261208/mountain.webp",
+      "audioUrl": "/games/letter-catcher/nature-20261208/audio/mountain.mp3"
+    },
+    {
+      "key": "desert",
+      "word": "صحراء",
+      "sourceText": "صَحْرَاءُ",
+      "id": "261936fe-9112-4a65-b5b8-0c4b4d1b59dc",
+      "existingId": true,
+      "imageUrl": "/games/letter-catcher/illustrations-v1/261936fe-9112-4a65-b5b8-0c4b4d1b59dc-4a8ec7c7e341.webp",
+      "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1792619969925-p97di7.mp3"
+    },
+    {
+      "key": "sand",
+      "word": "رمل",
+      "sourceText": "رَمْلٌ",
+      "id": "817ec1a6-7698-553e-95b3-fe4751163277",
+      "existingId": false,
+      "imageUrl": "/games/letter-catcher/nature-20261208/sand.webp",
+      "audioUrl": "/games/letter-catcher/nature-20261208/audio/sand.mp3"
+    },
+    {
+      "key": "soil",
+      "word": "تراب",
+      "sourceText": "تُرَابٌ",
+      "id": "3d450c5e-0d61-56a1-aecd-102bbd8a6bb8",
+      "existingId": false,
+      "imageUrl": "/games/letter-catcher/nature-20261208/soil.webp",
+      "audioUrl": "/games/letter-catcher/nature-20261208/audio/soil.mp3"
+    },
+    {
+      "key": "stone",
+      "word": "حجر",
+      "sourceText": "حَجَرٌ",
+      "id": "b39bf53b-400b-5ee1-b0db-e6b5d2b9a6f7",
+      "existingId": false,
+      "imageUrl": "/games/letter-catcher/nature-20261208/stone.webp",
+      "audioUrl": "/games/letter-catcher/nature-20261208/audio/stone.mp3"
+    },
+    {
+      "key": "tree",
+      "word": "شجرة",
+      "sourceText": "شَجَرَةٌ",
+      "id": "477ab7ad-c6c9-5cd2-9f01-26d0d36919aa",
+      "existingId": true,
+      "imageUrl": "/games/letter-catcher/review-20261126/s016-1.webp",
+      "audioUrl": "/games/letter-catcher/nature-20261208/audio/tree.mp3"
+    },
+    {
+      "key": "flower",
+      "word": "زهرة",
+      "sourceText": "زَهْرَةٌ",
+      "id": "bbded8d0-3508-5832-9530-c34017036d00",
+      "existingId": true,
+      "imageUrl": "/games/letter-catcher/review-20261126/s017-1.webp",
+      "audioUrl": "/games/letter-catcher/nature-20261208/audio/flower.mp3"
+    },
+    {
+      "key": "grass",
+      "word": "عشب",
+      "sourceText": "عُشْبٌ",
+      "id": "36ea97bd-3a89-5578-a398-dfa55f0de716",
+      "existingId": false,
+      "imageUrl": "/games/letter-catcher/nature-20261208/grass.webp",
+      "audioUrl": "/games/letter-catcher/nature-20261208/audio/grass.mp3"
+    },
+    {
+      "key": "forest",
+      "word": "غابة",
+      "sourceText": "غَابَةٌ",
+      "id": "478b05b6-e19d-5074-a400-8ba75a17280c",
+      "existingId": false,
+      "imageUrl": "/games/letter-catcher/nature-20261208/forest.webp",
+      "audioUrl": "/games/letter-catcher/nature-20261208/audio/forest.mp3"
+    }
+  ]
+}

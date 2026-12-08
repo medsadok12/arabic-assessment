@@ -13,7 +13,7 @@ describe('Letter Catcher category identity and word boundaries', () => {
   it.each([
     ['الغلال', 'الفواكه', 'fruits'], ['أدوات', 'المدرسة', 'school'],
     ['الأرقام', 'الأعداد', 'numbers'], ['الفلاحة', 'المزرعة', 'farm'],
-    ['الطقس', 'الجوّ والفصول', 'weather-seasons'], ['مهن', 'المهن', 'jobs'],
+    ['الطقس', 'الطبيعة', 'nature'], ['الجوّ والفصول', 'الطبيعة', 'nature'], ['الطقس والفصول', 'الطبيعة', 'nature'], ['مهن', 'المهن', 'jobs'],
     ['الرّياضة والألعاب', 'الرياضة والألعاب', 'sports-games'],
     ['الملابس والزّينة', 'الملابس والزينة', 'clothes-accessories'],
   ])('keeps old title %s under the same identity as %s', (old, current, key) => {
@@ -35,9 +35,11 @@ describe('Letter Catcher category identity and word boundaries', () => {
     expect(sortLcCategories(['الأشكال', 'الأرقام', 'الفلاحة', 'الغلال', 'الحيوانات', 'أدوات', 'المدرسة'])).toEqual([
       'الحيوانات', 'المدرسة', 'الأعداد', 'الفواكه', 'المزرعة', 'الأشكال',
     ]);
-    expect(LC_CATEGORY_ORDER.slice(11, 14)).toEqual(['أماكن من حولنا', 'بلدان ومدن', 'الطبيعة']);
-    expect(new Set(LC_CATEGORY_ORDER).size).toBe(22);
-    expect(LC_CATEGORY_ORDER.slice(16)).toEqual(['أعضاء الجسم', 'البيت', 'الطعام والشراب', 'وسائل النقل', 'المشاعر والحالات', 'العناية والنظافة']);
+    expect(LC_CATEGORY_ORDER.slice(0, 3)).toEqual(['الحيوانات', 'الطبيعة', 'الرياضة والألعاب']);
+    expect(LC_CATEGORY_ORDER.slice(11, 14)).toEqual(['أماكن من حولنا', 'بلدان ومدن', 'الأسرة']);
+    expect(sortLcCategories(['الطبيعة', 'الجوّ والفصول', 'الطقس', 'الحيوانات'])).toEqual(['الحيوانات', 'الطبيعة']);
+    expect(new Set(LC_CATEGORY_ORDER).size).toBe(21);
+    expect(LC_CATEGORY_ORDER.slice(15)).toEqual(['أعضاء الجسم', 'البيت', 'الطعام والشراب', 'وسائل النقل', 'المشاعر والحالات', 'العناية والنظافة']);
   });
 
   it('classifies each mixed old row without changing IDs, words, pictures or recordings', () => {
@@ -56,7 +58,7 @@ describe('Letter Catcher category identity and word boundaries', () => {
     expect(canonicalLcWord(word('تِلْمِيذٌ', 'المهن')).category).toBe('المدرسة');
     expect(canonicalLcWord(word('بُرْكَانٌ', 'الطقس')).category).toBe('الطبيعة');
     expect(canonicalLcWord(word('شَاطِئٌ', 'الطقس')).category).toBe('الطبيعة');
-    expect(canonicalLcWord(word('رِيحٌ', 'الطقس')).category).toBe('الجوّ والفصول');
+    expect(canonicalLcWord(word('رِيحٌ', 'الطقس')).category).toBe('الطبيعة');
     expect(canonicalLcWord(word('وَاحَةُ نَخِيلٍ', 'الفلاحة')).category).toBe('المزرعة');
     expect(canonicalLcWord(word('مُعَلِّمٌ', 'المهن')).category).toBe('المهن');
   });
@@ -80,6 +82,45 @@ describe('Letter Catcher category identity and word boundaries', () => {
     expect(lcCategoryMatchesWord(zero, 'الأرقام', { legacy: true })).toBe(false);
     expect(lcCategoryMatchesWord(zero, 'الأرقام')).toBe(true);
     expect(lcCategoryMatchesWord(zero, 'الأعداد')).toBe(true);
+  });
+});
+
+describe('Merged nature world', () => {
+  it('accepts only the original weather IDs in a cached weather selection after relabeling', () => {
+    const sun = word('شَمْسٌ', 'الطبيعة', '9b7fbc66-06bc-4288-99af-d7ebb23b45f3');
+    const cloud = word('سَحَابَةٌ', 'الطبيعة', '259b4364-8949-44f3-8b99-5b4876802dbe');
+    const moon = word('قَمَرٌ', 'الطبيعة', 'new-moon');
+    for (const alias of ['الجوّ والفصول', 'الطقس', 'الطقس والفصول']) {
+      expect(lcUsesLegacySelection(alias)).toBe(true);
+      expect(lcCategoryMatchesWord(sun, alias, { legacy: true })).toBe(true);
+      expect(lcCategoryMatchesWord(cloud, alias, { legacy: true })).toBe(true);
+      expect(lcCategoryMatchesWord(moon, alias, { legacy: true })).toBe(false);
+      expect(lcCategoryMatchesWord(moon, alias)).toBe(true);
+    }
+  });
+
+  it('preserves weather access without fabricating a result for the expanded nature topic', () => {
+    const history = { category: 'الطقس', correct: 5, wrong: 0, total: 5, played_at: '2026-12-07T00:00:00Z' };
+    const reports = normalizeLcCategoryResults([history]);
+    expect(reports['الطبيعة']).toMatchObject({ historical: true, correct: 5, total: 5, legacyAliases: ['الطقس'] });
+    expect(isLcCategoryUnlocked('الطبيعة', reports, LC_CATEGORY_ORDER)).toBe(true);
+    expect(isLcCategoryUnlocked('الرياضة والألعاب', reports, LC_CATEGORY_ORDER)).toBe(true);
+    expect(isLcCategoryUnlocked('الأسرة', reports, LC_CATEGORY_ORDER)).toBe(false);
+    const nature = { category: 'الطبيعة', correct: 23, total: 24, played_at: '2026-12-08T00:00:00Z' };
+    const lateHistory = { ...history, played_at: '2026-12-09T00:00:00Z' };
+    for (const rows of [[nature, lateHistory], [lateHistory, nature]]) {
+      expect(normalizeLcCategoryResults(rows)['الطبيعة']).toMatchObject({ correct: 23, total: 24 });
+      expect(normalizeLcCategoryResults(rows)['الطبيعة'].historical).not.toBe(true);
+    }
+  });
+
+  it('prefers the existing nature image over retired weather artwork in either database order', () => {
+    const nature = { name: 'الطبيعة', image_url: '/nature.png', emoji: '🌳' };
+    const weather = { name: 'الجوّ والفصول', image_url: '/weather.png', emoji: '☀️' };
+    for (const rows of [[nature, weather], [weather, nature]]) {
+      expect(normalizeLcCategoryMeta(rows)).toEqual([nature]);
+    }
+    expect(lcCategoryScene('الجوّ والفصول')).toBe('meadow');
   });
 });
 
@@ -157,7 +198,8 @@ describe('Historical reports, access and category artwork', () => {
     const afterPlaces = { ...reports, 'أماكن من حولنا': { correct: 8, total: 8 } };
     expect(isLcCategoryUnlocked('بلدان ومدن', afterPlaces, LC_CATEGORY_ORDER)).toBe(true);
     expect(isLcCategoryUnlocked('الطبيعة', afterPlaces, LC_CATEGORY_ORDER)).toBe(false);
-    expect(isLcCategoryUnlocked('الطبيعة', { ...afterPlaces, 'بلدان ومدن': { correct: 11, total: 11 } }, LC_CATEGORY_ORDER)).toBe(true);
+    expect(isLcCategoryUnlocked('الطبيعة', { ...afterPlaces, 'بلدان ومدن': { correct: 11, total: 11 } }, LC_CATEGORY_ORDER)).toBe(false);
+    expect(isLcCategoryUnlocked('الأسرة', { ...afterPlaces, 'بلدان ومدن': { correct: 11, total: 11 } }, LC_CATEGORY_ORDER)).toBe(true);
   });
   it('retains inherited farm access after a newer replay without mixing either score', () => {
     const old = { category: 'الفلاحة', correct: 18, total: 21, played_at: '2026-11-17T12:00:00Z' };

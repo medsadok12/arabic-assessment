@@ -15,7 +15,7 @@ export async function GET(req) {
     const admin = createAdminClient(), preview = isStaff(user);
     const { effectiveUserId } = preview ? { effectiveUserId: user.id } : await resolveActiveIdentity(user, admin, req);
     const [wordsResult, settingsResult] = await Promise.all([
-      admin.from('letter_catcher_words').select('id, word, missing_letter, options, topic, grade_level, category').order('id').limit(1000),
+      admin.from('letter_catcher_words').select('id, word, missing_letter, options, topic, grade_level, category, is_active').order('id').limit(1000),
       admin.from('game_settings').select('settings').eq('game_id', 'letter-catcher').maybeSingle(),
     ]);
     if (wordsResult.error || settingsResult.error) return json({ error: 'تعذّر عرض عوالمك. جرّب مرة أخرى.' }, 503);

@@ -39,7 +39,7 @@ const LC_FALLBACK = [
   { id:'f2',  word:'كَلْبٌ',  missing_letter:'ك', options:['ك','ق','ع','غ','ج'], emoji:'🐶', topic:'الحيوانات', grade_level:1, category:'الحيوانات' },
   { id:'f3',  word:'بَيْتٌ',  missing_letter:'ب', options:['ب','ت','ن','ف','ث'], emoji:'🏠', topic:'المنزل',    grade_level:1, category:'المنزل' },
   { id:'f4',  word:'شَمْسٌ',  missing_letter:'ش', options:['ش','س','ص','ض','ز'], emoji:'☀️', topic:'الطبيعة',   grade_level:1, category:'الطبيعة' },
-  { id:'f5',  word:'نَجْمٌ',  missing_letter:'ن', options:['ن','م','ب','ت','ي'], emoji:'⭐', topic:'الطبيعة',   grade_level:1, category:'الطبيعة' },
+  { id:'f5',  word:'نَجْمَةٌ',  missing_letter:'ن', options:['ن','م','ب','ت','ي'], emoji:'⭐', topic:'الطبيعة',   grade_level:1, category:'الطبيعة' },
   { id:'f6',  word:'سَمَكٌ',  missing_letter:'س', options:['س','ش','ص','ث','ز'], emoji:'🐟', topic:'الحيوانات', grade_level:1, category:'الحيوانات' },
   { id:'f7',  word:'تُفَّاحٌ', missing_letter:'ت', options:['ت','ث','ن','ب','ف'], emoji:'🍎', topic:'الفواكه', grade_level:1, category:'الفواكه' },
   { id:'f8',  word:'مَاءٌ',   missing_letter:'م', options:['م','ن','ب','ه','و'], emoji:'💧', topic:'الطبيعة',   grade_level:1, category:'الطبيعة' },
@@ -47,7 +47,7 @@ const LC_FALLBACK = [
   { id:'f10', word:'قَمَرٌ',  missing_letter:'ق', options:['ق','ك','ع','غ','خ'], emoji:'🌙', topic:'الطبيعة',   grade_level:1, category:'الطبيعة' },
 ];
 
-const LC_CACHE_KEY = 'lc_words_cache_v3';
+const LC_CACHE_KEY = 'lc_words_cache_v4';
 const LC_CACHE_TTL = 60 * 60 * 1000; // 1 hour
 
 function getCachedWords() {
@@ -98,10 +98,8 @@ const CAT_META = {
   'الأسرة':    { emoji:'👨‍👩‍👧‍👦' },
   'الألوان':   { emoji:'🎨' },
   'المدرسة':   { emoji:'📚' },
-  'الطقس':     { emoji:'⛅' },
   'الأرقام':   { emoji:'🔢' },
   'الأعداد':   { emoji:'🔢' },
-  'الجوّ والفصول': { emoji:'⛅' },
   'المزرعة': { emoji:'🌾' },
   'المهن': { emoji:'🧑‍🔧' },
   'الرياضة والألعاب': { emoji:'⚽' },

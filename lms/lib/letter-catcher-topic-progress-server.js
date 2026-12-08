@@ -3,7 +3,21 @@ import { readLcStageContext } from './letter-catcher-stage-progress-server';
 import { verifiedError } from './verified-training';
 
 const prefix = userId => `lc-topic:${userId}:`;
-const topicKey = (userId, category) => `${prefix(userId)}${encodeURIComponent(category)}`;
+const oldTopicKey = (userId, category) => `${prefix(userId)}${encodeURIComponent(category)}`;
+// Nature is a merge of two real topics, not only a display rename. Its new
+// completion receipt is tied to the exact current ID set, independently of
+// shuffled round order. Old receipts stay stored and only preserve access.
+async function topicKey(userId, category, wordIds) {
+  const base = oldTopicKey(userId, category);
+  if (category !== 'الطبيعة' || !Array.isArray(wordIds)) return base;
+  const encoded = new TextEncoder().encode(JSON.stringify(wordIds.map(String).sort()));
+  const digest = await globalThis.crypto.subtle.digest('SHA-256', encoded);
+  const revision = [...new Uint8Array(digest)].map(byte => byte.toString(16).padStart(2, '0')).join('');
+  return `${base}:nature-v2:${revision}`;
+}
+const sameIdSet = (left, right) => Array.isArray(left) && Array.isArray(right)
+  && new Set(left.map(String)).size === left.length && new Set(right.map(String)).size === right.length
+  && sameIds(left.map(String).sort(), right.map(String).sort());
 const sameIds = (left, right) => Array.isArray(left) && Array.isArray(right) && left.length === right.length && left.every((id, index) => String(id) === String(right[index]));
 
 async function topicRows(admin, userId) {
@@ -26,20 +40,29 @@ export async function readLcTopicContext(admin, user, userId, options = {}) {
     readLcStageContext(admin, user, userId, options),
     options.preview ? [] : topicRows(admin, userId),
   ]);
-  const topicProgress = {};
+  const topicProgress = {}, inherited = new Set();
+  const natureIds = context.words.filter(word => word.category === 'الطبيعة').map(word => String(word.id));
+  const currentNatureKey = natureIds.length ? await topicKey(userId, 'الطبيعة', natureIds) : null;
   for (const row of rows) {
     const saved = row.settings;
     if (!saved || saved.userId !== userId || saved.complete !== true || !saved.category || !Array.isArray(saved.wordIds) || !saved.wordIds.length) continue;
     const category = normalizeLcCategory(saved.category);
-    if (row.game_id !== topicKey(userId, category)) continue;
+    if (category === 'الطبيعة') {
+      const originalKey = oldTopicKey(userId, saved.category);
+      if (row.game_id !== originalKey && row.game_id !== await topicKey(userId, category, saved.wordIds)) continue;
+      // Verified history does not become completion of the expanded topic.
+      inherited.add(category);
+      if (row.game_id === originalKey && saved.category === 'الطبيعة') inherited.add('الأسرة');
+      if (row.game_id !== currentNatureKey || !sameIdSet(saved.wordIds, natureIds)) continue;
+    } else if (row.game_id !== oldTopicKey(userId, category)) continue;
     topicProgress[category] = {
       category, complete: true, wordIds: saved.wordIds, total: saved.total,
       correct: saved.correct, wrong: saved.wrong, completedAt: saved.completedAt,
     };
   }
-  const unlocked = new Set(context.unlockedCategories);
+  const unlocked = new Set([...context.unlockedCategories, ...inherited]);
   context.categories.forEach((category, index) => {
-    if (options.preview || index === 0 || topicProgress[category]?.complete || topicProgress[context.categories[index - 1]]?.complete) unlocked.add(category);
+    if (options.preview || index === 0 || topicProgress[category]?.complete || topicProgress[context.categories[index - 1]]?.complete || inherited.has(context.categories[index - 1])) unlocked.add(category);
   });
   return { ...context, topicProgress, unlockedCategories: context.categories.filter(category => unlocked.has(category)) };
 }
@@ -47,11 +70,11 @@ export async function readLcTopicContext(admin, user, userId, options = {}) {
 export async function completeLcTopic(admin, user, round, summary) {
   const topic = round.lcWorld;
   if (!topic || !round.closed || !summary.complete || summary.done !== summary.total || summary.total !== topic.wordIds?.length || !sameIds(round.questions.map(question => question.id), topic.wordIds)) return { state: 'pending' };
-  const key = topicKey(round.userId, topic.category);
   try {
+    const key = await topicKey(round.userId, topic.category, topic.wordIds);
     const { data: existing, error: readError } = await admin.from('game_settings').select('settings').eq('game_id', key).maybeSingle();
     if (readError) return { state: 'pending' };
-    if (existing) return { state: existing.settings.userId === round.userId && existing.settings.category === topic.category && existing.settings.complete === true ? 'done' : 'pending' };
+    if (existing) return { state: existing.settings.userId === round.userId && existing.settings.category === topic.category && existing.settings.complete === true && (topic.category !== 'الطبيعة' || sameIdSet(existing.settings.wordIds, topic.wordIds)) ? 'done' : 'pending' };
     const settings = {
       category: topic.category, userId: round.userId, owner: user.id, wordIds: topic.wordIds,
       total: summary.total, correct: summary.correct, wrong: summary.total - summary.correct,
@@ -61,7 +84,7 @@ export async function completeLcTopic(admin, user, round, summary) {
     if (!error) return { state: 'done' };
     if (error.code !== '23505') return { state: 'pending' };
     const { data: raced, error: raceError } = await admin.from('game_settings').select('settings').eq('game_id', key).maybeSingle();
-    return { state: !raceError && raced?.settings.userId === round.userId && raced.settings.category === topic.category && raced.settings.complete === true ? 'done' : 'pending' };
+    return { state: !raceError && raced?.settings.userId === round.userId && raced.settings.category === topic.category && raced.settings.complete === true && (topic.category !== 'الطبيعة' || sameIdSet(raced.settings.wordIds, topic.wordIds)) ? 'done' : 'pending' };
   } catch {
     // The marker grants no points and is insert-once, so explicit and ambiguous
     // transport failures are safe to retry using the same completion receipt.

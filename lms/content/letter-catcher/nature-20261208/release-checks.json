@@ -1,0 +1,27 @@
+{
+  "date": "2026-12-08",
+  "status": "approved-for-production-publication",
+  "approvedWords": 24,
+  "newIllustrations": 11,
+  "retainedIllustrations": 13,
+  "newOrMissingFixedRecordings": 15,
+  "retainedRecordings": 9,
+  "sourceRecordingsHaveUniqueBytes": true,
+  "normalizedSpeechLufsRange": [
+    -24.04,
+    -23.96
+  ],
+  "originalReviewedVoiceId": "A9ATTqUUQ6GHu0coCz8t",
+  "voiceAndTextCheckedAgainstGenerationPlayer": true,
+  "independentSpeechTranscriptionPerformed": false,
+  "independentSpeechTranscriptionNote": "The optional external ASR upload was not authorized by automatic review and was not performed.",
+  "unitAndIntegrationChecks": "215 focused existing/new merge and progress checks passed; 168 final focused checks including four new content-contract checks also passed (overlapping suites, not additive).",
+  "productionBuild": "passed using the project public Supabase URL and publishable key for the local check; no production service-role secret was read or copied",
+  "schemaPreparation": "is_active boolean NOT NULL DEFAULT true applied and row-level security remained enabled",
+  "contentDryRun": "full guarded rollout executed inside a transaction and rolled back; the target assertions passed, then original 26 active source rows and zero archived rows were verified",
+  "publicationBlock": null,
+  "productionPublicationApproved": true,
+  "approvalSource": "Mohamed explicitly approved pushing to main, publishing to the live site, and activating the new list in this conversation on 2026-12-08.",
+  "liveContentAppliedAtPreparationTime": false,
+  "productionCodePushedAtPreparationTime": false
+}

@@ -127,10 +127,26 @@ describe('Letter Catcher world selection path', () => {
     expect(replaced).toContain('src="/teacher-cow.webp"');
   });
 
+  it('keeps historical weather access without displaying its old score as nature mastery', () => {
+    const categories = ['الحيوانات', 'الطبيعة', 'الرياضة والألعاب'];
+    const props = {
+      categories, gameWords: categories.map(category => ({ id: category, category })),
+      catResults: { 'الطبيعة': { category: 'الطبيعة', correct: 5, wrong: 0, total: 5, historical: true } },
+    };
+    const historical = render(props);
+    expect(island(historical, 'الطبيعة')).toContain('data-unlocked="true"');
+    expect(island(historical, 'الرياضة والألعاب')).toContain('data-unlocked="true"');
+    expect(island(historical, 'الطبيعة')).not.toContain('إجابات صحيحة');
+    expect(island(historical, 'الطبيعة')).not.toContain('3 من 3 نجوم');
+    const current = render({ ...props, catResults: { 'الطبيعة': { correct: 24, wrong: 0, total: 24 } } });
+    expect(island(current, 'الطبيعة')).toContain('24 إجابات صحيحة');
+    expect(island(current, 'الطبيعة')).toContain('3 من 3 نجوم');
+  });
+
   it('keeps every canonical and custom world, its order and its own scene', () => {
     const html = render({ categories: worlds, gameWords, totalPoints: 1353 });
-    expect(html.match(/data-lc-world-island=/g)).toHaveLength(17);
-    expect(html.match(/data-scene-thumb=/g)).toHaveLength(17);
+    expect(html.match(/data-lc-world-island=/g)).toHaveLength(worlds.length);
+    expect(html.match(/data-scene-thumb=/g)).toHaveLength(worlds.length);
     for (let index = 1; index < worlds.length; index += 1) {
       expect(html.indexOf(`data-lc-world-island="${worlds[index]}"`)).toBeGreaterThan(html.indexOf(`data-lc-world-island="${worlds[index - 1]}"`));
     }

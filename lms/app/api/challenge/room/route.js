@@ -69,9 +69,9 @@ async function loadQuestions(gameType) {
   if (gameType === 'letter-catcher') {
     const { data } = await admin
       .from('letter_catcher_words')
-      .select('id, word, missing_letter, options')
+      .select('id, word, missing_letter, options, is_active')
       .limit(80);
-    const valid = (data || []).filter(r => r.word && r.missing_letter && r.options?.length >= 3);
+    const valid = (data || []).filter(r => r.is_active !== false && r.word && r.missing_letter && r.options?.length >= 3);
     if (valid.length < 3) return null;
     return shuffle(valid).slice(0, 10).map(r => {
       const letter = r.missing_letter.replace(DIACRITICS, '');

@@ -32,6 +32,28 @@ const movedWordSources = {
 export function readLcCategorySeen(userId, childId, category, storage = browserStorage()) {
   const key = lcSeenStorageKey(userId, childId, category);
   try {
+    if (lcCategoryKey(category) === 'nature') {
+      const identity = `${userId || 'guest'}:${childId || 'self'}`;
+      const merged = `lc_seen_merge_v1:${identity}:nature-weather-20261208`;
+      if (storage && storage.getItem(merged) == null) {
+        const current = storage.getItem(key);
+        const weather = [
+          ...readLcSeen(`lc_seen_v2:${identity}:weather-seasons`, storage),
+          ...['الجوّ والفصول', 'الجو والفصول', 'الطقس', 'الطقس والفصول'].flatMap(name => readLcSeen(`lc_seen_v1:${identity}:${name}`, storage)),
+        ];
+        if (current != null) writeLcSeen(key, [...new Set([...readLcSeen(key, storage), ...weather])], storage);
+        else if (weather.length) {
+          // Complete the normal first-read migration below as well (old places,
+          // nature and display-name memories), rather than bypassing it.
+          const oldNature = [...lcCategoryAccessKeys(category)].flatMap(name => [
+            ...readLcSeen(`lc_seen_v1:${identity}:${name}`, storage),
+            ...(lcSeenStorageKey(userId, childId, name) !== key ? readLcSeen(lcSeenStorageKey(userId, childId, name), storage) : []),
+          ]);
+          writeLcSeen(key, [...new Set([...oldNature, ...weather])], storage);
+        }
+        storage.setItem(merged, '1');
+      }
+    }
     if (storage?.getItem(key) != null) return { key, ids: readLcSeen(key, storage) };
     const names = [...new Set([
       ...lcCategoryAliases(category), ...lcCategoryAccessKeys(category),
@@ -59,7 +81,7 @@ export function rememberLcAnsweredWord({ userId, childId, word, round }, storage
   }
   const destination = canonicalLcWord(word).category;
   if (!destination || !round?.category || round.category === '__all__'
-      || destination === normalizeLcCategory(round.category)) return;
+      || (destination === normalizeLcCategory(round.category) && (!round.key || round.key === lcSeenStorageKey(userId, childId, destination)))) return;
   const memory = readLcCategorySeen(userId, childId, destination, storage);
   // We are completing a historical mixed round, not a new full destination
   // cycle. Preserve IDs; the next destination round validates its current pool.

@@ -51,8 +51,23 @@ describe('Letter Catcher category-memory migration', () => {
   it('also reads already-migrated source memories while the new branch has no memory yet', () => {
     const store = storage();
     writeLcSeen(lcSeenStorageKey('u', null, 'الأماكن والمدن'), ['sea'], store);
-    writeLcSeen(lcSeenStorageKey('u', null, 'الجوّ والفصول'), ['volcano'], store);
+    writeLcSeen('lc_seen_v2:u:self:weather-seasons', ['volcano'], store);
     expect(readLcCategorySeen('u', null, 'الطبيعة', store).ids).toEqual(['sea', 'volcano']);
+  });
+
+  it('merges existing nature and retired stable weather memories once for the active child only', () => {
+    const store = storage();
+    writeLcSeen('lc_seen_v2:u:child-a:nature', ['sea'], store);
+    writeLcSeen('lc_seen_v2:u:child-a:weather-seasons', ['sun', 'sea'], store);
+    writeLcSeen('lc_seen_v2:u:child-b:weather-seasons', ['rain'], store);
+    const merged = readLcCategorySeen('u', 'child-a', 'الطبيعة', store);
+    expect(merged.ids).toEqual(['sea', 'sun']);
+    expect(readLcCategorySeen('u', 'child-a', 'الجوّ والفصول', store).key).toBe(merged.key);
+    writeLcSeen(merged.key, [], store);
+    expect(readLcCategorySeen('u', 'child-a', 'الطبيعة', store).ids).toEqual([]);
+    expect(readLcSeen('lc_seen_v2:u:child-a:weather-seasons', store)).toEqual(['sun', 'sea']);
+    expect(readLcCategorySeen('u', 'child-b', 'الطبيعة', store).ids).toEqual(['rain']);
+    expect(readLcCategorySeen('other', 'child-a', 'الطبيعة', store).ids).toEqual([]);
   });
 
   it('keeps the game usable with corrupt or unavailable browser storage', () => {
@@ -84,7 +99,7 @@ describe('Letter Catcher category-memory migration', () => {
     { id: 'beach', word: 'شَاطِ_', missing_letter: 'ئٌ', category: 'الطقس' },
   ])('records resumed old weather word $id directly in nature', word => {
     const store = storage();
-    const weather = readLcCategorySeen('u', null, 'الجوّ والفصول', store);
+    const weather = { key: 'lc_seen_v2:u:self:weather-seasons' };
     const nature = readLcCategorySeen('u', null, 'الطبيعة', store);
     const round = { category: 'الجوّ والفصول', key: weather.key, ids: ['rain', 'wind'] };
     rememberLcAnsweredWord({ userId: 'u', word, round }, store);

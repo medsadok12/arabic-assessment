@@ -1,4 +1,4 @@
-import { canonicalLcWord, normalizeLcCategoryResults, sortLcCategories } from './letter-catcher-categories';
+import { canonicalLcWord, isLcWordActive, normalizeLcCategoryResults, sortLcCategories } from './letter-catcher-categories';
 import { normalizeLcSettings } from './letter-catcher';
 import { isLcStagedCategoryUnlocked, lcStageDone, lcStagesForCategory } from './letter-catcher-stages';
 import { verifiedError } from './verified-training';
@@ -41,7 +41,7 @@ export async function readLcStageContext(admin, user, userId, { words, settings,
     };
   }
   const legacyResults = normalizeLcCategoryResults(Array.isArray(reports) ? reports : reports.data || []);
-  const playableWords = (words || []).map(canonicalLcWord).filter(validWord);
+  const playableWords = (words || []).filter(isLcWordActive).map(canonicalLcWord).filter(validWord);
   const categories = sortLcCategories(playableWords.map(row => row.category).filter(Boolean));
   const stageSize = normalizeLcSettings(settings).stage_size;
   const unlockedCategories = categories.filter(category => preview || isLcStagedCategoryUnlocked(category, categories, playableWords, stageSize, progress, legacyResults));

@@ -3,7 +3,7 @@ import { scrambleId } from './verified-scramble';
 import { deliverVerifiedEffect, awardVerifiedPoints } from './verified-effects';
 import { normalizeGlobalConfig, wheelForPlay, defaultChallengeRows, cardFor, missingIndex } from './word-wheel';
 import { letterCount, LEN_NO_LIMIT } from './letter-catcher';
-import { canonicalLcWord, lcCategoryKey, lcCategoryMatchesWord, lcUsesLegacySelection, normalizeLcCategory, sortLcCategoryWords } from './letter-catcher-categories';
+import { canonicalLcWord, isLcWordActive, lcCategoryKey, lcCategoryMatchesWord, lcUsesLegacySelection, normalizeLcCategory, sortLcCategoryWords } from './letter-catcher-categories';
 import { completeLcStage } from './letter-catcher-stage-progress-server';
 import { completeLcTopic, readLcTopicContext } from './letter-catcher-topic-progress-server';
 import { randomUUID } from 'node:crypto';
@@ -61,7 +61,7 @@ export async function startTraining(admin, user, userId, body, preview) {
     if (!Number.isInteger(grade) || grade < 0 || grade > 12 || (f.topic && (typeof f.topic !== 'string' || f.topic.length > 120))) throw verifiedError('اختر إعدادات التدريب من جديد.');
     let pool = await sourceRows(admin, tables[game]);
     const legacyLc = game === 'letter_catcher' && preview && lcUsesLegacySelection(category, Array.isArray(body.ids) ? body.ids : []);
-    if (game === 'letter_catcher') pool = pool.map(canonicalLcWord);
+    if (game === 'letter_catcher') pool = pool.filter(isLcWordActive).map(canonicalLcWord);
     const allLcWords = game === 'letter_catcher' ? pool : null;
     pool = pool.filter(r => (!grade || Number(r.grade_level) === grade) && (!f.topic || (game === 'letter_catcher' ? lcCategoryMatchesWord(r, f.topic, { legacy: legacyLc }) : r.topic === f.topic)));
     if (game === 'letter_catcher') {

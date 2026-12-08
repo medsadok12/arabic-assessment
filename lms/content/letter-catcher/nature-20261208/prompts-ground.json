@@ -1,0 +1,53 @@
+{
+  "style": "Calm semi-realistic watercolor educational illustration on white",
+  "assets": [
+    {
+      "key": "sand",
+      "prompt": "Use case: scientific-educational. Asset type: square Arabic beginner vocabulary game picture. Style: calm semi-realistic softly painted watercolor illustration, realistic natural textures and proportions, matching a gentle educational picture book. White background with a generous clean margin of about 15 percent. One clear centered subject occupies about 70 percent of the square. No text, letters, numbers, labels, frame, face, character, icon badges, watermark or decorative clutter. Soft natural lighting, accurate colors. Subject: a small low isolated mound of fine golden sand, visibly made of tiny warm golden grains, with a little loose sand naturally scattered immediately at its base. It must clearly mean sand as a material. No desert landscape, no dunes, no sky, no beach, no shells, no plant, no tool.",
+      "mode": "built-in image_gen",
+      "sourcePath": "/workspace/scratch/cd4fb2b2215f/generated_images/exec-e6e4accd-ddc6-4255-b866-8a7e2ed1f290.png",
+      "file": "sand.webp",
+      "width": 768,
+      "height": 768,
+      "reviewed": true,
+      "bytes": 49690,
+      "sha256": "b49cfc25f4cb1bcf9ea8f1402c7f1783b59d7580e04a791001912eb603c85f67"
+    },
+    {
+      "key": "soil",
+      "prompt": "Use case: scientific-educational. Asset type: square Arabic beginner vocabulary game picture. Style: calm semi-realistic softly painted watercolor illustration, realistic natural textures and proportions, matching a gentle educational picture book. White background with a generous clean margin of about 15 percent. One clear centered subject occupies about 70 percent of the square. No text, letters, numbers, labels, frame, face, character, icon badges, watermark or decorative clutter. Soft natural lighting, accurate colors. Subject: one small mound of dark rich brown crumbly soil, natural earthy clods and tiny soil particles, clearly distinct from fine yellow sand. The earthy irregular dark-brown texture is the main subject. No plant, seedling, roots, grass, pot, hand, shovel, tool, landscape or sand.",
+      "mode": "built-in image_gen",
+      "sourcePath": "/workspace/scratch/cd4fb2b2215f/generated_images/exec-f11efefc-3fdd-47ad-a13a-588f62e7c58b.png",
+      "file": "soil.webp",
+      "width": 768,
+      "height": 768,
+      "reviewed": true,
+      "bytes": 60662,
+      "sha256": "43d9228f2bf819f2970ab21c6334dfdc176da2ec580124038febe159e0279239"
+    },
+    {
+      "key": "stone",
+      "prompt": "Use case: scientific-educational. Asset type: square Arabic beginner vocabulary game picture. Style: calm semi-realistic softly painted watercolor illustration, realistic natural textures and proportions, matching a gentle educational picture book. White background with a generous clean margin of about 15 percent. One clear centered subject occupies about 70 percent of the square. No text, letters, numbers, labels, frame, face, character, icon badges, watermark or decorative clutter. Soft natural lighting, accurate colors. Subject: exactly one ordinary palm-sized grey stone, smooth but naturally slightly irregular and rounded, subtle mineral texture, a clear three-quarter view. A small soft grounded shadow only. It must look like a simple stone one can pick up, not a cliff, giant boulder, mountain, gemstone, stack or collection. No other objects.",
+      "mode": "built-in image_gen",
+      "sourcePath": "/workspace/scratch/cd4fb2b2215f/generated_images/exec-fc74529d-80da-41b6-b815-d6da5a5b1fd5.png",
+      "file": "stone.webp",
+      "width": 768,
+      "height": 768,
+      "reviewed": true,
+      "bytes": 45742,
+      "sha256": "ea7a78e4b5312d455bfb92677a138fa4c6e2fd78ec02fe5d59b114ab46ab9d5a"
+    },
+    {
+      "key": "grass",
+      "prompt": "Use case: scientific-educational. Asset type: square Arabic beginner vocabulary game picture. Style: calm semi-realistic softly painted watercolor illustration, realistic natural textures and proportions, matching a gentle educational picture book. White background with a generous clean margin of about 15 percent. One clear centered subject occupies about 70 percent of the square. No text, letters, numbers, labels, frame, face, character, icon badges, watermark or decorative clutter. Soft natural lighting, accurate colors. Subject: a small natural grounded patch of fresh green grass blades growing closely together, as one clear grass patch, varying blade heights and realistic gentle curves. A very thin unobtrusive dark earth base and small soft grounding shadow. No flower, tree, bush, pot, hand, garden landscape, fence or decorative object.",
+      "mode": "built-in image_gen",
+      "sourcePath": "/workspace/scratch/cd4fb2b2215f/generated_images/exec-1506d59a-f5f5-4f7b-b23c-560b917ae0af.png",
+      "file": "grass.webp",
+      "width": 768,
+      "height": 768,
+      "reviewed": true,
+      "bytes": 58074,
+      "sha256": "880ea6b6150b25196a4f6601e1459ad1c957caae053398c1c9c838042d1e8e05"
+    }
+  ]
+}

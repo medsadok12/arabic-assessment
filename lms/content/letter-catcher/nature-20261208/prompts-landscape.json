@@ -1,0 +1,66 @@
+{
+  "mode": "built-in image_gen",
+  "intent": "generate",
+  "date": "2026-12-08",
+  "prompts": {
+    "cloud": "Use case: scientific-educational. Asset type: square vocabulary picture card for a beginner children's Arabic game. Primary request: ONE single fluffy white cloud, teaching the singular Arabic word سحابة, and nothing else. Style: calm softly painted semi-realistic educational watercolor, natural cloud form and volume, subtle pale blue-gray underside, clean white background and wide white margins. Composition: centered single contiguous cumulus cloud occupying about 70 percent of the square, fully visible with soft edges, generous empty space. Lighting gentle natural daylight. No sun, no moon, no raindrops, no lightning, no landscape, no detached extra clouds, no face, no cartoon eyes, no text, no logo, no border, no colored square panel. One cloud only.",
+    "mountain": "Use case: scientific-educational. Asset type: square vocabulary picture card for a beginner children's Arabic game. Primary request: ONE mountain, teaching singular جبل. Style: calm softly painted semi-realistic educational watercolor with believable rocky textures, natural proportions, soft gentle daylight, clean white background and generous white margins. Composition: one complete solitary mountain with exactly ONE clearly dominant pointed summit rising from a broad connected base, central subject taking about 75 percent of the square. Gray-brown rocky slopes with a little muted green at the foot; a tiny amount of white snow on the single summit is allowed. A compact soft-edged landscape vignette fading into white at the edges. The picture must unmistakably show one mountain, not a mountain range. No neighboring peaks, no far mountains, no trees that compete with the mountain, no animals, no buildings, no people, no path, no text, no frame, no logo, no colored background panel.",
+    "forest": "Use case: scientific-educational. Asset type: square vocabulary picture card for a beginner children's Arabic game. Primary request: a FOREST, teaching غابة. Show many adjacent natural broadleaf trees together, with multiple visible trunks and overlapping leafy green canopies forming one coherent woodland environment. Style: calm softly painted semi-realistic educational watercolor, believable natural tree proportions and bark and foliage, gentle daylight, softly shaded green woodland floor. Composition: compact centered forest vignette occupying about 80 percent of a square, enough trees to clearly convey a forest rather than one tree, a little depth among the trunks, soft outer edges fading smoothly into generous pure white margins. Trees and the forest itself are the only subject. No featured individual special tree species, no animals, no birds, no insects, no people, no characters, no path or road, no river or waterfall, no building or fence, no text, no logo, no frame, no colored square panel."
+  },
+  "assets": [
+    {
+      "name": "cloud",
+      "file": "/workspace/scratch/cd4fb2b2215f/aarem-nature/lms/public/games/letter-catcher/nature-20261208/cloud.webp",
+      "publicUrl": "/games/letter-catcher/nature-20261208/cloud.webp",
+      "source": "/workspace/scratch/cd4fb2b2215f/generated_images/exec-98506b3e-91b6-43ba-9471-ebfb02b0d476.png",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "size": [
+        768,
+        768
+      ],
+      "bytes": 17718,
+      "sha256": "5eb1011b0783adde25a2249f4fd8d694fb79b720f9f2011108ea3bdfd293a8a7",
+      "reviewed": true,
+      "review": "single cloud; one mountain summit; forest only, no competing animals, road, structures or text"
+    },
+    {
+      "name": "mountain",
+      "file": "/workspace/scratch/cd4fb2b2215f/aarem-nature/lms/public/games/letter-catcher/nature-20261208/mountain.webp",
+      "publicUrl": "/games/letter-catcher/nature-20261208/mountain.webp",
+      "source": "/workspace/scratch/cd4fb2b2215f/generated_images/exec-ee107e79-7f68-4779-8ed1-13aa7c58d8f5.png",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "size": [
+        768,
+        768
+      ],
+      "bytes": 71162,
+      "sha256": "f0ff03acadcdac70537e2534240b82abb5d3814af11de1d405bbf4738e54acb1",
+      "reviewed": true,
+      "review": "single cloud; one mountain summit; forest only, no competing animals, road, structures or text"
+    },
+    {
+      "name": "forest",
+      "file": "/workspace/scratch/cd4fb2b2215f/aarem-nature/lms/public/games/letter-catcher/nature-20261208/forest.webp",
+      "publicUrl": "/games/letter-catcher/nature-20261208/forest.webp",
+      "source": "/workspace/scratch/cd4fb2b2215f/generated_images/exec-cd0fc84a-bb12-41cd-bc2d-b1a9259a5f5c.png",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "size": [
+        768,
+        768
+      ],
+      "bytes": 180386,
+      "sha256": "7eac6a533f8c7971ad1e9bb3d6dec4b86400dfdd0a478eeecc4b960fded0761e",
+      "reviewed": true,
+      "review": "single cloud; one mountain summit; forest only, no competing animals, road, structures or text"
+    }
+  ]
+}

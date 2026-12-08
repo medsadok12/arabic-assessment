@@ -1,0 +1,50 @@
+[
+  {
+    "key": "moon",
+    "tool": "built-in image_gen",
+    "prompt": "Use case: scientific-educational. Asset type: square Arabic beginner nature vocabulary card illustration. Subject: one complete full Moon, a large circular silver-gray lunar disc with recognizable natural crater and maria texture, centered and filling roughly 70 percent of the square. Style: calm softly painted semi-realistic watercolor educational illustration, natural believable proportions, gentle neutral lighting, matching hand-painted classroom vocabulary pictures. Backdrop: clean warm-white paper with the faintest cool-blue wash directly behind the lunar disc for contrast, broad clean margins of about 15 percent. The entire disc is visible and uncut. No text, no labels, no lettering, no frame, no people, no facial features, no stars, no sun, no clouds, no other celestial objects. This is the physical Moon, not a yellow cartoon circle or an icon.",
+    "sourcePath": "/workspace/scratch/cd4fb2b2215f/generated_images/exec-f0840450-6746-4e9c-b7d9-c404dd7dcedc.png",
+    "file": "moon.webp",
+    "width": 768,
+    "height": 768,
+    "sha256": "1d1d42ffcc1703cabbccee6a1b76aac4f1f9ad6ff66cf04be09e324ea5f51265",
+    "bytes": 71868,
+    "reviewed": true
+  },
+  {
+    "key": "crescent",
+    "tool": "built-in image_gen",
+    "prompt": "Use case: scientific-educational. Asset type: square Arabic beginner nature vocabulary illustration. Subject: one slender silver-white crescent Moon, a natural curved lunar crescent with a clearly concave dark side and subtle believable lunar crater texture only on its illuminated surface, centered. The crescent opens toward the left, illuminated along the right side, and fills about 70 percent of the height. Style: calm semi-realistic watercolor, softly painted with natural proportions, matching hand-painted classroom picture cards. Backdrop: a small deep-blue night-sky watercolor vignette fading softly into generous warm-white paper margins; no hard rectangular border. One object only. No stars, no sun, no clouds, no mountains, no houses, no text, no labels, no frame, no faces, no yellow banana, no metallic ornament. Clearly a crescent Moon rather than a full lunar disc.",
+    "sourcePath": "/workspace/scratch/cd4fb2b2215f/generated_images/exec-801dc35e-be62-474f-9385-39eb101ee7ea.png",
+    "file": "crescent.webp",
+    "width": 768,
+    "height": 768,
+    "sha256": "b0e45dc01ac84782e67760dd75f93fb327c6bad6d39ac633c11d91d567bd1bbb",
+    "bytes": 97104,
+    "reviewed": true
+  },
+  {
+    "key": "star",
+    "tool": "built-in image_gen",
+    "prompt": "Use case: scientific-educational. Asset type: square Arabic beginner nature vocabulary picture. Primary request: one single brilliant celestial star visible in a deep blue night-sky vignette. The star is a bright concentrated white-gold point of light with a few clean gentle radiating rays and a soft luminous halo, large enough to recognize at small card size. It must look like a star shining in the sky, not a solid five-point toy, sticker, medal or anthropomorphic cartoon. Style: calm softly painted semi-realistic watercolor educational illustration with rich but quiet natural color. Center the one star in a compact night-sky watercolor vignette fading softly into broad warm-white paper margins. No other stars, no crescent, no moon, no sun, no clouds, no landscape, no text, no labels, no frame, no people and no facial features.",
+    "sourcePath": "/workspace/scratch/cd4fb2b2215f/generated_images/exec-e72551ab-0a1e-4751-93be-5ff182fab53c.png",
+    "file": "star.webp",
+    "width": 768,
+    "height": 768,
+    "sha256": "1bbfa8ebbc08b87ff45a7b3eb7129e45ffe3d7aeec34c562703226088988848a",
+    "bytes": 87780,
+    "reviewed": true
+  },
+  {
+    "key": "sky",
+    "tool": "built-in image_gen",
+    "prompt": "Use case: scientific-educational. Asset type: square Arabic beginner nature vocabulary card illustrating SKY. Show an expansive completely clear blue daytime sky occupying 90 percent of the picture, with a very thin distant natural ground horizon along only the bottom 10 percent. The horizon is simple muted pale-green and warm-earth land, no recognizable objects. The sky must be the unmistakable main subject, with a soft blue gradient from brighter blue above to paler blue at the horizon. Style: calm softly painted semi-realistic watercolor with quiet natural colors, soft paper texture and slightly feathered vignette edges, matching simple hand-painted educational cards. Broad clean warm-white outer margin around the vignette. No clouds whatsoever, no sun, no moon, no stars, no rain, no buildings, no mountains, no trees, no animals, no people, no words, no labels and no border. Do not turn the sky into a cloud picture or a sea picture.",
+    "sourcePath": "/workspace/scratch/cd4fb2b2215f/generated_images/exec-45566da0-2564-4ffe-932b-e35979c4b297.png",
+    "file": "sky.webp",
+    "width": 768,
+    "height": 768,
+    "sha256": "873868b0560b8680e6cdc1fa46d78243391902510759cdd58c65a8a2cd17c561",
+    "bytes": 43282,
+    "reviewed": true
+  }
+]
