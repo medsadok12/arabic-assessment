@@ -38,10 +38,12 @@ export async function validateNatureAudioAssets() {
   for (const record of manifest.recordings) {
     assert(Object.hasOwn(expected, record.key) && !keys.has(record.key), 'nature_audio_manifest_key');
     assert(normalizeNatureAudioNoun(record.word) === expected[record.key], 'nature_audio_manifest_word');
-    assert(typeof record.file === 'string' && record.file === `${prefix}${record.key}.mp3`, 'nature_audio_manifest_path');
+    const basename = record.key === 'waterfall' ? 'waterfall-neutral-v3.mp3' : `${record.key}.mp3`;
+    assert(typeof record.file === 'string' && record.file === `${prefix}${basename}`, 'nature_audio_manifest_path');
+    assert(record.url === `/games/letter-catcher/nature-correction-20261208/audio/${basename}`, 'nature_audio_manifest_url');
     assert(/^[a-f0-9]{64}$/.test(record.sha256 || ''), 'nature_audio_manifest_hash');
     const path = await realpath(resolve(root, record.file));
-    assert(relative(publicAudio, path) === `${record.key}.mp3`, 'nature_audio_asset_path');
+    assert(relative(publicAudio, path) === basename, 'nature_audio_asset_path');
     const bytes = await readFile(path);
     assert(bytes.length > 2000 && bytes.length < 1024 * 1024 && sha256(bytes) === record.sha256, 'nature_audio_asset_hash');
     assert(!hashes.has(record.sha256), 'nature_audio_duplicate_waveform');
