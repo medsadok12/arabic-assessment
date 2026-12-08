@@ -1,0 +1,98 @@
+{
+  "date": "2026-12-08",
+  "storyId": "2eddc112-d20f-4182-95cb-7eaecd719860",
+  "url": "https://www.aarem.net/library/stories/where-is-the-red-ball",
+  "deployment": {
+    "id": "dpl_BjHjuhjeqh5pDSLuLtvXhJptUxgM",
+    "commit": "0eb1a6cd57c6212409cee09dceaf6e869b5ac968",
+    "state": "READY",
+    "media": "published-and-verified"
+  },
+  "contentMd5": "e3ccdcfeaf20ee5355edfe3c36cf7e34",
+  "pages": 12,
+  "independentObjects": 173,
+  "database": {
+    "contentReadBackMatches": true,
+    "audioArrayReadBackMatches": true,
+    "otherTenPagesAndAudioByteIdentical": true
+  },
+  "visual": {
+    "approvedAndInteractiveScenesCompared": true,
+    "allFourteenImagesLoaded": true,
+    "approvedBehindTreePosePreserved": true,
+    "vaseFitsWindowSill": true
+  },
+  "reading": [
+    {
+      "page": 6,
+      "text": "بَحَثَ تَحْتَ الْكُرْسِيِّ، فَلَمْ يَجِدْها.",
+      "seconds": 3.1,
+      "highlightObserved": [
+        "الْكُرْسِيِّ،",
+        "يَجِدْها."
+      ],
+      "disabledDuringReading": 13,
+      "enabledAfterNaturalEnd": 13
+    },
+    {
+      "page": 7,
+      "text": "وَبَحَثَ خَلْفَ الشَّجَرَةِ، فَلَمْ يَجِدْها أَيْضًا.",
+      "seconds": 3.430612,
+      "highlightObserved": [
+        "الشَّجَرَةِ،",
+        "أَيْضًا."
+      ],
+      "disabledDuringReading": 13,
+      "enabledAfterNaturalEnd": 13
+    }
+  ],
+  "pointerChecks": {
+    "page6": [
+      "chair",
+      "sami",
+      "tree"
+    ],
+    "page7": [
+      "sami",
+      "tree",
+      "chair",
+      "shrub",
+      "vase",
+      "window",
+      "plant",
+      "table",
+      "door",
+      "rug",
+      "steps",
+      "house",
+      "grass"
+    ],
+    "everyCheckSelectedOnlyExpectedObject": true,
+    "everyCheckDisplayedCorrectArabicLabelAndArrow": true,
+    "everyCheckEnlargedIndependentSprite": true,
+    "carriersObserved": {
+      "window": [
+        "vase"
+      ],
+      "table": [
+        "plant"
+      ],
+      "house": [
+        "steps",
+        "rug",
+        "door",
+        "table",
+        "plant",
+        "window",
+        "vase"
+      ]
+    }
+  },
+  "navigation": {
+    "forward6to7": true,
+    "forward7to8": true,
+    "back8to7": true,
+    "page8AllFifteenSpritesLoaded": true
+  },
+  "scope": "Desktop live browser verification. Physical phone viewport not tested in this session."
+}
