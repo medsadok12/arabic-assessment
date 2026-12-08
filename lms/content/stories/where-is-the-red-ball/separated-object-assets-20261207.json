@@ -1,6 +1,6 @@
 {
   "date": "2026-12-08",
-  "scope": "All visible objects across eleven Sami pages are independent transparent sprites. The page-10 cat is one complete target; no separate cat-limb teaching target.",
+  "scope": "Current twelve-page Sami story: separate chair search and approved tree search, original split narration and independent transparent objects.",
   "assets": {
     "plate": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/1796651567315-9wl71rr27el.webp",
     "house": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/1796651570063-kv0k8st6p1b.webp",
@@ -65,8 +65,8 @@
     }
   },
   "verification": {
-    "pages": 11,
-    "visibleTargets": 160,
+    "pages": 12,
+    "visibleTargets": 173,
     "sourceCheck": "verify-sami-separated-sprites.mjs",
     "mediaCheck": "prepare-sami-cat-split-media.mjs",
     "catScenePages": [
@@ -96,6 +96,16 @@
       "removedTarget": "cat-leg",
       "manifest": "push-correction-20261208/manifest.json",
       "wholeCatTarget": true
+    },
+    "treeSearchSplit": {
+      "pages": [
+        6,
+        7
+      ],
+      "independentNewSceneParts": 13,
+      "manifest": "tree-split-20261208/manifest.json",
+      "visibility": "tree-split-20261208/visibility-qa.json",
+      "otherTenPagesPreserved": true
     }
   }
 }

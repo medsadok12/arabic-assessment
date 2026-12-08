@@ -1,0 +1,126 @@
+{
+  "maskSize": [
+    512,
+    384
+  ],
+  "objects": [
+    {
+      "id": "sami",
+      "visibleMaskPixels": 10251,
+      "safePoint": [
+        85.25391,
+        42.05729
+      ],
+      "clearanceMaskPixels": 39
+    },
+    {
+      "id": "tree",
+      "visibleMaskPixels": 64618,
+      "safePoint": [
+        64.74609,
+        18.61979
+      ],
+      "clearanceMaskPixels": 72
+    },
+    {
+      "id": "chair",
+      "visibleMaskPixels": 13363,
+      "safePoint": [
+        29.19922,
+        59.76562
+      ],
+      "clearanceMaskPixels": 19
+    },
+    {
+      "id": "shrub",
+      "visibleMaskPixels": 4412,
+      "safePoint": [
+        48.92578,
+        49.60938
+      ],
+      "clearanceMaskPixels": 27
+    },
+    {
+      "id": "vase",
+      "visibleMaskPixels": 1042,
+      "safePoint": [
+        33.49609,
+        29.81771
+      ],
+      "clearanceMaskPixels": 16
+    },
+    {
+      "id": "window",
+      "visibleMaskPixels": 4775,
+      "safePoint": [
+        30.95703,
+        20.96354
+      ],
+      "clearanceMaskPixels": 23
+    },
+    {
+      "id": "plant",
+      "visibleMaskPixels": 563,
+      "safePoint": [
+        8.10547,
+        29.81771
+      ],
+      "clearanceMaskPixels": 11
+    },
+    {
+      "id": "table",
+      "visibleMaskPixels": 847,
+      "safePoint": [
+        8.49609,
+        36.06771
+      ],
+      "clearanceMaskPixels": 7
+    },
+    {
+      "id": "door",
+      "visibleMaskPixels": 5169,
+      "safePoint": [
+        2.05078,
+        31.90104
+      ],
+      "clearanceMaskPixels": 11
+    },
+    {
+      "id": "rug",
+      "visibleMaskPixels": 307,
+      "safePoint": [
+        6.93359,
+        49.86979
+      ],
+      "clearanceMaskPixels": 6
+    },
+    {
+      "id": "steps",
+      "visibleMaskPixels": 2339,
+      "safePoint": [
+        9.08203,
+        56.38021
+      ],
+      "clearanceMaskPixels": 15
+    },
+    {
+      "id": "house",
+      "visibleMaskPixels": 33725,
+      "safePoint": [
+        19.82422,
+        37.10938
+      ],
+      "clearanceMaskPixels": 36
+    },
+    {
+      "id": "grass",
+      "visibleMaskPixels": 54045,
+      "safePoint": [
+        10.25391,
+        86.32812
+      ],
+      "clearanceMaskPixels": 53
+    }
+  ],
+  "zeroHiddenTargets": true
+}

@@ -9,7 +9,7 @@ const stepsBytes=await readFile(new URL('../public'+audioQA.replacement.audioUrl
 const stepsHash=createHash('sha256').update(stepsBytes).digest('hex');
 if(stepsHash!==audioQA.replacement.sha256 || stepsHash===audioQA.problem.rugSha256)throw Error('Steps audio is not the verified separate recording');
 const required=['house','door','window','plant','shrub','sami','tree','chair','vase','grass','table','rug','steps'];
-if(pages.length!==11)throw Error('Sami must keep the approved eleven pages after the cat scene split');
+if(pages.length!==12)throw Error('Sami must keep the approved twelve pages after the chair/tree split');
 let targets=0;
 for(const [index,page] of pages.entries()){
   const config=normalizeStoryImageVocabulary({...page.lift,items:page.items});
@@ -21,7 +21,12 @@ for(const [index,page] of pages.entries()){
     if(!boy?.liftImageUrl.endsWith('/sami-entry-20261207/boy-back-inside-v2.webp') || boy.liftParentId!=='house'
       || !page.imageUrl.endsWith('/sami-entry-20261207/page-04-entered-house-v2.webp'))throw Error('Entry illustration and interactive boy must agree');
   }
-  if(index===8){
+  if(index===6){
+    if(page.imageUrl!=='/story-vocabulary/sami-tree-split-20261208/approved-scene.webp')throw Error('Use the approved tree-search illustration');
+    for(const item of active)if(item.liftImageUrl!==`/story-vocabulary/sami-tree-split-20261208/${item.id}.webp`)
+      throw Error(`Tree-search object must use its matching independent artwork: ${item.id}`);
+  }
+  if(index===9){
     for(const [id,file] of [['sami','laughing-boy'],['cat','listening-cat']]){
       const actor=active.find(item=>item.id===id);
       if(actor?.liftImageUrl!==`/story-vocabulary/sami-cat-split-20261208/${file}.webp` || actor.liftFitToTarget)
@@ -30,7 +35,7 @@ for(const [index,page] of pages.entries()){
     if(page.imageUrl!=='/story-vocabulary/sami-cat-split-20261208/dialogue-scene.webp')throw Error('Dialogue fallback must agree with its actors');
   }
   if(config.items.some(item=>item.id==='cat-leg'))throw Error('The removed cat-limb teaching target must not return');
-  if(index===9 && active.find(item=>item.id==='cat')?.liftImageUrl!=='/story-vocabulary/sami-page-07/cat-only.webp')
+  if(index===10 && active.find(item=>item.id==='cat')?.liftImageUrl!=='/story-vocabulary/sami-page-07/cat-only.webp')
     throw Error('The play scene must keep the complete cat as one target');
   if(page.pageNumber!==index+1 || !config.enabled || !config.liftEnabled || !config.liftMotionEnabled
     || !config.imageClickEnabled || !config.liftSceneUrl || config.liftForegroundUrl)throw Error(`Incomplete scene ${index+1}`);
@@ -42,5 +47,5 @@ for(const [index,page] of pages.entries()){
   }
   targets+=active.length;
 }
-if(targets!==160)throw Error('Keep all approved targets while removing the one redundant cat-limb target');
+if(targets!==173)throw Error('Keep all prior targets and the thirteen independent tree-search objects');
 console.log(`Verified ${targets} independent speaking cutouts across all ${pages.length} Sami pages.`);

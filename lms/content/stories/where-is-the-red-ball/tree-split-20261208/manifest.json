@@ -1,0 +1,506 @@
+{
+  "date": "2026-12-08",
+  "storyId": "2eddc112-d20f-4182-95cb-7eaecd719860",
+  "previousPages": 11,
+  "pages": 12,
+  "splitPages": [
+    6,
+    7
+  ],
+  "approvedImage": {
+    "file": "approved-scene.webp",
+    "source": "exec-dfc038d2-b53b-4472-853b-5a1412690dae.png",
+    "sourceSha256": "7abb091a05bbb13bb0dc5f4a887fd59ca71b473e778d5cd5ea671b3c7c8a0d7a",
+    "sha256": "ac580ba9df08a63c776bdd5abc77c19eda57dcd5c7736f40a760a39d78e30916",
+    "bytes": 606568,
+    "canvas": [
+      1448,
+      1086
+    ],
+    "bounds": [
+      0,
+      0,
+      1448,
+      1086
+    ],
+    "box": {
+      "x": 50,
+      "y": 50,
+      "width": 100,
+      "height": 100
+    },
+    "alphaMaxDelta": 0,
+    "transparentPixels": 0
+  },
+  "source": {
+    "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/2eddc112-d20f-4182-95cb-7eaecd719860-p4-elevenlabs-hamid-v4-20261205-c5c4d1eaf98f.mp3",
+    "originalMp3Sha256": "c5c4d1eaf98f7a2cf53b1b078846dc3b2f43fb98147d58e7c49ec73e14e2b0a3",
+    "originalPcmSha256": "c25951771d45802cd69a2171ca5762b35b8752756601126be0bbb0906d2eb110",
+    "decoder": "mpg123-decoder@1.0.3",
+    "audioStoredInGit": false,
+    "splitSeconds": 3.1,
+    "splitFrame": 136710,
+    "sampleRate": 44100,
+    "sourceFrames": 288000,
+    "naturalSilence": [
+      2.856689,
+      3.250317
+    ],
+    "exactPcmPartition": true,
+    "actualOriginalWordTimings": [
+      {
+        "index": 0,
+        "start": 0.16,
+        "end": 0.72
+      },
+      {
+        "index": 1,
+        "start": 0.72,
+        "end": 1.04
+      },
+      {
+        "index": 2,
+        "start": 1.04,
+        "end": 1.76
+      },
+      {
+        "index": 3,
+        "start": 1.92,
+        "end": 2.32
+      },
+      {
+        "index": 4,
+        "start": 2.32,
+        "end": 2.96
+      },
+      {
+        "index": 5,
+        "start": 3.28,
+        "end": 3.84
+      },
+      {
+        "index": 6,
+        "start": 3.84,
+        "end": 4.16
+      },
+      {
+        "index": 7,
+        "start": 4.16,
+        "end": 4.88
+      },
+      {
+        "index": 8,
+        "start": 4.96,
+        "end": 5.36
+      },
+      {
+        "index": 9,
+        "start": 5.36,
+        "end": 5.92
+      },
+      {
+        "index": 10,
+        "start": 5.92,
+        "end": 6.48
+      }
+    ]
+  },
+  "assets": [
+    {
+      "pageNumber": 6,
+      "text": "بَحَثَ تَحْتَ الْكُرْسِيِّ، فَلَمْ يَجِدْها.",
+      "seconds": 3.1,
+      "audio": {
+        "file": "chair.wav",
+        "derived": true,
+        "path": "stories/audio/2eddc112-d20f-4182-95cb-7eaecd719860-search-chair-143e1cf73e808c89.wav",
+        "url": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/2eddc112-d20f-4182-95cb-7eaecd719860-search-chair-143e1cf73e808c89.wav",
+        "contentType": "audio/wav",
+        "sha256": "143e1cf73e808c890dd3ae18d3b188a161d75cd87d8862d52663892a9ec73517"
+      },
+      "alignment": {
+        "file": "chair-timings.json",
+        "path": "stories/read-along/timings/v1/d1e51d07856dfe0fe7b90e7908a2da64267236c07511f8b4520fea1a66ce3210.json",
+        "contentType": "application/json",
+        "sha256": "d93eae47d3397d141875277c0272a6b6dcd2a1a9cc269868181eba12a6322d52",
+        "words": 5
+      }
+    },
+    {
+      "pageNumber": 7,
+      "text": "وَبَحَثَ خَلْفَ الشَّجَرَةِ، فَلَمْ يَجِدْها أَيْضًا.",
+      "seconds": 3.4306122448979592,
+      "audio": {
+        "file": "tree.wav",
+        "derived": true,
+        "path": "stories/audio/2eddc112-d20f-4182-95cb-7eaecd719860-search-tree-57b4b735f15011ba.wav",
+        "url": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/2eddc112-d20f-4182-95cb-7eaecd719860-search-tree-57b4b735f15011ba.wav",
+        "contentType": "audio/wav",
+        "sha256": "57b4b735f15011ba5c2a64d6420774aad745e5948341ccc11a3ef43742c23ba8"
+      },
+      "alignment": {
+        "file": "tree-timings.json",
+        "path": "stories/read-along/timings/v1/3bcab18a8d9814ce68804ab4254d6b6b9485327730b89e529668ade44de55b60.json",
+        "contentType": "application/json",
+        "sha256": "abcbd7c148b571e0f27ac47e34b6522453b237a424cd0a321fa151257ae9ff54",
+        "words": 6
+      }
+    }
+  ],
+  "sprites": {
+    "tree": {
+      "file": "tree.webp",
+      "source": "exec-8891881c-8d4d-483e-836f-6a7b2a1a1b49.png",
+      "sourceSha256": "10f7154ac5111fc0cbc2921acaf6ff19130f92a73dcf7589a3e3cae0d21bdc69",
+      "sha256": "c8e77bf2217a28653c3ba4bc2d4fa31275db28ece0960d339230498082d5778b",
+      "bytes": 366486,
+      "canvas": [
+        1448,
+        1086
+      ],
+      "bounds": [
+        34,
+        0,
+        1448,
+        993
+      ],
+      "box": {
+        "x": 51.17403314917127,
+        "y": 45.7182320441989,
+        "width": 97.65193370165746,
+        "height": 91.4364640883978
+      },
+      "alphaMaxDelta": 1,
+      "transparentPixels": 1038500
+    },
+    "sami": {
+      "file": "sami.webp",
+      "source": "exec-ddb0185f-3927-4e74-8799-fb6b49cb668b.png",
+      "sourceSha256": "68f694b9012a0db3e671c26633f212029623b444b8294f2412a218a2fe01b88e",
+      "sha256": "f348dbcf186966f068f8c87da11ed06206ce325aba353c16807ce42a3638f8e4",
+      "bytes": 59942,
+      "canvas": [
+        1448,
+        1086
+      ],
+      "bounds": [
+        1045,
+        335,
+        1352,
+        812
+      ],
+      "box": {
+        "x": 82.76933701657458,
+        "y": 52.80847145488029,
+        "width": 21.201657458563535,
+        "height": 43.92265193370166
+      },
+      "alphaMaxDelta": 1,
+      "transparentPixels": 1487404
+    },
+    "chair": {
+      "file": "chair.webp",
+      "source": "exec-ca479ac3-9bb1-4809-b027-cbd75289fc21.png",
+      "sourceSha256": "066c93e31c40679cecbdf8b354ee11564a01a5477a3dd5af3385d3ed34ad0e54",
+      "sha256": "a8a97256affc3727f00331b792d6d15bce9378165298c188fdb9d51acc1f8cc5",
+      "bytes": 112142,
+      "canvas": [
+        1448,
+        1086
+      ],
+      "bounds": [
+        191,
+        382,
+        674,
+        882
+      ],
+      "box": {
+        "x": 29.868784530386737,
+        "y": 58.195211786372006,
+        "width": 33.35635359116022,
+        "height": 46.04051565377532
+      },
+      "alphaMaxDelta": 1,
+      "transparentPixels": 1437333
+    },
+    "house": {
+      "file": "house.webp",
+      "source": "exec-9223f82f-9fd0-44b3-a179-c130da08b3a2.png",
+      "sourceSha256": "2349d2e7f8dd2396a463bc992b0d0e19a41f00b2010b35ba5456bcde47f4712f",
+      "sha256": "66eed2a4f2f48f0c14bf2fd5f0156ec5f0a9a08847533f0383f0da9c3f2881a8",
+      "bytes": 171358,
+      "canvas": [
+        1448,
+        1086
+      ],
+      "bounds": [
+        0,
+        42,
+        1448,
+        636
+      ],
+      "box": {
+        "x": 50,
+        "y": 31.215469613259668,
+        "width": 100,
+        "height": 54.69613259668509
+      },
+      "alphaMaxDelta": 1,
+      "transparentPixels": 864152
+    },
+    "door": {
+      "file": "door.webp",
+      "source": "exec-1a657fb4-84a7-4d47-be88-62035223c870.png",
+      "sourceSha256": "f07e5f4b697cc480d7917f2d9192c90e27f27fdf7be6cccaf44be4c5bde2d05f",
+      "sha256": "07576df629bdcb7d7f6102c09716c676d66710b81af8abdd40ccf72ab2b41e24",
+      "bytes": 34122,
+      "canvas": [
+        1448,
+        1086
+      ],
+      "bounds": [
+        0,
+        113,
+        184,
+        575
+      ],
+      "box": {
+        "x": 6.353591160220995,
+        "y": 31.675874769797424,
+        "width": 12.70718232044199,
+        "height": 42.5414364640884
+      },
+      "alphaMaxDelta": 1,
+      "transparentPixels": 1523802
+    },
+    "window": {
+      "file": "window.webp",
+      "source": "exec-ee95351f-4b1b-4d2c-99ba-3075a1181c4d.png",
+      "sourceSha256": "efc2260c9141ecdd1f84708fadfad90453b1afb8cbede241da53fd7739e81567",
+      "sha256": "ef253dd495dcf7958eb7b4475dc8da481a78092d3137c6957b27d1f31d7f12e3",
+      "bytes": 23802,
+      "canvas": [
+        1448,
+        1086
+      ],
+      "bounds": [
+        369,
+        141,
+        599,
+        387
+      ],
+      "box": {
+        "x": 33.42541436464088,
+        "y": 24.30939226519337,
+        "width": 15.883977900552487,
+        "height": 22.65193370165746
+      },
+      "alphaMaxDelta": 1,
+      "transparentPixels": 1520200
+    },
+    "grass": {
+      "file": "grass.webp",
+      "source": "exec-36daefdc-fdfe-481c-8dad-f226d45596cd.png",
+      "sourceSha256": "dd3d9c96f11680bc34aa08c9ad4b97cb4bdb37d5d01554c553a5419715433791",
+      "sha256": "9dbf2e497747fb0e9e38c137e8c50603a423cbed539df74e69ed4642c8a17417",
+      "bytes": 354188,
+      "canvas": [
+        1448,
+        1086
+      ],
+      "bounds": [
+        0,
+        600,
+        1448,
+        1086
+      ],
+      "box": {
+        "x": 50,
+        "y": 77.62430939226519,
+        "width": 100,
+        "height": 44.751381215469614
+      },
+      "alphaMaxDelta": 1,
+      "transparentPixels": 890917
+    },
+    "shrub": {
+      "file": "shrub.webp",
+      "source": "exec-fa4c86b0-a94b-4368-ad94-29d5aa09ece0.png",
+      "sourceSha256": "9bdeffec50f0d608c1b5fd440708ad161dc0f241c29d1209d7f346a5c5f18e9f",
+      "sha256": "555456ddf72217fb7f6cb4b90cd2e4b81df27cb09971b94d1dd059305fa6144c",
+      "bytes": 55270,
+      "canvas": [
+        1448,
+        1086
+      ],
+      "bounds": [
+        586,
+        374,
+        836,
+        667
+      ],
+      "box": {
+        "x": 49.10220994475138,
+        "y": 47.928176795580114,
+        "width": 17.265193370165747,
+        "height": 26.979742173112335
+      },
+      "alphaMaxDelta": 1,
+      "transparentPixels": 1518818
+    },
+    "vase": {
+      "file": "vase.webp",
+      "source": "exec-717067be-51f1-4740-b60f-479b7880228b.png",
+      "sourceSha256": "1af2d45763460eea7c87f320cb05f12634e9e3ddf87adc4b90332ea3e1a14925",
+      "sha256": "4bac14e32a2980445c66374b3e9a77a7657baf12b5ebe9c89dd23d68823a8ac7",
+      "bytes": 34868,
+      "canvas": [
+        1448,
+        1086
+      ],
+      "bounds": [
+        362,
+        263,
+        591,
+        460
+      ],
+      "box": {
+        "x": 32.90745856353591,
+        "y": 33.28729281767956,
+        "width": 15.814917127071823,
+        "height": 18.139963167587478
+      },
+      "alphaMaxDelta": 1,
+      "transparentPixels": 1539248
+    },
+    "plant": {
+      "file": "plant.webp",
+      "source": "exec-2cb9f239-978b-4eb0-a7d1-64996b10f9a5.png",
+      "sourceSha256": "0ec6bbb53b8f45670b8de9903224e424895400b743ceff11996e4f08ed944684",
+      "sha256": "4c93a7c9143a80bcbf8aab8ccc2ce8b24567c254f6f70e3e18949c83c2800e91",
+      "bytes": 10898,
+      "canvas": [
+        1448,
+        1086
+      ],
+      "bounds": [
+        78,
+        271,
+        154,
+        374
+      ],
+      "box": {
+        "x": 8.011049723756907,
+        "y": 29.696132596685082,
+        "width": 5.248618784530387,
+        "height": 9.484346224677715
+      },
+      "alphaMaxDelta": 1,
+      "transparentPixels": 1566997
+    },
+    "table": {
+      "file": "table.webp",
+      "source": "exec-4587b28f-1401-4f06-8f14-83515c637f3a.png",
+      "sourceSha256": "f95ebea94aaf28a22bd7ac9003b0085ebfa0e2ac8d91cf7702b46302ed7fc20d",
+      "sha256": "f44e7ee736baa37d0aa75927b3867bd6d5b091ccca78eaecbc23b0b772aaf9d6",
+      "bytes": 13068,
+      "canvas": [
+        1448,
+        1086
+      ],
+      "bounds": [
+        83,
+        367,
+        158,
+        503
+      ],
+      "box": {
+        "x": 8.32182320441989,
+        "y": 40.055248618784525,
+        "width": 5.179558011049724,
+        "height": 12.52302025782689
+      },
+      "alphaMaxDelta": 1,
+      "transparentPixels": 1563136
+    },
+    "rug": {
+      "file": "rug.webp",
+      "source": "exec-e0c8b632-91fc-4c1a-898f-6aeda6529511.png",
+      "sourceSha256": "028f19034ca05b7f1830cb3c041fd374bd5dc77922773391ce52b88d021bddf1",
+      "sha256": "168e523fe1c07bfbefbccf093d2d7a2fe6b7ca340d51b7f54ded8910b1d3f32d",
+      "bytes": 7478,
+      "canvas": [
+        1448,
+        1086
+      ],
+      "bounds": [
+        44,
+        526,
+        155,
+        559
+      ],
+      "box": {
+        "x": 6.871546961325967,
+        "y": 49.95395948434622,
+        "width": 7.665745856353591,
+        "height": 3.0386740331491713
+      },
+      "alphaMaxDelta": 1,
+      "transparentPixels": 1568874
+    },
+    "steps": {
+      "file": "steps.webp",
+      "source": "exec-0f1dc6fc-46ae-4e93-ab3c-aa47ca1e39dd.png",
+      "sourceSha256": "e7715f6f0858b57d3da2d8c48ef6ce37c9f65d49d82263aa6ac4cd675c5cc6b4",
+      "sha256": "86db8a0db18f2f3541d474c7ba090407c239fb6f7280eddcb580583939cbaeca",
+      "bytes": 16220,
+      "canvas": [
+        1448,
+        1086
+      ],
+      "bounds": [
+        0,
+        568,
+        261,
+        658
+      ],
+      "box": {
+        "x": 9.012430939226519,
+        "y": 56.44567219152854,
+        "width": 18.024861878453038,
+        "height": 8.287292817679557
+      },
+      "alphaMaxDelta": 1,
+      "transparentPixels": 1551777
+    },
+    "approved-scene": {
+      "file": "approved-scene.webp",
+      "source": "exec-dfc038d2-b53b-4472-853b-5a1412690dae.png",
+      "sourceSha256": "7abb091a05bbb13bb0dc5f4a887fd59ca71b473e778d5cd5ea671b3c7c8a0d7a",
+      "sha256": "ac580ba9df08a63c776bdd5abc77c19eda57dcd5c7736f40a760a39d78e30916",
+      "bytes": 606568,
+      "canvas": [
+        1448,
+        1086
+      ],
+      "bounds": [
+        0,
+        0,
+        1448,
+        1086
+      ],
+      "box": {
+        "x": 50,
+        "y": 50,
+        "width": 100,
+        "height": 100
+      },
+      "alphaMaxDelta": 0,
+      "transparentPixels": 0
+    }
+  },
+  "independentObjects": 173,
+  "otherTenPagesPreserved": true,
+  "previousContentMd5": "6500f145326d0152c8bb72f6f46ab7d8",
+  "contentMd5": "e3ccdcfeaf20ee5355edfe3c36cf7e34"
+}
