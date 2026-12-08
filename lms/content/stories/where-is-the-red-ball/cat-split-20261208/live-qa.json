@@ -1,0 +1,84 @@
+{
+  "date": "2026-12-08",
+  "url": "https://www.aarem.net/library/stories/where-is-the-red-ball",
+  "contentMd5": "fc2d46955c2f30b2a9ed21a21462af92",
+  "assetsDeploymentCommit": "8c3fcfe20dc31478f11527f569e47608d54ea14f",
+  "browser": "Desktop Chrome",
+  "viewport": [
+    1363,
+    935
+  ],
+  "pages": 11,
+  "splitPages": [
+    {
+      "page": 8,
+      "sentence": "اقْتَرَبَ سَامِي، فَرَأَى قِطَّةً صَغِيرَةً تَرْكُضُ خَلْفَ الْكُرَةِ.",
+      "narrationSeconds": 4.8,
+      "actualWordTimings": 8,
+      "observedHighlight": "اقْتَرَبَ",
+      "allWordsInsideReadingArea": true,
+      "nativePointerTargetsPassed": [
+        "sami",
+        "cat",
+        "ball",
+        "chair",
+        "vase",
+        "tree",
+        "door",
+        "shrub",
+        "window",
+        "house",
+        "grass",
+        "plant",
+        "table",
+        "rug",
+        "steps"
+      ]
+    },
+    {
+      "page": 9,
+      "sentence": "ضَحِكَ وَقَالَ: «آه! أَنْتِ الَّتِي أَخَذْتِ كُرَتِي!»",
+      "narrationSeconds": 4.568753,
+      "actualWordTimings": 7,
+      "observedHighlight": "ضَحِكَ",
+      "allWordsInsideReadingArea": true,
+      "newIndependentActorPoses": [
+        "laughing-boy",
+        "listening-cat"
+      ],
+      "nativePointerTargetsPassed": [
+        "sami",
+        "cat",
+        "ball",
+        "chair",
+        "vase",
+        "tree",
+        "door",
+        "shrub",
+        "window",
+        "house",
+        "grass",
+        "plant",
+        "table",
+        "rug",
+        "steps"
+      ]
+    }
+  ],
+  "checks": {
+    "all15TargetsDisabledDuringEachNarration": true,
+    "all15TargetsEnabledAfterNaturalEnd": true,
+    "slightEnlargementLabelAndCorrectSelection": true,
+    "windowCarriesVase": true,
+    "tableCarriesPlant": true,
+    "houseCarriesArchitecturalParts": true,
+    "stepsAndRugSelectSeparately": true,
+    "navigation8To9To10AndBack": true,
+    "publicAssetByteHashesVerified": 7,
+    "otherNinePagesAndNarrationUnchanged": true,
+    "originalPcmPartitionExact": true,
+    "sourceVerifierIndependentObjects": 161
+  },
+  "nativePointerChecks": 30,
+  "failures": []
+}

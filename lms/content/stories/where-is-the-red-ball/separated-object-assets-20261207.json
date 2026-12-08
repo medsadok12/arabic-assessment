@@ -77,6 +77,18 @@
     "entryCorrectionPreserved": true,
     "correctStepsAudioAllPages": true,
     "narrationSplit": "cat-split-20261208/manifest.json",
-    "liveStatus": "Verify both new pages on the official URL after publishing."
+    "liveStatus": "Passed on the official URL, 2026-12-08.",
+    "livePagesChecked": [
+      8,
+      9
+    ],
+    "nativePointerChecks": 30,
+    "liveFailures": 0,
+    "actualWordCacheCoverage": [
+      8,
+      7
+    ],
+    "originalOtherNinePagesUnchanged": true,
+    "report": "cat-split-20261208/live-qa.json"
   }
 }
