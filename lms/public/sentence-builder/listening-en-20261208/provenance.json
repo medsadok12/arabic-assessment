@@ -1,0 +1,22 @@
+{
+  "date": "2026-12-08",
+  "script": "This is my book.",
+  "language": "en",
+  "provider": "HeyGen Voice",
+  "voice_id": "Abfb3pf49r1LHNC1NBvG",
+  "voice_name": "Warm Young Adult",
+  "model": "server-selected; not returned",
+  "speed": 0.9,
+  "expressiveness_boost": 0.4,
+  "output": {
+    "encoding": "mp3",
+    "sample_rate_hertz": 44100,
+    "bitrate_bps": 128000,
+    "num_channels": 1
+  },
+  "reported_duration_seconds": 1.4268480725623582,
+  "source_url": "https://resource2.heygen.ai/text_to_speech/a340ad96e2244f7d967d358b749efcaf/Abfb3pf49r1LHNC1NBvG/id=8b800f385ae24877b919a84aef67a573.mp3",
+  "file": "this-is-my-book.mp3",
+  "timings": null,
+  "measured_duration_seconds": 1.462813
+}

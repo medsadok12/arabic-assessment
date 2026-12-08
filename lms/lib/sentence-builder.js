@@ -34,8 +34,13 @@ export function validateSentences(input){
   ids.add(item.id);
   if(!['.','؟','!'].includes(item.end)||!Array.isArray(item.words)||!item.words.length||item.words.length>8||!item.words.every(w=>text(w,50)&&!/[\s.؟!?]/.test(w))||!Array.isArray(item.bank)||item.bank.length>16||!item.bank.every(w=>text(w,50)&&!/[\s.؟!?]/.test(w)))return bad('اكتب كلمات منفصلة دون علامات ترقيم؛ الجملة من 1 إلى 8 كلمات.');
   const bank=[...item.bank];for(const word of item.words){const at=bank.indexOf(word);if(at<0)return bad('كل كلمة صحيحة يجب أن تظهر في صندوق الاختيار، مع تكرارها إن تكررت في الجملة.');bank.splice(at,1)}
-  if(!media(item.image_url)||!media(item.audio_url))return bad('استخدم الملفات المرفوعة إلى المنصة.');
-  lessons.push({id:item.id,enabled:item.enabled,topic:item.topic.trim(),level:item.level,emoji:item.emoji,alt:item.alt.trim(),words:item.words.map(w=>w.trim()),bank:item.bank.map(w=>w.trim()),end:item.end,image_url:item.image_url,audio_url:item.audio_url});
+  const prompt_language=item.prompt_language??'ar',english_text=item.english_text??'',english_audio_url=item.english_audio_url??'';
+  const prompt_audio_enabled=item.prompt_audio_enabled??true,answer_audio_enabled=item.answer_audio_enabled??true,show_english_text=item.show_english_text??false;
+  if(!['ar','en'].includes(prompt_language)||!text(english_text,300,true)||[prompt_audio_enabled,answer_audio_enabled,show_english_text].some(v=>typeof v!=='boolean'))return bad('راجع لغة السؤال وخيارات الاستماع.');
+  if(item.enabled&&prompt_language==='en'&&(!english_text.trim()||prompt_audio_enabled&&!english_audio_url))return bad('أضف الجملة الإنجليزية وتسجيلها، أو عطّل تسجيل السؤال لعرض النص الإنجليزي.');
+  if(item.enabled&&prompt_language==='en'&&answer_audio_enabled&&!item.audio_url)return bad('أضف التسجيل العربي لقراءة الإجابة، أو عطّل قراءتها بعد النجاح.');
+  if(!media(item.image_url)||!media(item.audio_url)||!media(english_audio_url))return bad('استخدم الملفات المرفوعة إلى المنصة.');
+  lessons.push({id:item.id,enabled:item.enabled,topic:item.topic.trim(),level:item.level,emoji:item.emoji,alt:item.alt.trim(),words:item.words.map(w=>w.trim()),bank:item.bank.map(w=>w.trim()),end:item.end,image_url:item.image_url,audio_url:item.audio_url,prompt_language,english_text:english_text.trim(),english_audio_url,prompt_audio_enabled,answer_audio_enabled,show_english_text});
  }
  const keys=Object.keys(freshSentences().settings),settings=Object.fromEntries(keys.map(k=>[k,s[k]]));settings.sounds=Object.fromEntries(SENTENCE_SOUNDS.map(k=>[k,sounds[k]??'']));
  return {config:{title:input.title.trim(),subtitle:input.subtitle.trim(),enabled:input.enabled,epoch:input.epoch,settings,lessons}};
@@ -52,5 +57,10 @@ export function sentenceHint(item,slots,mode='word'){
  const keep=slots.slice(0,prefix),slot=item.bank.findIndex((w,i)=>w===item.words[prefix]&&!keep.includes(i));
  return {position:prefix,slots:[...keep,slot]};
 }
-export function publicSentence(item){const {words,...safe}=item;return {...safe,length:words.length}}
+export function sentencePrompt(item){
+ const english=item?.prompt_language==='en';
+ return {english,text:english?item.english_text||'':'',audioUrl:item?.prompt_audio_enabled===false?'':(english?item?.english_audio_url:item?.audio_url)||''};
+}
+export const sentenceAnswerAudio=item=>item?.prompt_language==='en'&&item.answer_audio_enabled!==false?item.audio_url||'':'';
+export function publicSentence(item){const {words,audio_url,...safe}=item;return {...safe,audio_url:item.prompt_language==='en'?'':audio_url,length:words.length}}
 export function publicSentences(config){const {lessons,...safe}=config;return {...safe,total:activeSentences(config).length}}

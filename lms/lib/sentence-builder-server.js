@@ -2,7 +2,7 @@ import {createHash,randomUUID} from 'node:crypto';
 import {NextResponse} from 'next/server';
 import {createClient} from './supabase-server';
 import {getRole,isSuspended} from './auth-role';
-import {SENTENCE_ID,SENTENCE_STAFF,freshSentences,validateSentences,activeSentences,sentenceStamp,sentenceSlots,sentenceRight,sentenceHint,publicSentence,sentenceUuid} from './sentence-builder';
+import {SENTENCE_ID,SENTENCE_STAFF,freshSentences,validateSentences,activeSentences,sentenceStamp,sentenceSlots,sentenceRight,sentenceHint,publicSentence,sentenceUuid,sentenceAnswerAudio} from './sentence-builder';
 import {deliverVerifiedEffect,awardVerifiedPoints} from './verified-effects';
 export const sentenceJson=(body,status=200)=>NextResponse.json(body,{status,headers:{'Cache-Control':'private, no-store, max-age=0'}});
 export const sentenceFailure=(message,status=503)=>Object.assign(new Error(message),{status});
@@ -72,7 +72,7 @@ export async function answerSentenceGame(admin,auth,userId,body){
    await deliverVerifiedEffect(admin,`${SENTENCE_ID}:result:${userId}:${state.generation}:${config.epoch}`,auth.user.id,async()=>{const {error}=await admin.from('game_results').insert({user_id:userId,game_id:SENTENCE_ID,category:config.title,correct:activeSentences(config).length,wrong:state.events.filter(e=>!e.right).length,total:activeSentences(config).length});return{state:error?'pending':'done'}});
   }
  }
- return{right:event.right,review:Boolean(event.review),sentence:event.right?item.words.join(' ')+item.end:null,reward:event.right?(reward.amount??0):0,points:await sentenceBalance(admin,userId)};
+ return{right:event.right,review:Boolean(event.review),sentence:event.right?item.words.join(' ')+item.end:null,answerAudioUrl:event.right?sentenceAnswerAudio(item):'',reward:event.right?(reward.amount??0):0,points:await sentenceBalance(admin,userId)};
 }
 async function debit(admin,userId,reason,amount){
  const {data:log,error}=await admin.from('points_log').select('id').eq('user_id',userId).eq('reason',reason).maybeSingle();if(error)return{state:'pending'};if(log||amount===0)return{state:'done'};
