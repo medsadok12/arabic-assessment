@@ -1,5 +1,5 @@
-// One-off, production-only upload of reviewed assets. Never updates a story row.
-// Run with --publish in a deployment build override after reviewing the manifest.
+// Idempotent, production-only preparation of reviewed assets. Never updates a story row.
+// Versioned destinations are verified on builds; existing files are never overwritten.
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 
