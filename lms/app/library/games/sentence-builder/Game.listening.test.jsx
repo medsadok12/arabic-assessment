@@ -2,7 +2,7 @@
 import React,{act} from 'react';
 import {createRoot} from 'react-dom/client';
 import {afterEach,beforeEach,describe,expect,it,vi} from 'vitest';
-import {freshSentences,newSentence} from '../../../../lib/sentence-builder';
+import {freshSentences,newSentence,publicSentence} from '../../../../lib/sentence-builder';
 import Game from './Game';
 
 const sound=vi.hoisted(()=>({recording:vi.fn(),clip:vi.fn(),unlock:vi.fn(),preload:vi.fn(),stop:vi.fn(),dispose:vi.fn(),effect:vi.fn(),onEnd:null}));
@@ -34,25 +34,39 @@ async function click(selector){const el=host.querySelector(selector);expect(el).
 async function correct(){await click('.sb-bank [data-slot="1"]');await click('.sb-bank [data-slot="2"]');await click('.sb-cta')}
 
 describe('استمع بالإنجليزية ثم ابنِ الجملة العربية',()=>{
+ it('يطبق الواجهتين الهادئتين دون العبارات المكررة أو الكلمات المتبقية بعد النجاح',async()=>{
+  await render();expect(host.querySelector('.sb-instructions')).toBeNull();expect(host.querySelector('.sb-review')).toBeNull();expect(host.querySelector('.sb-wallet')).toBeNull();expect(host.querySelector('.sb-sound')).toBeNull();expect(host.querySelector('.sb-listen-cap')).toBeNull();
+  expect(host.querySelector('.sb-answer').textContent).toBe('');expect(host.querySelectorAll('.sb-bank button')).toHaveLength(4);expect(host.querySelector('.sb-language-badge').textContent).toBe('EN');expect(host.querySelector('.sb-help').textContent).toBe('');expect(host.querySelector('.sb-cta').textContent).toBe('تحقّق');
+  await correct();expect(host.querySelector('.sb-bank')).toBeNull();expect(host.querySelector('.sb-tools')).toBeNull();expect(host.querySelector('.sb-answer [aria-label="Hear the Arabic sentence"]')).not.toBeNull();expect(host.querySelector('.sb-correct-mark')).not.toBeNull();expect(host.querySelector('.sb-feedback')).toBeNull();expect(host.querySelector('.sb-english-text')).toBeNull();expect(host.querySelector('.sb-cta').textContent).toBe('المتابعة');
+ });
+ it('يحترم إظهار المعلم للنص الإنجليزي صراحةً دون إعادة العناوين أو الشروح',async()=>{
+  await render({show_english_text:true});expect(host.querySelector('.sb-english-text').textContent).toBe('This is my book.');await correct();expect(host.querySelector('.sb-english-text').textContent).toBe('This is my book.');expect(host.querySelector('.sb-instructions')).toBeNull();
+ });
+ it('يبقي تكلفة المساعدة المدفوعة واضحة برقم صغير دون إظهار الرصيد',async()=>{
+  const {childFetch}=await import('../../../../lib/child-fetch'),config=freshSentences();config.settings.helpCost=25;
+  childFetch.mockResolvedValueOnce({ok:true,json:async()=>({finished:false,question:publicSentence(config.lessons[0]),sessionId:'session',index:0,total:6,points:2283})});
+  await act(async()=>root.render(<Game initialContent={{config}}/>));
+  expect(host.querySelector('.sb-help-cost').textContent).toBe('25');expect(host.querySelector('.sb-help').getAttribute('aria-label')).toBe('Help — 25 points');expect(host.querySelector('.sb-wallet')).toBeNull();expect(host.textContent).not.toContain('2283');
+ });
  it('يواصل المنهج نفسه خلال الجمل الست وإضافة جديدة بصورتها وتسجيلاتها',async()=>{
   const config=freshSentences(),added=newSentence();Object.assign(added,{enabled:true,words:['أَنَا','أَكْتُبُ'],bank:['أَكْتُبُ','أَنَا'],english_text:'I write.',english_audio_url:'/custom-en.mp3',audio_url:'/custom-ar.mp3',image_url:'/custom-picture.webp'});config.lessons.push(added);
   await act(async()=>root.render(<Game staff previewConfig={config} initialContent={{config}}/>));
   for(const [i,item] of config.lessons.entries()){
-   expect(host.textContent).toContain('Listen in English. Build the sentence in Arabic.');expect(host.textContent).not.toContain(item.english_text);
+   expect(host.querySelector('.sb-app').getAttribute('aria-label')).toContain('Listen in English');expect(host.textContent).not.toContain(item.english_text);
    await click('[aria-label="Listen in English"]');expect(sound.recording.mock.calls.at(-1)[0]).toBe(item.english_audio_url);
    for(const word of item.words)await click(`.sb-bank [data-slot="${item.bank.indexOf(word)}"]`);
-   await click('.sb-cta');expect(sound.clip.mock.calls.at(-1)[0]).toBe(item.audio_url);expect(sound.clip).toHaveBeenCalledTimes(i+1);expect(host.textContent).toContain(item.english_text);expect(host.querySelector('.sb-cta').disabled).toBe(true);
+   await click('.sb-cta');expect(sound.clip.mock.calls.at(-1)[0]).toBe(item.audio_url);expect(sound.clip).toHaveBeenCalledTimes(i+1);expect(host.textContent).not.toContain(item.english_text);expect(host.querySelector('.sb-bank')).toBeNull();expect(host.querySelector('.sb-cta').disabled).toBe(true);
    await act(async()=>sound.onEnd());await click('.sb-cta');
   }
   expect(host.textContent).toContain('أكملتَ جميع الجمل');expect(nativeFullscreen.request).not.toHaveBeenCalled();
  });
- it('يعرض تعليمات مفهومة للناطق بالإنجليزية ويشغّل التسجيل الإنجليزي فقط قبل النجاح',async()=>{
-  await render();expect(host.textContent).toContain('Listen in English. Build the sentence in Arabic.');expect(host.textContent).not.toContain('This is my book.');
+ it('يبقي تعليمات السماع ميسرة دون عناوين ظاهرة ويشغّل الإنجليزية فقط قبل النجاح',async()=>{
+  await render();expect(host.querySelector('.sb-app').getAttribute('aria-label')).toContain('Listen in English');expect(host.textContent).not.toContain('This is my book.');
   await click('[aria-label="Listen in English"]');expect(sound.recording.mock.calls[0][0]).toBe('/english-book.mp3');expect(sound.clip).not.toHaveBeenCalled();
   await click('.sb-bank [data-slot="2"]');await click('.sb-bank [data-slot="1"]');await click('.sb-cta');expect(host.textContent).toContain('حاول ترتيبًا آخر');expect(sound.clip).not.toHaveBeenCalled();
  });
  it('يقرأ العربية بعد الصحة ويتيح إعادتها، ولا يقبل المتابعة أثناء القراءة',async()=>{
-  await render();await correct();expect(sound.unlock).toHaveBeenCalledOnce();expect(sound.clip.mock.calls[0][0]).toBe('/arabic-book.mp3');expect(host.textContent).toContain('هٰذَا كِتَابِي.');expect(host.textContent).toContain('This is my book.');expect(host.querySelector('.sb-cta').disabled).toBe(true);
+  await render();await correct();expect(sound.unlock).toHaveBeenCalledOnce();expect(sound.clip.mock.calls[0][0]).toBe('/arabic-book.mp3');expect(host.textContent).toContain('هٰذَا كِتَابِي.');expect(host.textContent).not.toContain('This is my book.');expect(host.querySelector('.sb-cta').disabled).toBe(true);
   await act(async()=>sound.onEnd());expect(host.querySelector('.sb-cta').disabled).toBe(false);await click('[aria-label="Hear the Arabic sentence"]');expect(sound.clip).toHaveBeenCalledTimes(2);
   await act(async()=>sound.onEnd());await click('.sb-cta');expect(host.textContent).toContain('أكملتَ جميع الجمل');expect(sound.dispose).not.toHaveBeenCalled();expect(sound.stop).toHaveBeenCalled();
  });
