@@ -1,0 +1,65 @@
+{
+  "date": "2026-12-08",
+  "url": "https://www.aarem.net/library/stories/where-is-the-red-ball",
+  "page": 10,
+  "contentMd5": "6500f145326d0152c8bb72f6f46ab7d8",
+  "assetsCommit": "b1dae72646cb49a23a321c790a84c6b3fbe7beac",
+  "browser": "Desktop Chrome",
+  "sentence": "دَفَعَتْها، فَعَادَتْ إِلَيْهِ.",
+  "independentSpeechRecognition": {
+    "lexical": "دفعتها فعادت إليه",
+    "referenceTextUsed": false,
+    "scope": "edited sentence from the actual uploaded narration"
+  },
+  "actualWords": 11,
+  "narrationSeconds": 7.085714,
+  "observedHighlights": [
+    {
+      "word": "دَفَعَتْها،",
+      "time": 4.930819
+    },
+    {
+      "word": "إِلَيْهِ.",
+      "time": 6.426256
+    }
+  ],
+  "narrationGate": {
+    "lockedDuringSpeech": true,
+    "enabledTargetsAfterNaturalEnd": 15
+  },
+  "removedCatLimbButtonAndSprite": true,
+  "wholeCatImage": "/story-vocabulary/sami-page-07/cat-only.webp",
+  "nativePointerChecks": [
+    {
+      "point": "former separate paw",
+      "selected": "cat",
+      "label": "قِطَّةٌ",
+      "activeSprites": [
+        "cat"
+      ],
+      "arrowPointsTo": "head"
+    },
+    {
+      "point": "cat body",
+      "selected": "cat",
+      "label": "قِطَّةٌ",
+      "activeSprites": [
+        "cat"
+      ]
+    },
+    {
+      "point": "ball",
+      "selected": "ball",
+      "label": "كُرَةٌ",
+      "activeSprites": [
+        "ball"
+      ]
+    }
+  ],
+  "otherTenPagesAndNarrationUnchanged": true,
+  "sourceCutoutChecks": {
+    "pages": 11,
+    "independentTargets": 160
+  },
+  "failures": []
+}
