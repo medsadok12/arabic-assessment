@@ -1,14 +1,20 @@
 import { readFile } from 'node:fs/promises';
+import { createHash } from 'node:crypto';
 import { normalizeStoryImageVocabulary } from '../lib/story-learning.js';
 
 const path=process.argv[2] || new URL('../content/stories/where-is-the-red-ball/image-vocabulary.json',import.meta.url);
 const pages=JSON.parse(await readFile(path,'utf8'));
+const audioQA=JSON.parse(await readFile(new URL('../content/stories/where-is-the-red-ball/word-audio-qa-20261208.json',import.meta.url),'utf8'));
+const stepsBytes=await readFile(new URL('../public'+audioQA.replacement.audioUrl,import.meta.url));
+const stepsHash=createHash('sha256').update(stepsBytes).digest('hex');
+if(stepsHash!==audioQA.replacement.sha256 || stepsHash===audioQA.problem.rugSha256)throw Error('Steps audio is not the verified separate recording');
 const required=['house','door','window','plant','shrub','sami','tree','chair','vase','grass','table','rug','steps'];
 if(pages.length!==10)throw Error('Sami must keep the approved ten pages');
 let targets=0;
 for(const [index,page] of pages.entries()){
   const config=normalizeStoryImageVocabulary({...page.lift,items:page.items});
   const active=config.items.filter(item=>item.enabled);
+  if(active.find(item=>item.id==='steps')?.audioUrl!==audioQA.replacement.audioUrl)throw Error(`Wrong steps audio on page ${index+1}`);
   if(index===3){
     if(config.items.some(item=>['mother','water'].includes(item.id)))throw Error('The entry page must not show the mother or cup');
     const boy=active.find(item=>item.id==='sami');

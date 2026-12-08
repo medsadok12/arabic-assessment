@@ -1,0 +1,35 @@
+{
+  "date": "2026-12-08",
+  "scope": "Correct steps vocabulary audio in all ten Sami pages; preserve every other field, scene and page narration.",
+  "problem": {
+    "oldStepsUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/new-p1-1796651700852-48yyw3.mp3",
+    "oldStepsSha256": "c421b34cd0e1c65d099242ad064c146ec9f0a0eca3171a83e8c1d757a755debe",
+    "rugSha256": "c421b34cd0e1c65d099242ad064c146ec9f0a0eca3171a83e8c1d757a755debe",
+    "identicalRecordings": true
+  },
+  "replacement": {
+    "audioUrl": "/story-vocabulary/sami-audio-20261208/darajun-hamid-v2.mp3",
+    "sha256": "fd0b3405df44a8b2604b2752d82f1b2c0af839b00631b84beea3eee552b9762e",
+    "word": "دَرَجٌ",
+    "voice": "Hamid - Friendly, Natural and Positive",
+    "voiceId": "A9ATTqUUQ6GHu0coCz8t",
+    "model": "Eleven v4",
+    "generationId": "t4Xa8xoepeacSGCoOlyK",
+    "rawSourceSha256": "bb0d5d57f79bae141bb6c5d5a0e2233bbd6de13d63cc5165e592ad6db5e30ce4",
+    "level": "-20 LUFS, peak <= -2 dBTP",
+    "transcript": "درج.",
+    "verification": "Actual selected audio was downloaded from its own history player and transcribed by ElevenLabs Scribe with Arabic selected. This is a lexical check, not a detailed phonetic review of tanween."
+  },
+  "relatedRecordings": {
+    "rug": {
+      "sha256": "c421b34cd0e1c65d099242ad064c146ec9f0a0eca3171a83e8c1d757a755debe",
+      "transcript": "سجادة.\n",
+      "url": "https://elevenlabs.io/app/speech-to-text/editor/ivs4eSq4eXFDTeAeS0E6"
+    },
+    "table": {
+      "sha256": "f223b937271379cd68f0d7ac8f0e832ddf9ec58916679840894b71977cf1fa76",
+      "transcript": "طاولة.\n",
+      "url": "https://elevenlabs.io/app/speech-to-text/editor/zWMxBrzIKo8vOWu5drzR"
+    }
+  }
+}
