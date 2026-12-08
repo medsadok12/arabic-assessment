@@ -6,22 +6,24 @@ import {freshSentences} from '../../../../lib/sentence-builder';
 import Game from './Game';
 
 const sound=vi.hoisted(()=>({recording:vi.fn(),clip:vi.fn(),unlock:vi.fn(),preload:vi.fn(),stop:vi.fn(),dispose:vi.fn(),effect:vi.fn(),onEnd:null}));
-const screen=vi.hoisted(()=>({supported:false,fullscreen:false,request:vi.fn(),exit:vi.fn(),error:null}));
+const nativeFullscreen={request:vi.fn(),webkitRequest:vi.fn()};
 vi.mock('next/link',()=>({default:({children,...props})=><a {...props}>{children}</a>}));
 vi.mock('../../../../lib/child-fetch',()=>({getActiveChildTab:()=>null,childFetch:vi.fn()}));
 vi.mock('../../../../lib/fresh-fetch',()=>({freshFetch:vi.fn(),freshUrl:x=>x}));
 vi.mock('../../../../lib/sentence-builder-audio',()=>({sentenceAudio:()=>sound}));
-vi.mock('../../../../lib/use-story-fullscreen',()=>({useStoryFullscreen:()=>screen}));
 let host,root;
 beforeEach(()=>{
  globalThis.React=React;globalThis.IS_REACT_ACT_ENVIRONMENT=true;
  window.matchMedia=()=>({matches:true});
  vi.clearAllMocks();sound.onEnd=null;sound.recording.mockResolvedValue(true);sound.unlock.mockResolvedValue(true);
- screen.supported=false;screen.fullscreen=false;screen.request.mockResolvedValue(false);
+ nativeFullscreen.request.mockResolvedValue();nativeFullscreen.webkitRequest.mockResolvedValue();
+ Object.defineProperty(document,'fullscreenEnabled',{configurable:true,value:true});
+ Object.defineProperty(document.documentElement,'requestFullscreen',{configurable:true,value:nativeFullscreen.request});
+ Object.defineProperty(document.documentElement,'webkitRequestFullscreen',{configurable:true,value:nativeFullscreen.webkitRequest});
  sound.clip.mockImplementation(async(url,end)=>{sound.onEnd=end;return true});
  host=document.createElement('div');document.body.append(host);root=createRoot(host);
 });
-afterEach(async()=>{await act(async()=>root.unmount());host.remove();delete globalThis.IS_REACT_ACT_ENVIRONMENT;delete globalThis.React;vi.restoreAllMocks()});
+afterEach(async()=>{await act(async()=>root.unmount());host.remove();delete document.fullscreenEnabled;delete document.documentElement.requestFullscreen;delete document.documentElement.webkitRequestFullscreen;delete globalThis.IS_REACT_ACT_ENVIRONMENT;delete globalThis.React;vi.restoreAllMocks()});
 async function render(extra={},settings={},props={}){
  const config=freshSentences();config.lessons=config.lessons.slice(0,1);
  Object.assign(config.settings,settings);
@@ -46,20 +48,20 @@ describe('استمع بالإنجليزية ثم ابنِ الجملة العر�
  it('يعرض النص الإنجليزي عند تعطيل التسجيل ولا يشغّل قراءة الإجابة المعطّلة',async()=>{await render({prompt_audio_enabled:false,answer_audio_enabled:false});expect(host.textContent).toContain('This is my book.');expect(host.querySelector('[aria-label="Listen in English"]')).toBeNull();await correct();expect(sound.recording).not.toHaveBeenCalled();expect(sound.clip).not.toHaveBeenCalled();expect(host.querySelector('.sb-answer-audio')).toBeNull()});
  it('يتيح إعادة الصوت والمتابعة بعد فشل ملف الإجابة دون صوت بديل',async()=>{sound.clip.mockResolvedValue(false);await render();await correct();expect(host.textContent).toContain('Tap to hear the Arabic sentence.');expect(host.querySelector('.sb-cta').disabled).toBe(false);expect(host.querySelector('.sb-answer-audio').disabled).toBe(false);expect(sound.effect).not.toHaveBeenCalledWith('success',expect.anything())});
  it('يحافظ على السؤال العربي القديم والاستماع إلى تسجيله الأصلي',async()=>{await render({prompt_language:'ar'});await click('.sb-picture-btn');expect(sound.recording.mock.calls[0][0]).toBe('/arabic-book.mp3');expect(host.textContent).not.toContain('Listen in English');await correct();expect(sound.clip).not.toHaveBeenCalled();expect(host.querySelector('.sb-answer-audio')).toBeNull()});
- it('يطلب ملء شاشة الهاتف من التفاعل الأول فقط، ويترك إعادة الطلب لزر واضح',async()=>{
-  screen.supported=true;await render({},{},{embedded:false});
-  expect(screen.request).not.toHaveBeenCalled();expect(host.querySelector('[aria-label="تعديل التدريب"]')).not.toBeNull();
+ it('يبقي اللعبة بحجم الهاتف دون تشغيل ملء شاشة المتصفح أو إظهار تنبيهه',async()=>{
+  await render({},{},{embedded:false});
+  expect(host.querySelector('[aria-label="تعديل التدريب"]')).not.toBeNull();
   expect(document.documentElement.classList.contains('sb-focus')).toBe(true);
-  await click('[aria-label="Listen in English"]');expect(screen.request).toHaveBeenCalledOnce();
-  await click('.sb-bank [data-slot="1"]');expect(screen.request).toHaveBeenCalledOnce();
-  await click('[aria-label="ملء الشاشة"]');expect(screen.request).toHaveBeenCalledTimes(2);
+  await click('[aria-label="Listen in English"]');await correct();await act(async()=>sound.onEnd());await click('.sb-cta');
+  expect(nativeFullscreen.request).not.toHaveBeenCalled();expect(nativeFullscreen.webkitRequest).not.toHaveBeenCalled();
+  expect(host.querySelector('[aria-label="ملء الشاشة"]')).toBeNull();expect(host.textContent).toContain('أكملتَ جميع الجمل');
  });
  it('يبقي معاينة المحرر داخل صفحتها دون طلب ملء الشاشة',async()=>{
-  screen.supported=true;await render();await click('[aria-label="Listen in English"]');
-  expect(screen.request).not.toHaveBeenCalled();expect(host.querySelector('[aria-label="ملء الشاشة"]')).toBeNull();
+  await render();await click('[aria-label="Listen in English"]');
+  expect(nativeFullscreen.request).not.toHaveBeenCalled();expect(nativeFullscreen.webkitRequest).not.toHaveBeenCalled();expect(host.querySelector('[aria-label="ملء الشاشة"]')).toBeNull();
   expect(document.documentElement.classList.contains('sb-focus')).toBe(false);
  });
- it('يبقي الخروج إلى المكتبة متاحًا عند إكمال اللعبة في ملء الشاشة',async()=>{
+ it('يبقي الخروج إلى المكتبة متاحًا عند إكمال اللعبة على الهاتف',async()=>{
   await render({},{},{embedded:false});await correct();await act(async()=>sound.onEnd());await click('.sb-cta');
   expect(host.textContent).toContain('أكملتَ جميع الجمل');expect(host.querySelector('[aria-label="الخروج إلى المكتبة"]').getAttribute('href')).toBe('/library');
  });
