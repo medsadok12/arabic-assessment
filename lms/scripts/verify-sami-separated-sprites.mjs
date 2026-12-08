@@ -29,6 +29,9 @@ for(const [index,page] of pages.entries()){
     }
     if(page.imageUrl!=='/story-vocabulary/sami-cat-split-20261208/dialogue-scene.webp')throw Error('Dialogue fallback must agree with its actors');
   }
+  if(config.items.some(item=>item.id==='cat-leg'))throw Error('The removed cat-limb teaching target must not return');
+  if(index===9 && active.find(item=>item.id==='cat')?.liftImageUrl!=='/story-vocabulary/sami-page-07/cat-only.webp')
+    throw Error('The play scene must keep the complete cat as one target');
   if(page.pageNumber!==index+1 || !config.enabled || !config.liftEnabled || !config.liftMotionEnabled
     || !config.imageClickEnabled || !config.liftSceneUrl || config.liftForegroundUrl)throw Error(`Incomplete scene ${index+1}`);
   for(const id of required)if(!active.some(item=>item.id===id))throw Error(`Missing ${id} on page ${index+1}`);
@@ -39,5 +42,5 @@ for(const [index,page] of pages.entries()){
   }
   targets+=active.length;
 }
-if(targets!==161)throw Error('The scene split must preserve every original target and duplicate all 15 cat-scene targets');
+if(targets!==160)throw Error('Keep all approved targets while removing the one redundant cat-limb target');
 console.log(`Verified ${targets} independent speaking cutouts across all ${pages.length} Sami pages.`);

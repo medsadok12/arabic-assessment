@@ -469,5 +469,7 @@
         }
       ]
     }
-  ]
+  ],
+  "historicalTrial": true,
+  "supersededBy": "image-vocabulary.json and push-correction-20261208/manifest.json; cat-leg must not be restored"
 }

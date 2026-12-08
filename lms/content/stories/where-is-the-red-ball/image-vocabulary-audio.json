@@ -93,5 +93,7 @@
       "bytes": 25538
     }
   ],
-  "review": "Source order and eleven distinct speech regions verified; word cuts lie in silence, without trimming phonetic endings. No ASR or listening claim."
+  "review": "Source order and eleven distinct speech regions verified; word cuts lie in silence, without trimming phonetic endings. No ASR or listening claim.",
+  "historicalTrial": true,
+  "supersededBy": "image-vocabulary.json and push-correction-20261208/manifest.json; cat-leg must not be restored"
 }

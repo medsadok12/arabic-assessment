@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-08",
+  "storyId": "2eddc112-d20f-4182-95cb-7eaecd719860",
+  "pageNumber": 10,
+  "pages": 11,
+  "words": 11,
+  "text": "جَلَسَ عَلَى الْعُشْبِ، وَدَحْرَجَ الْكُرَةَ نَحْوَ الْقِطَّةِ بِرِفْقٍ.\nدَفَعَتْها، فَعَادَتْ إِلَيْهِ.",
+  "oldSentence": "دَفَعَتْها بِرِجْلِها، فَعَادَتْ إِلَيْهِ.",
+  "newSentence": "دَفَعَتْها، فَعَادَتْ إِلَيْهِ.",
+  "removedTarget": "cat-leg",
+  "catImage": "/story-vocabulary/sami-page-07/cat-only.webp",
+  "catAlphaBounds": [
+    825,
+    613,
+    1266,
+    936
+  ],
+  "source": {
+    "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/2eddc112-d20f-4182-95cb-7eaecd719860-p7-1796454756764-ffjn7d.mp3",
+    "sha256": "687622d0ae99befd629cdbfe771543c0dcca6307e5219083327b5a5a3de3b386",
+    "removedSeconds": [
+      5.68,
+      6.64
+    ],
+    "removedFrames": [
+      250488,
+      292824
+    ],
+    "sampleRate": 44100,
+    "joinFadeFrames": 132,
+    "retainedPcmExactOutsideJoinFade": true,
+    "actualOriginalWordTimings": [
+      {
+        "index": 0,
+        "start": 0.08,
+        "end": 0.56
+      },
+      {
+        "index": 1,
+        "start": 0.56,
+        "end": 0.8
+      },
+      {
+        "index": 2,
+        "start": 0.8,
+        "end": 1.44
+      },
+      {
+        "index": 3,
+        "start": 1.68,
+        "end": 2.36
+      },
+      {
+        "index": 4,
+        "start": 2.36,
+        "end": 2.96
+      },
+      {
+        "index": 5,
+        "start": 2.96,
+        "end": 3.28
+      },
+      {
+        "index": 6,
+        "start": 3.28,
+        "end": 3.92
+      },
+      {
+        "index": 7,
+        "start": 3.92,
+        "end": 4.48
+      },
+      {
+        "index": 8,
+        "start": 4.88,
+        "end": 5.68
+      },
+      {
+        "index": 9,
+        "start": 5.68,
+        "end": 6.48
+      },
+      {
+        "index": 10,
+        "start": 6.64,
+        "end": 7.36
+      },
+      {
+        "index": 11,
+        "start": 7.36,
+        "end": 7.84
+      }
+    ]
+  },
+  "audio": {
+    "file": "corrected.wav",
+    "path": "stories/audio/2eddc112-d20f-4182-95cb-7eaecd719860-cat-push-186e8603410772b8.wav",
+    "url": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/2eddc112-d20f-4182-95cb-7eaecd719860-cat-push-186e8603410772b8.wav",
+    "contentType": "audio/wav",
+    "sha256": "186e8603410772b891ad1ffaab8d71a093d6595ee7406bbdba3de8633d6769b9",
+    "seconds": 7.085714285714285
+  },
+  "alignment": {
+    "file": "timings.json",
+    "path": "stories/read-along/timings/v1/f2ddb1d984aeff963c968e2a6417b0845bd17e7f5d597db9e5d82da72b08e961.json",
+    "contentType": "application/json",
+    "sha256": "5b2c734d0adceda8cd04683d9a3eea698edc4e43260c24694323585d93061ccf"
+  },
+  "otherTenPagesPreserved": true,
+  "independentObjects": 160,
+  "previousContentMd5": "fc2d46955c2f30b2a9ed21a21462af92",
+  "contentMd5": "6500f145326d0152c8bb72f6f46ab7d8"
+}
