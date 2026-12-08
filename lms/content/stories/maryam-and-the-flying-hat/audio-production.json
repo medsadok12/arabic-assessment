@@ -1,0 +1,101 @@
+{
+  "date": "2026-12-08",
+  "provider": "ElevenLabs",
+  "model": "Eleven v4",
+  "narrator": {
+    "name": "Hamid - Friendly, Natural and Positive",
+    "voiceId": "A9ATTqUUQ6GHu0coCz8t"
+  },
+  "female": {
+    "name": "Sara - Soft, Expressive, and Warm",
+    "voiceId": "XTa3iQyMA6f1qrI4F6kZ",
+    "language": "Arabic",
+    "accent": "Modern Standard",
+    "gender": "Female",
+    "age": "Young",
+    "phrase": "شُكْرًا!",
+    "page": 6
+  },
+  "settings": {
+    "stability": 0.5,
+    "similarity": 0.75,
+    "cloneStrength": 0,
+    "language": "Arabic"
+  },
+  "page06Assembly": "Original Hamid sentence + 0.18s silence + isolated Sara thank-you; final waveform gets actual read-along alignment.",
+  "processing": "MP3 128kbps mono 44.1kHz, loudnorm I=-20 TP=-2 LRA=7. Objects cropped only inside long inter-word silences.",
+  "files": [
+    {
+      "file": "dog.mp3",
+      "bytes": 17179,
+      "duration": 1.044898,
+      "sha256": "e0e2c6468ba8850c23c8240c75af92274688143dbd4429044b3f3e1c139aba3f"
+    },
+    {
+      "file": "girl.mp3",
+      "bytes": 18433,
+      "duration": 1.123265,
+      "sha256": "14504a46c8f6b4886765874d3ac543f9f8a0d7d51dd270f15dea8c615089a793"
+    },
+    {
+      "file": "hat.mp3",
+      "bytes": 22194,
+      "duration": 1.358367,
+      "sha256": "13de56dec0ab10fbde62ac50481aee965e27d5133ba7846556c20bd1cc089c98"
+    },
+    {
+      "file": "page-01.mp3",
+      "bytes": 43928,
+      "duration": 2.716735,
+      "sha256": "240627d15a2f120e46607d55a16d0054322d74e0364923c64f9c948d0835daa1"
+    },
+    {
+      "file": "page-02.mp3",
+      "bytes": 50198,
+      "duration": 3.108571,
+      "sha256": "4855b23b251f7bb21c9ff9c35de88687730f0b5ed7f973eb7ec86b22c9059e8e"
+    },
+    {
+      "file": "page-03.mp3",
+      "bytes": 38495,
+      "duration": 2.377143,
+      "sha256": "5d5265096139e2e26f6cba076512c9c2810e9fe3b39f31169e99a149cd2183fb"
+    },
+    {
+      "file": "page-04.mp3",
+      "bytes": 46436,
+      "duration": 2.873469,
+      "sha256": "cca92da4868d1eaddf606120657c1136a74221e784fd76900eb194c14bd58544"
+    },
+    {
+      "file": "page-05.mp3",
+      "bytes": 60229,
+      "duration": 3.73551,
+      "sha256": "7f2aa4fedd6ab65effade231262a6d986aeac5e313935fe26eb01c13a8d5aa58"
+    },
+    {
+      "file": "page-06.mp3",
+      "bytes": 57303,
+      "duration": 3.552653,
+      "sha256": "324aa57a645dec723ad4cf30ffab5ac9eaa31ada81f562c879869b503ff0468c"
+    },
+    {
+      "file": "page-07.mp3",
+      "bytes": 60229,
+      "duration": 3.73551,
+      "sha256": "42c6e6fba2b0ad7224b1ac14a5fe8848b17c9f10a7a14abfad9f2c8e03bd2769"
+    },
+    {
+      "file": "shukran.mp3",
+      "bytes": 20523,
+      "duration": 1.253878,
+      "sha256": "d8d55ee98e88145bf577040b0f53de532cd76ed147a269f42ce7e1fcfc2f4785"
+    },
+    {
+      "file": "wind.mp3",
+      "bytes": 16761,
+      "duration": 1.018776,
+      "sha256": "d1ec360e6c90d33e4c6fb9ef6e7980695c060914764ff997b94f1c788295e500"
+    }
+  ]
+}

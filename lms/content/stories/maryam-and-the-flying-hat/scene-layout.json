@@ -1,0 +1,550 @@
+{
+  "slug": "maryam-and-the-flying-hat",
+  "canvas": {
+    "width": 1200,
+    "height": 900
+  },
+  "note": "Page-specific transparent parts; final placement is checked against actual asset alpha and hand/hat contact before publication.",
+  "pages": [
+    {
+      "number": 1,
+      "config": {
+        "enabled": true,
+        "backgroundUrl": "",
+        "backgroundColor": "#FFFFFF",
+        "backgroundEnabled": false,
+        "audioEnabled": true,
+        "motionEnabled": true,
+        "labelEnabled": true,
+        "arrowEnabled": true,
+        "items": [
+          {
+            "id": "maryam",
+            "word": "بِنْتٌ",
+            "enabled": true,
+            "imageEnabled": true,
+            "imageUrl": "/story-scenes/maryam-hat/girl-01.webp",
+            "audioEnabled": true,
+            "audioUrl": "/story-audio/maryam-hat/girl.mp3",
+            "motionEnabled": true,
+            "labelEnabled": true,
+            "arrowEnabled": true,
+            "x": 25,
+            "y": 10,
+            "width": 48,
+            "height": 85,
+            "zIndex": 10,
+            "foregroundZ": 40,
+            "foreground": [
+              [
+                61,
+                10
+              ],
+              [
+                68,
+                9
+              ],
+              [
+                73,
+                14
+              ],
+              [
+                72,
+                21
+              ],
+              [
+                63,
+                21
+              ],
+              [
+                60,
+                15
+              ]
+            ],
+            "parentId": ""
+          },
+          {
+            "id": "hat",
+            "word": "قُبَّعَةٌ",
+            "enabled": true,
+            "imageEnabled": true,
+            "imageUrl": "/story-scenes/maryam-hat/hat-upright.webp",
+            "audioEnabled": true,
+            "audioUrl": "/story-audio/maryam-hat/hat.mp3",
+            "motionEnabled": true,
+            "labelEnabled": true,
+            "arrowEnabled": true,
+            "x": 36,
+            "y": 4.2,
+            "width": 26,
+            "height": 19,
+            "zIndex": 30,
+            "foregroundZ": 40,
+            "foreground": [],
+            "parentId": "maryam"
+          }
+        ]
+      }
+    },
+    {
+      "number": 2,
+      "config": {
+        "enabled": true,
+        "backgroundUrl": "",
+        "backgroundColor": "#FFFFFF",
+        "backgroundEnabled": false,
+        "audioEnabled": true,
+        "motionEnabled": true,
+        "labelEnabled": true,
+        "arrowEnabled": true,
+        "items": [
+          {
+            "id": "wind",
+            "word": "رِيحٌ",
+            "enabled": true,
+            "imageEnabled": true,
+            "imageUrl": "/story-scenes/maryam-hat/wind.webp",
+            "audioEnabled": true,
+            "audioUrl": "/story-audio/maryam-hat/wind.mp3",
+            "motionEnabled": true,
+            "labelEnabled": true,
+            "arrowEnabled": true,
+            "x": 26,
+            "y": 3,
+            "width": 67,
+            "height": 39,
+            "zIndex": 0,
+            "foregroundZ": 10,
+            "foreground": [],
+            "parentId": ""
+          },
+          {
+            "id": "maryam",
+            "word": "بِنْتٌ",
+            "enabled": true,
+            "imageEnabled": true,
+            "imageUrl": "/story-scenes/maryam-hat/girl-02.webp",
+            "audioEnabled": true,
+            "audioUrl": "/story-audio/maryam-hat/girl.mp3",
+            "motionEnabled": true,
+            "labelEnabled": true,
+            "arrowEnabled": true,
+            "x": 10,
+            "y": 9,
+            "width": 49,
+            "height": 85,
+            "zIndex": 10,
+            "foregroundZ": 40,
+            "foreground": [],
+            "parentId": ""
+          },
+          {
+            "id": "hat",
+            "word": "قُبَّعَةٌ",
+            "enabled": true,
+            "imageEnabled": true,
+            "imageUrl": "/story-scenes/maryam-hat/hat-flight.webp",
+            "audioEnabled": true,
+            "audioUrl": "/story-audio/maryam-hat/hat.mp3",
+            "motionEnabled": true,
+            "labelEnabled": true,
+            "arrowEnabled": true,
+            "x": 65,
+            "y": 11,
+            "width": 26,
+            "height": 21,
+            "zIndex": 30,
+            "foregroundZ": 40,
+            "foreground": [],
+            "parentId": ""
+          }
+        ]
+      }
+    },
+    {
+      "number": 3,
+      "config": {
+        "enabled": true,
+        "backgroundUrl": "",
+        "backgroundColor": "#FFFFFF",
+        "backgroundEnabled": false,
+        "audioEnabled": true,
+        "motionEnabled": true,
+        "labelEnabled": true,
+        "arrowEnabled": true,
+        "items": [
+          {
+            "id": "maryam",
+            "word": "بِنْتٌ",
+            "enabled": true,
+            "imageEnabled": true,
+            "imageUrl": "/story-scenes/maryam-hat/girl-03.webp",
+            "audioEnabled": true,
+            "audioUrl": "/story-audio/maryam-hat/girl.mp3",
+            "motionEnabled": true,
+            "labelEnabled": true,
+            "arrowEnabled": true,
+            "x": 5,
+            "y": 7,
+            "width": 60,
+            "height": 88,
+            "zIndex": 10,
+            "foregroundZ": 40,
+            "foreground": [],
+            "parentId": ""
+          },
+          {
+            "id": "hat",
+            "word": "قُبَّعَةٌ",
+            "enabled": true,
+            "imageEnabled": true,
+            "imageUrl": "/story-scenes/maryam-hat/hat-flight.webp",
+            "audioEnabled": true,
+            "audioUrl": "/story-audio/maryam-hat/hat.mp3",
+            "motionEnabled": true,
+            "labelEnabled": true,
+            "arrowEnabled": true,
+            "x": 68,
+            "y": 23,
+            "width": 26,
+            "height": 22,
+            "zIndex": 30,
+            "foregroundZ": 40,
+            "foreground": [],
+            "parentId": ""
+          }
+        ]
+      }
+    },
+    {
+      "number": 4,
+      "config": {
+        "enabled": true,
+        "backgroundUrl": "",
+        "backgroundColor": "#FFFFFF",
+        "backgroundEnabled": false,
+        "audioEnabled": true,
+        "motionEnabled": true,
+        "labelEnabled": true,
+        "arrowEnabled": true,
+        "items": [
+          {
+            "id": "maryam",
+            "word": "بِنْتٌ",
+            "enabled": true,
+            "imageEnabled": true,
+            "imageUrl": "/story-scenes/maryam-hat/girl-04.webp",
+            "audioEnabled": true,
+            "audioUrl": "/story-audio/maryam-hat/girl.mp3",
+            "motionEnabled": true,
+            "labelEnabled": true,
+            "arrowEnabled": true,
+            "x": 3,
+            "y": 8,
+            "width": 50,
+            "height": 86,
+            "zIndex": 10,
+            "foregroundZ": 40,
+            "foreground": [],
+            "parentId": ""
+          },
+          {
+            "id": "dog",
+            "word": "كَلْبٌ",
+            "enabled": true,
+            "imageEnabled": true,
+            "imageUrl": "/story-scenes/maryam-hat/dog-seated.webp",
+            "audioEnabled": true,
+            "audioUrl": "/story-audio/maryam-hat/dog.mp3",
+            "motionEnabled": true,
+            "labelEnabled": true,
+            "arrowEnabled": true,
+            "x": 60,
+            "y": 43,
+            "width": 33,
+            "height": 49,
+            "zIndex": 20,
+            "foregroundZ": 30,
+            "foreground": [],
+            "parentId": ""
+          },
+          {
+            "id": "hat",
+            "word": "قُبَّعَةٌ",
+            "enabled": true,
+            "imageEnabled": true,
+            "imageUrl": "/story-scenes/maryam-hat/hat-upright.webp",
+            "audioEnabled": true,
+            "audioUrl": "/story-audio/maryam-hat/hat.mp3",
+            "motionEnabled": true,
+            "labelEnabled": true,
+            "arrowEnabled": true,
+            "x": 61,
+            "y": 29,
+            "width": 26,
+            "height": 21,
+            "zIndex": 30,
+            "foregroundZ": 40,
+            "foreground": [],
+            "parentId": "dog"
+          }
+        ]
+      }
+    },
+    {
+      "number": 5,
+      "config": {
+        "enabled": true,
+        "backgroundUrl": "",
+        "backgroundColor": "#FFFFFF",
+        "backgroundEnabled": false,
+        "audioEnabled": true,
+        "motionEnabled": true,
+        "labelEnabled": true,
+        "arrowEnabled": true,
+        "items": [
+          {
+            "id": "maryam",
+            "word": "بِنْتٌ",
+            "enabled": true,
+            "imageEnabled": true,
+            "imageUrl": "/story-scenes/maryam-hat/girl-05.webp",
+            "audioEnabled": true,
+            "audioUrl": "/story-audio/maryam-hat/girl.mp3",
+            "motionEnabled": true,
+            "labelEnabled": true,
+            "arrowEnabled": true,
+            "x": 3,
+            "y": 8,
+            "width": 50,
+            "height": 86,
+            "zIndex": 10,
+            "foregroundZ": 40,
+            "foreground": [],
+            "parentId": ""
+          },
+          {
+            "id": "dog",
+            "word": "كَلْبٌ",
+            "enabled": true,
+            "imageEnabled": true,
+            "imageUrl": "/story-scenes/maryam-hat/dog-seated.webp",
+            "audioEnabled": true,
+            "audioUrl": "/story-audio/maryam-hat/dog.mp3",
+            "motionEnabled": true,
+            "labelEnabled": true,
+            "arrowEnabled": true,
+            "x": 60,
+            "y": 43,
+            "width": 33,
+            "height": 49,
+            "zIndex": 20,
+            "foregroundZ": 30,
+            "foreground": [],
+            "parentId": ""
+          },
+          {
+            "id": "hat",
+            "word": "قُبَّعَةٌ",
+            "enabled": true,
+            "imageEnabled": true,
+            "imageUrl": "/story-scenes/maryam-hat/hat-upright.webp",
+            "audioEnabled": true,
+            "audioUrl": "/story-audio/maryam-hat/hat.mp3",
+            "motionEnabled": true,
+            "labelEnabled": true,
+            "arrowEnabled": true,
+            "x": 61,
+            "y": 29,
+            "width": 26,
+            "height": 21,
+            "zIndex": 30,
+            "foregroundZ": 40,
+            "foreground": [],
+            "parentId": "dog"
+          }
+        ]
+      }
+    },
+    {
+      "number": 6,
+      "config": {
+        "enabled": true,
+        "backgroundUrl": "",
+        "backgroundColor": "#FFFFFF",
+        "backgroundEnabled": false,
+        "audioEnabled": true,
+        "motionEnabled": true,
+        "labelEnabled": true,
+        "arrowEnabled": true,
+        "items": [
+          {
+            "id": "maryam",
+            "word": "بِنْتٌ",
+            "enabled": true,
+            "imageEnabled": true,
+            "imageUrl": "/story-scenes/maryam-hat/girl-06.webp",
+            "audioEnabled": true,
+            "audioUrl": "/story-audio/maryam-hat/girl.mp3",
+            "motionEnabled": true,
+            "labelEnabled": true,
+            "arrowEnabled": true,
+            "x": 5,
+            "y": 8,
+            "width": 59,
+            "height": 86,
+            "zIndex": 10,
+            "foregroundZ": 40,
+            "foreground": [
+              [
+                59,
+                49
+              ],
+              [
+                67,
+                49
+              ],
+              [
+                72,
+                44
+              ],
+              [
+                73,
+                50
+              ],
+              [
+                68,
+                51
+              ],
+              [
+                67,
+                57
+              ],
+              [
+                59,
+                56
+              ]
+            ],
+            "parentId": ""
+          },
+          {
+            "id": "dog",
+            "word": "كَلْبٌ",
+            "enabled": true,
+            "imageEnabled": true,
+            "imageUrl": "/story-scenes/maryam-hat/dog-seated.webp",
+            "audioEnabled": true,
+            "audioUrl": "/story-audio/maryam-hat/dog.mp3",
+            "motionEnabled": true,
+            "labelEnabled": true,
+            "arrowEnabled": true,
+            "x": 63,
+            "y": 43,
+            "width": 32,
+            "height": 48,
+            "zIndex": 20,
+            "foregroundZ": 30,
+            "foreground": [],
+            "parentId": ""
+          },
+          {
+            "id": "hat",
+            "word": "قُبَّعَةٌ",
+            "enabled": true,
+            "imageEnabled": true,
+            "imageUrl": "/story-scenes/maryam-hat/hat-upright.webp",
+            "audioEnabled": true,
+            "audioUrl": "/story-audio/maryam-hat/hat.mp3",
+            "motionEnabled": true,
+            "labelEnabled": true,
+            "arrowEnabled": true,
+            "x": 41,
+            "y": 39,
+            "width": 25,
+            "height": 20,
+            "zIndex": 30,
+            "foregroundZ": 40,
+            "foreground": [],
+            "parentId": "maryam"
+          }
+        ]
+      }
+    },
+    {
+      "number": 7,
+      "config": {
+        "enabled": true,
+        "backgroundUrl": "",
+        "backgroundColor": "#FFFFFF",
+        "backgroundEnabled": false,
+        "audioEnabled": true,
+        "motionEnabled": true,
+        "labelEnabled": true,
+        "arrowEnabled": true,
+        "items": [
+          {
+            "id": "maryam",
+            "word": "بِنْتٌ",
+            "enabled": true,
+            "imageEnabled": true,
+            "imageUrl": "/story-scenes/maryam-hat/girl-07.webp",
+            "audioEnabled": true,
+            "audioUrl": "/story-audio/maryam-hat/girl.mp3",
+            "motionEnabled": true,
+            "labelEnabled": true,
+            "arrowEnabled": true,
+            "x": 25,
+            "y": 9,
+            "width": 48,
+            "height": 85,
+            "zIndex": 10,
+            "foregroundZ": 40,
+            "foreground": [
+              [
+                60,
+                8
+              ],
+              [
+                67,
+                8
+              ],
+              [
+                71,
+                17
+              ],
+              [
+                64,
+                20
+              ],
+              [
+                59,
+                14
+              ]
+            ],
+            "parentId": ""
+          },
+          {
+            "id": "hat",
+            "word": "قُبَّعَةٌ",
+            "enabled": true,
+            "imageEnabled": true,
+            "imageUrl": "/story-scenes/maryam-hat/hat-upright.webp",
+            "audioEnabled": true,
+            "audioUrl": "/story-audio/maryam-hat/hat.mp3",
+            "motionEnabled": true,
+            "labelEnabled": true,
+            "arrowEnabled": true,
+            "x": 36,
+            "y": 2.8,
+            "width": 26,
+            "height": 19,
+            "zIndex": 30,
+            "foregroundZ": 40,
+            "foreground": [],
+            "parentId": "maryam"
+          }
+        ]
+      }
+    }
+  ]
+}

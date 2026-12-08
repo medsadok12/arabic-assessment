@@ -1,0 +1,147 @@
+{
+  "slug": "maryam-and-the-flying-hat",
+  "title": "مَرْيَمُ وَالْقُبَّعَةُ",
+  "icon": "👒",
+  "level": "1",
+  "length": "قصيرة",
+  "points": 10,
+  "accent": "#1A2B4A",
+  "bg": "#FFFFFF",
+  "border_color": "#E8B84B",
+  "cover": "/story-scenes/maryam-hat/cover.webp",
+  "narration": {
+    "provider": "ElevenLabs",
+    "narrator": "Hamid - Friendly, Natural and Positive",
+    "narratorVoiceId": "A9ATTqUUQ6GHu0coCz8t",
+    "femaleSpeech": {
+      "page": 6,
+      "text": "شُكْرًا!",
+      "onlyThisPhrase": true,
+      "voiceName": "Sara - Female, Young, Arabic Modern Standard",
+      "voiceId": "XTa3iQyMA6f1qrI4F6kZ"
+    }
+  },
+  "pages": [
+    {
+      "number": 1,
+      "paragraphs": [
+        "تَضَعُ مَرْيَمُ قُبَّعَةً حَمْرَاءَ."
+      ],
+      "alt": "مريم تضع قبعة حمراء فوق رأسها وتلامسها بيديها.",
+      "image": "/story-scenes/maryam-hat/page-01.webp",
+      "audio": "/story-audio/maryam-hat/page-01.mp3",
+      "vocabulary": {
+        "enabled": false,
+        "word": "",
+        "imageEnabled": true,
+        "imageUrl": "",
+        "audioEnabled": true,
+        "audioUrl": ""
+      }
+    },
+    {
+      "number": 2,
+      "paragraphs": [
+        "تَهُبُّ الرِّيحُ، فَتَطِيرُ الْقُبَّعَةُ!"
+      ],
+      "alt": "تهب الريح فتطير القبعة الحمراء من رأس مريم.",
+      "image": "/story-scenes/maryam-hat/page-02.webp",
+      "audio": "/story-audio/maryam-hat/page-02.mp3",
+      "vocabulary": {
+        "enabled": false,
+        "word": "",
+        "imageEnabled": true,
+        "imageUrl": "",
+        "audioEnabled": true,
+        "audioUrl": ""
+      }
+    },
+    {
+      "number": 3,
+      "paragraphs": [
+        "تَجْرِي مَرْيَمُ خَلْفَ الْقُبَّعَةِ."
+      ],
+      "alt": "مريم تجري خلف قبعتها الطائرة.",
+      "image": "/story-scenes/maryam-hat/page-03.webp",
+      "audio": "/story-audio/maryam-hat/page-03.mp3",
+      "vocabulary": {
+        "enabled": false,
+        "word": "",
+        "imageEnabled": true,
+        "imageUrl": "",
+        "audioEnabled": true,
+        "audioUrl": ""
+      }
+    },
+    {
+      "number": 4,
+      "paragraphs": [
+        "تَقَعُ الْقُبَّعَةُ عَلى رَأْسِ كَلْبٍ!"
+      ],
+      "alt": "القبعة تقع على رأس كلب يجلس أمام مريم.",
+      "image": "/story-scenes/maryam-hat/page-04.webp",
+      "audio": "/story-audio/maryam-hat/page-04.mp3",
+      "vocabulary": {
+        "enabled": false,
+        "word": "",
+        "imageEnabled": true,
+        "imageUrl": "",
+        "audioEnabled": true,
+        "audioUrl": ""
+      }
+    },
+    {
+      "number": 5,
+      "paragraphs": [
+        "يَنْظُرُ الْكَلْبُ إِلى مَرْيَمَ.",
+        "تَضْحَكُ مَرْيَمُ."
+      ],
+      "alt": "الكلب ينظر إلى مريم وهي تضحك من القبعة فوق رأسه.",
+      "image": "/story-scenes/maryam-hat/page-05.webp",
+      "audio": "/story-audio/maryam-hat/page-05.mp3",
+      "vocabulary": {
+        "enabled": false,
+        "word": "",
+        "imageEnabled": true,
+        "imageUrl": "",
+        "audioEnabled": true,
+        "audioUrl": ""
+      }
+    },
+    {
+      "number": 6,
+      "paragraphs": [
+        "تَأْخُذُ مَرْيَمُ الْقُبَّعَةَ.",
+        "«شُكْرًا!»"
+      ],
+      "alt": "مريم تأخذ قبعتها من رأس الكلب وتشكره.",
+      "image": "/story-scenes/maryam-hat/page-06.webp",
+      "audio": "/story-audio/maryam-hat/page-06.mp3",
+      "vocabulary": {
+        "enabled": false,
+        "word": "",
+        "imageEnabled": true,
+        "imageUrl": "",
+        "audioEnabled": true,
+        "audioUrl": ""
+      }
+    },
+    {
+      "number": 7,
+      "paragraphs": [
+        "تَلْبَسُ مَرْيَمُ الْقُبَّعَةَ، وَتَمْسِكُهَا بِيدِهَا."
+      ],
+      "alt": "مريم ترتدي القبعة وتمسك حافتها بيدها كي لا تطير.",
+      "image": "/story-scenes/maryam-hat/page-07.webp",
+      "audio": "/story-audio/maryam-hat/page-07.mp3",
+      "vocabulary": {
+        "enabled": false,
+        "word": "",
+        "imageEnabled": true,
+        "imageUrl": "",
+        "audioEnabled": true,
+        "audioUrl": ""
+      }
+    }
+  ]
+}
