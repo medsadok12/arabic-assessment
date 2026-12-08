@@ -8,7 +8,7 @@
     "start": "next start",
     "lint": "next lint",
     "test": "vitest run",
-    "build:production": "next build && node scripts/import-story-noor-bird.mjs --draft && node scripts/import-story-maryam-hat.mjs --draft && node scripts/prepare-sami-cat-split-media.mjs --publish && node scripts/prepare-maryam-hat-fit-media.mjs --publish && node scripts/prepare-sami-push-media.mjs --publish && node scripts/prepare-maryam-dog-gaze-media.mjs --publish && node scripts/prepare-maryam-final-phrase-media.mjs --publish"
+    "build:production": "next build && node scripts/import-story-noor-bird.mjs --draft && node scripts/import-story-maryam-hat.mjs --draft && node scripts/prepare-sami-cat-split-media.mjs --publish && node scripts/prepare-maryam-hat-fit-media.mjs --publish && node scripts/prepare-sami-push-media.mjs --publish && node scripts/prepare-maryam-dog-gaze-media.mjs --publish && node scripts/prepare-maryam-final-phrase-media.mjs --publish && node scripts/prepare-maryam-first-tanween-media.mjs --publish"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^0.137.0",
