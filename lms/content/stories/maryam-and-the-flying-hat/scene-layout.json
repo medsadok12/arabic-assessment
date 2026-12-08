@@ -270,7 +270,8 @@
             "zIndex": 20,
             "foregroundZ": 30,
             "foreground": [],
-            "parentId": ""
+            "parentId": "",
+            "includeChildrenInSelection": false
           },
           {
             "id": "hat",
@@ -346,7 +347,8 @@
             "zIndex": 20,
             "foregroundZ": 30,
             "foreground": [],
-            "parentId": ""
+            "parentId": "",
+            "includeChildrenInSelection": false
           },
           {
             "id": "hat",
@@ -451,7 +453,8 @@
             "zIndex": 20,
             "foregroundZ": 30,
             "foreground": [],
-            "parentId": ""
+            "parentId": "",
+            "includeChildrenInSelection": false
           },
           {
             "id": "hat",

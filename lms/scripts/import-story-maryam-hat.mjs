@@ -53,6 +53,8 @@ export function validateMaryamPlan(story,plan) {
     }
     const maryam=normalized.items.find(item=>item.id==='maryam');
     assert(maryam.includeChildrenInSelection===false,'Maryam naming selection must show the girl alone');
+    const dog=normalized.items.find(item=>item.id==='dog');
+    assert(!dog || dog.includeChildrenInSelection===false,'Dog naming selection must show the dog alone');
     const hat=normalized.items.find(item=>item.id==='hat');
     assert(hat.parentId===([1,6,7].includes(page.number)?'maryam':[4,5].includes(page.number)?'dog':''),'Hat must move with its current carrier only');
   }
