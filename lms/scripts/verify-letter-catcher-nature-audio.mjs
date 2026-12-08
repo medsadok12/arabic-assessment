@@ -66,23 +66,34 @@ export async function verifyNatureAudio({ production = false } = {}) {
   const key = process.env.AZURE_SPEECH_KEY?.trim();
   const region = (process.env.AZURE_SPEECH_REGION || 'eastus').trim().toLowerCase();
   assert(key && !/[\r\n]/u.test(key) && /^[a-z0-9]+$/u.test(region), 'nature_audio_speech_not_configured');
-  for (const file of files) {
-    const response = await fetch(`https://${region}.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=ar-SA&format=detailed`, {
-      method: 'POST',
-      headers: { 'Ocp-Apim-Subscription-Key': key, 'Content-Type': 'audio/wav; codecs=audio/pcm; samplerate=16000', Accept: 'application/json' },
-      body: file.wav, signal: AbortSignal.timeout(25000),
-    });
-    assert(response.ok, `nature_audio_speech_http_${response.status}`);
-    const result = await response.json();
-    // Log only the recognized vocabulary and confidence, never audio, URLs,
-    // headers, provider response details or credentials.
-    const best = result?.NBest?.[0];
-    console.log(JSON.stringify({ noun: normalizeNatureAudioNoun(best?.Lexical).slice(0, 120), confidence: Number.isFinite(best?.Confidence) ? best.Confidence : null }));
-    try { natureAudioLexicalProof(file.word, result); }
-    catch { throw new Error(`nature_audio_lexical_check_failed_${file.key}`); }
-  }
+  await verifyNatureAudioWords(files, { key, region });
   // Lexical identity does not establish an Arabic case ending or tanween.
   console.log(JSON.stringify({ natureAudio: 'independent-lexical-check-passed', recordings: files.length, referenceTextUsed: false, tanweenVerifiedByAsr: false }));
+}
+
+export async function verifyNatureAudioWords(files, { key, region, request = fetch, log = console.log }) {
+  const failures = [];
+  for (const file of files) {
+    let best;
+    try {
+      const response = await request(`https://${region}.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=ar-SA&format=detailed`, {
+        method: 'POST',
+        headers: { 'Ocp-Apim-Subscription-Key': key, 'Content-Type': 'audio/wav; codecs=audio/pcm; samplerate=16000', Accept: 'application/json' },
+        body: file.wav, signal: AbortSignal.timeout(25000),
+      });
+      assert(response.ok, 'nature_audio_speech_http_failed');
+      const result = await response.json();
+      best = result?.NBest?.[0];
+      natureAudioLexicalProof(file.word, result);
+    } catch {
+      failures.push(file.key);
+    }
+    // Preserve every observed result, including a mismatch, then inspect the
+    // remaining files. No expected suffix or extra word is removed to pass QA.
+    // Log only the asset key, vocabulary and confidence; never provider details.
+    log(JSON.stringify({ key: file.key, noun: normalizeNatureAudioNoun(best?.Lexical).slice(0, 120), confidence: Number.isFinite(best?.Confidence) ? best.Confidence : null }));
+  }
+  assert(!failures.length, `nature_audio_lexical_checks_failed_${failures.join('_')}`);
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {
