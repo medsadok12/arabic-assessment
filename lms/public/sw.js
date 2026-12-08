@@ -1,4 +1,4 @@
-const CACHE = 'aarem-v20';
+const CACHE = 'aarem-v21';
 
 const PRECACHE = [
   '/',
@@ -20,7 +20,7 @@ self.addEventListener('install', e => {
 self.addEventListener('activate', e => {
   e.waitUntil(
     caches.keys()
-      .then(keys => Promise.all(keys.filter(k => k !== CACHE).map(k => caches.delete(k))))
+      .then(keys => Promise.all(keys.filter(k => k.startsWith('aarem-') && k !== CACHE).map(k => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
@@ -33,6 +33,19 @@ self.addEventListener('fetch', e => {
 
   // API + Supabase: network only (no caching)
   if (url.pathname.startsWith('/api/') || url.hostname.includes('supabase')) return;
+
+  // Next.js client navigation/prefetch is a fetch(), not a document navigation.
+  // A saved Flight response can refer to chunks from a previous deployment.
+  // Always fetch it fresh, including when an old response exists in CacheStorage.
+  const flight = e.request.headers.has('RSC') ||
+    e.request.headers.has('Next-Router-Prefetch') ||
+    e.request.headers.has('Next-Router-State-Tree') ||
+    (e.request.headers.get('Accept') || '').includes('text/x-component') ||
+    url.searchParams.has('_rsc');
+  if (flight) {
+    e.respondWith(fetch(e.request, { cache: 'no-store' }));
+    return;
+  }
 
   // الفيديو والصوت (مثل مقطع فهيم /media/elephant.mp4): للشبكة مباشرة — سفاري يطلبهما
   // بأجزاء (Range) ونسخة كاملة مخزّنة تمنع تشغيلهما على الآيفون والآيباد
@@ -52,7 +65,8 @@ self.addEventListener('fetch', e => {
     caches.match(e.request).then(cached => {
       if (cached) return cached;
       return fetch(e.request).then(res => {
-        if (res.ok && res.type !== 'opaque') {
+        const type = res.headers.get('Content-Type') || '';
+        if (res.ok && res.type !== 'opaque' && !/^text\/(?:x-component|html)\b/i.test(type)) {
           const clone = res.clone();
           caches.open(CACHE).then(c => c.put(e.request, clone));
         }

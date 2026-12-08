@@ -1,9 +1,12 @@
 'use client';
+import {useEffect} from 'react';
+import {recoverAssetError,retryAppPage} from '../lib/app-error-recovery';
 
 /* Catches errors thrown in the root layout itself. It replaces the whole document,
    so it must render its own <html>/<body> and cannot rely on globals.css or the
    layout font — all styles are inlined, with a system Arabic font fallback. */
 export default function GlobalError({ error, reset }) {
+  useEffect(()=>{recoverAssetError(error)},[error]);
   return (
     <html lang="ar" dir="rtl">
       <body style={{ margin: 0 }}>
@@ -24,7 +27,7 @@ export default function GlobalError({ error, reset }) {
           </p>
           <div style={{ display: 'flex', gap: 12, flexWrap: 'wrap', justifyContent: 'center' }}>
             <button
-              onClick={() => reset()}
+              onClick={() => retryAppPage(reset)}
               style={{
                 background: '#E8B84B', color: '#1A2B4A', border: 'none',
                 borderRadius: 14, padding: '13px 30px', fontWeight: 800, fontSize: '1rem',
