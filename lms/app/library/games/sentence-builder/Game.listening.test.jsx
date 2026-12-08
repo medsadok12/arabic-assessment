@@ -6,24 +6,27 @@ import {freshSentences} from '../../../../lib/sentence-builder';
 import Game from './Game';
 
 const sound=vi.hoisted(()=>({recording:vi.fn(),clip:vi.fn(),unlock:vi.fn(),preload:vi.fn(),stop:vi.fn(),dispose:vi.fn(),effect:vi.fn(),onEnd:null}));
+const screen=vi.hoisted(()=>({supported:false,fullscreen:false,request:vi.fn(),exit:vi.fn(),error:null}));
 vi.mock('next/link',()=>({default:({children,...props})=><a {...props}>{children}</a>}));
 vi.mock('../../../../lib/child-fetch',()=>({getActiveChildTab:()=>null,childFetch:vi.fn()}));
 vi.mock('../../../../lib/fresh-fetch',()=>({freshFetch:vi.fn(),freshUrl:x=>x}));
 vi.mock('../../../../lib/sentence-builder-audio',()=>({sentenceAudio:()=>sound}));
+vi.mock('../../../../lib/use-story-fullscreen',()=>({useStoryFullscreen:()=>screen}));
 let host,root;
 beforeEach(()=>{
  globalThis.React=React;globalThis.IS_REACT_ACT_ENVIRONMENT=true;
  window.matchMedia=()=>({matches:true});
  vi.clearAllMocks();sound.onEnd=null;sound.recording.mockResolvedValue(true);sound.unlock.mockResolvedValue(true);
+ screen.supported=false;screen.fullscreen=false;screen.request.mockResolvedValue(false);
  sound.clip.mockImplementation(async(url,end)=>{sound.onEnd=end;return true});
  host=document.createElement('div');document.body.append(host);root=createRoot(host);
 });
 afterEach(async()=>{await act(async()=>root.unmount());host.remove();delete globalThis.IS_REACT_ACT_ENVIRONMENT;delete globalThis.React;vi.restoreAllMocks()});
-async function render(extra={},settings={}){
+async function render(extra={},settings={},props={}){
  const config=freshSentences();config.lessons=config.lessons.slice(0,1);
  Object.assign(config.settings,settings);
  Object.assign(config.lessons[0],{prompt_language:'en',english_text:'This is my book.',english_audio_url:'/english-book.mp3',audio_url:'/arabic-book.mp3'},extra);
- await act(async()=>root.render(<Game staff previewConfig={config} initialContent={{config}}/>));
+ await act(async()=>root.render(<Game staff previewConfig={config} initialContent={{config}} {...props}/>));
 }
 async function click(selector){const el=host.querySelector(selector);expect(el).not.toBeNull();await act(async()=>el.click())}
 async function correct(){await click('.sb-bank [data-slot="1"]');await click('.sb-bank [data-slot="2"]');await click('.sb-cta')}
@@ -43,4 +46,21 @@ describe('استمع بالإنجليزية ثم ابنِ الجملة العر�
  it('يعرض النص الإنجليزي عند تعطيل التسجيل ولا يشغّل قراءة الإجابة المعطّلة',async()=>{await render({prompt_audio_enabled:false,answer_audio_enabled:false});expect(host.textContent).toContain('This is my book.');expect(host.querySelector('[aria-label="Listen in English"]')).toBeNull();await correct();expect(sound.recording).not.toHaveBeenCalled();expect(sound.clip).not.toHaveBeenCalled();expect(host.querySelector('.sb-answer-audio')).toBeNull()});
  it('يتيح إعادة الصوت والمتابعة بعد فشل ملف الإجابة دون صوت بديل',async()=>{sound.clip.mockResolvedValue(false);await render();await correct();expect(host.textContent).toContain('Tap to hear the Arabic sentence.');expect(host.querySelector('.sb-cta').disabled).toBe(false);expect(host.querySelector('.sb-answer-audio').disabled).toBe(false);expect(sound.effect).not.toHaveBeenCalledWith('success',expect.anything())});
  it('يحافظ على السؤال العربي القديم والاستماع إلى تسجيله الأصلي',async()=>{await render({prompt_language:'ar'});await click('.sb-picture-btn');expect(sound.recording.mock.calls[0][0]).toBe('/arabic-book.mp3');expect(host.textContent).not.toContain('Listen in English');await correct();expect(sound.clip).not.toHaveBeenCalled();expect(host.querySelector('.sb-answer-audio')).toBeNull()});
+ it('يطلب ملء شاشة الهاتف من التفاعل الأول فقط، ويترك إعادة الطلب لزر واضح',async()=>{
+  screen.supported=true;await render({},{},{embedded:false});
+  expect(screen.request).not.toHaveBeenCalled();expect(host.querySelector('[aria-label="تعديل التدريب"]')).not.toBeNull();
+  expect(document.documentElement.classList.contains('sb-focus')).toBe(true);
+  await click('[aria-label="Listen in English"]');expect(screen.request).toHaveBeenCalledOnce();
+  await click('.sb-bank [data-slot="1"]');expect(screen.request).toHaveBeenCalledOnce();
+  await click('[aria-label="ملء الشاشة"]');expect(screen.request).toHaveBeenCalledTimes(2);
+ });
+ it('يبقي معاينة المحرر داخل صفحتها دون طلب ملء الشاشة',async()=>{
+  screen.supported=true;await render();await click('[aria-label="Listen in English"]');
+  expect(screen.request).not.toHaveBeenCalled();expect(host.querySelector('[aria-label="ملء الشاشة"]')).toBeNull();
+  expect(document.documentElement.classList.contains('sb-focus')).toBe(false);
+ });
+ it('يبقي الخروج إلى المكتبة متاحًا عند إكمال اللعبة في ملء الشاشة',async()=>{
+  await render({},{},{embedded:false});await correct();await act(async()=>sound.onEnd());await click('.sb-cta');
+  expect(host.textContent).toContain('أكملتَ جميع الجمل');expect(host.querySelector('[aria-label="الخروج إلى المكتبة"]').getAttribute('href')).toBe('/library');
+ });
 });

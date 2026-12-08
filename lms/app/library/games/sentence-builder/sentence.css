@@ -42,7 +42,6 @@
 .sb-tools .sb-help-row,.sb-tools .sb-wallet{padding:0}
 .sb-action{padding:12px 22px 16px}
 .sb-feedback:not(:empty){margin-bottom:10px;min-height:0}
-.sb-action-float{position:fixed;z-index:40;left:50%;transform:translateX(-50%);width:min(530px,100%);border-radius:18px 18px 0 0;box-shadow:0 -10px 24px #1a2b4a24;padding-bottom:calc(14px + env(safe-area-inset-bottom,0px))}
 @media(max-width:640px){.sb-wrap{padding:0 0 12px}.sb-main{padding:14px 16px 0}.sb-wrap h1{font-size:22px}.sb-dialogue{min-height:0;padding:0}.sb-picture{width:128px;height:128px;flex-basis:auto;font-size:min(var(--sb-picture,120px),110px)}.sb-answer{min-height:76px}.sb-bank{min-height:0}.sb-action{padding:10px 16px 14px}}
 @media(min-width:980px){
  .sb-board{max-width:980px;display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);grid-template-areas:"side play" "side action"}
@@ -77,30 +76,92 @@
  .sb-board .sb-feedback{font-size:24px}
  .sb-board .sb-cta{min-height:68px;font-size:25px}
 }
-/* ═══ الجوال فقط: شاشة لعب كاملة ثابتة (طلب الأستاذ محمد 2026-10-30) ═══
-   يختفي شريطا الموقع أعلى الشاشة وأسفلها وأي نافذة عائمة، وتملأ اللعبة الشاشة بلا نزول، ويُخرج زر «✕ خروج» إلى المكتبة.
-   Game.jsx يضع html.sb-focus خارج معاينة المعلم؛ الحاسوب والآيباد (أعرض من 700px) لا يتأثران */
-.sb-exit{display:none}
-@media (max-width:700px){
- html.sb-focus,html.sb-focus body{overflow:hidden;overscroll-behavior:none}
+/* عناصر التحكم تبقى في صف واحد؛ معاينة المعلم لا تحجز شريطًا إضافيًا. */
+.sb-artwork{display:contents}
+.sb-help{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.sb-manage{display:inline-flex;align-items:center;justify-content:center;flex:0 0 48px;min-width:48px;min-height:48px;border-radius:12px;background:#f1ecdf;color:var(--sb-ink);font:24px/1 Arial,sans-serif;text-decoration:none}
+.sb-fullscreen,.sb-exit,.sb-instruction-short{display:none}
+.sb-cta{display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap}
+.sb-cta span[lang=en]{font:500 18px/1.3 Arial,sans-serif}
+.sb-answer-audio{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
+.sb-answer-audio span{font:inherit}
+.sb-answer-audio span[lang=en]{font:400 16px/1.3 Arial,sans-serif}
+/* الهاتف: ارتفاع الشاشة الفعلي موزّع بين اللعب والنتيجة. الصورة تأخذ الباقي،
+   ولا يطفو زر المتابعة فوق الكلمات. يشمل الهاتف الأفقي دون تغيير لوحة التحرير. */
+@media (max-width:700px), (max-height:500px) and (max-width:980px){
+ html.sb-focus,html.sb-focus body{height:100%;overflow:hidden;overscroll-behavior:none}
  html.sb-focus .navbar,html.sb-focus .nav-bottom-bar{display:none!important}
- html.sb-focus .sb-wrap{position:fixed;inset:0;z-index:2000000;margin:0;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px);background:var(--sb-bg);display:flex;flex-direction:column}
- html.sb-focus .sb-staff{margin:8px 12px 4px}
- html.sb-focus .sb-app{flex:1;min-height:0;width:100%;max-width:none;border-radius:0;box-shadow:none;display:flex;flex-direction:column}
- html.sb-focus .sb-loading,html.sb-focus .sb-finish{flex:1;display:flex;flex-direction:column;justify-content:center;overflow-y:auto}
- html.sb-focus .sb-loading .sb-exit{position:absolute;top:calc(12px + env(safe-area-inset-top,0px));inset-inline-start:16px}
- html.sb-focus .sb-board .sb-main{flex:1;min-height:0;overflow-y:auto;display:flex;flex-direction:column;padding:10px 16px 0}
- html.sb-focus .sb-board .sb-side{flex:1 0 auto;display:flex;flex-direction:column}
- html.sb-focus .sb-board .sb-dialogue{flex:1;justify-content:center}
- html.sb-focus .sb-board .sb-play{flex:0 0 auto}
- html.sb-focus .sb-top{margin-bottom:6px;gap:10px}
- html.sb-focus .sb-exit{display:inline-flex;order:-1;align-items:center;justify-content:center;flex:0 0 auto;min-height:44px;padding:0 14px;border-radius:12px;background:#1a2b4a;color:#fff;font:700 16px var(--font-cairo),Tahoma,sans-serif;text-decoration:none;white-space:nowrap}
- html.sb-focus .sb-sound{flex-basis:44px;width:44px;height:44px}
- html.sb-focus .sb-wrap h1{font-size:21px;margin:0 0 2px}
- html.sb-focus .sb-review{font-size:13.5px;padding:3px 12px;margin:2px auto 4px}
- /* الصورة تكبر على الجوال الطويل وتصغر على القصير لتبقى الجملة والكلمات و«تحقّق» في الشاشة */
- html.sb-focus .sb-picture{width:clamp(110px,calc(100vh - 520px),220px);height:clamp(110px,calc(100vh - 520px),220px);font-size:clamp(80px,calc((100vh - 520px) * .7),150px)}
- html.sb-focus .sb-picture{width:clamp(110px,calc(100dvh - 520px),220px);height:clamp(110px,calc(100dvh - 520px),220px);font-size:clamp(80px,calc((100dvh - 520px) * .7),150px)}
- html.sb-focus .sb-board .sb-action{flex:0 0 auto;padding:10px 16px 12px}
+ html.sb-focus .sb-wrap{position:fixed;inset:0;z-index:2000000;width:100%;height:100vh;height:100dvh;min-height:0;margin:0;padding:env(safe-area-inset-top,0px) env(safe-area-inset-right,0px) env(safe-area-inset-bottom,0px) env(safe-area-inset-left,0px);background:var(--sb-bg);overflow:hidden}
+ html.sb-focus .sb-app{display:grid;grid-template-rows:minmax(0,1fr) auto;width:100%;height:100%;min-height:0;max-width:none;margin:0;border-radius:0;box-shadow:none}
+ html.sb-focus .sb-board .sb-main{display:grid;grid-template-rows:auto auto minmax(0,1fr) auto;gap:8px;min-height:0;padding:10px 16px 8px;overflow:hidden}
+ html.sb-focus .sb-board .sb-side{display:contents}
+ html.sb-focus .sb-board .sb-play{display:grid;gap:8px;min-width:0;padding:0}
+ html.sb-focus .sb-top{gap:6px;margin:0;min-width:0}
+ html.sb-focus .sb-sound,html.sb-focus .sb-manage,html.sb-focus .sb-fullscreen,html.sb-focus .sb-exit{display:inline-flex;align-items:center;justify-content:center;flex:0 0 48px;width:48px;height:48px;min-width:48px;min-height:48px;margin:0;padding:0;border:0;border-radius:14px;background:#f1ecdf;color:var(--sb-ink);font:24px/1 Arial,sans-serif;text-decoration:none}
+ html.sb-focus .sb-exit{order:-1;background:#1a2b4a;color:#fff}
+ html.sb-focus .sb-count{min-width:36px;font-size:16px;text-align:center;white-space:nowrap}
+ html.sb-focus .sb-progress{min-width:12px;height:10px}
+ html.sb-focus .sb-wrap h1{font-size:20px;line-height:1.35;margin:0;text-align:center}
+ html.sb-focus .sb-language-instruction{font-size:18px;line-height:1.3;margin:3px 0 0}
+ html.sb-focus .sb-instruction-full{display:none}
+ html.sb-focus .sb-instruction-short{display:inline}
+ html.sb-focus .sb-subtitle{font-size:18px;line-height:1.3;margin:3px 0 0;text-align:center}
+ html.sb-focus .sb-review{font-size:14px;line-height:1.3;padding:3px 8px;margin:4px auto 0}
+ html.sb-focus .sb-board .sb-dialogue{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:0;margin:0;padding:4px 0}
+ html.sb-focus .sb-artwork{display:flex;align-items:center;justify-content:center;flex:1 1 0;min-height:0;width:100%}
+ html.sb-focus .sb-picture{flex:0 1 auto;min-height:48px;width:auto;height:100%;aspect-ratio:1;max-width:min(72vw,300px);max-height:300px;font-size:clamp(64px,20dvh,170px)}
+ html.sb-focus .sb-picture img{min-height:0;object-fit:contain}
+ html.sb-focus .sb-badge{width:48px;height:48px;inset-inline-start:0;bottom:0;font-size:22px}
+ html.sb-focus .sb-listen-cap{flex:none;min-height:0;margin:0;font-size:18px;line-height:1.3;text-align:center}
+ html.sb-focus .sb-english-text{flex:none;font-size:22px;line-height:1.25;margin:0}
+ html.sb-focus .sb-answer{gap:6px;min-height:60px;margin:0;padding:6px 0}
+ html.sb-focus .sb-word{font-size:min(var(--sb-word,24px),28px);line-height:1.35;min-height:48px;padding:4px 10px;border-radius:12px;border-bottom-width:4px}
+ html.sb-focus .sb-bank{gap:8px;min-height:0;margin:0}
+ html.sb-focus .sb-sentence{min-height:48px;padding:6px 12px;font-size:28px;line-height:1.4}
+ html.sb-focus .sb-answer-audio{min-height:48px;margin:0;padding:4px 10px;font-size:18px;line-height:1.3}
+ html.sb-focus .sb-tools{justify-content:space-between;gap:6px 10px;padding:0;flex-wrap:nowrap}
+ html.sb-focus .sb-help-row{gap:8px;padding:0;flex-wrap:nowrap;font-size:14px;line-height:1.3}
+ html.sb-focus .sb-help{min-height:48px;font-size:18px;padding:4px 10px;white-space:nowrap}
+ html.sb-focus .sb-wallet{padding:0;font-size:14px;line-height:1.3}
+ html.sb-focus .sb-action-slot{min-height:0}
+ html.sb-focus .sb-board .sb-action{padding:8px 16px 12px;border-radius:0;box-shadow:0 -4px 20px #1a2b4a08}
+ html.sb-focus .sb-feedback{display:flex;align-items:center;justify-content:center;gap:2px 12px;flex-wrap:wrap;font-size:19px;line-height:1.35;text-align:center}
+ html.sb-focus .sb-feedback:not(:empty){margin-bottom:7px}
+ html.sb-focus .sb-feedback strong{display:inline;font-size:16px;white-space:nowrap}
+ html.sb-focus .sb-feedback>span{flex-basis:100%}
+ html.sb-focus .sb-cta{min-height:52px;margin:0;font-size:22px;line-height:1.3;padding:7px 12px;border-radius:14px}
+ html.sb-focus .sb-refresh{min-height:48px;margin:5px auto 0}
+ html.sb-focus .sb-loading,html.sb-focus .sb-finish{grid-row:1/-1;min-height:0;padding:24px 16px;display:flex;flex-direction:column;justify-content:center;align-items:center}
+ html.sb-focus .sb-loading .sb-exit,html.sb-focus .sb-finish .sb-exit{position:absolute;top:calc(10px + env(safe-area-inset-top,0px));inset-inline-start:16px}
+ html.sb-focus .sb-finish>div{font-size:clamp(48px,12dvh,90px)}
+ html.sb-focus .sb-finish button,html.sb-focus .sb-finish a{max-width:420px;margin-top:16px;min-height:48px}
 }
-
+@media (max-width:700px) and (max-height:650px){
+ html.sb-focus .sb-board .sb-main{gap:6px;padding:6px 12px}
+ html.sb-focus .sb-wrap h1{font-size:18px}
+ html.sb-focus .sb-listen-cap{font-size:16px}
+ html.sb-focus .sb-english-text{font-size:20px}
+ html.sb-focus .sb-answer{min-height:54px;padding:3px 0}
+ html.sb-focus .sb-board .sb-play{gap:6px}
+ html.sb-focus .sb-board .sb-action{padding:6px 12px 9px}
+ html.sb-focus .sb-right .sb-language-instruction{display:none}
+}
+@media (max-height:500px) and (max-width:980px) and (orientation:landscape){
+ html.sb-focus .sb-board .sb-main{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);grid-template-rows:auto auto minmax(0,1fr);gap:4px 18px;padding:6px 16px}
+ html.sb-focus .sb-top{grid-column:1/-1;grid-row:1}
+ html.sb-focus .sb-instructions{grid-column:1;grid-row:2}
+ html.sb-focus .sb-board .sb-dialogue{grid-column:1;grid-row:3;gap:3px;padding:0}
+ html.sb-focus .sb-board .sb-play{grid-column:2;grid-row:2/4;align-self:center;gap:4px}
+ html.sb-focus .sb-wrap h1{font-size:18px}
+ html.sb-focus .sb-english .sb-instructions h1{display:none}
+ html.sb-focus .sb-language-instruction{margin:0}
+ html.sb-focus .sb-listen-cap{font-size:16px}
+ html.sb-focus .sb-english-text{font-size:20px}
+ html.sb-focus .sb-picture{max-width:240px;font-size:90px}
+ html.sb-focus .sb-answer{min-height:52px;padding:2px 0}
+ html.sb-focus .sb-sentence{font-size:26px}
+ html.sb-focus .sb-bank{gap:6px}
+ html.sb-focus .sb-board .sb-action{padding:5px 16px 9px}
+ html.sb-focus .sb-feedback{font-size:18px;line-height:1.25}
+ html.sb-focus .sb-feedback:not(:empty){margin-bottom:4px}
+}
