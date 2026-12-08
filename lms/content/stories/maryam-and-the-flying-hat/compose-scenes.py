@@ -5,6 +5,7 @@ polygons as the interactive scene, so loading does not swap the illustration.
 Run from any directory with Python/Pillow after editing scene-layout.json.
 """
 import json
+import argparse
 from pathlib import Path
 
 from PIL import Image, ImageChops, ImageDraw, ImageOps
@@ -13,6 +14,7 @@ from PIL import Image, ImageChops, ImageDraw, ImageOps
 HERE = Path(__file__).resolve().parent
 PUBLIC = HERE.parents[2] / "public"
 PLAN = json.loads((HERE / "scene-layout.json").read_text())
+STORY = json.loads((HERE / "story.json").read_text())
 WIDTH, HEIGHT = PLAN["canvas"]["width"], PLAN["canvas"]["height"]
 
 
@@ -48,13 +50,18 @@ def render(page):
             layers.append((item["foregroundZ"], foreground))
     for _, layer in sorted(layers, key=lambda entry: entry[0]):
         canvas.alpha_composite(layer)
-    output = PUBLIC / f"story-scenes/maryam-hat/page-{page['number']:02}.webp"
+    output = PUBLIC / STORY["pages"][page["number"] - 1]["image"].lstrip("/")
     canvas.convert("RGB").save(output, quality=95, method=6)
     return canvas.convert("RGB")
 
 
 if __name__ == "__main__":
-    frames = [render(page) for page in PLAN["pages"]]
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--pages", nargs="+", type=int, default=list(range(1, 8)))
+    selected = set(parser.parse_args().pages)
+    frames = [render(page) if page["number"] in selected else
+              Image.open(PUBLIC / STORY["pages"][page["number"] - 1]["image"].lstrip("/")).convert("RGB")
+              for page in PLAN["pages"]]
     sheet = Image.new("RGB", (1200, 900), "#eeeeee")
     draw = ImageDraw.Draw(sheet)
     for index, frame in enumerate(frames):
