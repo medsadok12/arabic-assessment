@@ -65,10 +65,11 @@ export default function StorySceneEditor({value,onChange,uploadImage,uploadAudio
           {parents.map(item=><option key={item.id} value={item.id}>{item.word||item.id}</option>)}
         </select>
       </label>
-      <p style={{fontSize:13,lineHeight:1.7,margin:'6px 0'}}>عند إخراج الحامل ينتقل هذا العنصر معه. يبقى قابلًا للاختيار منفردًا من الصورة.</p>
+      <p style={{fontSize:13,lineHeight:1.7,margin:'6px 0'}}>عند إخراج الحامل يظهر هذا العنصر معه، إلا إذا اختير عرض الحامل وحده عند التعريف. يبقى قابلًا للاختيار منفردًا من الصورة.</p>
       {[
         ['enabled','تفعيل هذا العنصر'],['imageEnabled','إظهار صورة هذا العنصر'],['audioEnabled','تشغيل صوته'],
         ['motionEnabled','تحريك هذا العنصر'],['labelEnabled','إظهار اسمه'],['arrowEnabled','إظهار سهمه'],
+        ['includeChildrenInSelection','إظهار العناصر التابعة مع الاسم'],
       ].map(([key,label])=><label key={key} style={control}><input type="checkbox" checked={selected[key]} onChange={event=>patchItem(selected.id,{[key]:event.target.checked})}/>{label}</label>)}
       {selected.imageUrl&&<img src={selected.imageUrl} alt={selected.word||'صورة العنصر'} style={{width:'100%',height:150,objectFit:'contain',background:'#fffdf5'}}/>}
       <label style={{display:'block',fontSize:14,fontWeight:700}}>رابط صورة العنصر الشفافة

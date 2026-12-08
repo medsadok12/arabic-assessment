@@ -61,7 +61,8 @@
                 15
               ]
             ],
-            "parentId": ""
+            "parentId": "",
+            "includeChildrenInSelection": false
           },
           {
             "id": "hat",
@@ -136,7 +137,8 @@
             "zIndex": 10,
             "foregroundZ": 40,
             "foreground": [],
-            "parentId": ""
+            "parentId": "",
+            "includeChildrenInSelection": false
           },
           {
             "id": "hat",
@@ -191,7 +193,8 @@
             "zIndex": 10,
             "foregroundZ": 40,
             "foreground": [],
-            "parentId": ""
+            "parentId": "",
+            "includeChildrenInSelection": false
           },
           {
             "id": "hat",
@@ -246,7 +249,8 @@
             "zIndex": 10,
             "foregroundZ": 40,
             "foreground": [],
-            "parentId": ""
+            "parentId": "",
+            "includeChildrenInSelection": false
           },
           {
             "id": "dog",
@@ -321,7 +325,8 @@
             "zIndex": 10,
             "foregroundZ": 40,
             "foreground": [],
-            "parentId": ""
+            "parentId": "",
+            "includeChildrenInSelection": false
           },
           {
             "id": "dog",
@@ -425,7 +430,8 @@
                 56
               ]
             ],
-            "parentId": ""
+            "parentId": "",
+            "includeChildrenInSelection": false
           },
           {
             "id": "dog",
@@ -521,7 +527,8 @@
                 14
               ]
             ],
-            "parentId": ""
+            "parentId": "",
+            "includeChildrenInSelection": false
           },
           {
             "id": "hat",

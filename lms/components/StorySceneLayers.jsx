@@ -194,7 +194,7 @@ export default function StorySceneLayers({contentRef,config,active=true,locked=f
   const interactionAllowed=useRef(canInteract);interactionAllowed.current=canInteract;
   // يبقى تركيب الصورة ثابتًا؛ القفل يمنع التعلم باللمس حتى اكتمال قراءة الصفحة.
   const visibleSelection=canInteract?selection:null;
-  const hiddenIds=new Set(visibleSelection?.members.map(member=>member.item.id));
+  const hiddenIds=new Set(visibleSelection?.hiddenMembers.map(member=>member.item.id));
   const {play:playAudio,stop,failed,playingId}=useStoryWordAudio({enabled:canInteract&&sound&&config.audioEnabled,resolveAudioSource});
   const play=useCallback(item=>{if(!interactionAllowed.current)return;interaction.current?.();return playAudio(item);},[playAudio]);
   useEffect(()=>{onAudioStop?.(stop);return()=>onAudioStop?.(null);},[onAudioStop,stop]);
@@ -250,14 +250,18 @@ export default function StorySceneLayers({contentRef,config,active=true,locked=f
   const choose=(item,event)=>{
     if(!interactionAllowed.current||!ready||assetError||selection)return;
     event?.preventDefault();event?.stopPropagation();
-    const members=storySceneLinkedItems(items,item.id).map(member=>({item:member,
+    const hiddenMembers=storySceneLinkedItems(items,item.id).map(member=>({item:member,
       rect:buttons.current.get(member.id)?.getBoundingClientRect(),mask:masks.current.get(member.id)}));
-    if(!members.length||members.some(member=>!member.mask||!member.rect))return;
+    if(!hiddenMembers.length||hiddenMembers.some(member=>!member.mask||!member.rect))return;
+    // Hide carried objects in the original scene too, even when the naming
+    // picture teaches the parent alone. Restore the whole group on return.
+    const members=item.includeChildrenInSelection===false
+      ?hiddenMembers.filter(member=>member.item.id===item.id):hiddenMembers;
     const selected=members.find(member=>member.item.id===item.id),mask=selected.mask;
     const grouped=members.length>1;
     const from=grouped?storySceneBounds(members.map(member=>member.rect)):storySceneContainedRect(selected.rect,mask.width,mask.height);
     if(!from?.width)return;
-    setSelection({item,members,from,naturalWidth:grouped?from.width:mask.width,naturalHeight:grouped?from.height:mask.height,mask});play(item);
+    setSelection({item,members,hiddenMembers,from,naturalWidth:grouped?from.width:mask.width,naturalHeight:grouped?from.height:mask.height,mask});play(item);
   };
   const hit=(x,y)=>storyScenePick(items.map(item=>({item,rect:sourceRect(item),mask:masks.current.get(item.id)})),x,y);
   const click=event=>{

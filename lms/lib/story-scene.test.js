@@ -86,6 +86,20 @@ describe('المشهد القابل لفصل عناصره',()=>{
     const rabbit=normalizeStoryScene({enabled:true,items:[{id:'rabbit',word:'أَرْنَبٌ',imageUrl:'/rabbit.webp'},{id:'box',word:'صُنْدُوقٌ',imageUrl:'/box.webp'}]});
     expect(rabbit.items[0].parentId).toBe('');expect(storySceneLinkedItems(rabbit.items,'rabbit')).toEqual([rabbit.items[0]]);
   });
+  it('يحفظ عرض الحامل وحده دون حذف توابعه أو ارتباطها ووسائطها',()=>{
+    const defaults=normalizeStoryScene({items:[{id:'maryam',word:'بِنْتٌ'}]});
+    expect(defaults.items[0].includeChildrenInSelection).toBe(true);
+    const scene=normalizeStoryScene({enabled:true,items:[
+      {id:'maryam',word:'بِنْتٌ',imageUrl:'/maryam.webp',audioUrl:'/girl.mp3',includeChildrenInSelection:false},
+      {id:'hat',parentId:'maryam',word:'قُبَّعَةٌ',imageUrl:'/hat.webp',audioUrl:'/hat.mp3'},
+    ]});
+    const saved=readStoryLearning(writeStoryLearning('<p>مَرْيَمُ.</p>',{imageScene:scene})).imageScene;
+    expect(saved).toEqual(scene);
+    expect(saved.items[0].includeChildrenInSelection).toBe(false);
+    expect(saved.items[1]).toMatchObject({parentId:'maryam',imageUrl:'/hat.webp',audioUrl:'/hat.mp3'});
+    // The relationship remains intact for source hiding and restoration.
+    expect(storySceneLinkedItems(saved.items,'maryam').map(item=>item.id)).toEqual(['maryam','hat']);
+  });
   it('يتوقف عند الأعضاء المعطلة ويحفظ الروابط والوسائط دون التعليق في دورة',()=>{
     const config=normalizeStoryScene({enabled:true,items:[
       {id:'noor',word:'نور',imageUrl:'/noor.webp'},

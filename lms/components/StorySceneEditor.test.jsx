@@ -24,6 +24,18 @@ const select=(name,value)=>act(()=>{const input=field(name,'select');input.value
 const toggle=name=>act(()=>field(name,'input[type="checkbox"]').click());
 
 describe('تحرير ارتباط العناصر دون فقد الوسائط أو خيارات الإدارة',()=>{
+  it('يحفظ اختيار عرض الحامل وحده مستقلاً عن ارتباط التوابع والوسائط',()=>{
+    render(initial);
+    expect(field('إظهار العناصر التابعة مع الاسم','input[type="checkbox"]').checked).toBe(true);
+    toggle('إظهار العناصر التابعة مع الاسم');
+    expect(saved.items.find(item=>item.id==='noor')).toMatchObject({includeChildrenInSelection:false,imageUrl:'/noor.webp',audioUrl:'/noor.mp3',enabled:false});
+    expect(saved.items.find(item=>item.id==='jug').parentId).toBe('noor');
+    select('العنصر','jug');select('العنصر','noor');
+    expect(field('إظهار العناصر التابعة مع الاسم','input[type="checkbox"]').checked).toBe(false);
+    toggle('إظهار العناصر التابعة مع الاسم');
+    expect(saved.items.find(item=>item.id==='noor').includeChildrenInSelection).toBe(true);
+    expect(saved.items.find(item=>item.id==='water').parentId).toBe('jug');
+  });
   it('يمنع اختيار النفس والأحفاد ويسمح بالأب المعطل، مع بقاء الربط عند تعطيل الخيارات',()=>{
     render(initial);
     expect([...field('يتحرك مع العنصر الحامل','select').options].map(option=>option.value)).toEqual(['','dish']);

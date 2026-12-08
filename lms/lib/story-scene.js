@@ -30,6 +30,7 @@ export function normalizeStoryScene(value) {
       imageUrl:storySceneUrl(item.imageUrl),imageEnabled:item.imageEnabled!==false,
       audioUrl:storySceneUrl(item.audioUrl),audioEnabled:item.audioEnabled!==false,
       motionEnabled:item.motionEnabled!==false,labelEnabled:item.labelEnabled!==false,arrowEnabled:item.arrowEnabled!==false,
+      includeChildrenInSelection:item.includeChildrenInSelection!==false,
       x:number(item.x,35,0,100-width),y:number(item.y,35,0,100-height),width,height,
       zIndex:number(item.zIndex,index,0,40),foregroundZ:number(item.foregroundZ,index+2,0,40),
       foreground:foreground.length>=3?foreground:[],

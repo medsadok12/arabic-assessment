@@ -51,6 +51,8 @@ export function validateMaryamPlan(story,plan) {
       const original=scene.config.items.find(original=>original.id===item.id);
       assert(['x','y','width','height'].every(key=>item[key]===original[key]),'Object bounds exceed the canvas');
     }
+    const maryam=normalized.items.find(item=>item.id==='maryam');
+    assert(maryam.includeChildrenInSelection===false,'Maryam naming selection must show the girl alone');
     const hat=normalized.items.find(item=>item.id==='hat');
     assert(hat.parentId===([1,6,7].includes(page.number)?'maryam':[4,5].includes(page.number)?'dog':''),'Hat must move with its current carrier only');
   }

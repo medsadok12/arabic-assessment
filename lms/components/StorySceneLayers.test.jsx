@@ -55,6 +55,50 @@ const sourceIds=()=>[...host.querySelectorAll('.story-scene-picture [data-story-
 const groupIds=()=>[...host.querySelectorAll('[data-story-scene-group] [data-story-scene-member]')].map(el=>el.dataset.storySceneMember);
 
 describe('العناصر المرتبطة بحامل مع الفصل المستقل والعودة',()=>{
+  it('يعرض الحامل وحده ويخفي جميع توابعه من الخلفية حتى الإرجاع',()=>{
+    const alone={...linkedConfig,items:linkedConfig.items.map(item=>item.id==='noor'?{...item,includeChildrenInSelection:false}:item)};
+    sourceFrames(alone);mount({config:alone});ready();selectItem('noor');
+    const modal=host.querySelector('[data-story-scene-modal]');
+    expect(modal.querySelector('[data-story-scene-object="noor"]')).not.toBeNull();
+    expect(modal.querySelector('[data-story-scene-group]')).toBeNull();
+    expect([...modal.querySelectorAll('img')].map(image=>image.getAttribute('src'))).toEqual(['/noor.webp']);
+    expect(sourceIds()).toEqual(['dish','dish-water','bird']);
+    expect(host.querySelectorAll('img[src="/jug.webp"]')).toHaveLength(0);
+    expect(host.querySelectorAll('img[src="/water.webp"]')).toHaveLength(0);
+    expect(audio.play).toHaveBeenLastCalledWith(expect.objectContaining({id:'noor'}));
+    returnItem();expect(sourceIds()).toEqual(alone.items.map(item=>item.id));
+    selectItem('jug');expect(groupIds()).toEqual(['jug','water']);
+    expect(alone.items.find(item=>item.id==='jug').parentId).toBe('noor');
+  });
+  it('يعيد الحامل وتوابعه المخفية عند إعادة قفل القراءة دون نافذة قديمة',()=>{
+    const alone={...linkedConfig,items:linkedConfig.items.map(item=>item.id==='noor'?{...item,includeChildrenInSelection:false}:item)};
+    sourceFrames(alone);mount({config:alone});ready();selectItem('noor');
+    expect(sourceIds()).toEqual(['dish','dish-water','bird']);
+    mount({config:alone,locked:true});
+    expect(host.querySelector('[data-story-scene-modal]')).toBeNull();
+    expect(sourceIds()).toEqual(alone.items.map(item=>item.id));
+    expect([...host.querySelectorAll('.story-scene-picture button')].every(button=>button.disabled)).toBe(true);
+    mount({config:alone,locked:false});expect(host.querySelector('[data-story-scene-modal]')).toBeNull();
+    selectItem('noor');expect(sourceIds()).toEqual(['dish','dish-water','bird']);
+  });
+  it('يعيد الحامل المنفرد إلى حدوده الحالية ويعيد توابعه بعد انتهاء الحركة فقط',()=>{
+    const alone={...linkedConfig,items:linkedConfig.items.map(item=>item.id==='noor'?{...item,includeChildrenInSelection:false}:item)},animations=[];
+    Object.defineProperty(HTMLElement.prototype,'animate',{configurable:true,value:function(frames,options){
+      const animation={cancel:vi.fn(),onfinish:null};animations.push({frames,options,animation});return animation;
+    }});
+    try {
+      content.innerHTML='<div class="story-page-illustrations"><img src="/original.webp"></div>';
+      Object.defineProperties(content.querySelector('img'),{naturalWidth:{value:1000},naturalHeight:{value:500}});
+      const resize=sourceFrames(alone,box(100,20,800,400));mount({config:alone});ready();selectItem('noor');
+      expect(host.querySelector('[data-story-scene-group]')).toBeNull();
+      resize(box(20,30,400,200));act(()=>window.dispatchEvent(new Event('resize')));returnItem();
+      const returning=animations.at(-1);
+      expect(returning.options.duration).toBe(260);
+      expect(returning.frames[1].transform).toBe('translate(-80px,-60px) scale(0.2222222222222222,0.2222222222222222)');
+      expect(sourceIds()).toEqual(['dish','dish-water','bird']);
+      act(()=>returning.animation.onfinish());expect(sourceIds()).toEqual(alone.items.map(item=>item.id));
+    }finally{delete HTMLElement.prototype.animate;}
+  });
   it('يرسم السهم إلى بكسلات الجسم غير المربع عند تفعيله فقط',()=>{
     vi.spyOn(SVGElement.prototype,'getBoundingClientRect').mockReturnValue(box(0,0,800,600));
     vi.spyOn(HTMLImageElement.prototype,'naturalWidth','get').mockReturnValue(2);
