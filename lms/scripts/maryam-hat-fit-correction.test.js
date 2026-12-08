@@ -8,6 +8,9 @@ import { readAlongWords } from '../lib/story-read-along.js';
 const directory=new URL('../content/stories/maryam-and-the-flying-hat/',import.meta.url);
 const story=JSON.parse(readFileSync(new URL('story.json',directory),'utf8'));
 const plan=JSON.parse(readFileSync(new URL('scene-layout.json',directory),'utf8'));
+// Frozen head-fit-v2 fixture: the later page-four blink is a separate release.
+story.pages[3].image='/story-scenes/maryam-hat/page-04-fit-v2.webp';
+plan.pages[3].config.items.find(item=>item.id==='dog').imageUrl='/story-scenes/maryam-hat/dog-seated.webp';
 const urls=new Map(maryamFitAssetPaths(story,plan).map(path=>[path,`https://media.example.test/reviewed${path}`]));
 function source() {
   const oldStory=structuredClone(story),oldPlan=structuredClone(plan);

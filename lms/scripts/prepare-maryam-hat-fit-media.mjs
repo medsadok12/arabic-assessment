@@ -3,16 +3,19 @@ import { readFile, realpath } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { basename, resolve, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { MARYAM_FIT_SLUG, MARYAM_FIT_PAGES, maryamFitAssetPaths } from './maryam-hat-fit-correction.mjs';
+import { MARYAM_FIT_SLUG, MARYAM_FIT_PAGES } from './maryam-hat-fit-correction.mjs';
 
 const assert=(condition,message)=>{if(!condition)throw Error(message);};
 const hash=bytes=>createHash('sha256').update(bytes).digest('hex');
-const directory=new URL(`../content/stories/${MARYAM_FIT_SLUG}/`,import.meta.url);
 const publicRoot=fileURLToPath(new URL('../public/',import.meta.url));
-const story=JSON.parse(await readFile(new URL('story.json',directory),'utf8'));
-const plan=JSON.parse(await readFile(new URL('scene-layout.json',directory),'utf8'));
+// This completed release is immutable. Later story/pose edits must not change
+// the six files or the already-public verification marker for head-fit-v2.
+const reviewedFiles = [
+  'dog-hat-worn-v2.webp','hat-maryam-worn-v2.webp',
+  'page-01-fit-v2.webp','page-04-fit-v2.webp','page-05-fit-v2.webp','page-07-fit-v2.webp',
+].map(name=>`/story-scenes/maryam-hat/${name}`);
 const assets=[];
-for (const local of maryamFitAssetPaths(story,plan)) {
+for (const local of reviewedFiles) {
   const file=await realpath(resolve(publicRoot,local.slice(1)));
   assert(!relative(publicRoot,file).startsWith('..'),'Fitted asset escaped public directory');
   const bytes=await readFile(file),sha256=hash(bytes);
