@@ -1,3 +1,4 @@
+// Historical ten-page base. For the subsequent 11-page cat split use prepare-sami-cat-split.mjs.
 // Prepare sprite settings and the approved page-4 entry illustration; never contacts the DB.
 import { readFile, writeFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
@@ -10,7 +11,7 @@ const assets=JSON.parse(await readFile(assetsPath,'utf8'));
 const metadata=JSON.parse(await readFile(metadataPath,'utf8'));
 if(story.slug!=='where-is-the-red-ball')throw Error('Unexpected story');
 const pages=story.content.split('<!-- PAGE -->');
-if(pages.length!==10)throw Error('Expected the approved ten-page story');
+if(pages.length!==10)throw Error('Expected the historical ten-page base; the current eleven-page story must not be regenerated with this script');
 const box=(left,top,right,bottom)=>({x:(left+right)/2/1448*100,y:(top+bottom)/2/1086*100,width:(right-left)/1448*100,height:(bottom-top)/1086*100});
 const order={grass:1,house:10,steps:11,rug:12,door:13,table:14,plant:15,window:16,vase:17,tree:20,mother:30,water:31,shrub:35,leaves:36,chair:40,sami:50,ball:51,cat:60,'cat-leg':61};
 const parent={steps:'house',rug:'house',door:'house',table:'house',plant:'table',window:'house',vase:'window',water:'mother',leaves:'shrub','cat-leg':'cat'};

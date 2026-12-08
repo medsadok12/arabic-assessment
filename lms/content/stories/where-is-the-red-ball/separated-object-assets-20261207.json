@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-07",
-  "scope": "All visible objects in all ten Sami pages use independent transparent sprites, slight scaling, natural narration gate, separate label, arrow and approved voice. No recognition-only targets.",
+  "date": "2026-12-08",
+  "scope": "All visible objects across the current eleven Sami pages use independent transparent sprites. Cat chase and dialogue have separate original sentences, illustrations, original-waveform narration and observed word timings.",
   "assets": {
     "plate": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/1796651567315-9wl71rr27el.webp",
     "house": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/1796651570063-kv0k8st6p1b.webp",
@@ -27,9 +27,12 @@
     "rugAudio": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/new-p1-1796651699258-n7vwzs.mp3",
     "stepsAudio": "/story-vocabulary/sami-audio-20261208/darajun-hamid-v2.mp3",
     "entryScene": "/story-vocabulary/sami-entry-20261207/page-04-entered-house-v2.webp",
-    "entryBoy": "/story-vocabulary/sami-entry-20261207/boy-back-inside-v2.webp"
+    "entryBoy": "/story-vocabulary/sami-entry-20261207/boy-back-inside-v2.webp",
+    "catDialogueScene": "/story-vocabulary/sami-cat-split-20261208/dialogue-scene.webp",
+    "catDialogueBoy": "/story-vocabulary/sami-cat-split-20261208/laughing-boy.webp",
+    "catDialogueCat": "/story-vocabulary/sami-cat-split-20261208/listening-cat.webp"
   },
-  "verification": {
+  "previousTenPageVerification": {
     "visibleTargets": 146,
     "pages": 10,
     "zeroHiddenTargets": true,
@@ -59,5 +62,21 @@
       "expectedPageTargets": 14,
       "verification": "Recheck all 14 page targets on the production URL after this deployment; unchanged pages retain the prior review."
     }
+  },
+  "verification": {
+    "pages": 11,
+    "visibleTargets": 161,
+    "sourceCheck": "verify-sami-separated-sprites.mjs",
+    "mediaCheck": "prepare-sami-cat-split-media.mjs",
+    "catScenePages": [
+      8,
+      9
+    ],
+    "catSceneTargetsPerPage": 15,
+    "otherNinePagesPreserved": true,
+    "entryCorrectionPreserved": true,
+    "correctStepsAudioAllPages": true,
+    "narrationSplit": "cat-split-20261208/manifest.json",
+    "liveStatus": "Verify both new pages on the official URL after publishing."
   }
 }

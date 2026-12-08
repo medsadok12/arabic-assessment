@@ -1,0 +1,161 @@
+{
+  "language_code": "ara",
+  "segments": [
+    {
+      "text": "\u0627\u0642\u062a\u0631\u0628 \u0633\u0627\u0645\u064a \u0641\u0631\u0623\u0649 \u0642\u0637\u0629 \u0635\u063a\u064a\u0631\u0629 \u062a\u0631\u0643\u0636 \u062e\u0644\u0641 \u0627\u0644\u0643\u0631\u0629. \u0636\u062d\u0643 \u0648\u0642\u0627\u0644: \"\u0622\u0647\u060c \u0623\u0646\u062a \u0627\u0644\u062a\u064a \u0623\u062e\u0630\u062a \u0643\u0631\u062a\u064a\".",
+      "start_time": 0.1,
+      "end_time": 9.18,
+      "speaker": {
+        "id": "speaker_0",
+        "name": "Speaker 0"
+      },
+      "words": [
+        {
+          "text": "\u0627\u0642\u062a\u0631\u0628",
+          "start_time": 0.1,
+          "end_time": 0.54
+        },
+        {
+          "text": " ",
+          "start_time": 0.54,
+          "end_time": 0.66
+        },
+        {
+          "text": "\u0633\u0627\u0645\u064a",
+          "start_time": 0.66,
+          "end_time": 1.08
+        },
+        {
+          "text": " ",
+          "start_time": 1.08,
+          "end_time": 1.56
+        },
+        {
+          "text": "\u0641\u0631\u0623\u0649",
+          "start_time": 1.56,
+          "end_time": 1.92
+        },
+        {
+          "text": " ",
+          "start_time": 1.92,
+          "end_time": 2.0
+        },
+        {
+          "text": "\u0642\u0637\u0629",
+          "start_time": 2.0,
+          "end_time": 2.4
+        },
+        {
+          "text": " ",
+          "start_time": 2.4,
+          "end_time": 2.54
+        },
+        {
+          "text": "\u0635\u063a\u064a\u0631\u0629",
+          "start_time": 2.54,
+          "end_time": 3.1
+        },
+        {
+          "text": " ",
+          "start_time": 3.1,
+          "end_time": 3.3
+        },
+        {
+          "text": "\u062a\u0631\u0643\u0636",
+          "start_time": 3.34,
+          "end_time": 3.76
+        },
+        {
+          "text": " ",
+          "start_time": 3.76,
+          "end_time": 3.82
+        },
+        {
+          "text": "\u062e\u0644\u0641",
+          "start_time": 3.82,
+          "end_time": 4.08
+        },
+        {
+          "text": " ",
+          "start_time": 4.08,
+          "end_time": 4.1
+        },
+        {
+          "text": "\u0627\u0644\u0643\u0631\u0629.",
+          "start_time": 4.1,
+          "end_time": 4.54
+        },
+        {
+          "text": " ",
+          "start_time": 4.54,
+          "end_time": 5.06
+        },
+        {
+          "text": "\u0636\u062d\u0643",
+          "start_time": 5.06,
+          "end_time": 5.5
+        },
+        {
+          "text": " ",
+          "start_time": 5.5,
+          "end_time": 5.56
+        },
+        {
+          "text": "\u0648\u0642\u0627\u0644:",
+          "start_time": 5.56,
+          "end_time": 6.04
+        },
+        {
+          "text": " ",
+          "start_time": 6.04,
+          "end_time": 6.56
+        },
+        {
+          "text": "\"\u0622\u0647\u060c",
+          "start_time": 6.56,
+          "end_time": 7.18
+        },
+        {
+          "text": " ",
+          "start_time": 7.18,
+          "end_time": 7.62
+        },
+        {
+          "text": "\u0623\u0646\u062a",
+          "start_time": 7.62,
+          "end_time": 7.94
+        },
+        {
+          "text": " ",
+          "start_time": 7.94,
+          "end_time": 7.96
+        },
+        {
+          "text": "\u0627\u0644\u062a\u064a",
+          "start_time": 7.96,
+          "end_time": 8.28
+        },
+        {
+          "text": " ",
+          "start_time": 8.28,
+          "end_time": 8.32
+        },
+        {
+          "text": "\u0623\u062e\u0630\u062a",
+          "start_time": 8.32,
+          "end_time": 8.7
+        },
+        {
+          "text": " ",
+          "start_time": 8.7,
+          "end_time": 8.74
+        },
+        {
+          "text": "\u0643\u0631\u062a\u064a\".",
+          "start_time": 8.74,
+          "end_time": 9.18
+        }
+      ]
+    }
+  ]
+}

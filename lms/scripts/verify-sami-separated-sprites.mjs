@@ -9,7 +9,7 @@ const stepsBytes=await readFile(new URL('../public'+audioQA.replacement.audioUrl
 const stepsHash=createHash('sha256').update(stepsBytes).digest('hex');
 if(stepsHash!==audioQA.replacement.sha256 || stepsHash===audioQA.problem.rugSha256)throw Error('Steps audio is not the verified separate recording');
 const required=['house','door','window','plant','shrub','sami','tree','chair','vase','grass','table','rug','steps'];
-if(pages.length!==10)throw Error('Sami must keep the approved ten pages');
+if(pages.length!==11)throw Error('Sami must keep the approved eleven pages after the cat scene split');
 let targets=0;
 for(const [index,page] of pages.entries()){
   const config=normalizeStoryImageVocabulary({...page.lift,items:page.items});
@@ -21,6 +21,14 @@ for(const [index,page] of pages.entries()){
     if(!boy?.liftImageUrl.endsWith('/sami-entry-20261207/boy-back-inside-v2.webp') || boy.liftParentId!=='house'
       || !page.imageUrl.endsWith('/sami-entry-20261207/page-04-entered-house-v2.webp'))throw Error('Entry illustration and interactive boy must agree');
   }
+  if(index===8){
+    for(const [id,file] of [['sami','laughing-boy'],['cat','listening-cat']]){
+      const actor=active.find(item=>item.id===id);
+      if(actor?.liftImageUrl!==`/story-vocabulary/sami-cat-split-20261208/${file}.webp` || actor.liftFitToTarget)
+        throw Error(`Dialogue scene requires its own independent ${id} pose`);
+    }
+    if(page.imageUrl!=='/story-vocabulary/sami-cat-split-20261208/dialogue-scene.webp')throw Error('Dialogue fallback must agree with its actors');
+  }
   if(page.pageNumber!==index+1 || !config.enabled || !config.liftEnabled || !config.liftMotionEnabled
     || !config.imageClickEnabled || !config.liftSceneUrl || config.liftForegroundUrl)throw Error(`Incomplete scene ${index+1}`);
   for(const id of required)if(!active.some(item=>item.id===id))throw Error(`Missing ${id} on page ${index+1}`);
@@ -31,4 +39,5 @@ for(const [index,page] of pages.entries()){
   }
   targets+=active.length;
 }
+if(targets!==161)throw Error('The scene split must preserve every original target and duplicate all 15 cat-scene targets');
 console.log(`Verified ${targets} independent speaking cutouts across all ${pages.length} Sami pages.`);

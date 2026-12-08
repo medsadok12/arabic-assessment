@@ -4,7 +4,9 @@
 
 - Letter Catcher audio balance (Mohamed, 2026-12-07): keep victory music moderate and slightly below clear word pronunciation. The Carnival cue asset is attenuated by 7 dB (about -25 LUFS before the shared 0.9 playback level); do not restore its louder original. Version its URL when replacing it. Apply the same speech level to direct listening, pronunciation after the cue, teacher preview and device speech; reset reused media volume before each playback. Preserve the independent victory-sound toggle and pronunciation-completion gate.
 
-## قواعد القصص المعتمدة — آخر تحديث 2026-12-07
+## قواعد القصص المعتمدة — آخر تحديث 2026-12-08
+
+سامي، تقسيم مشهد القطة (طلب محمد، 2026-12-08): أصبحت القصة 11 صفحة. الصفحة 8 «اقترب سامي… خلف الكرة» بمشهد المطاردة، والصفحة 9 «ضحك وقال… كرتي» بمشهد سامي يضحك ويخاطب القطة المتوقفة. تُحفظ الكلمات الأصلية كاملة، ويُقسم تسجيلها الأصلي عند الوقفة 4.8 ثانية دون توليد صوت بديل، مع توقيتات الكلمات المرصودة فعليًا لكل ملف جديد. جميع عناصر المشهدين قصاصات مستقلة تكبر قليلًا بعد اكتمال القراءة؛ يستخدم الدرج تسجيله الصحيح في الصفحات الإحدى عشرة. تُحفظ الصفحات التسع الأخرى وصوتها وتصحيح دخول البيت. المرجع الحالي `cat-split-20261208/manifest.json`؛ مولّد القصاصات ذي العشر صفحات تاريخي ولا يعاد تطبيقه على النسخة الحالية.
 
 سامي، تصحيح صوت الدرج (محمد، 2026-12-08): ملف `steps` السابق كان مطابقًا لملف السجادة رغم اختلاف الرابط والاسم. تستخدم الصفحات العشر تسجيل «دَرَجٌ» الصحيح بصوت Hamid في `/story-vocabulary/sami-audio-20261208/darajun-hamid-v2.mp3`. تُراجع بايتات الملف والكلمة المنطوقة الفعلية، لا الاسم الظاهر أو نص طلب التوليد فقط؛ يُنزَّل كل تسجيل من مشغله المحدد بعد التحقق من هويته. تُحفظ السجادة والطاولة وبقية التسجيلات والمشاهد وبوابة القراءة. انظر ملف توثيق الفحص `word-audio-qa-20261208.json`.
 
