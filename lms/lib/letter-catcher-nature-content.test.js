@@ -23,17 +23,17 @@ describe('approved nature content rollout',()=>{
   expect(manifest.archivedIds).toHaveLength(11);
   expect(manifest.archivedIds.every(id=>!words.some(row=>row.id===id))).toBe(true);
  });
- it('gives every word a fixed audio and picture with nine retained audio assets',()=>{
+ it('gives every word a fixed audio and picture with four retained audio assets',()=>{
   const produced=new Set(audio.recordings.map(r=>r.url));
-  expect(audio.recordings).toHaveLength(15);
-  expect(words.filter(row=>!produced.has(row.audioUrl))).toHaveLength(9);
+  expect(audio.recordings).toHaveLength(20);
+  expect(words.filter(row=>!produced.has(row.audioUrl))).toHaveLength(4);
   for(const row of words){
    expect(row.imageUrl).toBeTruthy(); expect(row.audioUrl).toBeTruthy();
    for(const url of [row.imageUrl,row.audioUrl])if(url.startsWith('/'))expect(existsSync(new URL('public'+url,root))).toBe(true);
   }
  });
  it('uses the approved voice, grammatical endings, measured word level and verified unique audio files',()=>{
-  expect(new Set(audio.recordings.map(r=>r.sourceSha256)).size).toBe(15);
+  expect(new Set(audio.recordings.map(r=>r.sourceSha256)).size).toBe(20);
   for(const rec of audio.recordings){
    const bytes=readFileSync(new URL(rec.file,root));
    expect(createHash('sha256').update(bytes).digest('hex')).toBe(rec.sha256);

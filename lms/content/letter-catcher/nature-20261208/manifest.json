@@ -87,7 +87,7 @@
       "sourceText": "ثَلْجٌ",
       "id": "ca704e4b-d9a8-53e1-8918-82964428c1ec",
       "existingId": true,
-      "imageUrl": "/games/letter-catcher/review-20261126/s004-1.webp",
+      "imageUrl": "/games/letter-catcher/nature-correction-20261208/snow.webp",
       "audioUrl": "/games/letter-catcher/nature-20261208/audio/snow.mp3"
     },
     {
@@ -115,7 +115,7 @@
       "id": "2f55ecf8-dce8-40e0-8342-e6575380f7b3",
       "existingId": true,
       "imageUrl": "/games/letter-catcher/illustrations-v1/2f55ecf8-dce8-40e0-8342-e6575380f7b3-f4ae1a3f7486.webp",
-      "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1792619928489-3zn6zr.mp3"
+      "audioUrl": "/games/letter-catcher/nature-correction-20261208/audio/sea.mp3"
     },
     {
       "key": "beach",
@@ -133,7 +133,7 @@
       "id": "fd1e150c-2c9d-4952-b9e5-0c0a48c30bac",
       "existingId": true,
       "imageUrl": "/games/letter-catcher/illustrations-v1/fd1e150c-2c9d-4952-b9e5-0c0a48c30bac-097e51f165cf.webp",
-      "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1792619336790-w4d2gp.mp3"
+      "audioUrl": "/games/letter-catcher/nature-correction-20261208/audio/river.mp3"
     },
     {
       "key": "lake",
@@ -142,7 +142,7 @@
       "id": "5eccef4b-b6ca-42e8-8c2e-4bdcb6213f4d",
       "existingId": true,
       "imageUrl": "/games/letter-catcher/illustrations-v1/5eccef4b-b6ca-42e8-8c2e-4bdcb6213f4d-7f51a28fe631.webp",
-      "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1792619862751-1q8jyh.mp3"
+      "audioUrl": "/games/letter-catcher/nature-correction-20261208/audio/lake.mp3"
     },
     {
       "key": "waterfall",
@@ -151,7 +151,7 @@
       "id": "cafa9814-1d29-49c9-b18b-26e097d4423a",
       "existingId": true,
       "imageUrl": "/games/letter-catcher/illustrations-v1/cafa9814-1d29-49c9-b18b-26e097d4423a-71f89bf454ce.webp",
-      "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1792619584568-t79gwq.mp3"
+      "audioUrl": "/games/letter-catcher/nature-correction-20261208/audio/waterfall.mp3"
     },
     {
       "key": "mountain",
@@ -169,7 +169,7 @@
       "id": "261936fe-9112-4a65-b5b8-0c4b4d1b59dc",
       "existingId": true,
       "imageUrl": "/games/letter-catcher/illustrations-v1/261936fe-9112-4a65-b5b8-0c4b4d1b59dc-4a8ec7c7e341.webp",
-      "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1792619969925-p97di7.mp3"
+      "audioUrl": "/games/letter-catcher/nature-correction-20261208/audio/desert.mp3"
     },
     {
       "key": "sand",
@@ -196,7 +196,7 @@
       "id": "b39bf53b-400b-5ee1-b0db-e6b5d2b9a6f7",
       "existingId": false,
       "imageUrl": "/games/letter-catcher/nature-20261208/stone.webp",
-      "audioUrl": "/games/letter-catcher/nature-20261208/audio/stone.mp3"
+      "audioUrl": "/games/letter-catcher/nature-correction-20261208/audio/stone.mp3"
     },
     {
       "key": "tree",
@@ -205,7 +205,7 @@
       "id": "477ab7ad-c6c9-5cd2-9f01-26d0d36919aa",
       "existingId": true,
       "imageUrl": "/games/letter-catcher/review-20261126/s016-1.webp",
-      "audioUrl": "/games/letter-catcher/nature-20261208/audio/tree.mp3"
+      "audioUrl": "/games/letter-catcher/nature-correction-20261208/audio/tree.mp3"
     },
     {
       "key": "flower",

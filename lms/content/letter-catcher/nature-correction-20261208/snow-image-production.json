@@ -1,0 +1,10 @@
+{
+  "createdAt": "2026-12-08",
+  "word": "ثلج",
+  "method": "built-in image_gen",
+  "request": "Replace the previous unclear snow illustration with a clearer snow vocabulary picture",
+  "prompt": "Use case: scientific-educational.\nAsset type: square vocabulary illustration for young children learning Arabic, representing ONLY fresh natural SNOW (ثلج).\nPrimary request: make snow instantly recognizable at a small card size. A substantial low blanket of fresh fluffy white snow with rounded soft drifts, uneven powdery texture, tiny crystalline sparkle details, and 5 clearly recognizable small six-armed snowflakes gently falling just above it. The snow is the entire subject. Close view at a slightly elevated angle.\nStyle: calm polished semi-realistic educational watercolor and gouache, delicate natural texture, consistent with a clean illustrated picture dictionary.\nComposition: centered large subject occupying about 75% of the square, visible outline with generous clean white margins. Snow has clear cool pale blue-gray shadows along the drifts and a restrained muted icy-blue ground shadow so it is distinct from the white canvas. The white snow is fluffy and freshly fallen, not a geometric mountain.\nLighting: soft cool daylight, bright white snow, enough contrast for a small thumbnail.\nText: none.\nAvoid: ice cubes, iceberg, hail, cotton wool, foam, sand, salt crystals, powdered sugar, snowman, people, animals, houses, trees, mountains, sky scene, sun, rainbow, border, lettering, logos, watermarks. Do not add extra objects.",
+  "sourceFile": "generated_images/exec-eda089b2-9ea5-4930-abcb-3d979dcea54a.png",
+  "targetFile": "public/games/letter-catcher/nature-correction-20261208/snow.webp",
+  "review": "Soft fresh white snow blanket with multiple textured drifts and five recognizable snowflakes; cool blue shadows distinguish snow from a clean white canvas. No trees, people, houses, snowman, or ice cubes."
+}
