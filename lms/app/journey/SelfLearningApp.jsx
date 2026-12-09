@@ -13,9 +13,23 @@ const array = value => Array.isArray(value) ? value : [];
 
 function Artwork({ src, alt = '', className = '', onLoad, onError }) {
   const [ready, setReady] = useState(false), [failed, setFailed] = useState(false);
-  useEffect(() => { setReady(false); setFailed(false); }, [src]);
+  const imageRef = useRef(null), callbacks = useRef({onLoad,onError});
+  callbacks.current = {onLoad,onError};
+  useEffect(() => {
+    let active = true;
+    setReady(false); setFailed(false);
+    // A cached image can load before passive effects reset the step. Recheck
+    // after that reset, so its visible state and the parent's media gate agree.
+    queueMicrotask(() => {
+      const img = imageRef.current;
+      if (active && img?.complete && img.naturalWidth > 0) {
+        setReady(true); callbacks.current.onLoad?.();
+      }
+    });
+    return () => { active = false; };
+  }, [src]);
   return <span className={`sl-artwork ${className}${ready ? ' is-ready' : ''}`}>
-    {src && !failed && <img src={src} alt={alt} draggable={false} decoding="async" onLoad={() => { setReady(true); onLoad?.(); }} onError={() => { setFailed(true); onError?.(); }}/>} 
+    {src && !failed && <img ref={imageRef} src={src} alt={alt} draggable={false} decoding="async" onLoad={() => { setReady(true); callbacks.current.onLoad?.(); }} onError={() => { setFailed(true); callbacks.current.onError?.(); }}/>}
     {!ready && !failed && <span className="sl-image-wait" aria-label="الصورة تتحمل"><LoaderCircle/></span>}
     {failed && <span className="sl-image-error" role="status"><RotateCcw/><span>أعد الصورة</span></span>}
   </span>;

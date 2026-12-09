@@ -102,7 +102,7 @@ beforeEach(() => {
     const response = envelope(); publish(response); return response;
   });
 });
-afterEach(async () => { await act(async () => root.unmount()); vi.unstubAllGlobals(); });
+afterEach(async () => { await act(async () => root.unmount()); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
 describe('child-facing self-learning flow against the server contract', () => {
   it('uses an illustrated task without a teacher request, written lesson or exposed listening answer', async () => {
@@ -137,6 +137,43 @@ describe('child-facing self-learning flow against the server contract', () => {
     await click(choiceButton('/door.webp'));
     expect(actionCalls('answer')).toHaveLength(1);
     expect(currentRecord().correct).toBe(true);
+  });
+
+  it('recognizes cached pictures without load events and opens choices only after the audio acknowledgement', async () => {
+    const widths = { '/door.webp': 171, '/window.webp': 1000 };
+    vi.spyOn(HTMLImageElement.prototype, 'complete', 'get').mockImplementation(function () {
+      return Object.hasOwn(widths, this.getAttribute('src'));
+    });
+    vi.spyOn(HTMLImageElement.prototype, 'naturalWidth', 'get').mockImplementation(function () {
+      return widths[this.getAttribute('src')] || 0;
+    });
+
+    // A browser cache can finish before React's load listener/effects. There is
+    // deliberately no loadImages() call or synthetic load event in this test.
+    await mountAndStart();
+    await act(async () => { await Promise.resolve(); });
+    const pictures = [...document.querySelectorAll('.sl-image-choices img')];
+    expect(pictures).toHaveLength(2);
+    expect(pictures.every(image => image.complete && image.naturalWidth > 0)).toBe(true);
+    expect(document.querySelectorAll('.sl-image-choices .sl-artwork.is-ready')).toHaveLength(2);
+    expect(document.querySelector('.sl-image-choices .sl-image-wait')).toBeNull();
+    expect(audios).toHaveLength(1);
+    expect(audios[0].play).toHaveBeenCalledOnce();
+    expect(choiceButton('/door.webp').disabled).toBe(true);
+
+    let release;
+    responseGate = { action: 'audio-ended', promise: new Promise(resolve => { release = resolve; }) };
+    await finishAudio();
+    expect(actionCalls('audio-ended')).toHaveLength(1);
+    expect(choiceButton('/door.webp').disabled).toBe(true);
+    await click(choiceButton('/door.webp'));
+    expect(actionCalls('answer')).toHaveLength(0);
+    await act(async () => release());
+    responseGate = null;
+    expect(choiceButton('/door.webp').disabled).toBe(false);
+    await click(choiceButton('/door.webp'));
+    expect(currentRecord().correct).toBe(true);
+    expect(actionCalls('answer')).toHaveLength(1);
   });
 
   it('keeps teaching next closed on pause/error, then opens after a completed replay', async () => {
