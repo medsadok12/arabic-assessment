@@ -7,6 +7,8 @@ describe('journey account cleanup', () => {
     let table = [
       { game_id: `${prefix}state:${userId}`, settings: { private: 'own work' } },
       { game_id: `${prefix}preview:${userId}`, settings: {} },
+      { game_id: `self-learning:v1:state:${userId}`, settings: { private: 'self work' } },
+      { game_id: `self-learning:v1:preview:${userId}`, settings: {} },
       { game_id: `${prefix}grant:${userId}`, settings: { teacherIds: ['other'] } },
       { game_id: `${prefix}state:${childId}`, settings: { observations: [{ reviewerId: userId, note: 'تاريخ محفوظ' }] } },
       { game_id: `${prefix}grant:${childId}`, settings: { studentId: childId, teacherIds: [userId, 'other'] }, updated_at: '2026-12-09T01:00:00Z' },
@@ -32,6 +34,7 @@ describe('journey account cleanup', () => {
     }
     await cleanupJourneyUser(userId, { from: () => new Query() });
     expect(table.some(row => ['state', 'preview', 'grant'].some(kind => row.game_id === `${prefix}${kind}:${userId}`))).toBe(false);
+    expect(table.some(row => ['state', 'preview'].some(kind => row.game_id === `self-learning:v1:${kind}:${userId}`))).toBe(false);
     expect(table.find(row => row.game_id === `${prefix}state:${childId}`).settings.observations).toEqual([{ reviewerId: userId, note: 'تاريخ محفوظ' }]);
     expect(table.find(row => row.game_id === `${prefix}grant:${childId}`).settings.teacherIds).toEqual(['other', 'recently-granted']);
     expect(table.find(row => row.game_id === 'picture-quest').settings).toEqual({ enabled: true });

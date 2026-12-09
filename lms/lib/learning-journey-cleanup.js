@@ -19,8 +19,10 @@ async function revokeFromGrant(admin, initial, userId) {
 }
 
 export async function cleanupJourneyUser(userId, admin) {
-  await Promise.all(['state', 'preview', 'grant'].map(async kind => {
-    try { await admin.from('game_settings').delete().eq('game_id', `${PREFIX}${kind}:${userId}`); } catch {}
+  const keys = ['state', 'preview', 'grant'].map(kind => `${PREFIX}${kind}:${userId}`)
+    .concat(['state', 'preview'].map(kind => `self-learning:v1:${kind}:${userId}`));
+  await Promise.all(keys.map(async key => {
+    try { await admin.from('game_settings').delete().eq('game_id', key); } catch {}
   }));
   // Collect before mutating: filtering on membership while paginating and
   // deleting it in-place would skip records in subsequent pages.

@@ -1,4 +1,48 @@
-# Learning journey API — 2026-12-09
+# Learning journey APIs — current self-learning and retained v0.6 records
+
+## Current child route — verified candidate before publication, 2026-12-09
+
+The candidate `/journey` route renders `SelfLearningApp`: an independent
+picture/audio/choice sequence. It uses **`/api/learning-journey/self`**, whose
+current request, response, audio gate, evidence and persistence contract is in
+[self-learning-api.md](self-learning-api.md). It does not use a teacher-review
+submission or wait for a teacher's approval to advance.
+
+`/journey/manage` opens **التعلّم الذاتي** by default. Its live overview reads
+`/api/learning-journey/self/manage`. The older review desk is retained under
+**السجل السابق**. **المرجع التربوي** preserves the 343 teacher-delivered goals;
+that number is not a count of completed self-learning lessons. Staff can inspect
+the child presentation at `/journey/preview`; the full synchronized reference is
+at `/bogga/curriculum`, behind the academy's administration access rules.
+
+Self-learning state is stored under `self-learning:v1:state:<learner UUID>` and
+staff practice under `self-learning:v1:preview:<staff UUID>`. These records do not
+replace `learning-journey:v1:*`, native game records, rewards or observations.
+Discovery is exposure; image choice, written-word choice, letter choice and
+sentence reconstruction retain their separate cue/evidence types. Audio completion
+reported by the player does not prove attention, and construction from a supplied
+spoken sentence is not independent oral production.
+
+`discover` initially presents no written word. `word-teach` is a separate exposure
+step linking the known image, written form and recording. The candidate's
+`word-pick` has target-word audio, so its evidence is
+`audio-to-written-word-choice`, not unaided decoding without audio.
+
+The implemented resume path uses self-learning progress itself. Live content and
+media are integrated, and native PQ/LC records remain intact, but **native progress
+does not automatically exempt a learner from self-learning steps**. A future
+evidence bridge must verify modality, learner, content version and media identity;
+older game records do not consistently contain every required fingerprint.
+
+The candidate has passed focused behavioral checks, including 13 tests for the
+child UI and audio lifecycle. This document does not assert that the candidate has
+been deployed. The release status and source snapshot are recorded in
+`docs/arem-curriculum/STATUS.md`.
+
+## Retained v0.6 API — reference and previous teacher-reviewed work
+
+The endpoints below describe the retained teacher-reviewed system. Its pending
+review states are not part of the default self-learning child route.
 
 The academy journey reuses live source content and trusted source progress. Its own
 records contain attempts, drafts, assistance, teacher observations and a resume
@@ -110,7 +154,7 @@ image/audio switches are disabled; uploading never enables media implicitly.
 
 ## Persistence and concurrency
 
-All new records are in dedicated `learning-journey:v1:*` keys in `game_settings`.
+The retained v0.6 records are in dedicated `learning-journey:v1:*` keys in `game_settings`.
 The existing table has RLS enabled and restrictive deny policies for direct anon
 and authenticated access. Only the authenticated, scoped server handlers use the
 service client. This implementation introduces no table, policy migration, or

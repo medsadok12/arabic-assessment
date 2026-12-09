@@ -102,8 +102,9 @@ describe('cleanupUserData', () => {
     // لا عيباً في الاختبار نفسه؛ يُحدَّث العدد صراحة مع كل إضافة متعمَّدة.
     const admin = makeAdmin();
     await cleanupUserData(USER_ID, USER_EMAIL, admin);
-    expect(admin._calls.length).toBe(UUID_TABLES.length + EMAIL_TABLES.length + 3);
+    expect(admin._calls.length).toBe(UUID_TABLES.length + EMAIL_TABLES.length + 5);
     for (const kind of ['state', 'preview', 'grant']) expect(admin._calls).toContainEqual(['game_settings', 'game_id', `learning-journey:v1:${kind}:${USER_ID}`]);
+    for (const kind of ['state', 'preview']) expect(admin._calls).toContainEqual(['game_settings', 'game_id', `self-learning:v1:${kind}:${USER_ID}`]);
   });
 
   it('«مشهدٌ وحكاية»: تسجيلات الطفل وصوره تُحذف من الدلو الخاص', async () => {

@@ -2,7 +2,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
 import { childFetch, getActiveChildTab, setActiveChildTab } from '../../lib/child-fetch';
 
-export default function useJourney() {
+export default function useJourney(endpoint = '/api/learning-journey') {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState(false);
@@ -16,7 +16,7 @@ export default function useJourney() {
     const controller = new AbortController(); readController.current = controller;
     setLoading(true); setError('');
     try {
-      const response = await childFetch('/api/learning-journey', { cache: 'no-store', signal: controller.signal });
+      const response = await childFetch(endpoint, { cache: 'no-store', signal: controller.signal });
       const value = await response.json();
       if (!response.ok) throw new Error(value.error || 'تعذّر فتح رحلتك. حاول مرة أخرى.');
       if (seq !== sequence.current || child !== getActiveChildTab()) return null;
@@ -27,7 +27,7 @@ export default function useJourney() {
       apply(value); return value;
     } catch (err) { if (seq === sequence.current && err.name !== 'AbortError') setError(err.message || 'تعذّر الاتصال.'); return null; }
     finally { if (seq === sequence.current) setLoading(false); }
-  }, [apply]);
+  }, [apply, endpoint]);
   useEffect(() => {
     load();
     const onFocus = () => { if (current.current && loadedChild.current !== getActiveChildTab()) { retry.current = null; apply(null); load(); } };
@@ -46,7 +46,7 @@ export default function useJourney() {
     const body = replay ? retryRecord.body : { ...payload, requestId: crypto.randomUUID(), version: current.current?.state?.version };
     retry.current = { body, child, ownerId };
     try {
-      const response = await childFetch(`/api/learning-journey?child=${encodeURIComponent(ownerId)}`, {
+      const response = await childFetch(`${endpoint}?child=${encodeURIComponent(ownerId)}`, {
         method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
       });
       const value = await response.json();
@@ -60,6 +60,6 @@ export default function useJourney() {
       retry.current = null; apply(value); return value;
     } catch (err) { setError(err.message || 'تعذّر الحفظ.'); return null; }
     finally { locked.current = false; setBusy(false); }
-  }, [apply]);
+  }, [apply, endpoint]);
   return { data, loading, busy, error, load, send, retry: () => retry.current && send(null, true), canRetry: Boolean(retry.current) };
 }
