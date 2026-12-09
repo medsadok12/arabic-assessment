@@ -4,6 +4,7 @@ import { journeyError, journeyUuid } from './learning-journey-access';
 export const SELF_PREFIX = 'self-learning:v1:';
 export const SELF_KINDS = ['discover', 'listen-pick', 'word-teach', 'word-pick', 'letter-teach', 'letter-pick', 'sentence-teach', 'sentence-build'];
 const TEACH_KINDS = new Set(['discover', 'word-teach', 'letter-teach', 'sentence-teach']);
+const INTERACTIVE_KINDS = new Set(['listen-pick', 'word-pick', 'letter-pick', 'sentence-build']);
 const ACTIONS = ['start', 'resume', 'audio-ended', 'answer', 'next', 'help', 'retry'];
 const list = value => Array.isArray(value) ? value : [];
 const stable = value => Array.isArray(value) ? value.map(stable) : value && typeof value === 'object' ? Object.fromEntries(Object.keys(value).sort().map(key => [key, stable(value[key])])) : value;
@@ -24,8 +25,9 @@ export function freshSelfState(identity) { return { schemaVersion: 1, learnerId:
 
 export function validateSelfAction(body) {
   if (!body || typeof body !== 'object' || !ACTIONS.includes(body.action) || !journeyUuid(body.requestId)) throw journeyError('أعد المحاولة من النشاط.');
-  const fields = { start: ['moduleId'], resume: ['sessionId'], 'audio-ended': ['sessionId', 'stepId'], answer: ['sessionId', 'stepId', 'choiceId', 'tokenIds'], next: ['sessionId', 'stepId'], help: ['sessionId', 'stepId'], retry: ['sessionId', 'stepId'] }[body.action];
+  const fields = { start: ['moduleId'], resume: ['sessionId'], 'audio-ended': ['sessionId', 'stepId'], answer: ['sessionId', 'stepId', 'choiceId', 'tokenIds', 'audioCompleted'], next: ['sessionId', 'stepId'], help: ['sessionId', 'stepId', 'audioCompleted'], retry: ['sessionId', 'stepId'] }[body.action];
   if (Object.keys(body).some(key => !['action', 'requestId', 'version', ...fields].includes(key))) throw journeyError('نتيجة النشاط يحفظها الخادم من إجابتك فقط.');
+  if (Object.hasOwn(body, 'audioCompleted') && body.audioCompleted !== true) throw journeyError('تأكيد انتهاء التسجيل غير صالح.');
   if (body.version !== undefined && body.version !== null && (typeof body.version !== 'string' || body.version.length > 80)) throw journeyError('نسخة الحفظ غير صالحة.');
   if (body.action === 'start' && (typeof body.moduleId !== 'string' || !body.moduleId || body.moduleId.length > 200)) throw journeyError('اختر رحلة متاحة.');
   if (body.sessionId !== undefined && !journeyUuid(body.sessionId)) throw journeyError('افتح النشاط مجددًا.');
@@ -67,6 +69,11 @@ function responseScope(step) {
 function assertRequirements(session, step) {
   if (list(step.requires).some(id => !session.steps.some(record => record.stepId === id && record.completedAt))) throw journeyError('أكمل الخطوة السابقة ثم تابع.', 409);
 }
+function recordAudioCompletion(record, step, requestId, now) {
+  if (!step.audioUrl || step.mediaEnabled?.audio === false) throw journeyError('لا يوجد تسجيل متاح لهذه الخطوة.');
+  record.audioReady = true;
+  record.exposures.push({ id: requestId, kind: record.correct || record.helpUsed ? 'feedback-audio-reported-ended' : isTeachingStep(step) ? 'model-audio-reported-ended' : 'stimulus-audio-reported-ended', at: now });
+}
 
 /** Pure server-owned transitions; only a server match can create answer evidence. */
 export function applySelfAction(input, body, { catalog, actorId, now = new Date().toISOString() }) {
@@ -100,10 +107,15 @@ export function applySelfAction(input, body, { catalog, actorId, now = new Date(
       assertRequirements(session, step);
       const record = stepRecord(session, step);
       if (!record || record.contentVersion !== step.contentVersion) throw journeyError('تغيّر محتوى الخطوة. افتح الرحلة مجددًا.', 409);
+      if (Object.hasOwn(body, 'audioCompleted')) {
+        if (body.audioCompleted !== true || !['answer', 'help'].includes(body.action) || !INTERACTIVE_KINDS.has(step.kind)) throw journeyError('تأكيد التسجيل متاح مع محاولة النشاط فقط.');
+        // The same player report as audio-ended, committed atomically with the
+        // response/help. The client must report only natural playback ending;
+        // correctness remains server-owned, and any later failure saves neither.
+        recordAudioCompletion(record, step, body.requestId, now);
+      }
       if (body.action === 'audio-ended') {
-        if (!step.audioUrl || step.mediaEnabled?.audio === false) throw journeyError('لا يوجد تسجيل متاح لهذه الخطوة.');
-        record.audioReady = true;
-        record.exposures.push({ id: body.requestId, kind: record.correct || record.helpUsed ? 'feedback-audio-reported-ended' : isTeachingStep(step) ? 'model-audio-reported-ended' : 'stimulus-audio-reported-ended', at: now });
+        recordAudioCompletion(record, step, body.requestId, now);
       } else if (body.action === 'answer') {
         if (isTeachingStep(step)) throw journeyError('هذه خطوة تعلّم؛ تابع بعد التسجيل.');
         if (record.correct) throw journeyError('حُفظت إجابتك. اضغط التالي.', 409);

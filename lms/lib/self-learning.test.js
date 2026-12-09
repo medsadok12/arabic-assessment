@@ -93,6 +93,82 @@ beforeEach(() => {
 });
 
 describe('self learning server-owned journey', () => {
+  it.each([
+    ['listen-pick', 'listen'], ['word-pick', 'listen'], ['letter-pick', 'letter'], ['sentence-build', 'sentence'],
+  ])('يحفظ تقرير انتهاء الصوت مع إجابة %s دون طلب حفظ منفصل', async (kind, id) => {
+    db.catalog.modules[0].stepIds = [id];
+    const privateStep = db.catalog.steps.find(step => step.id === id);
+    privateStep.kind = kind; privateStep.requires = [];
+    const data = await start(), step = data.state.session.currentStep;
+    const answer = kind === 'sentence-build'
+      ? { tokenIds: ['هذا', 'باب'].map(text => step.tokens.find(token => token.text === text).id) }
+      : { choiceId: step.choices.find(choice => kind === 'listen-pick' ? choice.imageUrl === '/a.png' : choice.label === (kind === 'letter-pick' ? 'ب' : 'باب')).id };
+    expect(step.audioReady).toBe(false);
+    expect((await send(data, 'answer', answer)).status).toBe(409);
+    expect(ownState().settings.sessions[0].steps[0].audioReady).toBe(false);
+    db.conflictOnce = true;
+    const body = command('answer', { sessionId: data.state.session.id, stepId: step.id, version: data.state.version, ...answer, audioCompleted: true });
+    const answered = await call(body);
+    expect(answered.status).toBe(200);
+    expect(answered.body.state.session.currentStep).toMatchObject({ audioReady: true, canNext: true });
+    expect(answered.body.state.session.feedback).toMatchObject({ correct: true, assisted: false });
+    const record = ownState().settings.sessions[0].steps[0];
+    expect(record.exposures).toEqual([expect.objectContaining({ id: body.requestId, kind: 'stimulus-audio-reported-ended' })]);
+    expect(record.answers).toHaveLength(1);
+    expect(ownState().settings.sessions[0].evidence).toHaveLength(1);
+    const writes = db.writes.length;
+    expect((await call(body)).status).toBe(200);
+    expect(db.writes).toHaveLength(writes);
+    const { audioCompleted: _flag, ...changedRetry } = body;
+    expect((await call(changedRetry)).status).toBe(409);
+    expect(db.writes).toHaveLength(writes);
+  });
+  it('يرفض تقرير الصوت غير الصالح أو السياق الخاطئ دون حفظ الاستماع أو الإجابة', async () => {
+    const data = await atListen();
+    const correct = data.state.session.currentStep.choices.find(choice => choice.imageUrl === '/a.png').id;
+    const before = structuredClone(ownState()), writes = db.writes.length;
+    for (const audioCompleted of [false, 'true', 1, null]) expect((await send(data, 'answer', { choiceId: correct, audioCompleted })).status).toBe(400);
+    for (const action of ['next', 'retry', 'audio-ended']) expect((await send(data, action, { audioCompleted: true })).status).toBe(400);
+    expect((await call(command('start', { moduleId: 'home', version: data.state.version, audioCompleted: true }))).status).toBe(400);
+    expect((await call(command('resume', { sessionId: data.state.session.id, version: data.state.version, audioCompleted: true }))).status).toBe(400);
+    expect((await send(data, 'answer', { choiceId: correct, audioCompleted: true, stepId: 'teach-a' })).status).toBe(409);
+    expect((await send(data, 'answer', { choiceId: correct, audioCompleted: true, sessionId: FOREIGN })).status).toBe(404);
+    expect((await send(data, 'answer', { choiceId: correct, audioCompleted: true, version: 'stale-version' })).status).toBe(409);
+    expect((await send(data, 'answer', { choiceId: 'foreign-choice', audioCompleted: true })).status).toBe(400);
+    db.catalog.modules[0].contentVersion = 'changed-after-loading';
+    expect((await send(data, 'answer', { choiceId: correct, audioCompleted: true })).status).toBe(409);
+    expect(ownState()).toEqual(before);
+    expect(db.writes).toHaveLength(writes);
+  });
+  it('يرفض التقرير المدمج في خطوة التعليم ويحافظ على بوابة انتهى الصوت ثم التالي', async () => {
+    const data = await start(), before = structuredClone(ownState());
+    expect((await send(data, 'help', { audioCompleted: true })).status).toBe(400);
+    expect((await send(data, 'answer', { choiceId: 'anything', audioCompleted: true })).status).toBe(400);
+    expect((await send(data, 'next')).status).toBe(409);
+    expect(ownState()).toEqual(before);
+    const heard = await send(data, 'audio-ended');
+    expect(heard.status).toBe(200);
+    expect((await send(heard.body, 'next')).status).toBe(200);
+  });
+  it('يجمع انتهاء الصوت والمساعدة ذرّياً وتظل الإجابة مدعومة بعد الخطأ وإعادة المحاولة', async () => {
+    let data = await atListen();
+    const before = data.state.session.currentStep;
+    const correct = before.choices.find(choice => choice.imageUrl === '/a.png').id;
+    const wrong = before.choices.find(choice => choice.imageUrl === '/b.png').id;
+    data = (await send(data, 'help', { audioCompleted: true })).body;
+    expect(data.state.session.currentStep).toMatchObject({ audioReady: true, helpUsed: true, canNext: false });
+    expect(data.state.session.feedback).toMatchObject({ kind: 'help', assisted: true });
+    const record = ownState().settings.sessions[0].steps.find(step => step.stepId === 'listen');
+    expect(record.exposures.map(item => item.kind)).toEqual(['stimulus-audio-reported-ended', 'answer-model-revealed']);
+    expect(ownState().settings.sessions[0].evidence).toHaveLength(0);
+    data = (await send(data, 'retry')).body;
+    data = (await send(data, 'answer', { choiceId: wrong, audioCompleted: true })).body;
+    expect(data.state.session.feedback).toMatchObject({ correct: false, assisted: true });
+    data = (await send(data, 'retry')).body;
+    data = (await send(data, 'answer', { choiceId: correct })).body;
+    expect(data.state.session.feedback).toMatchObject({ correct: true, assisted: true });
+    expect(ownState().settings.sessions[0].evidence[0]).toMatchObject({ independent: false, assisted: true, scope: 'audio-to-picture-choice' });
+  });
   it('يحمّل حالة الطفل والمحتوى بالتوازي مع إعدادات العرض دون انتظار المرجع الكبير', async () => {
     let release;
     db.configGate = new Promise(resolve => { release = resolve; });

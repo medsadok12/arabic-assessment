@@ -15,10 +15,14 @@ vi.mock('./use-journey', () => ({ default: () => useMockJourney() }));
 const identity = { id: '11111111-1111-4111-8111-111111111111', role: 'student', name: 'طفل تجريبي', preview: false };
 const targetName = 'بَابٌ';
 let root, catalog, state, send, publish, responseGate, lastError;
-let audios;
+let audios, nextPlayError;
 class ControlledAudio {
   constructor(src) { this.src = src; this.paused = true; this.ended = false; this.currentTime = 0; audios.push(this); }
-  play = vi.fn(async () => { this.paused = false; this.onplaying?.(); });
+  play = vi.fn(async () => {
+    const error = nextPlayError; nextPlayError = null;
+    if (error) throw error;
+    this.paused = false; this.onplaying?.();
+  });
   pause = vi.fn(() => { this.paused = true; this.onpause?.(); });
   removeAttribute = vi.fn(name => { if (name === 'src') this.src = ''; });
   load = vi.fn();
@@ -91,7 +95,7 @@ async function mountAndStart() {
 }
 beforeEach(() => {
   vi.stubGlobal('React', React); vi.stubGlobal('IS_REACT_ACT_ENVIRONMENT', true);
-  audios = []; vi.stubGlobal('Audio', ControlledAudio);
+  audios = []; nextPlayError = null; vi.stubGlobal('Audio', ControlledAudio);
   document.body.innerHTML = '<div id="host"></div>'; root = createRoot(document.getElementById('host'));
   responseGate = null; lastError = null; prepare();
   send = vi.fn(async body => {
@@ -118,33 +122,48 @@ describe('child-facing self-learning flow against the server contract', () => {
     expect(document.querySelectorAll('.sl-image-choices .sl-choice img')).toHaveLength(2);
   });
 
-  it('shows the audio save wait without accepting a choice before server acknowledgement', async () => {
+  it.each(['listen-pick', 'word-pick', 'letter-pick'])('opens %s on natural audio end and reports listening with the first answer', async kind => {
+    prepare([choiceStep(kind)]);
     await mountAndStart(); await loadImages();
-    const correct = choiceButton('/door.webp');
+    const correctButton = () => kind === 'listen-pick' ? choiceButton('/door.webp') : buttonByText(targetName);
+    const correct = correctButton();
     expect(correct.disabled).toBe(true);
     await click(correct);
     expect(actionCalls('answer')).toHaveLength(0);
+    await finishAudio();
+    expect(actionCalls('audio-ended')).toHaveLength(0);
+    expect(send.mock.calls.map(([body]) => body.action)).toEqual(['start']);
+    expect(currentRecord().audioReady).toBe(false);
+    expect(document.querySelector('.sl-correct-card')).toBeNull();
+    expect(document.querySelector('.sl-request-status')).toBeNull();
+    expect(correctButton().disabled).toBe(false);
+    await click(correctButton());
+    expect(actionCalls('answer')).toHaveLength(1);
+    expect(actionCalls('answer')[0].audioCompleted).toBe(true);
+    expect(currentRecord().audioReady).toBe(true);
+    expect(currentRecord().correct).toBe(true);
+  });
+
+  it('shows a teaching audio save wait and keeps Next closed until the server acknowledges it', async () => {
+    prepare([teachingStep()]);
+    await mountAndStart(); await loadImages();
     let release;
     responseGate = { action: 'audio-ended', promise: new Promise(resolve => { release = resolve; }) };
     await finishAudio();
     expect(actionCalls('audio-ended')).toHaveLength(1);
-    expect(document.querySelector('.sl-request-status')).toBeTruthy();
-    expect(document.body.textContent).toContain('نجهّز الاختيارات');
-    expect(document.querySelector('.sl-board').getAttribute('data-pending-action')).toBe('audio-ended');
-    expect(document.querySelector('.sl-correct-card')).toBeNull();
-    expect(choiceButton('/door.webp').disabled).toBe(true);
-    await click(choiceButton('/door.webp'));
-    expect(actionCalls('answer')).toHaveLength(0);
+    expect(document.querySelector('.sl-learn-mark .sl-request-spinner')).toBeTruthy();
+    expect(document.body.textContent).toContain('نحفظ الاستماع');
+    expect(buttonByText('نجرّب').disabled).toBe(true);
+    await click(buttonByText('نجرّب'));
+    expect(actionCalls('next')).toHaveLength(0);
     await act(async () => release());
     responseGate = null;
-    expect(document.querySelector('.sl-request-status')).toBeNull();
-    expect(choiceButton('/door.webp').disabled).toBe(false);
-    await click(choiceButton('/door.webp'));
-    expect(actionCalls('answer')).toHaveLength(1);
-    expect(currentRecord().correct).toBe(true);
+    expect(document.querySelector('.sl-learn-mark .sl-request-spinner')).toBeNull();
+    expect(buttonByText('نجرّب').disabled).toBe(false);
+    expect(currentRecord().audioReady).toBe(true);
   });
 
-  it('recognizes cached pictures without load events and opens choices only after the audio acknowledgement', async () => {
+  it('recognizes cached pictures without load events and opens choices immediately after natural audio end', async () => {
     const widths = { '/door.webp': 171, '/window.webp': 1000 };
     vi.spyOn(HTMLImageElement.prototype, 'complete', 'get').mockImplementation(function () {
       return Object.hasOwn(widths, this.getAttribute('src'));
@@ -166,19 +185,37 @@ describe('child-facing self-learning flow against the server contract', () => {
     expect(audios[0].play).toHaveBeenCalledOnce();
     expect(choiceButton('/door.webp').disabled).toBe(true);
 
-    let release;
-    responseGate = { action: 'audio-ended', promise: new Promise(resolve => { release = resolve; }) };
     await finishAudio();
-    expect(actionCalls('audio-ended')).toHaveLength(1);
-    expect(choiceButton('/door.webp').disabled).toBe(true);
-    await click(choiceButton('/door.webp'));
-    expect(actionCalls('answer')).toHaveLength(0);
-    await act(async () => release());
-    responseGate = null;
+    expect(actionCalls('audio-ended')).toHaveLength(0);
+    expect(send.mock.calls.map(([body]) => body.action)).toEqual(['start']);
     expect(choiceButton('/door.webp').disabled).toBe(false);
     await click(choiceButton('/door.webp'));
     expect(currentRecord().correct).toBe(true);
     expect(actionCalls('answer')).toHaveLength(1);
+    expect(actionCalls('answer')[0].audioCompleted).toBe(true);
+  });
+
+  it.each(['paused', 'error', 'blocked'])('does not open an interactive question on %s audio', async failure => {
+    await mountAndStart();
+    if (failure === 'blocked') nextPlayError = Object.assign(new Error('Autoplay denied'), { name: 'NotAllowedError' });
+    await loadImages();
+    const first = audios.at(-1);
+    if (failure === 'paused') await act(async () => first.pause());
+    if (failure === 'error') await act(async () => first.fail());
+    await act(async () => first.finish());
+    expect(choiceButton('/door.webp').disabled).toBe(true);
+    await click(choiceButton('/door.webp'));
+    expect(actionCalls('answer')).toHaveLength(0);
+    expect(actionCalls('audio-ended')).toHaveLength(0);
+    expect(currentRecord().audioReady).toBe(false);
+
+    await click(buttonByText(failure === 'blocked' ? 'اسمع' : 'أعد الصوت'));
+    expect(choiceButton('/door.webp').disabled).toBe(true);
+    await finishAudio();
+    expect(choiceButton('/door.webp').disabled).toBe(false);
+    await click(choiceButton('/door.webp'));
+    expect(actionCalls('answer')[0].audioCompleted).toBe(true);
+    expect(currentRecord().correct).toBe(true);
   });
 
   it('keeps teaching next closed on pause/error, then opens after a completed replay', async () => {
@@ -222,7 +259,9 @@ describe('child-facing self-learning flow against the server contract', () => {
     await click(choiceButton('/window.webp'));
     expect(actionCalls('answer')).toHaveLength(1);
     const request = actionCalls('answer')[0];
-    expect(Object.keys(request).sort()).toEqual(['action', 'choiceId', 'sessionId', 'stepId']);
+    expect(Object.keys(request).sort()).toEqual(['action', 'audioCompleted', 'choiceId', 'sessionId', 'stepId']);
+    expect(request.audioCompleted).toBe(true);
+    expect(currentRecord().audioReady).toBe(false);
     await act(async () => release());
     responseGate = null;
     expect(document.querySelector('.sl-choice-pending')).toBeNull();
@@ -282,6 +321,7 @@ describe('child-facing self-learning flow against the server contract', () => {
     expect(actionCalls('answer')).toHaveLength(1);
     await click(choiceButton('/door.webp'));
     expect(actionCalls('answer')).toHaveLength(2);
+    expect(actionCalls('answer').every(body => body.audioCompleted === true)).toBe(true);
     expect(currentRecord().correct).toBe(true);
   });
 
@@ -290,11 +330,15 @@ describe('child-facing self-learning flow against the server contract', () => {
     let release;
     responseGate = { action: 'help', promise: new Promise(resolve => { release = resolve; }) };
     await click(document.querySelector('[aria-label="ساعدني"]'));
+    expect(actionCalls('audio-ended')).toHaveLength(0);
+    expect(actionCalls('help')[0].audioCompleted).toBe(true);
+    expect(currentRecord().audioReady).toBe(false);
     expect(document.querySelector('.sl-help-model')).toBeNull();
     expect(document.body.textContent).not.toContain(targetName);
     await act(async () => release());
     responseGate = null;
     expect(currentRecord()).toMatchObject({ helpUsed: true, correct: false });
+    expect(currentRecord().audioReady).toBe(true);
     expect(currentSession().evidence).toEqual([]);
     expect(document.querySelector('.sl-help-model').textContent).toContain(targetName);
     await finishAudio(); await loadImages();
@@ -319,6 +363,38 @@ describe('child-facing self-learning flow against the server contract', () => {
     expect(document.querySelector('.sl-board')).toBeNull();
     expect(document.documentElement.classList.contains('sl-focus')).toBe(true);
     expect(currentSession().status).toBe('active');
+    await click(buttonByText('نكمل')); await loadImages();
+    await act(async () => oldEnd?.());
+    expect(choiceButton('/door.webp').disabled).toBe(true);
+    expect(currentRecord().audioReady).toBe(false);
+    expect(actionCalls('answer')).toHaveLength(0);
+    await finishAudio();
+    expect(choiceButton('/door.webp').disabled).toBe(false);
+  });
+
+  it('does not carry a completed question voice or its late callback into the next question', async () => {
+    prepare([
+      choiceStep(),
+      { ...choiceStep(), id: 'listen-pick:window', audioUrl: '/window.mp3', correctChoiceId: 'window',
+        feedback: { label: 'نَافِذَةٌ', imageUrl: '/window.webp', audioUrl: '/window.mp3' } },
+    ]);
+    await mountAndStart(); await loadImages();
+    const oldEnd = audios.at(-1).onended;
+    await finishAudio(); await click(choiceButton('/door.webp'));
+    await finishAudio(); await loadImages();
+    await click(buttonByText('التالي')); await loadImages();
+    expect(currentSession().stepIndex).toBe(1);
+    expect(choiceButton('/window.webp').disabled).toBe(true);
+    await act(async () => oldEnd?.());
+    expect(choiceButton('/window.webp').disabled).toBe(true);
+    expect(currentRecord().audioReady).toBe(false);
+    expect(actionCalls('answer')).toHaveLength(1);
+    expect(actionCalls('audio-ended')).toHaveLength(0);
+    await finishAudio();
+    expect(choiceButton('/window.webp').disabled).toBe(false);
+    await click(choiceButton('/window.webp'));
+    expect(actionCalls('answer')[1].audioCompleted).toBe(true);
+    expect(currentRecord().correct).toBe(true);
   });
 
   it('keeps Exit open and the next step silent when a pending Next response arrives', async () => {
@@ -366,6 +442,29 @@ describe('child-facing self-learning flow against the server contract', () => {
     expect(submitted.tokenIds).toHaveLength(2);
     expect(currentRecord().correct).toBe(true);
     expect(currentSession().evidence[0].scope).toBe('given-token-sentence-construction');
+  });
+
+  it('opens sentence pieces on natural audio end and saves listening with the submitted order', async () => {
+    prepare([{
+      id: 'sentence:door', kind: 'sentence-build', contentVersion: 'one', enabled: true,
+      imageUrl: '/door.webp', audioUrl: '/sentence.mp3', mediaEnabled: { image: true, audio: true },
+      tokens: [{ id: 'this', text: 'هَذَا' }, { id: 'door', text: 'بَابٌ' }],
+      correctTokenIds: ['this', 'door'], feedback: { label: 'هَذَا بَابٌ', audioUrl: '/sentence.mp3' },
+    }]);
+    await mountAndStart(); await loadImages();
+    const bankButton = text => [...document.querySelectorAll('.sl-token-bank button')].find(button => button.textContent === text);
+    expect(bankButton('هَذَا').disabled).toBe(true);
+    await finishAudio();
+    expect(actionCalls('audio-ended')).toHaveLength(0);
+    expect(currentRecord().audioReady).toBe(false);
+    expect(bankButton('هَذَا').disabled).toBe(false);
+    await click(bankButton('هَذَا')); await click(bankButton('بَابٌ'));
+    await click(buttonByText('تحقّق'));
+    const submitted = actionCalls('answer')[0];
+    expect(Object.keys(submitted).sort()).toEqual(['action', 'audioCompleted', 'sessionId', 'stepId', 'tokenIds']);
+    expect(submitted.audioCompleted).toBe(true);
+    expect(currentRecord()).toMatchObject({ audioReady: true, correct: true });
+    expect(currentSession().evidence[0].scope).toBe('heard-sentence-reconstruction');
   });
 
   it('offers a real image retry without submitting an answer or pretending the image loaded', async () => {

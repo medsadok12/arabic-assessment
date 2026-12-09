@@ -61,6 +61,7 @@ export default function SelfLearningApp() {
   const [visualReady, setVisualReady] = useState(false), [choiceReady, setChoiceReady] = useState({});
   const [imageError, setImageError] = useState(false);
   const [pendingAction, setPendingAction] = useState(null);
+  const [heardStep, setHeardStep] = useState(null);
   const pendingRequest = useRef(null);
   const latest = useRef(null), autoplayed = useRef(null), successPlayed = useRef(null);
   const [mediaRetry, setMediaRetry] = useState(0);
@@ -89,9 +90,10 @@ export default function SelfLearningApp() {
   const progress = data?.state?.progress || {};
   const completed = modules.filter(module => progress[module.id]?.status === 'completed').length;
   const audioPending = ['playing','paused','blocked','error'].includes(audio.status);
+  const audioReady = step?.audioReady === true || Boolean(stepKey && heardStep === stepKey);
   const waiting = busy || pendingAction !== null;
-  const canAct = !waiting && !audioPending && (step?.audioReady === true || !soundUrl) && visualReady;
-  latest.current = { send, session, step, soundAllowed, screen, busy, showExit };
+  const canAct = !showExit && !waiting && !audioPending && (audioReady || !soundUrl) && visualReady;
+  latest.current = { send, session, step, soundAllowed, screen, busy, showExit, heardStep };
 
   useEffect(() => {
     document.documentElement.classList.add('sl-focus');
@@ -103,6 +105,7 @@ export default function SelfLearningApp() {
     setBank([]); setSelectedChoice(null); setSuccessHeard(false);
     setVisualReady(!step?.imageUrl || step?.kind === 'listen-pick'); setChoiceReady({});
     setImageError(false);
+    setHeardStep(null);
     pendingRequest.current = null; setPendingAction(null);
     autoplayed.current = null; successPlayed.current = null;
     // Each content step owns its voice and touch state, including after resume.
@@ -111,15 +114,19 @@ export default function SelfLearningApp() {
 
   const sendStepAction = useCallback(async (action, extra = {}, expectedKey) => {
     const current = latest.current;
-    if (!current?.session || !current.step || current.screen !== 'play' || current.busy || pendingRequest.current) return null;
+    if (!current?.session || !current.step || current.screen !== 'play' || current.showExit || current.busy || pendingRequest.current) return null;
     const key = `${current.session.id}:${current.step.id}`;
     if (expectedKey && expectedKey !== key) return null;
     // Acknowledge the touch before the network round trip. This is only a
-    // pending selection; correctness and the audio gate still come from server.
+    // pending selection; correctness still comes from the saved server result.
     const request = { key, action };
     pendingRequest.current = request; setPendingAction(action);
     try {
-      return await current.send({ action, sessionId: current.session.id, stepId: current.step.id, ...extra });
+      // A question's natural listening completion travels with its first
+      // answer/help, avoiding a separate network wait before accepting a tap.
+      // Teaching steps retain their standalone exposure acknowledgement.
+      const audioCompleted = ['answer', 'help'].includes(action) && !teachingKinds.has(current.step.kind) && !current.step.audioReady && current.heardStep === key;
+      return await current.send({ action, sessionId: current.session.id, stepId: current.step.id, ...extra, ...(audioCompleted ? { audioCompleted: true } : {}) });
     } finally {
       if (pendingRequest.current === request) {
         pendingRequest.current = null; setPendingAction(null);
@@ -129,8 +136,9 @@ export default function SelfLearningApp() {
 
   const completeAudio = useCallback((key) => {
     const current = latest.current;
-    if (!current?.session || !current.step || key !== `${current.session.id}:${current.step.id}` || current.screen !== 'play') return;
-    if (!current.step.audioReady) void sendStepAction('audio-ended', {}, key);
+    if (!current?.session || !current.step || key !== `${current.session.id}:${current.step.id}` || current.screen !== 'play' || current.showExit) return;
+    if (!teachingKinds.has(current.step.kind)) setHeardStep(key);
+    else if (!current.step.audioReady) void sendStepAction('audio-ended', {}, key);
   }, [sendStepAction]);
 
   const listen = useCallback(() => {
@@ -228,7 +236,7 @@ export default function SelfLearningApp() {
       <header className="sl-top"><button className="sl-icon" onClick={() => { audio.stop(); setShowExit(true); }} aria-label="الخروج وحفظ مكاني"><X/></button><div className="sl-step-progress" role="progressbar" aria-label="تقدم النشاط" aria-valuemin={0} aria-valuemax={session.total || session.totalSteps || 1} aria-valuenow={session.stepIndex || 0}><i style={{width:`${Math.min(100,((session.stepIndex || 0)+1)/(session.total || session.totalSteps || 1)*100)}%`}}/></div><span className="sl-counter">{displayNumber((session.stepIndex || 0)+1)}<small> / {displayNumber(session.total || session.totalSteps || 1)}</small></span>{mascot && <img className="sl-small-fahim" src="/faheem-loading-sm.webp" alt=""/>}</header>
       <div className="sl-main">
         <div className={`sl-stimulus ${imageQuestion && !correct && !helped ? 'sl-stimulus-listening' : ''}`}>
-          {imageQuestion && !correct && !helped ? <button className={`sl-big-listen ${audio.playing ? 'is-playing' : ''}`} onClick={listen} disabled={waiting || audio.playing || !soundAllowed} aria-label="اسمع ثم اختر الصورة"><SoundIcon playing={audio.playing}/>{!step.audioReady && !audio.playing && <span className="sl-touch-hand" aria-hidden="true">☝️</span>}</button> : <button className={`sl-picture-button ${audio.playing ? 'is-playing' : ''}`} onClick={() => correct ? audio.play(feedback?.audioUrl || soundUrl,() => setSuccessHeard(true)) : listen()} disabled={audio.playing || !soundAllowed} aria-label={correct ? 'اسمع الإجابة' : 'اسمع وانظر'}>
+          {imageQuestion && !correct && !helped ? <button className={`sl-big-listen ${audio.playing ? 'is-playing' : ''}`} onClick={listen} disabled={waiting || audio.playing || !soundAllowed} aria-label="اسمع ثم اختر الصورة"><SoundIcon playing={audio.playing}/>{!audioReady && !audio.playing && <span className="sl-touch-hand" aria-hidden="true">☝️</span>}</button> : <button className={`sl-picture-button ${audio.playing ? 'is-playing' : ''}`} onClick={() => correct ? audio.play(feedback?.audioUrl || soundUrl,() => setSuccessHeard(true)) : listen()} disabled={audio.playing || !soundAllowed} aria-label={correct ? 'اسمع الإجابة' : 'اسمع وانظر'}>
             <Artwork key={`${stepKey}:${mediaRetry}`} src={correct || helped ? feedback?.imageUrl || step.imageUrl : step.imageUrl} alt="" onLoad={() => setVisualReady(true)} onError={() => setImageError(true)}/>
             {soundAllowed && <span className="sl-sound-badge"><SoundIcon playing={audio.playing}/></span>}{teaching && !step.audioReady && !audio.playing && <span className="sl-touch-hand" aria-hidden="true">☝️</span>}
           </button>}

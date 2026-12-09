@@ -57,10 +57,24 @@ request uses the same UUID/body. Reusing it for another action returns 409.
 | start | `moduleId` | Start or resume the available module; retain prior sessions. |
 | resume | optional `sessionId` | Restore the owned session. |
 | audio-ended | `sessionId,stepId` | Record the current target/model audio completion reported by the player. It does not grade a response. |
-| answer | `sessionId,stepId,choiceId` OR `tokenIds` | Server validates against current private content. |
-| help | `sessionId,stepId` | Save assistance before revealing the model/answer. |
+| answer | `sessionId,stepId,choiceId` OR `tokenIds`; optional `audioCompleted:true` | Server validates against current private content. |
+| help | `sessionId,stepId`; optional `audioCompleted:true` | Save assistance before revealing the model/answer. |
 | retry | `sessionId,stepId` | Clear feedback while retaining prior errors and help. |
 | next | `sessionId,stepId` | Advance only after the required exposure or a correct response. |
+
+For interactive `listen-pick`, `word-pick`, `letter-pick` and `sentence-build`,
+the player enables a response after the current recording ends naturally. It
+sends `audioCompleted:true` with the first answer/help if completion is not yet
+saved, avoiding a standalone listening-save round trip. The server records the
+same listening exposure and grades/reveals in one atomic state transition. The
+flag must be literal true and is rejected on other actions, teaching steps, or
+missing/disabled audio. Invalid choices, stale content/version or a failed write
+persist neither completion nor an answer. Duplicate retries preserve both exactly
+once. Pausing, failing, blocking or stopping audio never creates the local report.
+If the child leaves a question before answering or asking for help, its unsent
+listening completion is not persisted; the saved place is unchanged and the
+recording is presented again on resume. Teaching/exposure steps still send their
+standalone `audio-ended` report and wait for acknowledgement before Next.
 
 Mutations return the same envelope. Stale session/step/content or state versions
 return 409; a foreign session is unavailable to the active learner. The existing
@@ -111,7 +125,8 @@ or old teacher observations never create a self-learning completion.
 
 The command envelope and server-owned grading are unchanged. The child shows a
 neutral pending selection immediately; it never shows success before the saved
-response. Choices still wait for natural audio completion and the audio-ended
+response. Interactive choices open on natural audio completion and bundle its
+report with the answer/help; teaching steps retain their standalone listening
 acknowledgement. A delayed Next response cannot dismiss an open exit dialog or
 restart playback behind it.
 
