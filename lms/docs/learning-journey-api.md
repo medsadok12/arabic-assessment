@@ -1,8 +1,8 @@
 # Learning journey APIs — current self-learning and retained v0.6 records
 
-## Current child route — verified candidate before publication, 2026-12-09
+## Current child route — published self-learning, 2026-12-09
 
-The candidate `/journey` route renders `SelfLearningApp`: an independent
+The published `/journey` route renders `SelfLearningApp`: an independent
 picture/audio/choice sequence. It uses **`/api/learning-journey/self`**, whose
 current request, response, audio gate, evidence and persistence contract is in
 [self-learning-api.md](self-learning-api.md). It does not use a teacher-review
@@ -24,7 +24,7 @@ reported by the player does not prove attention, and construction from a supplie
 spoken sentence is not independent oral production.
 
 `discover` initially presents no written word. `word-teach` is a separate exposure
-step linking the known image, written form and recording. The candidate's
+step linking the known image, written form and recording. The current
 `word-pick` has target-word audio, so its evidence is
 `audio-to-written-word-choice`, not unaided decoding without audio.
 
@@ -34,10 +34,23 @@ does not automatically exempt a learner from self-learning steps**. A future
 evidence bridge must verify modality, learner, content version and media identity;
 older game records do not consistently contain every required fingerprint.
 
-The candidate has passed focused behavioral checks, including 13 tests for the
-child UI and audio lifecycle. This document does not assert that the candidate has
-been deployed. The release status and source snapshot are recorded in
-`docs/arem-curriculum/STATUS.md`.
+The implementation was published at `d630fb23a43814927f39e1c1482f7c478facb53b`.
+The subsequent fixes at `b31e12f00ba144442ee2239946deb635428d8240` reached
+`READY` in deployment `dpl_3hRUAALGa5VcBSzepb2NLajKwvex` on `www.aarem.net`.
+The main suite passed 53/53 tests across 8 files, together with the Next build and
+synthetic HTTP checks. After adding cached-image readiness coverage, the focused
+child UI/audio suite passed 14/14 tests (10 UI and 4 audio).
+
+Live checks used staff preview records and sampled discovery, 2/3-image choice,
+wrong/help/retry, written-word and letter tasks, reconstruction of «هذا كتاب»,
+reload/resume, stop-on-exit and completion/next-module behavior. The browser
+viewports were 390×844, 360×640, 640×360 and 1280×800. These were not physical-device
+or child-learning trials, and did not audit all 1964 steps or media for all 265
+ready words. The checks also exposed portrait help-artwork alignment, for
+which CSS alignment was added afterward; the live verification recorded here is
+for `b31e12f`, not a claim of post-deployment visual verification of that later
+alignment adjustment. Release identifiers, evidence limits and the dynamic source
+snapshot are recorded in `docs/arem-curriculum/STATUS.md`.
 
 ## Retained v0.6 API — reference and previous teacher-reviewed work
 
