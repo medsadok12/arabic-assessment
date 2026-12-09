@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { randomUUID } from 'node:crypto';
 
-const db = vi.hoisted(() => ({ tables: {}, users: {}, user: null, cookie: null, fail: null, writes: [], seq: 0, conflictOnce: false }));
+const db = vi.hoisted(() => ({ tables: {}, users: {}, user: null, cookie: null, fail: null, writes: [], seq: 0, conflictOnce: false, timestampMode: null }));
 const STUDENT = '11111111-1111-4111-8111-111111111111';
 const SIBLING = '22222222-2222-4222-8222-222222222222';
 const CHILD = '33333333-3333-4333-8333-333333333333';
@@ -11,9 +11,15 @@ vi.mock('next/headers', () => ({ cookies: () => ({ get: () => db.cookie ? { valu
 vi.mock('./supabase-server', () => ({ createClient: () => ({ auth: { getUser: async () => ({ data: { user: db.user } }) } }) }));
 vi.mock('./supabase-admin', () => {
   const field = (row, key) => key.includes('->>') ? String(row[key.split('->>')[0]]?.[key.split('->>')[1]]) : row[key];
+  const persisted = value => {
+    const row = structuredClone(value);
+    if (row.updated_at && db.timestampMode === 'postgres') row.updated_at = row.updated_at.replace(/Z$/, '+00:00');
+    if (row.updated_at && db.timestampMode === 'trigger') row.updated_at = new Date(Date.parse(row.updated_at) + 17).toISOString().replace(/(\.\d{3})Z$/, (_, fraction) => `${fraction}123+00:00`);
+    return row;
+  };
   class Query {
     constructor(table) { this.table = table; this.filters = []; this.op = 'read'; }
-    select() { return this; } eq(key, value) { this.filters.push(row => field(row, key) === value); return this; }
+    select(columns) { this.columns = columns && columns !== '*' ? columns.split(',').map(column => column.trim()) : null; return this; } eq(key, value) { this.filters.push(row => field(row, key) === value); return this; }
     like(key, pattern) { const regex = new RegExp('^' + pattern.replace(/[.*+?^${}()|[\]\\]/g, '\\$&').replace(/%/g, '.*').replace(/_/g, '.') + '$'); this.filters.push(row => regex.test(row[key])); return this; }
     contains(key, value) { this.filters.push(row => Object.entries(value).every(([name, expected]) => Array.isArray(expected) ? expected.every(item => row[key]?.[name]?.includes(item)) : row[key]?.[name] === expected)); return this; }
     order() { return this; } range(start, end) { this.page = [start, end]; return this; } limit(limit) { this.page = [0, limit - 1]; return this; }
@@ -25,12 +31,13 @@ vi.mock('./supabase-admin', () => {
         const table = db.tables[this.table] ||= []; let matched = table.filter(row => this.filters.every(filter => filter(row)));
         if (this.op === 'insert') {
           if (table.some(row => row.game_id === this.value.game_id)) return { data: null, error: { code: '23505' } };
-          const added = { id: String(++db.seq), ...structuredClone(this.value) }; table.push(added); matched = [added]; db.writes.push({ table: this.table, ...structuredClone(this.value) });
+          const added = { id: String(++db.seq), ...persisted(this.value) }; table.push(added); matched = [added]; db.writes.push({ table: this.table, ...structuredClone(this.value) });
         } else if (this.op === 'update') {
           if (db.conflictOnce) { db.conflictOnce = false; return { data: null, error: null }; }
-          matched.forEach(row => Object.assign(row, structuredClone(this.value))); if (matched.length) db.writes.push({ table: this.table, ...structuredClone(this.value) });
+          matched.forEach(row => Object.assign(row, persisted(this.value))); if (matched.length) db.writes.push({ table: this.table, ...structuredClone(this.value) });
         }
         if (this.page) matched = matched.slice(this.page[0], this.page[1] + 1);
+        if (this.columns) matched = matched.map(row => Object.fromEntries(this.columns.filter(column => Object.hasOwn(row, column)).map(column => [column, row[column]])));
         return { data: structuredClone(this.one ? matched[0] || null : matched), error: null };
       }).then(ok, fail);
     }
@@ -70,7 +77,7 @@ async function start(mode = 'oral') { const result = await call(action('start', 
 const stateRow = id => db.tables.game_settings.find(row => row.game_id === `learning-journey:v1:state:${id}`);
 beforeEach(() => {
   db.users = Object.fromEntries([user(STUDENT), user(SIBLING), user(CHILD), user(TEACHER, 'teacher'), user(ADMIN, 'admin')].map(item => [item.id, item]));
-  db.user = db.users[STUDENT]; db.cookie = null; db.fail = null; db.writes = []; db.seq = 0; db.conflictOnce = false;
+  db.user = db.users[STUDENT]; db.cookie = null; db.fail = null; db.writes = []; db.seq = 0; db.conflictOnce = false; db.timestampMode = null;
   db.tables = { game_settings: [], students: [{ id: CHILD, parent_user_id: STUDENT, full_name: 'طفل', is_active: true }], user_points: [{ user_id: STUDENT, total: 90 }], game_results: [], points_log: [] };
 });
 
@@ -120,6 +127,32 @@ describe('journey evidence and review state', () => {
 });
 
 describe('journey authorization, atomic writes, and API', () => {
+  it.each(['postgres', 'trigger'])('returns persisted versions through consecutive preview writes (%s), preserving replay and stale-version guards', async timestampMode => {
+    db.timestampMode = timestampMode; db.user = db.users[TEACHER];
+    const key = journeyStateKey({ id: TEACHER, preview: true });
+    const persistedRow = () => db.tables.game_settings.find(row => row.game_id === key);
+    const started = await call(action('start', { activityId: 'goal:T01-oral', version: null }));
+    expect(started.status).toBe(200);
+    expect(started.body.state.version).toBe(persistedRow().updated_at);
+    expect(started.body.state.version).not.toBe(db.writes.at(-1).updated_at);
+    const attemptId = started.body.state.activeAttempt.id;
+    const ready = await call(action('save-draft', { attemptId, step: 'check', version: started.body.state.version }));
+    expect(ready.status).toBe(200); expect(ready.body.state.version).toBe(persistedRow().updated_at);
+    const help = action('help', { attemptId, version: ready.body.state.version });
+    const helped = await call(help);
+    expect(helped.status).toBe(200); expect(helped.body.state.version).toBe(persistedRow().updated_at);
+    const writes = db.writes.length;
+    const repeated = await call(help);
+    expect(repeated.status).toBe(200); expect(repeated.body.state.version).toBe(helped.body.state.version);
+    expect(repeated.body.state.activeAttempt.assistance).toHaveLength(1); expect(db.writes).toHaveLength(writes);
+    expect((await call(action('submit', { attemptId, version: ready.body.state.version }))).status).toBe(409);
+    const submitted = await call(action('submit', { attemptId, version: helped.body.state.version }));
+    expect(submitted.status).toBe(200); expect(submitted.body.state.version).toBe(persistedRow().updated_at);
+    const reviewed = await call(action('observe', { studentId: TEACHER, attemptId, observed: { rating: 'independent' }, version: submitted.body.state.version }));
+    expect(reviewed.status).toBe(200); expect(reviewed.body.state.version).toBe(persistedRow().updated_at);
+    expect(reviewed.body.state.activeAttempt.observation.rating).toBe('supported');
+    expect(persistedRow().settings.observations).toHaveLength(1);
+  });
   it('يرفض الدور المزوّر والحساب الموقوف، ويعزل الطفل الصريح والكوكي القديم', async () => {
     db.user = { ...user(STUDENT), app_metadata: {}, user_metadata: { role: 'admin' } };
     expect((await call(null, api, 'GET')).status).toBe(401);

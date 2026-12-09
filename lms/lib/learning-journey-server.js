@@ -153,10 +153,12 @@ export async function changeJourneyState(admin, identity, actorId, body, context
     const { state: next } = applyJourneyAction(state, body, { ...context, actorId });
     const updated_at = new Date(Math.max(Date.now(), (Date.parse(row?.updated_at) || 0) + 1)).toISOString();
     const value = { game_id: key, settings: next, updated_by: actorId, updated_at };
-    const result = row ? await admin.from('game_settings').update(value).eq('game_id', key).eq('updated_at', row.updated_at).select('game_id').maybeSingle() : await admin.from('game_settings').insert(value).select('game_id').single();
+    const result = row ? await admin.from('game_settings').update(value).eq('game_id', key).eq('updated_at', row.updated_at).select('game_id,settings,updated_at').maybeSingle() : await admin.from('game_settings').insert(value).select('game_id,settings,updated_at').single();
     if (result.error?.code === '23505' || !result.error && !result.data) continue;
     if (result.error) throw journeyError('تعذّر حفظ محاولتك. أعد المحاولة بنفس الطلب.', 503);
-    return value;
+    // PostgreSQL serializes timestamptz and may rewrite it in a trigger. The
+    // next CAS must use the exact persisted version, never the submitted ISO.
+    return result.data;
   }
   throw journeyError('توجد عملية حفظ أخرى. أعد المحاولة.', 409);
 }
@@ -243,10 +245,10 @@ async function replaceJourneyRow(admin, key, settings, actorId, expectedVersion)
   if ((current?.updated_at || null) !== expectedVersion) throw journeyError('حفظ شخص آخر تعديلًا أحدث. حدّث الصفحة قبل الحفظ.', 409);
   const updated_at = new Date(Math.max(Date.now(), (Date.parse(current?.updated_at) || 0) + 1)).toISOString();
   const value = { game_id: key, settings, updated_by: actorId, updated_at };
-  const result = current ? await admin.from('game_settings').update(value).eq('game_id', key).eq('updated_at', current.updated_at).select('game_id').maybeSingle() : await admin.from('game_settings').insert(value).select('game_id').single();
+  const result = current ? await admin.from('game_settings').update(value).eq('game_id', key).eq('updated_at', current.updated_at).select('game_id,settings,updated_at').maybeSingle() : await admin.from('game_settings').insert(value).select('game_id,settings,updated_at').single();
   if (result.error?.code === '23505' || !result.error && !result.data) throw journeyError('تزامن حفظ آخر. حدّث الصفحة قبل الحفظ.', 409);
   if (result.error) throw journeyError('تعذّر حفظ الإعدادات.', 503);
-  return value;
+  return result.data;
 }
 export async function putJourneyManage(req) {
   const auth = await journeyAuth(true), body = await journeyBody(req, 3000000);

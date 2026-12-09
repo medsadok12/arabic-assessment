@@ -2,7 +2,7 @@
 
 ## Environment and scope
 
-The checks below ran against the real Next.js application, authentication SDK,
+The initial local checks below ran against the real Next.js application, authentication SDK,
 middleware, server-rendered pages, and `/api/learning-journey` route handlers in
 the working checkout. Supabase Auth and PostgREST were replaced by a local,
 in-memory/persisted **synthetic test service**. No production login, secret,
@@ -152,6 +152,34 @@ access, source catalog/loader/entry, cleanup, curriculum display, Picture Quest
 entry navigation, and learner UI/identity safeguards. A separate final run of
 the curriculum content suite passed all 16 tests. Total: **85 focused passing
 tests**. The full repository suite was not claimed by this run.
+
+## Initial production browser inspection
+
+Vercel deployment `dpl_9yhr6r5J4dqmzmzowKz1A1qy7zDm` reached `READY`
+for commit `db2dc2cc84c802b92b2a69453a1873fc7c79e811`, with both
+`www.aarem.net` and `aarem.net` aliases. The existing authenticated administrator
+session opened the live journey, its three tracks, and 59 currently available
+source activities. The content editor rendered all 343 enabled goals. The live
+reference rendered 38 tables and working journey navigation links.
+
+Only the administrator's isolated preview state was used for the live attempt.
+Starting the greeting task succeeded, but the next mutation reported a false
+409 version conflict. Refreshing state let the next action through; a subsequent
+action conflicted again. Inspection traced this to returning the application's
+ISO timestamp instead of the row returned by PostgreSQL, whose timestamp may be
+serialized differently or set by a trigger. The corrective change returns
+`game_id,settings,updated_at` from the same atomic write. It preserves the exact
+database version, CAS filtering, request receipts, and real-conflict rejection.
+Both new regression cases failed before the correction and passed afterward:
+consecutive start → ready → help → submit → observe mutations without an
+intervening GET, with PostgreSQL timestamp serialization and with trigger
+rewriting. They also check request replay and rejection of a truly stale version.
+The focused server suite passed **15/15** tests; these two new cases bring the
+previously verified focused total to **87**.
+
+This production inspection is separate from the synthetic checks above. It does
+not claim a real learner session, field learning outcomes, a test of every source
+adapter, or visual verification at every viewport size.
 
 The student projection excludes teacher-only teaching, assessment, and help
 instructions from current catalog items and saved attempt snapshots. A disabled
