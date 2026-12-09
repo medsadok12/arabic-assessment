@@ -106,3 +106,24 @@ as doing so. Native written matching or missing-letter results do not establish
 the new listening task, and historical item records do not always contain the
 exact image/audio versions needed for a comparable exemption. Points, visits,
 or old teacher observations never create a self-learning completion.
+
+## Interaction latency — 2026-12-09
+
+The command envelope and server-owned grading are unchanged. The child shows a
+neutral pending selection immediately; it never shows success before the saved
+response. Choices still wait for natural audio completion and the audio-ended
+acknowledgement. A delayed Next response cannot dismiss an open exit dialog or
+restart playback behind it.
+
+Each request reads current PQ, LC, Sentence Builder, Huroof and published Sami
+vocabulary directly. Unrelated legacy game sources are not read by this route.
+Config JSON projects display settings and activity overrides, omitting the
+343-goal teacher reference. Configuration, content and the initial learner row
+load concurrently; CAS still verifies the persisted row version and conflict
+retries reread it. There is no cross-request content cache, no change to the
+legacy loader and no new write to a native game. The representative source
+fixture uses 7 reads instead of 18 with equal generated step/content hashes.
+
+The pending indicator clears on settlement, error, step/screen change or unmount.
+The existing UUID/body retry contract remains responsible for ambiguous network
+outcomes; pending UI does not create evidence or authorize another learner.

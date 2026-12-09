@@ -118,7 +118,7 @@ describe('child-facing self-learning flow against the server contract', () => {
     expect(document.querySelectorAll('.sl-image-choices .sl-choice img')).toHaveLength(2);
   });
 
-  it('does not accept a choice before natural audio completion and server acknowledgement', async () => {
+  it('shows the audio save wait without accepting a choice before server acknowledgement', async () => {
     await mountAndStart(); await loadImages();
     const correct = choiceButton('/door.webp');
     expect(correct.disabled).toBe(true);
@@ -128,11 +128,16 @@ describe('child-facing self-learning flow against the server contract', () => {
     responseGate = { action: 'audio-ended', promise: new Promise(resolve => { release = resolve; }) };
     await finishAudio();
     expect(actionCalls('audio-ended')).toHaveLength(1);
+    expect(document.querySelector('.sl-request-status')).toBeTruthy();
+    expect(document.body.textContent).toContain('نجهّز الاختيارات');
+    expect(document.querySelector('.sl-board').getAttribute('data-pending-action')).toBe('audio-ended');
+    expect(document.querySelector('.sl-correct-card')).toBeNull();
     expect(choiceButton('/door.webp').disabled).toBe(true);
     await click(choiceButton('/door.webp'));
     expect(actionCalls('answer')).toHaveLength(0);
     await act(async () => release());
     responseGate = null;
+    expect(document.querySelector('.sl-request-status')).toBeNull();
     expect(choiceButton('/door.webp').disabled).toBe(false);
     await click(choiceButton('/door.webp'));
     expect(actionCalls('answer')).toHaveLength(1);
@@ -198,25 +203,47 @@ describe('child-facing self-learning flow against the server contract', () => {
     expect(currentSession().status).toBe('completed');
   });
 
-  it('waits for the server before showing correctness and submits only a choice identity', async () => {
+  it('acknowledges a tap immediately, submits once, and waits for server correctness', async () => {
     await mountAndStart(); await loadImages(); await finishAudio();
     let release;
     responseGate = { action: 'answer', promise: new Promise(resolve => { release = resolve; }) };
     await click(choiceButton('/door.webp'));
+    const selected = choiceButton('/door.webp');
+    expect(selected.getAttribute('aria-busy')).toBe('true');
+    expect(selected.classList.contains('sl-choice-pending')).toBe(true);
+    expect(selected.querySelector('.sl-choice-pending-mark')).toBeTruthy();
+    expect(selected.querySelector('img').getAttribute('src')).toBe('/door.webp');
+    expect(choiceButton('/window.webp').getAttribute('aria-busy')).not.toBe('true');
+    expect(document.body.textContent).toContain('نحفظ اختيارك');
     expect(document.querySelector('.sl-correct-card')).toBeNull();
     expect(document.body.textContent).not.toContain(targetName);
     expect(currentSession().evidence).toEqual([]);
+    await click(selected);
+    await click(choiceButton('/window.webp'));
+    expect(actionCalls('answer')).toHaveLength(1);
     const request = actionCalls('answer')[0];
     expect(Object.keys(request).sort()).toEqual(['action', 'choiceId', 'sessionId', 'stepId']);
     await act(async () => release());
     responseGate = null;
+    expect(document.querySelector('.sl-choice-pending')).toBeNull();
+    expect(document.querySelector('.sl-choice[aria-busy="true"]')).toBeNull();
+    expect(document.body.textContent).not.toContain('نحفظ اختيارك');
     expect(document.querySelector('.sl-correct-card').textContent).toContain(targetName);
     expect(currentSession().evidence[0].scope).toBe('audio-to-picture-choice');
   });
 
   it('keeps a wrong-then-correct response assisted and waits for the success voice before next', async () => {
     await mountAndStart(); await loadImages(); await finishAudio();
+    let release;
+    responseGate = { action: 'answer', promise: new Promise(resolve => { release = resolve; }) };
     await click(choiceButton('/window.webp'));
+    expect(choiceButton('/window.webp').getAttribute('aria-busy')).toBe('true');
+    expect(currentRecord().wrongAttempts).toBe(0);
+    await act(async () => release());
+    responseGate = null;
+    expect(document.querySelector('.sl-choice-pending')).toBeNull();
+    expect(document.querySelector('.sl-choice[aria-busy="true"]')).toBeNull();
+    expect(choiceButton('/door.webp').disabled).toBe(false);
     expect(currentRecord().wrongAttempts).toBe(1);
     expect(document.querySelector('.sl-correct-card')).toBeNull();
     expect(currentSession().evidence).toEqual([]);
@@ -228,6 +255,34 @@ describe('child-facing self-learning flow against the server contract', () => {
     expect(actionCalls('next')).toHaveLength(0);
     await finishAudio(); await loadImages();
     expect(buttonByText('التالي').disabled).toBe(false);
+  });
+
+  it('clears the pending tap after a failed save without inventing a result or blocking retry', async () => {
+    await mountAndStart(); await loadImages(); await finishAudio();
+    let release;
+    const failure = new Promise(resolve => { release = resolve; });
+    // The real hook catches transport failures and returns null with an error.
+    send.mockImplementationOnce(async () => {
+      await failure;
+      lastError = 'تعذّر الحفظ.';
+      publish(envelope());
+      return null;
+    });
+    await click(choiceButton('/door.webp'));
+    expect(choiceButton('/door.webp').getAttribute('aria-busy')).toBe('true');
+    expect(document.querySelector('.sl-correct-card')).toBeNull();
+    await act(async () => release());
+    expect(document.querySelector('[role="alert"]').textContent).toContain('تعذّر الحفظ.');
+    expect(document.querySelector('.sl-choice-pending')).toBeNull();
+    expect(document.querySelector('.sl-choice[aria-busy="true"]')).toBeNull();
+    expect(document.body.textContent).not.toContain('نحفظ اختيارك');
+    expect(document.querySelector('.sl-correct-card')).toBeNull();
+    expect(currentSession().evidence).toEqual([]);
+    expect(choiceButton('/door.webp').disabled).toBe(false);
+    expect(actionCalls('answer')).toHaveLength(1);
+    await click(choiceButton('/door.webp'));
+    expect(actionCalls('answer')).toHaveLength(2);
+    expect(currentRecord().correct).toBe(true);
   });
 
   it('does not turn a help reveal or retry into a client-authored correct result', async () => {
@@ -264,6 +319,34 @@ describe('child-facing self-learning flow against the server contract', () => {
     expect(document.querySelector('.sl-board')).toBeNull();
     expect(document.documentElement.classList.contains('sl-focus')).toBe(true);
     expect(currentSession().status).toBe('active');
+  });
+
+  it('keeps Exit open and the next step silent when a pending Next response arrives', async () => {
+    prepare([
+      teachingStep(),
+      { ...teachingStep(), id: 'discover:window', imageUrl: '/window.webp', audioUrl: '/window.mp3', label: 'نَافِذَةٌ' },
+    ]);
+    await mountAndStart(); await loadImages(); await finishAudio();
+    let release;
+    responseGate = { action: 'next', promise: new Promise(resolve => { release = resolve; }) };
+    await click(buttonByText('نجرّب'));
+    expect(actionCalls('next')).toHaveLength(1);
+    await click(document.querySelector('[aria-label="الخروج وحفظ مكاني"]'));
+    expect(document.querySelector('[role="dialog"][aria-label="حفظ مكاني"]')).toBeTruthy();
+    const audioCount = audios.length;
+
+    await act(async () => release());
+    responseGate = null;
+    await loadImages();
+    expect(currentSession().stepIndex).toBe(1);
+    expect(document.querySelector('[role="dialog"][aria-label="حفظ مكاني"]')).toBeTruthy();
+    expect(audios).toHaveLength(audioCount);
+
+    await click(buttonByText('أكمل اللعب'));
+    expect(document.querySelector('[role="dialog"]')).toBeNull();
+    expect(audios).toHaveLength(audioCount + 1);
+    expect(audios.at(-1).src).toBe('/window.mp3');
+    expect(audios.at(-1).play).toHaveBeenCalledOnce();
   });
 
   it('permits only the required sentence pieces when the bank also contains a distractor', async () => {

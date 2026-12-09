@@ -3,7 +3,7 @@ import { ACTIVE_CHILD_COOKIE } from './active-child';
 import { isAdmin, isStaff, isSuspended, getRole } from './auth-role';
 import { journeyAuth, journeyBody, journeyJson, journeyFailure, JOURNEY_CONFIG_KEY } from './learning-journey-server';
 import { JOURNEY_PREFIX, journeyError, journeyUuid, journeyGrantKey, readJourneyRow, resolveJourneyAccess } from './learning-journey-access';
-import { loadSelfLearningCatalog } from './self-learning-sources';
+import { loadSelfLearningSources, selfLearningCatalogFromSources } from './self-learning-sources';
 import { SELF_PREFIX, freshSelfState, selfStateKey, selfTrace, validateSelfAction, applySelfAction, moduleAvailable, publicSelfSession, selfProgress } from './self-learning-state';
 
 export { journeyJson as selfJson, journeyFailure as selfFailure };
@@ -18,12 +18,17 @@ async function selfIdentity(auth, req) {
 
 export async function loadSelfContext(admin, identity) {
   // Reuse the academy's existing independent controls, without returning its
-  // teacher lesson plans or copying native progress into the self state.
-  const config = await readJourneyRow(admin, JOURNEY_CONFIG_KEY);
-  const raw = config?.settings || {};
+  // teacher lesson plans or copying native progress into the self state. JSON
+  // projection avoids transferring the large 343-goal reference on every tap.
+  const [config, bundle] = await Promise.all([
+    admin.from('game_settings').select('settings:settings->settings,activities:settings->activities').eq('game_id', JOURNEY_CONFIG_KEY).maybeSingle(),
+    loadSelfLearningSources(admin, { grade: identity.grade }),
+  ]);
+  if (config.error) throw journeyError('تعذّر قراءة إعدادات الرحلة الآن. أعد المحاولة.', 503);
+  const raw = config.data || {};
   const settings = { ...DEFAULT_SELF_SETTINGS };
   for (const key of Object.keys(settings)) if (typeof raw.settings?.[key] === 'boolean') settings[key] = raw.settings[key];
-  const loaded = await loadSelfLearningCatalog(admin, { grade: identity.grade, settings, activities: list(raw.activities) });
+  const loaded = selfLearningCatalogFromSources(bundle, { grade: identity.grade, settings, activities: list(raw.activities) });
   const catalog = { ...loaded, modules: list(loaded.modules).map(module => ({ ...module, enabled: settings.enabled && module.enabled !== false })) };
   return { settings, catalog, activityOverrides: list(raw.activities) };
 }
@@ -52,10 +57,13 @@ export function selfEnvelope(identity, row, context) {
     state: { version: row?.updated_at || null, session: publicSelfSession(state.sessions.find(session => session.id === state.activeSessionId), context.catalog), progress: selfProgress(state, context.catalog) } };
 }
 
-export async function changeSelfState(admin, identity, actorId, body, catalog) {
+export async function changeSelfState(admin, identity, actorId, body, catalog, initialRow = undefined) {
   const key = selfStateKey(identity);
   for (let attempt = 0; attempt < 6; attempt++) {
-    const row = await readJourneyRow(admin, key), state = row?.settings || freshSelfState(identity);
+    // The first row can be read alongside content; CAS still verifies its exact
+    // persisted version and every conflict retry reads a fresh row.
+    const row = attempt === 0 && initialRow !== undefined ? initialRow : await readJourneyRow(admin, key);
+    const state = row?.settings || freshSelfState(identity);
     if (state.learnerId !== identity.id || state.preview !== identity.preview) throw journeyError('تعارض في حساب المحاولة.', 409);
     const receipt = state.receipts.find(item => item.id === body.requestId);
     if (receipt) {
@@ -85,8 +93,11 @@ export async function getSelfLearning(req) {
 export async function postSelfLearning(req) {
   const auth = await journeyAuth(), body = await journeyBody(req);
   validateSelfAction(body);
-  const identity = await selfIdentity(auth, req), context = await loadSelfContext(auth.admin, identity);
-  const row = await changeSelfState(auth.admin, identity, auth.user.id, body, context.catalog);
+  const identity = await selfIdentity(auth, req);
+  const [context, initialRow] = await Promise.all([
+    loadSelfContext(auth.admin, identity), readJourneyRow(auth.admin, selfStateKey(identity)),
+  ]);
+  const row = await changeSelfState(auth.admin, identity, auth.user.id, body, context.catalog, initialRow);
   return selfEnvelope(identity, row, context);
 }
 

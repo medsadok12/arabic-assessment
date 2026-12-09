@@ -60,6 +60,8 @@ export default function SelfLearningApp() {
   const [successHeard, setSuccessHeard] = useState(false), [showExit, setShowExit] = useState(false);
   const [visualReady, setVisualReady] = useState(false), [choiceReady, setChoiceReady] = useState({});
   const [imageError, setImageError] = useState(false);
+  const [pendingAction, setPendingAction] = useState(null);
+  const pendingRequest = useRef(null);
   const latest = useRef(null), autoplayed = useRef(null), successPlayed = useRef(null);
   const [mediaRetry, setMediaRetry] = useState(0);
   const settings = data?.settings || {};
@@ -87,29 +89,49 @@ export default function SelfLearningApp() {
   const progress = data?.state?.progress || {};
   const completed = modules.filter(module => progress[module.id]?.status === 'completed').length;
   const audioPending = ['playing','paused','blocked','error'].includes(audio.status);
-  const canAct = !busy && !audioPending && (step?.audioReady === true || !soundUrl) && visualReady;
-  latest.current = { send, session, step, soundAllowed, screen };
+  const waiting = busy || pendingAction !== null;
+  const canAct = !waiting && !audioPending && (step?.audioReady === true || !soundUrl) && visualReady;
+  latest.current = { send, session, step, soundAllowed, screen, busy, showExit };
 
   useEffect(() => {
     document.documentElement.classList.add('sl-focus');
-    return () => document.documentElement.classList.remove('sl-focus');
+    return () => { document.documentElement.classList.remove('sl-focus'); pendingRequest.current = null; latest.current = null; };
   }, []);
 
   useEffect(() => {
     audio.stop();
-    setBank([]); setSelectedChoice(null); setSuccessHeard(false); setShowExit(false);
+    setBank([]); setSelectedChoice(null); setSuccessHeard(false);
     setVisualReady(!step?.imageUrl || step?.kind === 'listen-pick'); setChoiceReady({});
     setImageError(false);
+    pendingRequest.current = null; setPendingAction(null);
     autoplayed.current = null; successPlayed.current = null;
     // Each content step owns its voice and touch state, including after resume.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [stepKey, screen]);
 
+  const sendStepAction = useCallback(async (action, extra = {}, expectedKey) => {
+    const current = latest.current;
+    if (!current?.session || !current.step || current.screen !== 'play' || current.busy || pendingRequest.current) return null;
+    const key = `${current.session.id}:${current.step.id}`;
+    if (expectedKey && expectedKey !== key) return null;
+    // Acknowledge the touch before the network round trip. This is only a
+    // pending selection; correctness and the audio gate still come from server.
+    const request = { key, action };
+    pendingRequest.current = request; setPendingAction(action);
+    try {
+      return await current.send({ action, sessionId: current.session.id, stepId: current.step.id, ...extra });
+    } finally {
+      if (pendingRequest.current === request) {
+        pendingRequest.current = null; setPendingAction(null);
+      }
+    }
+  }, []);
+
   const completeAudio = useCallback((key) => {
     const current = latest.current;
     if (!current?.session || !current.step || key !== `${current.session.id}:${current.step.id}` || current.screen !== 'play') return;
-    if (!current.step.audioReady) void current.send({ action: 'audio-ended', sessionId: current.session.id, stepId: current.step.id });
-  }, []);
+    if (!current.step.audioReady) void sendStepAction('audio-ended', {}, key);
+  }, [sendStepAction]);
 
   const listen = useCallback(() => {
     const current = latest.current;
@@ -120,18 +142,18 @@ export default function SelfLearningApp() {
   }, [audio.play, completeAudio]);
 
   useEffect(() => {
-    if (screen !== 'play' || !stepKey || !visualReady || !soundAllowed || !soundUrl || correct || helped || autoplayed.current === stepKey || imageQuestion && !choices.every(choice => choiceReady[choice.id])) return;
+    if (screen !== 'play' || showExit || !stepKey || !visualReady || !soundAllowed || !soundUrl || correct || helped || autoplayed.current === stepKey || imageQuestion && !choices.every(choice => choiceReady[choice.id])) return;
     autoplayed.current = stepKey;
     listen();
-  }, [screen, stepKey, visualReady, soundAllowed, soundUrl, listen, correct, helped, imageQuestion, choices, choiceReady]);
+  }, [screen, showExit, stepKey, visualReady, soundAllowed, soundUrl, listen, correct, helped, imageQuestion, choices, choiceReady]);
 
   useEffect(() => {
-    if (screen !== 'play' || !correct || !stepKey || successPlayed.current === stepKey) return;
+    if (screen !== 'play' || showExit || !correct || !stepKey || successPlayed.current === stepKey) return;
     successPlayed.current = stepKey;
     const url = feedback?.audioUrl || soundUrl;
     if (url && soundAllowed) void audio.play(url, () => setSuccessHeard(true));
     else setSuccessHeard(true);
-  }, [screen, correct, stepKey, feedback?.audioUrl, soundUrl, soundAllowed, audio.play]);
+  }, [screen, showExit, correct, stepKey, feedback?.audioUrl, soundUrl, soundAllowed, audio.play]);
 
   useEffect(() => {
     if (!step) return;
@@ -145,26 +167,27 @@ export default function SelfLearningApp() {
     if (!module || busy || module.unlocked === false) return;
     audio.stop();
     const value = await send({ action: 'start', moduleId: module.id });
-    if (value) setScreen('play');
+    if (value) { setShowExit(false); setScreen('play'); }
   }
   async function resume() {
     const value = await send({ action: 'resume', ...(session?.id ? { sessionId: session.id } : {}) });
-    if (value) setScreen('play');
+    if (value) { setShowExit(false); setScreen('play'); }
   }
   async function act(action, extra = {}) {
-    if (!session || !step) return null;
-    return send({ action, sessionId: session.id, stepId: step.id, ...extra });
+    return sendStepAction(action, extra);
   }
   async function choose(choice) {
-    if (!canAct || correct || helped || !choiceReady[choice.id] && imageQuestion) return;
+    if (!canAct || pendingRequest.current || correct || helped || !choiceReady[choice.id] && imageQuestion) return;
     setSelectedChoice(choice.id);
     await act('answer', { choiceId: choice.id });
   }
   async function help() {
-    if (busy || audio.playing) return;
+    if (waiting || audio.playing) return;
+    const key = stepKey;
     const result = await act('help');
     const helpFeedback = result?.state?.session?.feedback;
-    if (helpFeedback?.audioUrl && soundAllowed) void audio.play(helpFeedback.audioUrl);
+    const current = latest.current;
+    if (helpFeedback?.audioUrl && current?.soundAllowed && current.screen === 'play' && !current.showExit && key === `${current.session?.id}:${current.step?.id}`) void audio.play(helpFeedback.audioUrl);
   }
   async function retryStep() {
     audio.stop();
@@ -201,11 +224,11 @@ export default function SelfLearningApp() {
         })}</div>{!modules.length && <div className="sl-empty"><img src="/faheem-loading-sm.webp" alt="فهيم"/><p>نجهّز مغامرتك</p><button className="sl-cta" onClick={load}><RotateCcw/>حاول مجدداً</button></div>}</section>
         <footer className="sl-home-footer"><Link href="/library"><BookOpen/>مكتبتي</Link>{data.identity?.preview && <span>معاينة مستقلة عن الطلاب</span>}</footer>
       </>}
-    </> : session?.status === 'completed' ? <section className="sl-finished"><button className="sl-icon sl-close" onClick={leave} aria-label="العودة إلى العوالم"><X/></button>{mascot && <img src="/faheem-sm.webp" alt="فهيم"/>}<div className="sl-finish-stars" aria-hidden="true"><Star fill="currentColor"/><Star fill="currentColor"/><Star fill="currentColor"/></div><h1>أحسنت!</h1><p>{activeModule?.title || 'خطوة جديدة'}</p><button className="sl-cta" onClick={() => nextModule && nextModule.id !== session.moduleId ? start(nextModule) : leave()}><Play fill="currentColor"/>نكمل اللعب</button><button className="sl-text-button" onClick={leave}><LayoutGrid/>العوالم</button></section> : step ? <section className={`sl-board ${imageQuestion ? 'sl-picture-question' : ''} ${teaching ? 'sl-teaching' : ''} ${correct ? 'sl-success' : ''} ${helped ? 'sl-helping' : ''}`} aria-label="نشاط التعلم" data-step-kind={step.kind}>
+    </> : session?.status === 'completed' ? <section className="sl-finished"><button className="sl-icon sl-close" onClick={leave} aria-label="العودة إلى العوالم"><X/></button>{mascot && <img src="/faheem-sm.webp" alt="فهيم"/>}<div className="sl-finish-stars" aria-hidden="true"><Star fill="currentColor"/><Star fill="currentColor"/><Star fill="currentColor"/></div><h1>أحسنت!</h1><p>{activeModule?.title || 'خطوة جديدة'}</p><button className="sl-cta" onClick={() => nextModule && nextModule.id !== session.moduleId ? start(nextModule) : leave()}><Play fill="currentColor"/>نكمل اللعب</button><button className="sl-text-button" onClick={leave}><LayoutGrid/>العوالم</button></section> : step ? <section className={`sl-board ${imageQuestion ? 'sl-picture-question' : ''} ${teaching ? 'sl-teaching' : ''} ${correct ? 'sl-success' : ''} ${helped ? 'sl-helping' : ''}`} aria-label="نشاط التعلم" data-step-kind={step.kind} data-pending-action={pendingAction || undefined}>
       <header className="sl-top"><button className="sl-icon" onClick={() => { audio.stop(); setShowExit(true); }} aria-label="الخروج وحفظ مكاني"><X/></button><div className="sl-step-progress" role="progressbar" aria-label="تقدم النشاط" aria-valuemin={0} aria-valuemax={session.total || session.totalSteps || 1} aria-valuenow={session.stepIndex || 0}><i style={{width:`${Math.min(100,((session.stepIndex || 0)+1)/(session.total || session.totalSteps || 1)*100)}%`}}/></div><span className="sl-counter">{displayNumber((session.stepIndex || 0)+1)}<small> / {displayNumber(session.total || session.totalSteps || 1)}</small></span>{mascot && <img className="sl-small-fahim" src="/faheem-loading-sm.webp" alt=""/>}</header>
       <div className="sl-main">
         <div className={`sl-stimulus ${imageQuestion && !correct && !helped ? 'sl-stimulus-listening' : ''}`}>
-          {imageQuestion && !correct && !helped ? <button className={`sl-big-listen ${audio.playing ? 'is-playing' : ''}`} onClick={listen} disabled={busy || audio.playing || !soundAllowed} aria-label="اسمع ثم اختر الصورة"><SoundIcon playing={audio.playing}/>{!step.audioReady && !audio.playing && <span className="sl-touch-hand" aria-hidden="true">☝️</span>}</button> : <button className={`sl-picture-button ${audio.playing ? 'is-playing' : ''}`} onClick={() => correct ? audio.play(feedback?.audioUrl || soundUrl,() => setSuccessHeard(true)) : listen()} disabled={audio.playing || !soundAllowed} aria-label={correct ? 'اسمع الإجابة' : 'اسمع وانظر'}>
+          {imageQuestion && !correct && !helped ? <button className={`sl-big-listen ${audio.playing ? 'is-playing' : ''}`} onClick={listen} disabled={waiting || audio.playing || !soundAllowed} aria-label="اسمع ثم اختر الصورة"><SoundIcon playing={audio.playing}/>{!step.audioReady && !audio.playing && <span className="sl-touch-hand" aria-hidden="true">☝️</span>}</button> : <button className={`sl-picture-button ${audio.playing ? 'is-playing' : ''}`} onClick={() => correct ? audio.play(feedback?.audioUrl || soundUrl,() => setSuccessHeard(true)) : listen()} disabled={audio.playing || !soundAllowed} aria-label={correct ? 'اسمع الإجابة' : 'اسمع وانظر'}>
             <Artwork key={`${stepKey}:${mediaRetry}`} src={correct || helped ? feedback?.imageUrl || step.imageUrl : step.imageUrl} alt="" onLoad={() => setVisualReady(true)} onError={() => setImageError(true)}/>
             {soundAllowed && <span className="sl-sound-badge"><SoundIcon playing={audio.playing}/></span>}{teaching && !step.audioReady && !audio.playing && <span className="sl-touch-hand" aria-hidden="true">☝️</span>}
           </button>}
@@ -213,20 +236,21 @@ export default function SelfLearningApp() {
           {step.kind === 'letter-pick' && step.displayText && !correct && !helped && <div className="sl-letter-prompt"><WordDisplay text={step.displayText}/></div>}
         </div>
         <div className="sl-response">
-          {correct ? <div className="sl-correct-card" role="status"><Check/><span>{feedback?.label || step.successText || 'أحسنت!'}</span><button className="sl-icon" onClick={() => audio.play(feedback?.audioUrl || soundUrl, () => setSuccessHeard(true))} disabled={audio.playing || !soundAllowed} aria-label="اسمع مرة أخرى"><SoundIcon playing={audio.playing}/></button></div> : helped ? <div className="sl-help-model"><span className="sl-help-glow"><Sparkles/></span>{feedback?.label && <span className="sl-word-model">{feedback.label}</span>}<button className="sl-text-button" onClick={retryStep} disabled={busy || audio.playing}><RotateCcw/>أجرّب</button></div> : teaching ? <div className="sl-learn-mark" aria-live="polite">{step.audioReady ? <Check/> : <Volume2/>}<span className="sl-sr-only">{step.audioReady ? 'اكتمل الاستماع' : 'اسمع المثال أولاً'}</span></div> : sentence ? <>
-            <div className="sl-answer-tray" aria-label="رتب الكلمات هنا">{selectedTokens.map(token => <button className="sl-token" key={token.id} onClick={() => setBank(items => items.filter(id => id !== token.id))} disabled={busy || audio.playing}>{token.text || token.label}</button>)}{!selectedTokens.length && Array.from({length:answerLength},(_,i) => <span className="sl-token-slot" key={i} aria-hidden="true">{displayNumber(i+1)}</span>)}</div>
+          {correct ? <div className="sl-correct-card" role="status"><Check/><span>{feedback?.label || step.successText || 'أحسنت!'}</span><button className="sl-icon" onClick={() => audio.play(feedback?.audioUrl || soundUrl, () => setSuccessHeard(true))} disabled={audio.playing || !soundAllowed} aria-label="اسمع مرة أخرى"><SoundIcon playing={audio.playing}/></button></div> : helped ? <div className="sl-help-model"><span className="sl-help-glow"><Sparkles/></span>{feedback?.label && <span className="sl-word-model">{feedback.label}</span>}<button className="sl-text-button" onClick={retryStep} disabled={waiting || audio.playing}>{pendingAction === 'retry' ? <LoaderCircle className="sl-request-spinner"/> : <RotateCcw/>}أجرّب</button></div> : teaching ? <div className="sl-learn-mark" aria-live="polite">{pendingAction === 'audio-ended' ? <LoaderCircle className="sl-request-spinner"/> : step.audioReady ? <Check/> : <Volume2/>}<span className="sl-sr-only">{pendingAction === 'audio-ended' ? 'نحفظ الاستماع' : step.audioReady ? 'اكتمل الاستماع' : 'اسمع المثال أولاً'}</span></div> : sentence ? <>
+            <div className="sl-answer-tray" aria-label="رتب الكلمات هنا">{selectedTokens.map(token => <button className="sl-token" key={token.id} onClick={() => setBank(items => items.filter(id => id !== token.id))} disabled={waiting || audio.playing}>{token.text || token.label}</button>)}{!selectedTokens.length && Array.from({length:answerLength},(_,i) => <span className="sl-token-slot" key={i} aria-hidden="true">{displayNumber(i+1)}</span>)}</div>
             <div className="sl-token-bank" aria-label="الكلمات">{tokens.map(token => <button className={`sl-token ${bank.includes(token.id) ? 'sl-token-used' : ''}`} key={token.id} disabled={!canAct || bank.includes(token.id) || bank.length >= answerLength} onClick={() => setBank(items => [...items,token.id])}>{token.text || token.label}</button>)}</div>
-          </> : <div className={`sl-choices sl-choices-${choices.length} ${imageQuestion ? 'sl-image-choices' : 'sl-text-choices'}`} aria-label={imageQuestion ? 'اختر الصورة' : 'اختر الإجابة'}>{choices.map((choice,index) => <button key={choice.id} type="button" className={`sl-choice ${selectedChoice === choice.id && feedback?.kind === 'try-again' ? 'sl-try-again' : ''}`} disabled={!canAct || imageQuestion && !choiceReady[choice.id]} onClick={() => choose(choice)} aria-label={imageQuestion ? `الصورة ${displayNumber(index+1)}` : choice.label || choice.text || `الخيار ${displayNumber(index+1)}`}>
+          </> : <div className={`sl-choices sl-choices-${choices.length} ${imageQuestion ? 'sl-image-choices' : 'sl-text-choices'}`} aria-label={imageQuestion ? 'اختر الصورة' : 'اختر الإجابة'}>{choices.map((choice,index) => <button key={choice.id} type="button" className={`sl-choice ${selectedChoice === choice.id && pendingAction === 'answer' ? 'sl-choice-pending' : selectedChoice === choice.id && feedback?.kind === 'try-again' ? 'sl-try-again' : ''}`} aria-busy={selectedChoice === choice.id && pendingAction === 'answer'} disabled={!canAct || imageQuestion && !choiceReady[choice.id]} onClick={() => choose(choice)} aria-label={imageQuestion ? `الصورة ${displayNumber(index+1)}` : choice.label || choice.text || `الخيار ${displayNumber(index+1)}`}>
             {imageQuestion ? <Artwork key={`${choice.id}:${mediaRetry}`} src={choice.imageUrl} alt="" onLoad={() => setChoiceReady(old => ({...old,[choice.id]:true}))} onError={() => setImageError(true)}/> : <span>{choice.label || choice.text}</span>}
+            {selectedChoice === choice.id && pendingAction === 'answer' && <span className="sl-choice-pending-mark" aria-hidden="true"><LoaderCircle/></span>}
           </button>)}</div>}
-          {feedback?.kind === 'try-again' && !correct && !helped && <div className="sl-encourage" role="status"><RotateCcw/><span>جرّب مرة أخرى</span></div>}
+          {feedback?.kind === 'try-again' && pendingAction !== 'answer' && !correct && !helped && <div className="sl-encourage" role="status"><RotateCcw/><span>جرّب مرة أخرى</span></div>}
         </div>
       </div>
       <footer className="sl-bottom">
         {imageError && <button className="sl-audio-retry" onClick={() => { setImageError(false); setChoiceReady({}); setMediaRetry(value => value+1); }}><RotateCcw/>أعد الصور</button>}
         {(['error','blocked','paused'].includes(audio.status)) && <button className="sl-audio-retry" onClick={() => correct ? audio.play(feedback?.audioUrl || soundUrl,() => setSuccessHeard(true)) : listen()}><Volume2/>{audio.status === 'blocked' ? 'اسمع' : 'أعد الصوت'}</button>}
         {!soundAllowed && <div className="sl-audio-retry" role="status"><Volume2/>الصوت غير متاح لهذا النشاط</div>}
-        {teaching || correct ? <button className="sl-cta" onClick={next} disabled={busy || audioPending || !step.canNext || correct && !successHeard || !visualReady}>{busy ? <LoaderCircle/> : <ArrowLeft/>}{correct ? 'التالي' : 'نجرّب'}</button> : helped ? <span/> : sentence ? <div className="sl-sentence-tools"><button className="sl-icon sl-help" onClick={help} disabled={!canAct} aria-label="ساعدني"><CircleHelp/></button><button className="sl-cta" disabled={!canAct || bank.length !== answerLength} onClick={() => act('answer',{tokenIds:bank})}>{busy ? <LoaderCircle/> : <Check/>}تحقّق</button></div> : <div className="sl-choice-tools"><button className="sl-icon sl-help" onClick={help} disabled={!canAct} aria-label="ساعدني"><CircleHelp/></button><span className="sl-sr-only">{imageQuestion ? 'المس الصورة التي سمعتها' : step.kind === 'letter-pick' ? 'اختر الحرف الذي تعلمته' : 'اختر الكلمة التي تعلمتها'}</span><button className="sl-icon sl-listen-again" onClick={listen} disabled={busy || audio.playing || !soundAllowed} aria-label="أعد الاستماع"><SoundIcon playing={audio.playing}/></button></div>}
+        {teaching || correct ? <button className="sl-cta" onClick={next} disabled={waiting || audioPending || !step.canNext || correct && !successHeard || !visualReady}>{waiting ? <LoaderCircle className="sl-request-spinner"/> : <ArrowLeft/>}{correct ? 'التالي' : 'نجرّب'}</button> : helped ? <span/> : sentence ? <div className="sl-sentence-tools"><button className="sl-icon sl-help" onClick={help} disabled={!canAct} aria-label="ساعدني"><CircleHelp/></button><button className="sl-cta" disabled={!canAct || bank.length !== answerLength} onClick={() => act('answer',{tokenIds:bank})}>{waiting ? <LoaderCircle className="sl-request-spinner"/> : <Check/>}تحقّق</button></div> : <div className="sl-choice-tools"><button className="sl-icon sl-help" onClick={help} disabled={!canAct} aria-label="ساعدني"><CircleHelp/></button><span className="sl-sr-only">{imageQuestion ? 'المس الصورة التي سمعتها' : step.kind === 'letter-pick' ? 'اختر الحرف الذي تعلمته' : 'اختر الكلمة التي تعلمتها'}</span>{pendingAction && <span className="sl-request-status" role="status"><LoaderCircle aria-hidden="true"/><span className="sl-sr-only">{pendingAction === 'answer' ? 'نحفظ اختيارك' : pendingAction === 'audio-ended' ? 'نجهّز الاختيارات' : 'لحظة واحدة'}</span></span>}<button className="sl-icon sl-listen-again" onClick={listen} disabled={waiting || audio.playing || !soundAllowed} aria-label="أعد الاستماع"><SoundIcon playing={audio.playing}/></button></div>}
       </footer>
     </section> : <section className="sl-loading"><img src="/faheem-loading-sm.webp" alt="فهيم"/><button className="sl-cta" onClick={leave}><Home/>العوالم</button></section>}
     {showExit && <div className="sl-modal-backdrop"><section className="sl-exit-dialog" role="dialog" aria-modal="true" aria-label="حفظ مكاني"><Check/><h2>مكانك محفوظ</h2><button className="sl-cta" onClick={leave}><Home/>العوالم</button><button className="sl-text-button" onClick={() => setShowExit(false)}><Play/>أكمل اللعب</button></section></div>}

@@ -1,7 +1,7 @@
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { randomUUID } from 'node:crypto';
 
-const db = vi.hoisted(() => ({ user: null, users: {}, tables: {}, catalog: null, writes: [], cookie: null, fail: null, conflictOnce: false }));
+const db = vi.hoisted(() => ({ user: null, users: {}, tables: {}, catalog: null, writes: [], reads: [], cookie: null, fail: null, conflictOnce: false, configGate: null, sourceReads: 0 }));
 const PARENT = '11111111-1111-4111-8111-111111111111', CHILD = '22222222-2222-4222-8222-222222222222', SIBLING = '33333333-3333-4333-8333-333333333333';
 const TEACHER = '44444444-4444-4444-8444-444444444444', ADMIN = '55555555-5555-4555-8555-555555555555', FOREIGN = '66666666-6666-4666-8666-666666666666';
 vi.mock('next/headers', () => ({ cookies: () => ({ get: () => db.cookie ? { value: db.cookie } : undefined }) }));
@@ -9,15 +9,17 @@ vi.mock('./supabase-server', () => ({ createClient: () => ({ auth: { getUser: as
 vi.mock('./supabase-admin', () => {
   const field = (row, key) => key.includes('->>') ? String(row[key.split('->>')[0]]?.[key.split('->>')[1]]) : row[key];
   class Query {
-    constructor(table) { this.table = table; this.filters = []; this.op = 'read'; }
+    constructor(table) { this.table = table; this.filters = []; this.conditions = []; this.op = 'read'; }
     select(columns) { this.columns = columns?.split(',').map(column => column.trim()); return this; }
-    eq(key, value) { this.filters.push(row => field(row, key) === value); return this; }
+    eq(key, value) { this.filters.push(row => field(row, key) === value); this.conditions.push([key, value]); return this; }
     like(key, pattern) { this.filters.push(row => String(row[key]).startsWith(pattern.replace(/%$/, ''))); return this; }
     contains(key, value) { this.filters.push(row => Object.entries(value).every(([name, expected]) => expected.every(item => row[key]?.[name]?.includes(item)))); return this; }
     order() { return this; } range(start, end) { this.page = [start, end]; return this; }
     maybeSingle() { this.one = true; return this; } single() { this.one = true; return this; }
     update(value) { this.op = 'update'; this.value = value; return this; } insert(value) { this.op = 'insert'; this.value = value; return this; }
-    then(resolve, reject) { return Promise.resolve().then(() => {
+    then(resolve, reject) { return Promise.resolve().then(async () => {
+      if (this.op === 'read') db.reads.push({ table: this.table, columns: this.columns, conditions: this.conditions });
+      if (db.configGate && this.conditions.some(([key, value]) => key === 'game_id' && value === 'learning-journey:v1:config')) await db.configGate;
       if (db.fail === `${this.table}:${this.op}`) return { data: null, error: { code: 'FAILED' } };
       const table = db.tables[this.table] ||= []; let rows = table.filter(row => this.filters.every(filter => filter(row)));
       if (this.op !== 'read') {
@@ -33,14 +35,18 @@ vi.mock('./supabase-admin', () => {
         if (rows.length) db.writes.push({ table: this.table, ...structuredClone(value) });
       }
       if (this.page) rows = rows.slice(this.page[0], this.page[1] + 1);
-      if (this.columns) rows = rows.map(row => Object.fromEntries(this.columns.filter(key => Object.hasOwn(row, key)).map(key => [key, row[key]])));
+      if (this.columns) rows = rows.map(row => Object.fromEntries(this.columns.map(column => {
+        const [alias, expression = alias] = column.split(':');
+        const [field, child] = expression.split('->');
+        return [alias, child ? row[field]?.[child] ?? null : row[field]];
+      }).filter(([, value]) => value !== undefined)));
       return { data: structuredClone(this.one ? rows[0] || null : rows), error: null };
     }).then(resolve, reject); }
   }
   const admin = { from: table => new Query(table), auth: { admin: { getUserById: async id => ({ data: { user: db.users[id] || null } }), listUsers: async () => ({ data: { users: Object.values(db.users) } }) } } };
   return { createAdminClient: () => admin, fetchAllUsers: async () => Object.values(db.users) };
 });
-vi.mock('./self-learning-sources', () => ({ loadSelfLearningCatalog: async (_admin, options) => {
+vi.mock('./self-learning-sources', () => ({ loadSelfLearningSources: async () => { db.sourceReads++; return null; }, selfLearningCatalogFromSources: (_bundle, options) => {
   const catalog = structuredClone(db.catalog);
   if (options.settings.soundEnabled === false || options.settings.imageEnabled === false) catalog.modules.forEach(module => { module.available = false; });
   return catalog;
@@ -81,12 +87,37 @@ async function atListen() { let data = await start(); data = await advance(data)
 const ownState = (id = PARENT, preview = false) => db.tables.game_settings.find(row => row.game_id === selfStateKey({ id, preview }));
 beforeEach(() => {
   db.users = Object.fromEntries([makeUser(PARENT), makeUser(CHILD), makeUser(SIBLING), makeUser(FOREIGN), makeUser(TEACHER, 'teacher'), makeUser(ADMIN, 'admin')].map(user => [user.id, user]));
-  db.user = db.users[PARENT]; db.catalog = fixture(); db.cookie = null; db.writes = []; db.fail = null; db.conflictOnce = false;
+  db.user = db.users[PARENT]; db.catalog = fixture(); db.cookie = null; db.writes = []; db.reads = []; db.fail = null; db.conflictOnce = false; db.configGate = null; db.sourceReads = 0;
   db.tables = { game_settings: [{ game_id: `learning-journey:v1:state:${PARENT}`, settings: { legacyTeacherNote: 'OLD_PRIVATE_TEACHER_RECORD' }, updated_at: '2026-12-09T01:00:00+00:00' }],
     students: [{ id: CHILD, parent_user_id: PARENT, full_name: 'طفل', is_active: true }, { id: SIBLING, parent_user_id: PARENT, full_name: 'أخ', is_active: true }], user_points: [{ user_id: PARENT, total: 90 }], points_log: [], game_results: [] };
 });
 
 describe('self learning server-owned journey', () => {
+  it('يحمّل حالة الطفل والمحتوى بالتوازي مع إعدادات العرض دون انتظار المرجع الكبير', async () => {
+    let release;
+    db.configGate = new Promise(resolve => { release = resolve; });
+    const pending = start();
+    try {
+      await vi.waitFor(() => expect(db.reads.some(read => read.conditions.some(([key, value]) => key === 'game_id' && value === selfStateKey({ id: PARENT, preview: false })))).toBe(true));
+      expect(db.sourceReads).toBe(1);
+      expect(db.writes).toHaveLength(0);
+    } finally { release(); }
+    const data = await pending;
+    expect(data.state.session.currentStep.id).toBe('teach-a');
+    expect(data.state.version).toBe(ownState().updated_at);
+  });
+  it('يحفظ إسقاط الإعدادات مفاتيح المعلم وتعديلاته دون تحميل الأهداف المرجعية', async () => {
+    const config = { game_id: 'learning-journey:v1:config', settings: { settings: { motionEnabled: false, mascotEnabled: false }, activities: [{ id: 'source', title: 'عنوان المعلم', enabled: false }], goals: [{ teacherOnly: 'PRIVATE_REFERENCE_TEXT' }] } };
+    db.tables.game_settings.push(config);
+    const first = await call(null);
+    expect(first.body.settings).toMatchObject({ enabled: true, motionEnabled: false, mascotEnabled: false });
+    expect(first.body.catalog.activities.find(activity => activity.id === 'source')).toMatchObject({ title: 'عنوان المعلم', enabled: false });
+    expect(JSON.stringify(first.body)).not.toContain('PRIVATE_REFERENCE_TEXT');
+    const projected = db.reads.find(read => read.conditions.some(([key, value]) => key === 'game_id' && value === config.game_id));
+    expect(projected.columns).toEqual(['settings:settings->settings', 'activities:settings->activities']);
+    config.settings.settings.soundEnabled = false;
+    expect((await call(null)).body.settings.soundEnabled).toBe(false);
+  });
   it('يتعلم بالصورة والصوت دون قراءة أو معلم، ويمنع التالي قبل انتهاء النموذج', async () => {
     Object.assign(db.catalog.modules[0], { topicId: 'native-home', mapImageUrl: '/native-home.png', mapImageEnabled: true });
     const data = await start();
