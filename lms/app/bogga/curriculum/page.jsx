@@ -9,7 +9,7 @@ export const metadata = { title: 'المرجعية التربوية | أكادي
 
 export default async function CurriculumPage() {
   const { data: { user }, error } = await createClient().auth.getUser();
-  if (error || !user || isSuspended(user)) redirect('/auth/login');
+  if (error || !user || isSuspended(user)) redirect('/auth/login?for=teacher');
   if (!isAdmin(user)) redirect('/dashboard');
   if (user.app_metadata?.temp_password) redirect('/auth/update-password');
   if (user.app_metadata?.provider !== 'google' && !user.email_confirmed_at) redirect('/auth/verify-email');

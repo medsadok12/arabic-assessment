@@ -60,6 +60,10 @@ export async function middleware(request) {
     if (!user && isProtected) {
       const url = request.nextUrl.clone();
       url.pathname = '/auth/login';
+      // الإدارة تستعمل بوابة الطاقم، وليس نموذج دخول الطلاب.
+      if (pathname === '/bogga/curriculum' || pathname.startsWith('/bogga/curriculum/')) {
+        url.searchParams.set('for', 'teacher');
+      }
       return NextResponse.redirect(url);
     }
 
