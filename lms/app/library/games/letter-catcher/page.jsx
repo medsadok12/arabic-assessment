@@ -14,6 +14,7 @@ import { childFetch, getActiveChildTab } from '../../../../lib/child-fetch';
 import { LC_DEFAULT_SETTINGS, LEN_NO_LIMIT, normalizeLcSettings } from '../../../../lib/letter-catcher';
 import { freshFetch } from '../../../../lib/fresh-fetch';
 import { canonicalLcWord, normalizeLcCategory, sortLcCategories, sortLcCategoryWords, lcCategoryScene, normalizeLcCategoryResults, isLcCategoryUnlocked } from '../../../../lib/letter-catcher-categories';
+import { letterJourneyEntry, consumeJourneyEntry } from '../../../../lib/learning-journey-entry';
 import { readLcCategorySeen, rememberLcAnsweredWord } from '../../../../lib/letter-catcher-progress-memory';
 import { fitTileSize, compactTileStyle, compactRowStyle, compactGroupStyle, useElementWidth } from '../../../../lib/fit-tiles';
 import { stripDia, getLetterForm } from '../../../../lib/letter-forms';
@@ -315,6 +316,7 @@ export default function LetterCatcherGame() {
   const [contentSource,setContentSource]=useState('cached');
   const [loadProgress,     setLoadProgress]     = useState(0);
   const [selectedCategory, setSelectedCategory] = useState(null);
+  const journeyEntry = useRef(false);
   const [unlockedCategories, setUnlockedCategories] = useState(null);
   const [worldAccessError, setWorldAccessError] = useState(false);
   const [demoResults, setDemoResults] = useState({});
@@ -737,6 +739,19 @@ export default function LetterCatcherGame() {
     if (contentSource === 'fallback') verified.demo(picked, catFilter);
     else verified.start(picked.map(word => word.id), catFilter, cfg);
   };
+
+  useEffect(() => {
+    if (journeyEntry.current || phase !== 'start' || !wordsReady || !artworkReady || !playerReady || contentSource !== 'database' || unlockedCategories === null || worldAccessError || verified.busy || verified.pending || preparingPicture) return;
+    const categories = sortLcCategories(gameWords.map(word => word.category).filter(Boolean));
+    const entry = letterJourneyEntry(window.location.search, categories, unlockedCategories, isTeacher);
+    journeyEntry.current = true;
+    if (!entry) return;
+    consumeJourneyEntry(window, 'category');
+    if (entry.status !== 'ready') { setContentNotice(entry.message); return; }
+    // The exact same full-topic action as the existing world selector. The
+    // verified server still validates current words and unlock ownership.
+    startGame(entry.category);
+  }, [phase, wordsReady, artworkReady, playerReady, contentSource, unlockedCategories, worldAccessError, gameWords, isTeacher, verified.busy, verified.pending, preparingPicture]);
 
   useEffect(() => {
     if (phase !== 'finished' || contentSource !== 'fallback' || !selectedCategory || !verified.summary?.complete) return;

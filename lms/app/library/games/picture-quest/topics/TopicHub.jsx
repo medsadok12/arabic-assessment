@@ -13,6 +13,7 @@ import StageEntrance from'./StageEntrance';
 import JourneyArt from'./JourneyArt';
 import{homeSceneEnabled,HOME_SCENE_PORTRAIT,HOME_SCENE_LANDSCAPE}from'../../../../../lib/picture-quest-home-scene';
 import{createTopicNavigation}from'../../../../../lib/picture-quest-navigation';
+import{questJourneyEntry,consumeJourneyEntry}from'../../../../../lib/learning-journey-entry';
 import{invalidateTopicCatalog,topicCatalogIsFresh}from'../../../../../lib/picture-quest-catalog-freshness';
 import WorldCard,{worldStyle,currentStage}from'./WorldCard';
 import'./topics.css';
@@ -22,7 +23,7 @@ import'./focus.css';
 const PAGE_SIZE=8;
 export default function TopicHub({staff,initialCatalog=null}){
  const[catalog,setCatalog]=useState(null),[error,setError]=useState(''),[refreshError,setRefreshError]=useState(''),[selection,setSelection]=useState(null),[tick,setTick]=useState(0),[child,setChild]=useState(()=>getActiveChildTab()),[topicId,setTopicId]=useState(null),[stageId,setStageId]=useState(null),[menu,setMenu]=useState(false),[page,setPage]=useState(0),[exitRequest,setExitRequest]=useState(0);
- const initialChild=useRef(child),[visibleSelection,setVisibleSelection]=useState(null);
+ const initialChild=useRef(child),journeyEntry=useRef(false),journeySearch=useRef(null),[visibleSelection,setVisibleSelection]=useState(null);
  const opening=useRef(0),[openingTopic,setOpeningTopic]=useState(null),[sceneError,setSceneError]=useState('');
  const imagePreparer=useMemo(()=>createQuestImagePreparer(),[child]);
  useEffect(()=>()=>imagePreparer.dispose(),[imagePreparer]);
@@ -44,6 +45,9 @@ export default function TopicHub({staff,initialCatalog=null}){
   childFetch('/api/games/picture-quest/topics',{cache:'no-store',signal:controller.signal}).then(async r=>{const d=await r.json();if(!r.ok)throw Error(d.error);if(live&&getActiveChildTab()===child&&!playingRef.current)setCatalog({child,value:d})}).catch(e=>{if(live&&e.name!=='AbortError'&&getActiveChildTab()===child){if(data||seed)setRefreshError('تعذّر تحديث التقدّم.');else setError(e.message)}});return()=>{live=false;controller.abort()}},[tick,child]);
  useEffect(()=>{
   opening.current++;setOpeningTopic(null);setSceneError('');setMenu(false);setPage(0);mapPosition.current=null;selectionChild.current=child;viewRef.current=null;
+  // Navigation captures the exact route URL. Consume the one-shot topic before
+  // that capture, so its subsequent popstate/back checks keep the same URL.
+  if(journeySearch.current===null){journeySearch.current=window.location.search;if(new URLSearchParams(journeySearch.current).has('topic'))consumeJourneyEntry(window,'topic');}
   const nav=createTopicNavigation(window,{child,shouldConfirm:()=>playingRef.current&&!staff,onExitRequest:()=>{setVisibleSelection(viewRef.current?.selection);setExitRequest(n=>n+1)},onChange:view=>{
    const previous=viewRef.current;
    if(previous?.selection&&!view.selection){invalidateTopicCatalog();setTick(n=>n+1);}
@@ -67,6 +71,16 @@ export default function TopicHub({staff,initialCatalog=null}){
   if(art){setOpeningTopic(id);const entry=imagePreparer.prepare(art),ok=await(entry?.ready??true);if(ticket!==opening.current||getActiveChildTab()!==child)return;setOpeningTopic(null);if(!ok){setSceneError('تعذّر تحميل المشهد. حاول فتح العالم مرة أخرى.');return;}}
   if(ticket===opening.current)navigation.current?.openTopic(id,stage);
  }
+ useEffect(()=>{
+  if(journeyEntry.current||!data||!navigation.current)return;
+  const entry=questJourneyEntry(journeySearch.current||'',data.topics,staff);
+  journeyEntry.current=true;
+  if(!entry)return;
+  if(entry.status!=='ready'){setSceneError(entry.message);return;}
+  // A directed URL selects the existing world entrance, not a stage or a
+  // question. Native unlock/readiness checks still own the Start action.
+  if(!viewRef.current?.selection)openTopic(entry.topicId);
+ },[data,staff]);
  function closeTopic(){opening.current++;setOpeningTopic(null);setSceneError('');navigation.current?.back();}
  function beginStage(next){if(playingRef.current)return;selectionChild.current=child;setMenu(false);navigation.current?.begin(next);}
  function onMenuKey(e){if(e.key==='Escape'){e.preventDefault();setMenu(false);menuButton.current?.focus()}if(e.key==='Tab'){const items=[...menuBox.current.querySelectorAll('a,button:not(:disabled)')],at=items.indexOf(document.activeElement);if(items.length){e.preventDefault();items[(at+(e.shiftKey?-1:1)+items.length)%items.length].focus()}}}

@@ -93,3 +93,26 @@ it('exposes a direct same-site staff editor entry on the immersive map and carri
  link=document.querySelector('.pqf-manage');expect(link).toBeTruthy();expect(link.getAttribute('href')).toBe('/library/games/picture-quest/topics/manage?topic=animals&stage=3#words');expect(document.querySelector('.pqj-entrance-screen')).toBeTruthy();
 });
 it('keeps editor entry out of student screens and active training',async()=>{await render();expect(document.querySelector('.pqf-manage')).toBeNull();await render(true);expect(document.querySelector('.pqf-manage')).toBeTruthy();await act(async()=>world('الحيوانات').click());await act(async()=>document.querySelector('.pqf-action .pqf-go').click());expect(env.preview).toBeTruthy();expect(document.querySelector('.pqf-manage')).toBeNull()});
+
+it('opens a journey topic at its native entrance without granting play or accepting a stage override',async()=>{
+ window.history.replaceState({__NA:true},'','/library/games/picture-quest/topics?topic=animals&stage=3&journey=attempt-1');
+ await render();
+ expect(document.querySelector('.pqf-header h1').textContent).toBe('الحيوانات');
+ expect(document.querySelector('.pqf-step[aria-pressed="true"]').getAttribute('aria-label')).toContain('المرحلة 1');
+ expect(env.play).toBeNull();
+ expect(window.location.search).toBe('?stage=3&journey=attempt-1');
+ expect(window.history.state.__NA).toBe(true);
+ expect(env.requests.every(request=>!request.options?.method||request.options.method==='GET')).toBe(true);
+ await act(async()=>{document.querySelector('.pqf-back').click();await new Promise(resolve=>setTimeout(resolve,30));});
+ expect(document.querySelector('.pqf-grid')).toBeTruthy();
+ expect(document.querySelector('.pqf-topic')).toBeNull();
+});
+it('keeps a locked journey topic on the original world selector',async()=>{
+ env.data.topics[0].unlocked=false;
+ window.history.replaceState({},'','/library/games/picture-quest/topics?topic=animals');
+ await render();
+ expect(document.querySelector('.pqf-grid')).toBeTruthy();
+ expect(document.querySelector('.pqf-topic')).toBeNull();
+ expect(document.querySelector('.pqf-scene-preparing').textContent).toContain('لم يُفتح');
+ expect(env.play).toBeNull();
+});

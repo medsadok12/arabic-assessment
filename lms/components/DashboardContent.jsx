@@ -49,6 +49,7 @@ function HwToggle({ id, status }) {
 }
 
 const ACTION_CARDS = [
+  { icon: '🧭', title: 'رحلتي التعليمية', desc: 'أتعلم وأجرّب وأكمل من حيث توقفت', href: '/journey', grad: 'linear-gradient(135deg,#1A2B4A,#3c5278)' },
   { icon: '📅', title: 'تقويمي',      desc: 'حصصي القادمة والمنتهية',  href: '/dashboard/calendar', grad: 'linear-gradient(135deg,#1A2B4A,#2d4373)' },
   { icon: '📖', title: 'بنك الكلمات', desc: 'تعلّم كلمات جديدة يومياً', href: '/dashboard/lexicon',  grad: 'linear-gradient(135deg,#7c3aed,#a855f7)' },
   { icon: '📈', title: 'تقاريري',     desc: 'تابع تطوّرك ونتائجك',     href: '/dashboard/progress', grad: 'linear-gradient(135deg,#059669,#10b981)' },
@@ -434,7 +435,7 @@ export default function DashboardContent({
                      border-right:3px solid #f59e0b; padding-right:12px; }
 
         /* Action cards */
-        .db-actions { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; }
+        .db-actions { display:grid; grid-template-columns:repeat(auto-fit,minmax(180px,1fr)); gap:12px; }
         .db-action  { border-radius:16px; padding:20px 18px; color:#fff; text-decoration:none;
                       display:flex; align-items:center; gap:14px;
                       transition:transform .18s, box-shadow .18s; }

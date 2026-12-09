@@ -444,6 +444,7 @@ export default function Navbar({ user: initialUser, sessionCountdown = null, vie
       label: isAdmin ? t('nav.admin') : t('nav.home'),
       icon:  isAdmin ? '⚙️' : '🏠',
     },
+    ...(user ? [{ href: '/journey', label: 'رحلتي', icon: '🧭' }] : []),
     { href: '/library', label: t('nav.library'), icon: '📚' },
     ...(isStudent ? [{ href: `/progress?child=${encodeURIComponent(progressChild)}`, label: 'تقدمي', icon: '📊' }] : []),
   ];

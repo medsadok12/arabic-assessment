@@ -1,5 +1,6 @@
 // يُستدعى قبل admin.auth.admin.deleteUser() لمسح جميع بيانات المستخدم من كل الجداول
 // كل حذف مستقل — إذا فشل جدول لا يوقف البقية
+import { cleanupJourneyUser } from './learning-journey-cleanup';
 
 // «مشهدٌ وحكاية»: مسارات تسجيلات الطفل وصوره في الدلو الخاص student-work —
 // تُجمع قبل حذف صفوفها لأن الملفات لا تُحذف مع الصف تلقائياً
@@ -22,6 +23,7 @@ export async function cleanupUserData(userId, userEmail, admin) {
 
   // ── جداول مرتبطة بـ UUID ──────────────────────────────────────────────
   await Promise.all([
+    safe(cleanupJourneyUser(userId, admin)),
     safe(admin.from('flashcard_progress').delete().eq('user_id',       userId)),
     safe(admin.from('daily_logs').delete().eq('user_id',               userId)),
     safe(admin.from('user_points').delete().eq('user_id',              userId)),

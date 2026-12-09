@@ -1,12 +1,14 @@
 'use client';
 import { useState } from 'react';
 import Link from 'next/link';
-import { parseDocument } from '../../../lib/curriculum-format';
+import { parseDisplayDocument } from '../../../lib/curriculum-format';
 import styles from './curriculum.module.css';
 
 const names = {README:'المدخل',FRAMEWORK:'الإطار العلمي والتربوي',AUDIT:'جرد التطبيقات',VOCABULARY:'بنك المفردات',READING:'الحروف والقراءة',DECISIONS:'القرارات المعتمدة',STATUS:'سجل الإنجاز والاستئناف'};
 function RichLine({text, ids}) {
-  return text.split(/(\[[^\]]+\]\([^)]+\))/g).map((part,i)=>{
+  return String(text || '').split(/(`[^`]*`|\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g).map((part,i)=>{
+    if(part.startsWith('`') && part.endsWith('`'))return <code key={i} dir="auto">{part.slice(1,-1)}</code>;
+    if(part.startsWith('**') && part.endsWith('**'))return <strong key={i}><RichLine text={part.slice(2,-2)} ids={ids}/></strong>;
     const m=part.match(/^\[([^\]]+)\]\(([^)]+)\)$/);
     if(!m) return <span key={i}>{part}</span>;
     const local=m[2].replace(/\.md$/, '');
@@ -14,6 +16,26 @@ function RichLine({text, ids}) {
     if(/^https:\/\//i.test(m[2])) return <a key={i} href={m[2]} target="_blank" rel="noopener noreferrer">{m[1]}</a>;
     return <span key={i}>{m[1]}</span>;
   });
+}
+function DocumentBlock({block, ids, title}) {
+  const rich = text => <RichLine text={text} ids={ids}/>;
+  if(block.kind === 'heading') {
+    const Heading = `h${Math.min(6,block.level + 1)}`;
+    return <Heading>{rich(block.text)}</Heading>;
+  }
+  if(block.kind === 'table') return <div className={`${styles.tableScroll} table-scroll-wrapper`} role="region" tabIndex={0} aria-label={`جدول في ${title}`}>
+    <table className={styles.table}><thead><tr>{block.headers.map((cell,index)=><th key={index} scope="col" style={{textAlign:block.alignments[index]}}>{rich(cell)}</th>)}</tr></thead>
+      <tbody>{block.rows.map((row,index)=><tr key={index}>{row.map((cell,column)=><td key={column} style={{textAlign:block.alignments[column]}}>{rich(cell)}</td>)}</tr>)}</tbody>
+    </table>
+  </div>;
+  if(block.kind === 'list') {
+    const List = block.ordered ? 'ol' : 'ul';
+    return <List className={styles.list} {...(block.ordered ? {start:block.start} : {})}>{block.items.map((item,index)=><li key={index}>{rich(item)}</li>)}</List>;
+  }
+  if(block.kind === 'code') return <pre className={styles.codeBlock} dir="auto"><code>{block.text}</code></pre>;
+  if(block.kind === 'quote') return <blockquote className={styles.quote}>{rich(block.text)}</blockquote>;
+  if(block.kind === 'rule') return <hr className={styles.rule}/>;
+  return <p>{rich(block.text)}</p>;
 }
 export default function CurriculumReader({documents}) {
   const [busy,setBusy]=useState(false);
@@ -37,6 +59,7 @@ export default function CurriculumReader({documents}) {
       <h1>المرجعية التربوية</h1>
       <p>وثيقة حيّة تتطور مع كل مرحلة معتمدة. المقترحات ليست منهجاً نهائياً.</p>
       <div className={styles.actions}>
+        <Link href="/journey/manage" className={styles.journeyLink}>إدارة الرحلة ومتابعة المتعلمين</Link>
         <button type="button" onClick={download} disabled={busy}>{busy?'جارٍ إعداد الملف…':'تنزيل المرجعية كاملة (PDF)'}</button>
         <button type="button" className={styles.secondary} onClick={()=>window.print()}>طباعة / حفظ PDF نصي</button>
       </div>
@@ -49,11 +72,7 @@ export default function CurriculumReader({documents}) {
       <article id="curriculum-document" className={styles.document}>
         {documents.map((d,i)=><section key={d.id} id={d.id} className={styles.section}>
           <div className={styles.index}>القسم {i+1} من {documents.length}</div>
-          {parseDocument(d.markdown).map((b,j)=>b.kind==='heading'
-            ? <h2 key={j}><RichLine text={b.text} ids={ids}/></h2>
-            : b.kind==='bullet'
-              ? <p key={j} className={styles.bullet}><span aria-hidden="true">• </span><RichLine text={b.text} ids={ids}/></p>
-              : <p key={j}><RichLine text={b.text} ids={ids}/></p>)}
+          {parseDisplayDocument(d.markdown).map((block,index)=><DocumentBlock key={index} block={block} ids={ids} title={names[d.id]||d.title||d.id}/>)}
         </section>)}
       </article>
     </div>

@@ -5,7 +5,7 @@ import { getRole, isSuspended } from './lib/auth-role';
 // Routes that require a logged-in user
 const PROTECTED = [
   '/dashboard', '/teacher', '/supervisor', '/bogga',
-  '/profile', '/library', '/admin',
+  '/profile', '/library', '/admin', '/journey',
 ];
 
 // Auth pages where a logged-in user should be redirected away
@@ -61,7 +61,7 @@ export async function middleware(request) {
       const url = request.nextUrl.clone();
       url.pathname = '/auth/login';
       // الإدارة تستعمل بوابة الطاقم، وليس نموذج دخول الطلاب.
-      if (pathname === '/bogga/curriculum' || pathname.startsWith('/bogga/curriculum/')) {
+      if (pathname === '/bogga/curriculum' || pathname.startsWith('/bogga/curriculum/') || pathname === '/journey/manage' || pathname.startsWith('/journey/manage/')) {
         url.searchParams.set('for', 'teacher');
       }
       return NextResponse.redirect(url);

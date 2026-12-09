@@ -1,4 +1,5 @@
 import { redirect } from 'next/navigation';
+import Link from 'next/link';
 import QuestTopicsLink from '../../components/QuestTopicsLink';
 import { createClient }      from '../../lib/supabase-server';
 import { createAdminClient } from '../../lib/supabase-admin';
@@ -68,7 +69,7 @@ export default async function LibraryPage() {
               </p>
             )}
           </div>
-          <div style={{display:'flex',justifyContent:'center',margin:'10px 0 20px'}}><QuestTopicsLink href="/library/games/picture-quest/topics" style={{display:'inline-flex',alignItems:'center',minHeight:44,padding:'10px 18px',borderRadius:14,background:'#E8B84B',color:'#1A2B4A',fontWeight:800,textDecoration:'none'}}>✦ جديد: مغامرات الكلمات حسب الموضوع</QuestTopicsLink></div>
+          <div style={{display:'flex',justifyContent:'center',gap:12,flexWrap:'wrap',margin:'10px 0 20px'}}><Link href="/journey" style={{display:'inline-flex',alignItems:'center',minHeight:48,padding:'10px 20px',borderRadius:14,background:'#E8B84B',color:'#1A2B4A',fontWeight:800,textDecoration:'none'}}>🧭 رحلتي التعليمية — أكمل خطوتي التالية</Link><QuestTopicsLink href="/library/games/picture-quest/topics" style={{display:'inline-flex',alignItems:'center',minHeight:48,padding:'10px 18px',borderRadius:14,background:'#fff',border:'1px solid #dce2eb',color:'#1A2B4A',fontWeight:800,textDecoration:'none'}}>✦ مغامرات الكلمات حسب الموضوع</QuestTopicsLink></div>
           <LibraryGrid
             initialMeta={initialMeta}
             isTeacher={isTeacher}

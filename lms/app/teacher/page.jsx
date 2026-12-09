@@ -734,6 +734,10 @@ export default function TeacherPage() {
               <span>📓</span>
               <span>كراس الدروس</span>
             </a>
+            <a href="/journey/manage" className="side-link">
+              <span>🧭</span>
+              <span>متابعة الرحلة التعليمية</span>
+            </a>
             <a href="/teacher/stories" className="side-link">
               <span>📚</span>
               <span>إدارة القصص</span>

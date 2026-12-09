@@ -1199,6 +1199,7 @@ export default function BoggarAdminPage() {
               <SceneInboxButton />
               <Link href="/bogga/lexicon" className="btn btn-outline btn-sm">📖 {lang === 'ar' ? 'بنك الكلمات' : 'Word Bank'}</Link>
               <Link href="/bogga/curriculum" className="btn btn-outline btn-sm">🎓 {lang === 'ar' ? 'المرجعية التربوية' : 'Curriculum Reference'}</Link>
+              <Link href="/journey/manage" className="btn btn-outline btn-sm">🧭 {lang === 'ar' ? 'إدارة الرحلة التعليمية' : 'Learning Journey'}</Link>
             </div>
           </div>
 
