@@ -1,0 +1,46 @@
+{
+  "date": "2026-12-09",
+  "storyId": "2eddc112-d20f-4182-95cb-7eaecd719860",
+  "url": "https://www.aarem.net/library/stories/where-is-the-red-ball",
+  "scope": "Every existing interactive vocabulary word on every story page after natural reading completion",
+  "pages": 12,
+  "paragraphAccentMarkers": 16,
+  "color": "#C62828",
+  "computedColor": "rgb(198, 40, 40)",
+  "observedInteractiveWordCounts": [
+    1,
+    0,
+    2,
+    3,
+    0,
+    1,
+    1,
+    3,
+    2,
+    1,
+    3,
+    3
+  ],
+  "totalObservedInteractiveWords": 20,
+  "allObservedInteractiveWordsRed": true,
+  "previousContentMd5": "e3ccdcfeaf20ee5355edfe3c36cf7e34",
+  "contentMd5": "a820677603bce8aa78656b4682ad81b8",
+  "sourceTextAndPageMediaByteIdentical": true,
+  "pageAudioReadBackUnchanged": true,
+  "learningConfigsUnchanged": true,
+  "independentObjectsUnchanged": 173,
+  "liveChecks": {
+    "allTwelvePagesCheckedAfterReading": true,
+    "page4Words": [
+      "الْكُرَةَ",
+      "الشَّجَرَةِ،",
+      "الْبَيْتَ."
+    ],
+    "page4ReplayDisabledThreeWordsUntilNaturalEnd": true,
+    "page4TreeWordStillSelectsTreeAndShowsArrowLabel": true,
+    "page6ChairRed": true,
+    "page7TreeRed": true,
+    "page12MotherWindowBallRed": true
+  },
+  "verificationSurface": "Live desktop browser. No physical phone test performed for this color-only change."
+}
