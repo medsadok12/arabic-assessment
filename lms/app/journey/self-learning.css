@@ -96,6 +96,7 @@ html.sl-focus .navbar,html.sl-focus .nav-bottom-bar{display:none!important}
 .sl-image-choices{flex:1;height:100%;grid-auto-rows:minmax(0,1fr);min-height:0}
 .sl-image-choices .sl-choice{aspect-ratio:auto;min-height:0}
 @media(max-width:640px){.sl-image-choices.sl-choices-2{max-height:30dvh}.sl-picture-question .sl-response{height:100%}.sl-image-choices .sl-choice{max-height:none}.sl-image-choices.sl-choices-2 .sl-choice{max-height:none}}
+.sl-browsing>.sl-home-header,.sl-browsing>.sl-welcome,.sl-browsing>.sl-world-section,.sl-browsing>.sl-home-footer,.sl-welcome-art{flex-shrink:0}
 .sl-hero-world>.sl-artwork{width:100%;height:100%}.sl-hero-world>svg,.sl-world-art>svg{width:55%;height:55%;margin:20%;color:#b8a3ce}
 .sl-sentence-tools{display:flex;align-items:center;gap:14px}.sl-sentence-tools>.sl-cta{flex:1;min-width:0}
 .sl-still *{animation:none!important;transition:none!important}
