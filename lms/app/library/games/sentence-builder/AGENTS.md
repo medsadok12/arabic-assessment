@@ -1,5 +1,19 @@
 # Sentence Builder: all questions and future additions
 
+## Connected Academy curriculum — Mohamed, 2026-12-09
+
+Build on vocabulary learned in Picture Quest and Letter Catcher; do not reproduce
+their isolated-word lessons. Follow `lms/docs/sentence-foundation.md`: familiar
+nouns with `هذا`, then `هذه`, mixed review, then speaker possession `ـي`.
+Every new active course item needs explicit vocabulary-source links and a unit.
+Teach a new construction briefly before assessing it. Independent meaning,
+letter-recognition and sentence-use evidence remain distinct and child-scoped.
+Hints, retries, stage completion and points never become automatic mastery.
+Keep units, prerequisites, introductions and independent feature/media controls
+editable. Preserve the approved clean screens, old items/media, student history,
+points and existing topic-only Letter Catcher flow. Generate speech with
+ElevenLabs only. Apply this methodology to the full course and future additions.
+
 Mohamed's instruction, 2026-12-08: English listening followed by arranging the
 Arabic sentence applies to the entire exercise, including every future sentence
 or picture added to it. Never implement or verify only the first example.

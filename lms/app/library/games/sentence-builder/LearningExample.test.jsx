@@ -1,0 +1,17 @@
+// @vitest-environment jsdom
+import React,{act} from 'react';
+import {createRoot} from 'react-dom/client';
+import {afterEach,beforeEach,describe,it,expect,vi} from 'vitest';
+import {LearningExample,VocabularyBridge} from './LearningExample';
+vi.mock('next/link',()=>({default:({children,...props})=><a {...props}>{children}</a>}));
+let root,host,end,audio;
+beforeEach(()=>{globalThis.React=React;globalThis.IS_REACT_ACT_ENVIRONMENT=true;host=document.createElement('div');document.body.append(host);root=createRoot(host);end=null;audio={stop:vi.fn(),preload:vi.fn(),clip:vi.fn(async(url,callback)=>{end=callback;return true})}});
+afterEach(async()=>{await act(async()=>root.unmount());host.remove();delete globalThis.React;delete globalThis.IS_REACT_ACT_ENVIRONMENT});
+const intro=()=>({unitId:'my-object',explanation:'ـي = my',lines:[{text:'هَذَا كِتَابٌ.',gloss:'This is a book.',image_url:'/book.webp',audio_url:'/base.mp3',audioEnabled:true,imageEnabled:true},{text:'هَذَا كِتَابِي.',gloss:'This is my book.',image_url:'/owned.webp',audio_url:'/owned.mp3',audioEnabled:true,imageEnabled:true}]});
+const click=selector=>act(async()=>host.querySelector(selector).click());
+describe('تقديم المعنى الجديد قبل تمرين الجملة',()=>{
+ it('يربط كل عبارة بصورتها وصوتها ويقفل المتابعة حتى انتهاء المقارنة كلها',async()=>{const next=vi.fn();await act(async()=>root.render(<LearningExample introduction={intro()} audio={audio} onContinue={next}/>));expect(host.querySelector('.sb-cta').disabled).toBe(true);expect(host.querySelector('img').getAttribute('src')).toBe('/book.webp');await click('.sb-example-picture');expect(audio.clip.mock.calls[0][0]).toBe('/base.mp3');await act(async()=>end('ended'));expect(audio.clip.mock.calls[1][0]).toBe('/owned.mp3');expect(host.querySelector('img').getAttribute('src')).toBe('/owned.webp');expect(host.querySelector('.sb-cta').disabled).toBe(true);await act(async()=>end('ended'));expect(host.querySelector('.sb-cta').disabled).toBe(false);await click('.sb-cta');expect(next).toHaveBeenCalledOnce()});
+ it.each(['stopped','error'])('لا يعتبر %s اكتمالًا، ويتيح إعادة المثال',async reason=>{await act(async()=>root.render(<LearningExample introduction={intro()} audio={audio} onContinue={()=>{}}/>));await click('.sb-example-picture');await act(async()=>end(reason));expect(host.querySelector('.sb-cta').disabled).toBe(true);expect(host.querySelector('.sb-example-picture').disabled).toBe(false);if(reason==='error')expect(host.textContent).toContain('أعد الضغط');await click('.sb-example-picture');expect(audio.clip).toHaveBeenCalledTimes(2)});
+ it('يحترم إيقاف صوت المثال وصورته مستقلاً مع بقاء المحتوى المحفوظ',async()=>{const data=intro();data.lines.forEach(line=>{line.audioEnabled=false;line.imageEnabled=false});await act(async()=>root.render(<LearningExample introduction={data} audio={audio} onContinue={()=>{}}/>));expect(host.querySelector('img')).toBeNull();expect(host.querySelector('.sb-cta').disabled).toBe(false);expect(audio.clip).not.toHaveBeenCalled();expect(data.lines[0].audio_url).toBe('/base.mp3')});
+ it('يوجه إلى المهارة الناقصة دون إعادة تدريس الكلمة داخل ترتيب الجمل',async()=>{await act(async()=>root.render(<VocabularyBridge missing={[{id:'book',label:'كتاب',picture:true,letter:false}]} onRetry={()=>{}}/>));expect(host.querySelector('a[href="/library/games/picture-quest/topics"]')).toBeNull();expect(host.querySelector('a[href="/library/games/letter-catcher"]')).not.toBeNull();expect(host.textContent).toContain('كتاب');expect(host.querySelector('.sb-bank')).toBeNull()});
+});

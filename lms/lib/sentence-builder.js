@@ -1,4 +1,5 @@
 import {sentenceListeningDefaults,sentenceListeningOptions} from './sentence-builder-english';
+import {sentenceContentStamp,validateSentenceLearning} from './sentence-learning';
 export const SENTENCE_ID='sentence-builder';
 export const SENTENCE_STAFF=['teacher','admin','super_admin'];
 export const sentenceUuid=value=>typeof value==='string'&&/^[\da-f]{8}-[\da-f]{4}-4[\da-f]{3}-[89ab][\da-f]{3}-[\da-f]{12}$/i.test(value);
@@ -42,13 +43,15 @@ export function validateSentences(input){
   if(item.enabled&&prompt_language==='en'&&(!english_text.trim()||prompt_audio_enabled&&!english_audio_url))return bad('أضف الجملة الإنجليزية وتسجيلها، أو عطّل تسجيل السؤال لعرض النص الإنجليزي.');
   if(item.enabled&&prompt_language==='en'&&answer_audio_enabled&&!item.audio_url)return bad('أضف التسجيل العربي لقراءة الإجابة، أو عطّل قراءتها بعد النجاح.');
   if(!media(item.image_url)||!media(item.audio_url)||!media(english_audio_url))return bad('استخدم الملفات المرفوعة إلى المنصة.');
-  lessons.push({id:item.id,enabled:item.enabled,topic:item.topic.trim(),level:item.level,emoji:item.emoji,alt:item.alt.trim(),words:item.words.map(w=>w.trim()),bank:item.bank.map(w=>w.trim()),end:item.end,image_url:item.image_url,audio_url:item.audio_url,prompt_language,english_text:english_text.trim(),english_audio_url,prompt_audio_enabled,answer_audio_enabled,show_english_text});
+  if(item.learning&&(!Array.isArray(item.learning.vocabulary)||item.learning.vocabulary.some(ref=>!ref||typeof ref!=='object')))return bad('راجع روابط الكلمات السابقة.');
+  lessons.push({id:item.id,enabled:item.enabled,topic:item.topic.trim(),level:item.level,emoji:item.emoji,alt:item.alt.trim(),words:item.words.map(w=>w.trim()),bank:item.bank.map(w=>w.trim()),end:item.end,image_url:item.image_url,audio_url:item.audio_url,prompt_language,english_text:english_text.trim(),english_audio_url,prompt_audio_enabled,answer_audio_enabled,show_english_text,...(item.learning?{learning:{unit:item.learning.unit,target:item.learning.target,vocabulary:item.learning.vocabulary?.map(ref=>({questId:ref.questId,questLabel:ref.questLabel,letterId:ref.letterId,letterLabel:ref.letterLabel}))}}:{})});
  }
+ const course=validateSentenceLearning(input.learning,lessons,{text,media,uuid:sentenceUuid});if(course.error)return bad(course.error);
  const keys=Object.keys(freshSentences().settings),settings=Object.fromEntries(keys.map(k=>[k,s[k]]));settings.sounds=Object.fromEntries(SENTENCE_SOUNDS.map(k=>[k,sounds[k]??'']));
- return {config:{title:input.title.trim(),subtitle:input.subtitle.trim(),enabled:input.enabled,epoch:input.epoch,settings,lessons}};
+ return {config:{title:input.title.trim(),subtitle:input.subtitle.trim(),enabled:input.enabled,epoch:input.epoch,settings,lessons,...(course.learning?{learning:course.learning}:{})}};
 }
 export const activeSentences=config=>config.lessons.filter(item=>item.enabled);
-export function sentenceStamp(item){return JSON.stringify([item.id,item.words,item.bank,item.end])}
+export const sentenceStamp=sentenceContentStamp;
 export function sentenceSlots(item,slots,complete=true){return Array.isArray(slots)&&(!complete||slots.length===item.words.length)&&slots.length<=item.words.length&&new Set(slots).size===slots.length&&slots.every(i=>Number.isInteger(i)&&i>=0&&i<item.bank.length)}
 export const sentenceRight=(item,slots)=>sentenceSlots(item,slots)&&item.words.every((w,i)=>item.bank[slots[i]]===w);
 export function sentenceHint(item,slots,mode='word'){
@@ -65,4 +68,4 @@ export function sentencePrompt(item){
 }
 export const sentenceAnswerAudio=item=>item?.prompt_language==='en'&&item.answer_audio_enabled!==false?item.audio_url||'':'';
 export function publicSentence(item){const {words,audio_url,...safe}=item;return {...safe,audio_url:item.prompt_language==='en'?'':audio_url,length:words.length}}
-export function publicSentences(config){const {lessons,...safe}=config;return {...safe,total:activeSentences(config).length}}
+export function publicSentences(config){const {lessons,learning,...safe}=config;return {...safe,total:activeSentences(config).length,...(learning?{learning:{...learning,units:learning.units.map(({introduction,...unit})=>unit)}}:{})}}

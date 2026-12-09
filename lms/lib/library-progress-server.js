@@ -29,7 +29,7 @@ export async function loadLibraryProgress(admin, userId) {
     read('sentence-builder',async()=>{
       const {config}=await loadSentences(admin);if(!config.enabled)return unavailableProgress();
       const items=activeSentences(config),row=await readSentenceRow(admin,`${SENTENCE_ID}:progress:${userId}:${config.epoch}`);
-      const done=new Set((row?.settings.completed||[]).filter(e=>items.some(item=>item.id===e.id&&sentenceStamp(item)===e.stamp)).map(e=>e.id));
+      const done=new Set((row?.settings.completed||[]).filter(e=>items.some(item=>item.id===e.id&&sentenceStamp(item)===e.stamp)&&(!config.learning?.enabled||config.learning.independenceEnabled===false||e.independent===true)).map(e=>e.id));
       return finiteProgress(done.size,items.length,'جملة',Boolean(row));
     }),
     read('discover-objects', async () => {

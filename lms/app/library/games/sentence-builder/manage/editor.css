@@ -2,3 +2,7 @@
 @media(max-width:640px){.sbe-wrap{padding:8px 12px 80px}.sbe-section{padding:15px}.sbe-grid{grid-template-columns:1fr}.sbe-header h1{font-size:23px}.sbe-actions{gap:8px}.sbe-wrap input[type=file]{font-size:14px}.sbe-row strong{font-size:21px}}
 /* أصوات اللعبة */
 .sbe-sound{display:grid;gap:8px;align-content:start}.sbe-sound audio{width:100%;max-width:100%}.sbe-muted{font-size:14px;color:#6b6457}
+.sbe-learning-links{grid-column:1/-1;padding:18px;border:1px solid #d4b8eb;border-radius:16px;min-width:0}
+.sbe-learning-links legend{font-weight:700;padding:0 8px}.sbe-learning-links label{display:flex;flex-direction:column;gap:6px;margin-bottom:12px}
+.sbe-learning-unit{padding:16px;margin:12px 0;border:1px solid #e1d9e8;border-radius:16px}.sbe-learning-unit summary{font-weight:700;cursor:pointer;min-height:44px}
+.sbe-example-editor{padding:14px;margin:12px 0;background:#faf7f2;border-radius:14px}

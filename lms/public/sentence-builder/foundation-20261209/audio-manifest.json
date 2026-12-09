@@ -1,0 +1,123 @@
+{
+  "provider": "ElevenLabs",
+  "model": "eleven_v4",
+  "settings": {
+    "stability": 0.5,
+    "similarity": 0.75,
+    "cloneStrength": 0
+  },
+  "recordings": [
+    {
+      "file": "en-this-book.mp3",
+      "text": "This is a book.",
+      "language": "en",
+      "voice": "Alice - Gentle Storyteller",
+      "duration": 1.567313,
+      "sha256": "c3102e66b4196fea3d360364c58235d482c9d1b41c60386b4e4a434f6b96f54e"
+    },
+    {
+      "file": "en-this-pen.mp3",
+      "text": "This is a pen.",
+      "language": "en",
+      "voice": "Alice - Gentle Storyteller",
+      "duration": 1.645688,
+      "sha256": "916d5544c06e7f951b1bc1808ca20d3b3db7fabcf7c30b35b5c0c19e6f403057"
+    },
+    {
+      "file": "en-this-notebook.mp3",
+      "text": "This is a notebook.",
+      "language": "en",
+      "voice": "Alice - Gentle Storyteller",
+      "duration": 1.645688,
+      "sha256": "f71ceb56b6ea9bf8e1e036a42e98bf040032826e1759a13845cadd462c394032"
+    },
+    {
+      "file": "en-this-bag.mp3",
+      "text": "This is a bag.",
+      "language": "en",
+      "voice": "Alice - Gentle Storyteller",
+      "duration": 1.645688,
+      "sha256": "71751b96db337fde5e59b4dd839ce842e54a17399776a6f34351d73eab557839"
+    },
+    {
+      "file": "en-this-eraser.mp3",
+      "text": "This is an eraser.",
+      "language": "en",
+      "voice": "Alice - Gentle Storyteller",
+      "duration": 1.880813,
+      "sha256": "ce294d59122bc1b3f8ab61d0ef86ea37e9276b92cd02c287744a9b1b46e7d3b3"
+    },
+    {
+      "file": "en-my-pen.mp3",
+      "text": "This is my pen.",
+      "language": "en",
+      "voice": "Alice - Gentle Storyteller",
+      "duration": 1.567313,
+      "sha256": "6f25a14e5c1dda5f3e2ddfa555fe83136f673a99166700fd1b6c36731ea95abd"
+    },
+    {
+      "file": "en-my-notebook.mp3",
+      "text": "This is my notebook.",
+      "language": "en",
+      "voice": "Alice - Gentle Storyteller",
+      "duration": 1.645688,
+      "sha256": "452fd90638ff7486443062800658d442639fc80830d55d04b422d603301b2bbb"
+    },
+    {
+      "file": "ar-this-book.mp3",
+      "text": "هَذَا كِتَابٌ.",
+      "language": "ar",
+      "voice": "Hamid - Friendly, Natural and Positive",
+      "duration": 1.567313,
+      "sha256": "d453e03a1eea2af93df1d854ca698913644307c422cd4479a02a69f620c97c90"
+    },
+    {
+      "file": "ar-this-pen.mp3",
+      "text": "هَذَا قَلَمٌ.",
+      "language": "ar",
+      "voice": "Hamid - Friendly, Natural and Positive",
+      "duration": 1.488938,
+      "sha256": "9afe37d7f9a08e476499bece8237cf9058bfdc1a45ff314c5bb0e7f12bf70127"
+    },
+    {
+      "file": "ar-this-notebook.mp3",
+      "text": "هَذَا دَفْتَرٌ.",
+      "language": "ar",
+      "voice": "Hamid - Friendly, Natural and Positive",
+      "duration": 1.488938,
+      "sha256": "70557086ca666560229b768a0d05a698305a4f4a8bbf139d35b5e7249295fb6f"
+    },
+    {
+      "file": "ar-this-bag.mp3",
+      "text": "هَذِهِ حَقِيبَةٌ.",
+      "language": "ar",
+      "voice": "Hamid - Friendly, Natural and Positive",
+      "duration": 1.802438,
+      "sha256": "89a69be5e7a7e318c231e263863236a58599eed2727a3756015b2d054e901089"
+    },
+    {
+      "file": "ar-this-eraser.mp3",
+      "text": "هَذِهِ مِمْحَاةٌ.",
+      "language": "ar",
+      "voice": "Hamid - Friendly, Natural and Positive",
+      "duration": 1.802438,
+      "sha256": "e9cfafdda2c0eb994b95b3def67170da19b08639fef36bd516d862e9588de75f"
+    },
+    {
+      "file": "ar-my-pen.mp3",
+      "text": "هَذَا قَلَمِي.",
+      "language": "ar",
+      "voice": "Hamid - Friendly, Natural and Positive",
+      "duration": 1.306063,
+      "sha256": "19bcf02ecf794001f48d868fab92fd7528e8eec9d1570c24fd46dae26f061767"
+    },
+    {
+      "file": "ar-my-notebook.mp3",
+      "text": "هَذَا دَفْتَرِي.",
+      "language": "ar",
+      "voice": "Hamid - Friendly, Natural and Positive",
+      "duration": 1.306063,
+      "sha256": "248d9206adf95c04ed53ecfd15bd999e260562e4315907071834bcee8db7cb7c"
+    }
+  ]
+}
