@@ -1,5 +1,5 @@
 {
-  "buildCommand": "npm run build:production",
+  "buildCommand": "if [ \"$VERCEL_ENV\" = \"preview\" ]; then npm run test -- lib/curriculum-format.test.js && npm run build; else npm run build:production; fi",
   "devCommand": "next dev",
   "installCommand": "npm install",
   "framework": "nextjs",
