@@ -444,7 +444,7 @@
       "word": "مضرب",
       "text": "مِضْرَبٌ",
       "sourceText": "مِضْرَبٌ",
-      "phoneticPrompt": "[calm] مِضْرَبٌ.",
+      "phoneticPrompt": "[calm] مِضْرَبُنْ.",
       "voiceId": "A9ATTqUUQ6GHu0coCz8t",
       "voiceName": "Hamid - Friendly, Natural and Positive",
       "model": "Eleven v4",
@@ -453,20 +453,70 @@
       "similarity": 0.75,
       "cloneStrength": 0,
       "generation": 1,
-      "downloadId": "93fb5574-3fc6-42b1-9f04-a96425d3481f",
-      "rawFile": "content/letter-catcher/sports-20261210/raw-audio/racket.mp3",
-      "sourceSha256": "e64c207f61dd67dd5004ed32709f106c5a5b413d1d124adffbf5b7ecb4a10aba",
-      "file": "public/games/letter-catcher/sports-20261210/audio/racket.mp3",
-      "url": "/games/letter-catcher/sports-20261210/audio/racket.mp3",
-      "sha256": "eda297da6f28628771f9c1cea2aa799a20326fa489a4a0b8dfeba3205bea32f4",
-      "bytes": 15220,
+      "downloadId": "962ee8c2-6383-4f88-88d7-33f493a1eba9",
+      "rawFile": "content/letter-catcher/sports-20261210/raw-audio/racket-tanween-v3.mp3",
+      "sourceSha256": "1422ec9bc09b29c711f846028dda26416ddca042eb247fc656c633a3476ff45b",
+      "file": "public/games/letter-catcher/sports-20261210/audio/racket-tanween-v3.mp3",
+      "url": "/games/letter-catcher/sports-20261210/audio/racket-tanween-v3.mp3",
+      "sha256": "ac82763a1751889941e92b90587cf249c73b22c4ac2f6042e862ae3e70700640",
+      "bytes": 16449,
       "duration": 1.332245,
-      "sourceLufs": -24.34,
-      "finalLufs": -24.01,
-      "truePeak": -9.65,
-      "identityCheck": "Regenerated with the same selected Hamid voice and unchanged settings. Exact active Generation 1 prompt confirmed before download. Whole source recording; no splicing or pitch modification.",
-      "supersedesSourceSha256": "37b602b468fb5e1bfafe326dea6ad337e31a6537f1dbdc8bbe07f1d5df149c26",
-      "revision": 2
+      "sourceLufs": -25.27,
+      "finalLufs": -23.97,
+      "truePeak": -8.66,
+      "identityCheck": "Same selected Hamid voice and unchanged Eleven v4 Arabic settings. Exact active Generation 1 prompt confirmed before download. Whole recording normalized without pitch, speed, splice or ending synthesis. Independently compared against prior uninflected take with blind acoustic phoneme decoding; terminal /u n/ detected. Automatic phoneme predictions are supporting evidence, not human listening or complete Arabic articulation verification.",
+      "supersedesSourceSha256": "e64c207f61dd67dd5004ed32709f106c5a5b413d1d124adffbf5b7ecb4a10aba",
+      "revision": 3,
+      "automaticEndingReview": {
+        "model": "facebook/wav2vec2-xlsr-53-espeak-cv-ft",
+        "method": "Unhinted acoustic CTC greedy decoding. No target text, language model, dictionary, forced alignment or phonemizer.",
+        "sourceSha256": "1422ec9bc09b29c711f846028dda26416ddca042eb247fc656c633a3476ff45b",
+        "phones": "m i ð r a b u n",
+        "endingSegments": [
+          {
+            "phone": "u",
+            "start": 0.72,
+            "end": 0.745,
+            "posteriorMean": 0.6457,
+            "posteriorMax": 0.6457
+          },
+          {
+            "phone": "n",
+            "start": 0.84,
+            "end": 0.865,
+            "posteriorMean": 0.6929,
+            "posteriorMax": 0.6929
+          }
+        ],
+        "referenceTextUsed": false,
+        "humanListening": false,
+        "limitation": "The recognizer maps the emphatic consonant to a dental phone; this review supports the ending only. Lexical identity is independently checked in the production speech gate.",
+        "finalSha256": "ac82763a1751889941e92b90587cf249c73b22c4ac2f6042e862ae3e70700640",
+        "finalPhones": "m i ð r a b u n",
+        "finalEndingSegments": [
+          {
+            "phone": "b",
+            "start": 0.68,
+            "end": 0.705,
+            "posteriorMean": 0.9756,
+            "posteriorMax": 0.9756
+          },
+          {
+            "phone": "u",
+            "start": 0.72,
+            "end": 0.745,
+            "posteriorMean": 0.6519,
+            "posteriorMax": 0.6519
+          },
+          {
+            "phone": "n",
+            "start": 0.84,
+            "end": 0.865,
+            "posteriorMean": 0.7244,
+            "posteriorMax": 0.7244
+          }
+        ]
+      }
     },
     {
       "key": "goal",
@@ -513,7 +563,7 @@
       "word": "صافرة",
       "text": "صَافِرَةٌ",
       "sourceText": "صَافِرَةٌ",
-      "phoneticPrompt": "[calm, matter-of-fact teaching voice, natural falling intonation] صَافِرَتُنْ.",
+      "phoneticPrompt": "[calm] صَافِرَتُنْ.",
       "voiceId": "A9ATTqUUQ6GHu0coCz8t",
       "voiceName": "Hamid - Friendly, Natural and Positive",
       "model": "Eleven v4",
@@ -522,18 +572,77 @@
       "similarity": 0.75,
       "cloneStrength": 0,
       "generation": 1,
-      "downloadId": "715529be-9686-43d3-afcf-ebe0fcb1073c",
-      "rawFile": "content/letter-catcher/sports-20261210/raw-audio/whistle.mp3",
-      "sourceSha256": "9c9bd924117afe989373ff6bcce48f0cc47f5f3d13edea10152a7d92cf7ecb45",
-      "file": "public/games/letter-catcher/sports-20261210/audio/whistle.mp3",
-      "url": "/games/letter-catcher/sports-20261210/audio/whistle.mp3",
-      "sha256": "7205c8f877031d1632f3b6c5699bc91ca2ebbe1fe72149bf22a7ae3c6f65d352",
-      "bytes": 20251,
-      "duration": 1.593469,
-      "sourceLufs": -23.71,
-      "finalLufs": -24.0,
-      "truePeak": -9.2,
-      "identityCheck": "Individual active Generation 1 player was checked against this exact phonetic prompt before its download. Approved Hamid voice ID copied and matched before the batch. Whole source recording, no splicing or pitch modification."
+      "downloadId": "6ee2843e-0d69-4696-8b82-cd250c4658fd",
+      "rawFile": "content/letter-catcher/sports-20261210/raw-audio/whistle-tanween-v3.mp3",
+      "sourceSha256": "2b036372851eb4d34dfbc3207315332b5b48a792844de21e4a3cc5b6181d44f1",
+      "file": "public/games/letter-catcher/sports-20261210/audio/whistle-tanween-v3.mp3",
+      "url": "/games/letter-catcher/sports-20261210/audio/whistle-tanween-v3.mp3",
+      "sha256": "c9406681cfe4e2d962770fc3198cde5fc150d49f4dac5bd4d40f80dcabea9310",
+      "bytes": 20673,
+      "duration": 1.515102,
+      "sourceLufs": -25.57,
+      "finalLufs": -23.98,
+      "truePeak": -7.11,
+      "identityCheck": "Same selected Hamid voice and unchanged Eleven v4 Arabic settings. Exact active Generation 1 prompt confirmed before download. Whole recording normalized without pitch, speed, splice or ending synthesis. Blind acoustic phone review detected a terminal nasal. This is supporting automatic evidence, not human listening or complete Arabic articulation verification.",
+      "supersedesSourceSha256": "9c9bd924117afe989373ff6bcce48f0cc47f5f3d13edea10152a7d92cf7ecb45",
+      "revision": 3,
+      "automaticEndingReview": {
+        "model": "facebook/wav2vec2-xlsr-53-espeak-cv-ft",
+        "method": "Unhinted acoustic CTC greedy decoding. No target text, language model, dictionary, forced alignment or phonemizer.",
+        "sourceSha256": "2b036372851eb4d34dfbc3207315332b5b48a792844de21e4a3cc5b6181d44f1",
+        "phones": "s a f iː r a t u n",
+        "endingSegments": [
+          {
+            "phone": "t",
+            "start": 0.8,
+            "end": 0.825,
+            "posteriorMean": 0.9727,
+            "posteriorMax": 0.9727
+          },
+          {
+            "phone": "u",
+            "start": 0.86,
+            "end": 0.885,
+            "posteriorMean": 0.6655,
+            "posteriorMax": 0.6655
+          },
+          {
+            "phone": "n",
+            "start": 0.96,
+            "end": 1.005,
+            "posteriorMean": 0.6462,
+            "posteriorMax": 0.785
+          }
+        ],
+        "referenceTextUsed": false,
+        "humanListening": false,
+        "limitation": "Greedy acoustic phones are imperfect for Arabic consonants and short vowels; terminal nasal detection supports the ending, with lexical identity independently checked in production.",
+        "finalSha256": "c9406681cfe4e2d962770fc3198cde5fc150d49f4dac5bd4d40f80dcabea9310",
+        "finalPhones": "s a f iː r a t u n",
+        "finalEndingSegments": [
+          {
+            "phone": "t",
+            "start": 0.8,
+            "end": 0.825,
+            "posteriorMean": 0.9735,
+            "posteriorMax": 0.9735
+          },
+          {
+            "phone": "u",
+            "start": 0.86,
+            "end": 0.885,
+            "posteriorMean": 0.6694,
+            "posteriorMax": 0.6694
+          },
+          {
+            "phone": "n",
+            "start": 0.96,
+            "end": 1.005,
+            "posteriorMean": 0.6453,
+            "posteriorMax": 0.7217
+          }
+        ]
+      }
     },
     {
       "key": "doll",
@@ -580,7 +689,7 @@
       "word": "مكعبات",
       "text": "مُكَعَّبَاتٌ",
       "sourceText": "مُكَعَّبَاتٌ",
-      "phoneticPrompt": "[calm, matter-of-fact teaching voice, natural falling intonation] مُكَعَّبَاتُنْ.",
+      "phoneticPrompt": "[calm] مُكَعَّبَاتُنْ.",
       "voiceId": "A9ATTqUUQ6GHu0coCz8t",
       "voiceName": "Hamid - Friendly, Natural and Positive",
       "model": "Eleven v4",
@@ -589,21 +698,18 @@
       "similarity": 0.75,
       "cloneStrength": 0,
       "generation": 1,
-      "downloadId": "301aebcf-87a9-4e58-8783-8563e9660fbb",
-      "rawFile": "content/letter-catcher/sports-20261210/raw-audio/blocks.mp3",
-      "sourceSha256": "f4b34c684f7ce62e092359b9421120be457606688fa20def88d7cab32c68c559",
-      "file": "public/games/letter-catcher/sports-20261210/audio/blocks.mp3",
-      "url": "/games/letter-catcher/sports-20261210/audio/blocks.mp3",
-      "sha256": "e322562034adfd6c56e44748cd29518e8ff9d75e6cd50880377a939cd92b8ad7",
-      "bytes": 21504,
+      "downloadId": "15dfbfe3-6d72-4b4d-ab6b-fcd71de35e9e",
+      "rawFile": "content/letter-catcher/sports-20261210/raw-audio/blocks-tanween-v3.mp3",
+      "sourceSha256": "d3db482af3561c5e0cd4ac64d5a9c5bb18f32182225046f040cab75c654dfbd8",
+      "file": "public/games/letter-catcher/sports-20261210/audio/blocks-tanween-v3.mp3",
+      "url": "/games/letter-catcher/sports-20261210/audio/blocks-tanween-v3.mp3",
+      "sha256": "f31b2d56df5a174a92b2baf3a68fd2134ac3cde7530ce623d61bacccf393a2be",
+      "bytes": 18608,
       "duration": 1.593469,
-      "sourceLufs": -23.94,
-      "finalLufs": -24.01,
-      "truePeak": -5.59,
-      "identityCheck": "Approved Hamid voice ID and original active Generation 1 source identity retained. The first complete utterance is used as one contiguous segment; its repeated second utterance is removed in the natural pause. The original raw recording and sourceSha256 are preserved; no splicing, pitch change or speed change.",
-      "retainedSourceLufs": -23.29,
-      "trimStartSeconds": 0,
-      "trimEndSeconds": 1.56,
+      "sourceLufs": -24.32,
+      "finalLufs": -24.0,
+      "truePeak": -7.06,
+      "identityCheck": "Same selected Hamid voice and unchanged Eleven v4 Arabic settings. Exact active Generation 1 prompt confirmed before download. Whole recording normalized without pitch, speed, splice or ending synthesis. Blind acoustic phone review detected a terminal nasal. This is supporting automatic evidence, not human listening or complete Arabic articulation verification.",
       "repetitionRemoval": {
         "reason": "Production unhinted ASR recognized the complete label twice in the original source.",
         "retained": "First complete utterance, including original leading margin and natural decay; second complete repetition removed.",
@@ -613,6 +719,65 @@
         "cutReview": "Inter-utterance pause confirmed independently using FFmpeg silence detection and waveform/energy envelopes; cut falls in deep silence.",
         "processing": "One contiguous source segment from 0 to trimEndSeconds; two-pass whole-segment loudness normalization to -24 LUFS. No splicing, crossfade, pitch change or speed change.",
         "pronunciationVerification": "This correction removes repetition only; source phonetic pronunciation has not been independently verified."
+      },
+      "supersedesSourceSha256": "f4b34c684f7ce62e092359b9421120be457606688fa20def88d7cab32c68c559",
+      "revision": 3,
+      "automaticEndingReview": {
+        "model": "facebook/wav2vec2-xlsr-53-espeak-cv-ft",
+        "method": "Unhinted acoustic CTC greedy decoding. No target text, language model, dictionary, forced alignment or phonemizer.",
+        "sourceSha256": "d3db482af3561c5e0cd4ac64d5a9c5bb18f32182225046f040cab75c654dfbd8",
+        "phones": "m u k a a b ɑː t ə n",
+        "endingSegments": [
+          {
+            "phone": "t",
+            "start": 0.88,
+            "end": 0.905,
+            "posteriorMean": 0.9678,
+            "posteriorMax": 0.9678
+          },
+          {
+            "phone": "ə",
+            "start": 0.94,
+            "end": 0.965,
+            "posteriorMean": 0.9187,
+            "posteriorMax": 0.9187
+          },
+          {
+            "phone": "n",
+            "start": 1.02,
+            "end": 1.065,
+            "posteriorMean": 0.6801,
+            "posteriorMax": 0.8044
+          }
+        ],
+        "referenceTextUsed": false,
+        "humanListening": false,
+        "limitation": "Greedy acoustic phones are imperfect for Arabic consonants and short vowels; terminal nasal detection supports the ending, with lexical identity independently checked in production.",
+        "finalSha256": "f31b2d56df5a174a92b2baf3a68fd2134ac3cde7530ce623d61bacccf393a2be",
+        "finalPhones": "m u k a ʁ a b ɑː t ə n",
+        "finalEndingSegments": [
+          {
+            "phone": "t",
+            "start": 0.88,
+            "end": 0.905,
+            "posteriorMean": 0.9699,
+            "posteriorMax": 0.9699
+          },
+          {
+            "phone": "ə",
+            "start": 0.94,
+            "end": 0.965,
+            "posteriorMean": 0.9245,
+            "posteriorMax": 0.9245
+          },
+          {
+            "phone": "n",
+            "start": 1.02,
+            "end": 1.065,
+            "posteriorMean": 0.7027,
+            "posteriorMax": 0.8202
+          }
+        ]
       }
     },
     {
@@ -687,7 +852,7 @@
       "word": "أرجوحة",
       "text": "أُرْجُوحَةٌ",
       "sourceText": "أُرْجُوحَةٌ",
-      "phoneticPrompt": "[calm] أُرْجُوحَةٌ.",
+      "phoneticPrompt": "[calm] أُرْجُوحَتُنْ.",
       "voiceId": "A9ATTqUUQ6GHu0coCz8t",
       "voiceName": "Hamid - Friendly, Natural and Positive",
       "model": "Eleven v4",
@@ -696,20 +861,77 @@
       "similarity": 0.75,
       "cloneStrength": 0,
       "generation": 1,
-      "downloadId": "511d1d20-f9bf-4f71-baab-340120eba24f",
-      "rawFile": "content/letter-catcher/sports-20261210/raw-audio/swing.mp3",
-      "sourceSha256": "f342a0d46a594a32207c9fa981c3ee3b75b57c5a3bade74442969c62decfc2f0",
-      "file": "public/games/letter-catcher/sports-20261210/audio/swing.mp3",
-      "url": "/games/letter-catcher/sports-20261210/audio/swing.mp3",
-      "sha256": "f43964abd4c64be81e360eab8e06a9b2328da11ddf2d6be0990c96592fca33d4",
-      "bytes": 15167,
-      "duration": 1.332245,
-      "sourceLufs": -24.56,
-      "finalLufs": -23.98,
-      "truePeak": -7.24,
-      "identityCheck": "Regenerated with the same selected Hamid voice and unchanged settings. Exact active Generation 1 prompt confirmed before download. Whole source recording; no splicing or pitch modification.",
-      "supersedesSourceSha256": "3150f2df7e866d26098f8d8b15eb08ce86b785f104544c3164618b2b5f21f2ad",
-      "revision": 2
+      "downloadId": "a950c726-df6e-4e98-a94c-d52060cf44ef",
+      "rawFile": "content/letter-catcher/sports-20261210/raw-audio/swing-tanween-v3.mp3",
+      "sourceSha256": "a186d9c70303e701277e3f496ee85152fd118dd3ff26e8a9c63203cb6113aa64",
+      "file": "public/games/letter-catcher/sports-20261210/audio/swing-tanween-v3.mp3",
+      "url": "/games/letter-catcher/sports-20261210/audio/swing-tanween-v3.mp3",
+      "sha256": "5477d0ac0fea87dc6d7117880c8df28285a4b880c731fabd77aad58c83e24a27",
+      "bytes": 16475,
+      "duration": 1.253878,
+      "sourceLufs": -25.01,
+      "finalLufs": -24.01,
+      "truePeak": -5.39,
+      "identityCheck": "Same selected Hamid voice and unchanged Eleven v4 Arabic settings. Exact active Generation 1 prompt confirmed before download. Whole recording normalized without pitch, speed, splice or ending synthesis. Blind acoustic phone review detected a terminal nasal. This is supporting automatic evidence, not human listening or complete Arabic articulation verification.",
+      "supersedesSourceSha256": "f342a0d46a594a32207c9fa981c3ee3b75b57c5a3bade74442969c62decfc2f0",
+      "revision": 3,
+      "automaticEndingReview": {
+        "model": "facebook/wav2vec2-xlsr-53-espeak-cv-ft",
+        "method": "Unhinted acoustic CTC greedy decoding. No target text, language model, dictionary, forced alignment or phonemizer.",
+        "sourceSha256": "a186d9c70303e701277e3f496ee85152fd118dd3ff26e8a9c63203cb6113aa64",
+        "phones": "a r dʒ u ħ a t o n",
+        "endingSegments": [
+          {
+            "phone": "t",
+            "start": 0.68,
+            "end": 0.705,
+            "posteriorMean": 0.9582,
+            "posteriorMax": 0.9582
+          },
+          {
+            "phone": "o",
+            "start": 0.74,
+            "end": 0.765,
+            "posteriorMean": 0.6659,
+            "posteriorMax": 0.6659
+          },
+          {
+            "phone": "n",
+            "start": 0.86,
+            "end": 0.885,
+            "posteriorMean": 0.8402,
+            "posteriorMax": 0.8402
+          }
+        ],
+        "referenceTextUsed": false,
+        "humanListening": false,
+        "limitation": "Greedy acoustic phones are imperfect for Arabic consonants and short vowels; terminal nasal detection supports the ending, with lexical identity independently checked in production.",
+        "finalSha256": "5477d0ac0fea87dc6d7117880c8df28285a4b880c731fabd77aad58c83e24a27",
+        "finalPhones": "a r dʒ u ħ a t o n",
+        "finalEndingSegments": [
+          {
+            "phone": "t",
+            "start": 0.68,
+            "end": 0.705,
+            "posteriorMean": 0.9547,
+            "posteriorMax": 0.9547
+          },
+          {
+            "phone": "o",
+            "start": 0.74,
+            "end": 0.765,
+            "posteriorMean": 0.6327,
+            "posteriorMax": 0.6327
+          },
+          {
+            "phone": "n",
+            "start": 0.86,
+            "end": 0.885,
+            "posteriorMean": 0.8228,
+            "posteriorMax": 0.8228
+          }
+        ]
+      }
     },
     {
       "key": "slide",

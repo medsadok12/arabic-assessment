@@ -270,7 +270,7 @@
         "ظ"
       ],
       "imageUrl": "/games/letter-catcher/sports-20261210/racket.webp",
-      "audioUrl": "/games/letter-catcher/sports-20261210/audio/racket.mp3"
+      "audioUrl": "/games/letter-catcher/sports-20261210/audio/racket-tanween-v3.mp3"
     },
     {
       "key": "goal",
@@ -302,7 +302,7 @@
         "ن"
       ],
       "imageUrl": "/games/letter-catcher/sports-20261210/whistle.webp",
-      "audioUrl": "/games/letter-catcher/sports-20261210/audio/whistle.mp3"
+      "audioUrl": "/games/letter-catcher/sports-20261210/audio/whistle-tanween-v3.mp3"
     },
     {
       "key": "doll",
@@ -334,7 +334,7 @@
         "ث"
       ],
       "imageUrl": "/games/letter-catcher/sports-20261210/blocks.webp",
-      "audioUrl": "/games/letter-catcher/sports-20261210/audio/blocks.mp3"
+      "audioUrl": "/games/letter-catcher/sports-20261210/audio/blocks-tanween-v3.mp3"
     },
     {
       "key": "balloon",
@@ -382,7 +382,7 @@
         "خ"
       ],
       "imageUrl": "/games/letter-catcher/sports-20261210/swing.webp",
-      "audioUrl": "/games/letter-catcher/sports-20261210/audio/swing.mp3"
+      "audioUrl": "/games/letter-catcher/sports-20261210/audio/swing-tanween-v3.mp3"
     },
     {
       "key": "slide",

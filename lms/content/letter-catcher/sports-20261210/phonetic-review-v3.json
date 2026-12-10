@@ -1,0 +1,21 @@
+{
+  "modelId": "facebook/wav2vec2-xlsr-53-espeak-cv-ft",
+  "modelWeightsSha256": "04366b6c8d24099ef313cf02f0e58d26f5dddfda16edbfc8eb2c713d94a9f551",
+  "inputSampleRate": 16000,
+  "decoding": "acoustic CTC argmax with repetition/blank collapse",
+  "targetTextUsed": false,
+  "languageModelUsed": false,
+  "dictionaryUsed": false,
+  "forcedAlignmentUsed": false,
+  "posteriorMeaning": "Uncalibrated acoustic model softmax, not a probability that pronunciation is correct.",
+  "modelRepositoryCommit": "2c733782da5604684829819a5eb744c193fe9398",
+  "versions": {
+    "python": "3.12.16",
+    "torch": "2.15.0+cpu",
+    "transformers": "5.27.0",
+    "numpy": "2.5.5"
+  },
+  "method": "Blind greedy acoustic CTC phoneme decoding of each complete recording at16kHz; no text prompt, target transcript, lexicon, language model or forced alignment.",
+  "scope": "Four revised isolated-word recordings: racket, swing, blocks and whistle.",
+  "limitations": "Automatic evidence for a terminal nasal only. Not human listening, nor certification of every vowel or consonant; classifier vowel labels may be inaccurate."
+}

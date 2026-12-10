@@ -1,6 +1,7 @@
 import { readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { describe, it, expect } from 'vitest';
+import { validateSportsAudioManifestPath } from '../scripts/verify-letter-catcher-sports-audio.mjs';
 
 const root = new URL('../', import.meta.url);
 const folder = new URL('content/letter-catcher/sports-20261210/', root);
@@ -10,6 +11,10 @@ const audio = read('audio-production.json');
 const words = manifest.words;
 const plain = text => text.normalize('NFC').replace(/[\u064B-\u0652\u0670\u0640]/g, '');
 const approved = ['سباحة', 'شطرنج', 'غميضة', 'قفز بالحبل', 'ركوب الخيل', 'ركوب الدراجة', 'كرة القدم', 'كرة السلة', 'كرة اليد', 'الكرة الطائرة', 'تنس', 'كرة الطاولة', 'جري', 'كرة', 'حبل', 'مضرب', 'مرمى', 'صافرة', 'دمية', 'مكعبات', 'بالون', 'طائرة ورقية', 'أرجوحة', 'زحليقة'];
+const correctedAudioBasenames = new Map([
+  ['racket', 'racket-tanween-v3.mp3'], ['swing', 'swing-tanween-v3.mp3'],
+  ['blocks', 'blocks-tanween-v3.mp3'], ['whistle', 'whistle-tanween-v3.mp3'],
+]);
 
 describe('approved Sports and Games content', () => {
   it('contains the exact approved 24 labels in one topic, without duplicating the transport noun', () => {
@@ -46,10 +51,12 @@ describe('approved Sports and Games content', () => {
     expect(audio.recordings).toHaveLength(24);
     expect(new Set(audio.recordings.map(row => row.sourceSha256)).size).toBe(24);
     for (const row of words) {
+      const basename = correctedAudioBasenames.get(row.key) || `${row.key}.mp3`;
       expect(row.imageUrl).toBe(`/games/letter-catcher/sports-20261210/${row.key}.webp`);
-      expect(row.audioUrl).toBe(`/games/letter-catcher/sports-20261210/audio/${row.key}.mp3`);
+      expect(row.audioUrl).toBe(`/games/letter-catcher/sports-20261210/audio/${basename}`);
       for (const url of [row.imageUrl, row.audioUrl]) expect(existsSync(new URL(`public${url}`, root))).toBe(true);
       const record = audio.recordings.find(item => item.key === row.key);
+      expect(validateSportsAudioManifestPath(record)).toBe(basename);
       expect(record.text).toBe(row.sourceText);
       expect(record.url).toBe(row.audioUrl);
       expect(record.voiceId).toBe('A9ATTqUUQ6GHu0coCz8t');
@@ -57,6 +64,20 @@ describe('approved Sports and Games content', () => {
       expect(record.finalLufs).toBeLessThan(-23.2);
       expect(createHash('sha256').update(readFileSync(new URL(record.file, root))).digest('hex')).toBe(record.sha256);
     }
+  });
+
+  it.each([...correctedAudioBasenames])('rejects legacy or unapproved %s audio paths while allowing only its exact correction', (key, approvedBasename) => {
+    const record = (key, basename) => ({ key,
+      file: `public/games/letter-catcher/sports-20261210/audio/${basename}`,
+      url: `/games/letter-catcher/sports-20261210/audio/${basename}` });
+    const corrected = record(key, approvedBasename);
+    expect(validateSportsAudioManifestPath(corrected)).toBe(approvedBasename);
+    for (const basename of [`${key}.mp3`, `${key}-tanween-v2.mp3`, `${key}-tanween-v4.mp3`, `../${approvedBasename}`, `${approvedBasename}?version=3`]) {
+      expect(() => validateSportsAudioManifestPath(record(key, basename))).toThrow('sports_audio_manifest_path');
+    }
+    expect(() => validateSportsAudioManifestPath({ ...corrected, url: `/games/letter-catcher/sports-20261210/audio/${key}.mp3` })).toThrow('sports_audio_manifest_path');
+    expect(() => validateSportsAudioManifestPath(record('ball', 'ball-tanween-v3.mp3'))).toThrow('sports_audio_manifest_path');
+    expect(() => validateSportsAudioManifestPath(record(`${key}-tanween-v3`, approvedBasename))).toThrow('sports_audio_manifest_path');
   });
 
   it('keeps the appropriate maqsur and construct-state endings rather than forcing dammatan everywhere', () => {

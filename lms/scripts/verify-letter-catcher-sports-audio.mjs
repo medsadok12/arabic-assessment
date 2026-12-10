@@ -26,6 +26,10 @@ const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
 // full-label pairs are orthographic allowances, not phonetic/tanween proof.
 // Never generalize letter folding or remove repeated/extra words here.
 const asrSpellingAlternates = new Map([['مرمى', 'مرما'], ['كرة الطاولة', 'كره الطاولة']]);
+const tanweenAudioBasenames = new Map([
+  ['racket', 'racket-tanween-v3.mp3'], ['swing', 'swing-tanween-v3.mp3'],
+  ['blocks', 'blocks-tanween-v3.mp3'], ['whistle', 'whistle-tanween-v3.mp3'],
+]);
 
 export function normalizeSportsAudioText(value) {
   return String(value ?? '').normalize('NFC').replace(/\p{M}|\u0640/gu, '')
@@ -45,6 +49,15 @@ export function sportsAudioLexicalProof(expected, result) {
     ...(orthographicEquivalent ? { orthographicEquivalent: true } : {}) };
 }
 
+export function validateSportsAudioManifestPath(record) {
+  // Prior files remain available to saved rounds. New rounds and verification
+  // require these four exact corrections, without accepting arbitrary versions.
+  const basename = tanweenAudioBasenames.get(record.key) || `${record.key}.mp3`;
+  assert(Object.hasOwn(SPORTS_AUDIO_WORDS, record.key)
+    && record.file === `${prefix}${basename}` && record.url === `${publicPrefix}${basename}`, 'sports_audio_manifest_path');
+  return basename;
+}
+
 export async function validateSportsAudioAssets() {
   const manifest = JSON.parse(await readFile(new URL('../content/letter-catcher/sports-20261210/audio-production.json', import.meta.url), 'utf8'));
   assert(Array.isArray(manifest.recordings) && manifest.recordings.length === 24, 'sports_audio_manifest_count');
@@ -55,8 +68,7 @@ export async function validateSportsAudioAssets() {
     assert(normalizeSportsAudioText(record.word) === SPORTS_AUDIO_WORDS[record.key]
       && normalizeSportsAudioText(record.text) === SPORTS_AUDIO_WORDS[record.key], 'sports_audio_manifest_word');
     assert(record.voiceId === 'A9ATTqUUQ6GHu0coCz8t', 'sports_audio_manifest_voice');
-    const basename = `${record.key}.mp3`;
-    assert(record.file === `${prefix}${basename}` && record.url === `${publicPrefix}${basename}`, 'sports_audio_manifest_path');
+    const basename = validateSportsAudioManifestPath(record);
     assert(/^[a-f0-9]{64}$/.test(record.sha256 || ''), 'sports_audio_manifest_hash');
     const path = await realpath(resolve(root, record.file));
     assert(relative(publicAudio, path) === basename, 'sports_audio_asset_path');
