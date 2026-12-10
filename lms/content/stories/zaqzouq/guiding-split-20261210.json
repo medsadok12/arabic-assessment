@@ -170,7 +170,262 @@
   },
   "verification": {
     "localContentPreserved": true,
-    "liveReadAlong": false,
-    "liveInteraction": false
+    "liveReadAlong": true,
+    "liveInteraction": true,
+    "readAlongWordCounts": [
+      13,
+      7,
+      10,
+      8,
+      5,
+      20
+    ],
+    "readAlongNewPages": {
+      "page3": {
+        "enabled": true,
+        "source": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/0c81ec56-3e59-4fac-8cc3-1679df195c1b-p3-1796895404482-kjpl5r.mp3",
+        "text": "وَذَاتَ يَوْمٍ، رَأَى فَرَاشَةً صَغِيرَةً تُحَاوِلُ الْوُصُولَ إِلَى زَهْرَةٍ بَعِيدَةٍ،",
+        "timings": [
+          {
+            "index": 0,
+            "start": 0.24,
+            "end": 0.72
+          },
+          {
+            "index": 1,
+            "start": 0.72,
+            "end": 1.28
+          },
+          {
+            "index": 2,
+            "start": 1.52,
+            "end": 1.84
+          },
+          {
+            "index": 3,
+            "start": 1.84,
+            "end": 2.48
+          },
+          {
+            "index": 4,
+            "start": 2.48,
+            "end": 3.2
+          },
+          {
+            "index": 5,
+            "start": 3.28,
+            "end": 3.8
+          },
+          {
+            "index": 6,
+            "start": 3.8,
+            "end": 4.4
+          },
+          {
+            "index": 7,
+            "start": 4.4,
+            "end": 4.64
+          },
+          {
+            "index": 8,
+            "start": 4.64,
+            "end": 5.12
+          },
+          {
+            "index": 9,
+            "start": 5.2,
+            "end": 6
+          }
+        ],
+        "unavailable": false
+      },
+      "page4": {
+        "enabled": true,
+        "source": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/0c81ec56-3e59-4fac-8cc3-1679df195c1b-p3-1796895411828-9jgb4q.mp3",
+        "text": "فَطَارَ زَقْزُوقُ نَحْوَهَا وَأَرْشَدَهَا إِلَى الطَّرِيقِ بَيْنَ الْأَشْجَارِ.",
+        "timings": [
+          {
+            "index": 0,
+            "start": 0.16,
+            "end": 0.64
+          },
+          {
+            "index": 1,
+            "start": 0.64,
+            "end": 1.12
+          },
+          {
+            "index": 2,
+            "start": 1.12,
+            "end": 1.76
+          },
+          {
+            "index": 3,
+            "start": 1.76,
+            "end": 2.64
+          },
+          {
+            "index": 4,
+            "start": 2.64,
+            "end": 2.76
+          },
+          {
+            "index": 5,
+            "start": 2.76,
+            "end": 3.28
+          },
+          {
+            "index": 6,
+            "start": 3.28,
+            "end": 3.52
+          },
+          {
+            "index": 7,
+            "start": 3.52,
+            "end": 4.32
+          }
+        ],
+        "unavailable": false
+      }
+    },
+    "ui": {
+      "page3": [
+        {
+          "id": "bird",
+          "selected": "bird",
+          "label": "عُصْفُورٌ"
+        },
+        {
+          "id": "butterfly",
+          "selected": "butterfly",
+          "label": "فَرَاشَةٌ"
+        },
+        {
+          "id": "tree-right",
+          "selected": "tree-right",
+          "label": "شَجَرَةٌ"
+        },
+        {
+          "id": "tree-left",
+          "selected": "tree-left",
+          "label": "شَجَرَةٌ"
+        },
+        {
+          "id": "house",
+          "selected": "house",
+          "label": "بَيْتٌ"
+        },
+        {
+          "id": "flowers",
+          "selected": "flowers",
+          "label": "أَزْهَارٌ"
+        },
+        {
+          "id": "grass",
+          "selected": "grass",
+          "label": "عُشْبٌ"
+        },
+        {
+          "id": "branch",
+          "selected": "branch",
+          "label": "غُصْنٌ"
+        },
+        {
+          "id": "path",
+          "selected": "path",
+          "label": "طَرِيقٌ"
+        }
+      ],
+      "page4": [
+        {
+          "id": "bird",
+          "selected": "bird",
+          "label": "عُصْفُورٌ"
+        },
+        {
+          "id": "butterfly",
+          "selected": "butterfly",
+          "label": "فَرَاشَةٌ"
+        },
+        {
+          "id": "tree-right",
+          "selected": "tree-right",
+          "label": "شَجَرَةٌ"
+        },
+        {
+          "id": "tree-left",
+          "selected": "tree-left",
+          "label": "شَجَرَةٌ"
+        },
+        {
+          "id": "house",
+          "selected": "house",
+          "label": "بَيْتٌ"
+        },
+        {
+          "id": "flowers",
+          "selected": "flowers",
+          "label": "أَزْهَارٌ"
+        },
+        {
+          "id": "grass",
+          "selected": "grass",
+          "label": "عُشْبٌ"
+        },
+        {
+          "id": "branch",
+          "selected": "branch",
+          "label": "غُصْنٌ"
+        },
+        {
+          "id": "path",
+          "selected": "path",
+          "label": "طَرِيقٌ"
+        }
+      ],
+      "pointerTests": [
+        {
+          "page": 3,
+          "id": "bird",
+          "selected": "bird"
+        },
+        {
+          "page": 4,
+          "id": "bird",
+          "selected": "bird",
+          "label": "عُصْفُورٌ"
+        },
+        {
+          "page": 4,
+          "id": "butterfly",
+          "selected": "butterfly"
+        }
+      ],
+      "reading": [
+        {
+          "page": 3,
+          "word": [
+            "وَذَاتَ"
+          ],
+          "locked": 9
+        },
+        {
+          "page": 4,
+          "word": [
+            "فَطَارَ"
+          ],
+          "locked": 9
+        }
+      ],
+      "admin": {
+        "saved": true,
+        "pageCount": 6,
+        "correctTitle": "زَقْزوق"
+      },
+      "scope": "Desktop live browser. Keyboard activation of all nine objects on each split page; actual pointer samples only. No physical phone or new detailed auditory review."
+    },
+    "assetCommit": "b30b8ffb6bcf0ef421f45aeffccb61fafbba782c",
+    "productionDeployment": "dpl_HCt4ny6aQFQjrZw1Fki8xCKHhH1C",
+    "originalAudioCutInMeasuredSilence": true
   }
 }
