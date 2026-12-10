@@ -1,0 +1,82 @@
+{
+  "createdAt": "2026-12-10",
+  "tool": "Built-in image_gen",
+  "style": "Calm near-realistic semi-realistic educational illustration on white canvas",
+  "scope": "Six approved activity pictures; sport shown through practice/context",
+  "images": [
+    {
+      "key": "swimming",
+      "file": "public/games/letter-catcher/sports-20261210/swimming.webp",
+      "url": "/games/letter-catcher/sports-20261210/swimming.webp",
+      "sourceFile": "exec-2e8c670e-e4f3-4a8c-9c3c-7838aa5be780.png",
+      "prompt": "Square educational vocabulary illustration for Arabic beginner children, calm near-realistic semi-realistic watercolor and fine realistic digital-paint detail. Pure clean white canvas with generous white margin all around; a single localized scene occupying about 75% of the square, soft ground/water shadow fading smoothly into white. Natural realistic human proportions and ordinary modest sports clothing, ages 7–10. No text, letters, numbers, labels, logos, watermark, frame, crowd or busy landscape. Show the ACTION unmistakably rather than an isolated prop. Accurate anatomy and equipment. Quiet natural colors. Subject: one child swimming safely in a small clean blue swimming-pool section. The child wears a blue short-sleeved modest swim shirt and goggles; face above water, two arms naturally extended forward in a gentle breaststroke, body and legs visibly aligned in the clear water. Sparse water ripples and a short tiled pool edge provide the only context. Side three-quarter view so swimming is obvious, no other people, no diving, no floating toys.",
+      "visualReview": "Single swimmer with clear pool context, natural two arms/two legs and modest swim shirt; swimming action visible.",
+      "width": 768,
+      "height": 768,
+      "bytes": 103072,
+      "sha256": "a79a671628d05d9b4a90c29889df1cf4e44bfefcc9564a7852369b10b4eb4348"
+    },
+    {
+      "key": "chess",
+      "file": "public/games/letter-catcher/sports-20261210/chess.webp",
+      "url": "/games/letter-catcher/sports-20261210/chess.webp",
+      "sourceFile": "exec-2366b0fb-4c2d-47a8-ac67-8cc661b082ec.png",
+      "prompt": "Edit target image: preserve the same two children, same clothing, same watercolor realism, same table and recognizable 8x8 chessboard and chess pieces and natural poses. Reframe ONLY: zoom the entire scene out about25 percent so both children, both chairs, their complete feet and all table/chair legs fit fully inside the square image with white margin on all four sides. Keep the action of a child moving a chess piece clear. The scene should occupy about75% of square width and75% of height. Finish any previously cropped lower chairlegs or shoes naturally. Pure white background, no scenery, no labels, no logos. The chessboard must remain exactly8x8alternating squares, do not introduce extra boards or objects.",
+      "originalPrompt": "Square educational vocabulary illustration for Arabic beginner children, calm near-realistic semi-realistic watercolor and fine realistic digital-paint detail. Pure clean white canvas with generous white margin all around; a single localized scene occupying about 75% of the square, soft ground/water shadow fading smoothly into white. Natural realistic human proportions and ordinary modest sports clothing, ages 7–10. No text, letters, numbers, labels, logos, watermark, frame, crowd or busy landscape. Show the ACTION unmistakably rather than an isolated prop. Accurate anatomy and equipment. Quiet natural colors. Subject: two children seated opposite each other at one small wooden table, calmly playing CHESS. Focus on the tabletop and readable chess set; a correctly structured square chessboard with EXACTLY 8 rows and 8 columns of alternating cream and brown squares, viewed from a slightly elevated three-quarter angle. Recognizable ordinary chess pieces (king with cross, queen, bishops, knights, rooks and pawns), a simple credible mid-game position with some pieces removed so it is legible. One child reaches toward a single piece, the other watches with hands outside the board. No checkers pieces, no dice, no extra boards. Ordinary colored shirts, white surrounding background.",
+      "reframedFrom": "exec-23cc62a3-18ab-440f-b8ab-bba835d6f20f.png",
+      "visualReview": "8x8 alternating board with recognizable chess pieces and two children. Reframed through imagegen to keep complete bodies/chairs/shoes and white surrounding margins.",
+      "width": 768,
+      "height": 768,
+      "bytes": 79036,
+      "sha256": "4ecf94ef33b6a7c8cc9c6c5f75ae18fdd6e0ff2937c9d98abe57d499e2a8c795"
+    },
+    {
+      "key": "hide-and-seek",
+      "file": "public/games/letter-catcher/sports-20261210/hide-and-seek.webp",
+      "url": "/games/letter-catcher/sports-20261210/hide-and-seek.webp",
+      "sourceFile": "exec-78125765-1117-4bd6-ab8e-0035ea88efbe.png",
+      "prompt": "Square educational vocabulary illustration for Arabic beginner children, calm near-realistic semi-realistic watercolor with fine realistic digital-paint detail. Pure white canvas and wide white margins on ALL FOUR SIDES. Zoom out enough to show the ENTIRE scene and complete bodies. Center a small localized scene taking no more than 75% of the image width/height. Natural anatomy and proportions, children ages7–10 in ordinary modest everyday clothing. No text,numbers,logos,watermark,frame,crowds or scenic background. Quiet natural colors. Make the activity itself visually unmistakable. Show exactly TWO children playing hide-and-seek. On the left a boy in a blue shirt faces a slender tree trunk, his face turned toward the tree, both hands cover his eyes to count. On the right a girl in a coral shirt is partly hiding behind a second separate small tree trunk, peeking playfully toward the counting boy. Both children have feet on the same little soft green patch of ground. Keep foliage modest and localized, no scenery behind. The two trunks and two children are the only subjects, no balls, playground or extra toys. Arms/hands naturally connect to their own bodies, no extra people or limbs.",
+      "visualReview": "Counting child faces tree with hands covering eyes; second child peeks from behind separate tree; quiet localized context.",
+      "width": 768,
+      "height": 768,
+      "bytes": 64452,
+      "sha256": "88c22af89847867c93aa49e2fc14e8db5e14a0d89c4b11e883b010343103edbc"
+    },
+    {
+      "key": "jump-rope",
+      "file": "public/games/letter-catcher/sports-20261210/jump-rope.webp",
+      "url": "/games/letter-catcher/sports-20261210/jump-rope.webp",
+      "sourceFile": "exec-17a0859e-0a74-4f34-bc40-3e83e6ac4c47.png",
+      "prompt": "Square educational vocabulary illustration for Arabic beginner children, calm near-realistic semi-realistic watercolor with fine realistic digital-paint detail. Pure white canvas and wide white margins on ALL FOUR SIDES. Zoom out enough to show the ENTIRE scene and complete bodies. Center a small localized scene taking no more than 75% of the image width/height. Natural anatomy and proportions, children ages7–10 in ordinary modest everyday clothing. No text,numbers,logos,watermark,frame,crowds or scenic background. Quiet natural colors. Make the activity itself visually unmistakable. Show one 8-year-old child in greenT-shirt,navyshorts reachingknees,and ordinarysneakers, clearly JUMPING ROPE. Whole child fully visible in a gentle small jump with both feet just above theground. Left hand and right hand each hold ONE handle of the SAME single continuous yellow jump rope, with a plausible uninterrupted U-shaped rope passing low underneath both feet and rising up at each side to thehandles. Rope must have exactlytwoendhandles, no second loop,no brokenrope,no extra floating segments. Natural elbows, twoarms,twohands,twolegs,twofeet. No gym equipment or other children, only faintgroundshadow.",
+      "visualReview": "One child airborne, both handles held, one uninterrupted U-shaped rope below feet, correct two arms/two legs.",
+      "width": 768,
+      "height": 768,
+      "bytes": 27748,
+      "sha256": "861b38536cdb2ded3065859bd0e77d5c7b663f8dd5c8662673686182ee64a564"
+    },
+    {
+      "key": "horse-riding",
+      "file": "public/games/letter-catcher/sports-20261210/horse-riding.webp",
+      "url": "/games/letter-catcher/sports-20261210/horse-riding.webp",
+      "sourceFile": "exec-5d625fe5-726b-4b08-a24d-e2e87aa37056.png",
+      "prompt": "Square educational vocabulary illustration for Arabic beginner children, calm near-realistic semi-realistic watercolor and fine realistic digital-paint detail. Pure white canvas, generous WHITE MARGIN ON ALL FOUR SIDES, entire subject completely inside picture. Scene centered and takes about75% of square. Natural accurate anatomy and proportions, ordinary modest clothing, age8child. No text,logos,numbers,watermark,frame,crowd or busybackground. Soft natural colors and a small ground patch fading to white. The activity must be clear. One child RIDING a calm brown horse at an easy walk. Side three-quarter view with the full horse, all four legs and hooves and ears and tail visible. Child wears a fitted black ridinghelmet, blue short-sleeve shirt,long beige trousers and ankleboots; sits correctly in saddle with one leg on each side, hands holding ordinary reins attached to bridle, feet in stirrups. Horse has natural equine anatomy, head relaxed, no jump. Modest tiny patch of grass under hooves, no stable,fence,jumps or extra people. Rider's body supported naturally by horse, no floatingbody or impossible legs.",
+      "visualReview": "Helmeted child seated naturally in saddle holding reins; calm horse with natural four-leg walking stance.",
+      "width": 768,
+      "height": 768,
+      "bytes": 73696,
+      "sha256": "bcf40ea8a7ab429035f115e658fed3b8c0b2b236a1f356eb804c7e26c1960700"
+    },
+    {
+      "key": "cycling",
+      "file": "public/games/letter-catcher/sports-20261210/cycling.webp",
+      "url": "/games/letter-catcher/sports-20261210/cycling.webp",
+      "sourceFile": "exec-11ebe718-78b3-4da4-9071-442ccdb686df.png",
+      "prompt": "Square educational vocabulary illustration for Arabic beginner children, calm near-realistic semi-realistic watercolor and fine realistic digital-paint detail. Pure white canvas, generous WHITE MARGIN ON ALL FOUR SIDES, entire subject completely inside picture. Scene centered and takes about75% of square. Natural accurate anatomy and proportions, ordinary modest clothing, age8child. No text,logos,numbers,watermark,frame,crowd or busybackground. Soft natural colors and a small ground patch fading to white. The activity must be clear. One child in a red helmet, blue shirt,long navy trousers and sneakers, RIDING and pedaling a normal two-wheel bicycle on a tiny smooth neutral ground patch. Clear SIDE view with complete bicycle and both wheels visible. Correct bicycle mechanics: exactly TWO circular wheels of equal size with natural perspective, two tires,centralframeconnectingfrontforkandsaddle,rearwheelchainandpedals. Child sits on saddle, both hands naturally grip the handlebar, feet on the pedals, one knee bent and one legextended. Natural smallforwardlean, nocarrier or trainingwheels,noextra spare wheels,no roadtraffic. The exact person-bike pose must look mechanically plausible.",
+      "visualReview": "Helmeted child on connected two-wheel bicycle with hands on handlebars and feet on pedals; correct two wheels and ordinary chain/frame.",
+      "width": 768,
+      "height": 768,
+      "bytes": 76816,
+      "sha256": "795417199de2810e22fd962652064303538eab82b452ea245b79f7ec15b2a1d6"
+    }
+  ]
+}

@@ -184,8 +184,14 @@ export function lcUsesLegacySelection(category, ids = []) {
 
 /* Latest report wins when old/new display titles share one identity. Historical
    mixed-places reports remain under their own key and only preserve access. */
-export function normalizeLcCategoryResults(results) {
+export function normalizeLcCategoryResults(results, currentWords) {
   const rows = Array.isArray(results) ? results : Object.entries(results || {}).map(([category, row]) => ({ ...row, category: row?.category || category }));
+  // The sports bank changes from 21 specialist terms to 24 approved words.
+  // Keep prior scores as history/access, not mastery for the current bank.
+  // Compare with live words rather than hardcoding its editable word count.
+  const sportsCount = Array.isArray(currentWords)
+    ? currentWords.filter(row => isLcWordActive(row) && canonicalLcWord(row).category === 'الرياضة والألعاب').length
+    : 0;
   const normalized = {};
   for (const row of rows) {
     if (!row?.category) continue;
@@ -199,11 +205,13 @@ export function normalizeLcCategoryResults(results) {
       ...(row.category !== category ? [row.category] : []),
     ].filter(alias => typeof alias === 'string' && alias !== category && normalizeLcCategory(alias) === category))];
     const date = Date.parse(row.played_at || ''), oldDate = Date.parse(old?.played_at || '');
-    const current = category === 'الطبيعة' && weatherAliases.has(folded(row.category)) ? { ...row, historical: true } : row;
-    // A weather result is valid history and access, never a result for all 24
-    // nature cards. Once a new nature result exists it remains the visible one.
+    const historical = (category === 'الطبيعة' && weatherAliases.has(folded(row.category)))
+      || (category === 'الرياضة والألعاب' && sportsCount > 0 && Number(row.total) !== sportsCount);
+    const current = historical ? { ...row, historical: true } : row;
+    // A retired bank result is valid history/access. Prefer a result for the
+    // live bank even if an old saved round happened to finish more recently.
     let latest = old || current;
-    if (old && category === 'الطبيعة' && Boolean(old.historical) !== Boolean(current.historical)) {
+    if (old && (category === 'الطبيعة' || category === 'الرياضة والألعاب') && Boolean(old.historical) !== Boolean(current.historical)) {
       latest = current.historical ? old : current;
     } else if (Number.isFinite(date) && (!Number.isFinite(oldDate) || date > oldDate)) latest = current;
     normalized[category] = { ...latest, category, ...(legacyAliases.length ? { legacyAliases } : {}) };

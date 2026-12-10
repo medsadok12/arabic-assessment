@@ -1,0 +1,110 @@
+{
+  "createdAt": "2026-12-10",
+  "scope": "Object vocabulary and running only",
+  "background": "white",
+  "format": "768x768 WebP",
+  "records": [
+    {
+      "key": "ball",
+      "prompt": "Use case: scientific-educational. Asset type: square picture-card illustration for an Arabic children's vocabulary game. Primary request: one single simple multicolored children's rubber play ball, centered and complete, with broad clean red, blue, yellow and green curved colored sections; NOT a black-and-white football, no pentagon or hexagon pattern. Style: calm semi-realistic educational illustration with realistic rounded proportions and soft natural rubber texture, gentle hand-painted finish, compatible with a quiet illustrated nature vocabulary set. White background and generous uniform pure-white margins; ball occupies about 72 percent of the square; very subtle light-gray contact shadow. Clear readable silhouette for a young learner. No other objects, no people, no hands, no lettering, no digits, no logo, no watermark, no border, no frame. The image should teach the generic word 'ball'.",
+      "generator": "built-in image_gen",
+      "sourceFile": "exec-2c4a3ce8-61c4-473b-a74a-d1f39fe44a2f.png",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "file": "public/games/letter-catcher/sports-20261210/ball.webp",
+      "url": "/games/letter-catcher/sports-20261210/ball.webp",
+      "width": 768,
+      "height": 768,
+      "bytes": 49934,
+      "sha256": "9b18fb5ede51eb7d7c87e8a84eec56cf0b21f4987b072d2473f04aeb361517c9",
+      "visualReview": "One generic multicolored rubber ball; no football pattern, no text, white margins."
+    },
+    {
+      "key": "rope",
+      "prompt": "Use case: scientific-educational. Asset type: square picture-card illustration for an Arabic children's vocabulary game. Primary request: ONE complete ordinary skipping rope, neatly laid flat in a wide simple U curve viewed slightly from above. One continuous thick blue flexible cord joins exactly two short matching orange handgrips, one handgrip clearly attached to each end; all parts connected correctly, no tangles, no extra cords, no disconnected handle. Object alone centered on pure-white background with generous uniform white margins and a very subtle soft contact shadow. The rope occupies about 76 percent of the square width and is thick enough to read clearly at small card size. Calm semi-realistic educational illustration with near-realistic proportions, natural material texture, and a gentle hand-painted finish. No people, no hands, no lettering, no logos, no numbers, no watermark, no border or frame.",
+      "generator": "built-in image_gen",
+      "sourceFile": "exec-dcb5386a-74cd-40d6-b51c-78a5ed62c8c0.png",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "file": "public/games/letter-catcher/sports-20261210/rope.webp",
+      "url": "/games/letter-catcher/sports-20261210/rope.webp",
+      "width": 768,
+      "height": 768,
+      "bytes": 32648,
+      "sha256": "4bb166fe8a1afbce12dc5b9f0e0a7d0344753484e4d98531de0f3b035b8e7b91",
+      "visualReview": "One visibly continuous blue U-shaped rope connected to exactly two orange handles; no extra cord."
+    },
+    {
+      "key": "racket",
+      "prompt": "Use case: scientific-educational. Asset type: square picture-card illustration for an Arabic children's vocabulary game. Primary request: ONE single complete ordinary tennis racket, shown almost front-on with a gentle three-quarter angle, the oval head above and the handle below on a slight diagonal. Clear realistic tightly woven perpendicular horizontal-and-vertical strings crossing evenly inside the oval; normal proportions with a long slim neck, open triangular throat, and wrapped comfortable blue grip. Neutral red-and-blue frame with no brand or lettering. Center the entire racket on a pure-white background with generous white margins and a subtle light-gray shadow; racket occupies about 75 percent of the square height. Calm semi-realistic educational illustration, natural proportions and realistic materials with a gentle hand-painted finish. No tennis ball, no other objects, no person, no hands, no writing, no watermark, no border or frame.",
+      "generator": "built-in image_gen",
+      "sourceFile": "exec-dbec278c-9968-47bd-a1a7-1066603e8dbd.png",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "file": "public/games/letter-catcher/sports-20261210/racket.webp",
+      "url": "/games/letter-catcher/sports-20261210/racket.webp",
+      "width": 768,
+      "height": 768,
+      "bytes": 38424,
+      "sha256": "615b8bf0b3c50043a88dc152e327ea1c8889b62b24e381624db646cb18ba4dd8",
+      "visualReview": "One complete racket; regular perpendicular string mesh, open throat, wrapped grip; no ball."
+    },
+    {
+      "key": "goal",
+      "prompt": "Use case: scientific-educational. Asset type: square picture-card illustration for an Arabic children's vocabulary game. Primary request: ONE complete small ordinary football goal with a clearly rectangular front opening about twice as wide as it is high. White tubular frame, two vertical posts and one horizontal crossbar, realistic rear supports and a complete neat light-gray square-mesh net attached along the top, sides and back. Show the goal alone from a gentle three-quarter front angle so its opening and net depth are clear. Natural physically possible structure, no extra frames or disconnected bars. Centered with generous pure-white margins, occupying about 78 percent of the square width. A very small soft green-gray ground shadow may anchor the feet but no surrounding playing field. Calm semi-realistic educational illustration with near-realistic proportions and a subtle hand-painted finish. No ball, no goalkeeper, no players, no people, no text, no digits, no logos, no watermark, no border or frame around the picture.",
+      "generator": "built-in image_gen",
+      "sourceFile": "exec-07b4dd66-90b8-4295-b32e-d47982e5726b.png",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "file": "public/games/letter-catcher/sports-20261210/goal.webp",
+      "url": "/games/letter-catcher/sports-20261210/goal.webp",
+      "width": 768,
+      "height": 768,
+      "bytes": 40332,
+      "sha256": "d0803375b0df9caab5c065673c6f386aff564b42583fb89d8d3c773e2dfb4d62",
+      "visualReview": "One empty football goal; connected front frame, rear supports and net; no child or ball."
+    },
+    {
+      "key": "whistle",
+      "prompt": "Use case: scientific-educational. Asset type: square picture-card illustration for an Arabic children's vocabulary game. Primary request: ONE familiar referee's sports whistle, shown in a clear three-quarter view. A compact ordinary silver metal pea whistle with a short rectangular mouthpiece attached to a rounded barrel, a visibly open rectangular air slot at the top, and a small attachment loop at the back. Physically accurate simple structure. The whistle alone is centered on pure white with generous uniform white margins and a soft small gray contact shadow, occupying about 72 percent of the image width. Calm semi-realistic educational illustration with realistic metal texture, gentle soft highlights and a quiet hand-painted finish. No cord or chain, no ball, no people, no hands, no arrows, no sound lines, no text or digits, no logos, no watermark, no border or frame.",
+      "generator": "built-in image_gen",
+      "sourceFile": "exec-14c3ecd4-df79-42c1-8d86-c08647bd083e.png",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "file": "public/games/letter-catcher/sports-20261210/whistle.webp",
+      "url": "/games/letter-catcher/sports-20261210/whistle.webp",
+      "width": 768,
+      "height": 768,
+      "bytes": 38084,
+      "sha256": "b7995aae2afb5edb122d8eecf6506c66ac34a549b7a51d7a3329db9c04cc95bd",
+      "visualReview": "One metal sports whistle; mouthpiece, top opening and pea visible; no cord or other object."
+    },
+    {
+      "key": "running",
+      "prompt": "Use case: scientific-educational. Asset type: square picture-card illustration for an Arabic children's vocabulary game. Primary request: ONE child aged about eight, shown full body in a clear natural RUNNING stride toward the right, slightly from the side. His torso leans gently forward, one bent knee travels forward, the opposite leg trails behind, and the two arms are bent naturally in opposition to the legs. Capture the brief flight phase of running with both shoes slightly above the ground; this must look like running, not walking or standing. Correct natural human anatomy, exactly two arms and two legs, believable joint positions. Friendly focused face, ordinary short brown hair, plain teal short-sleeved T-shirt, loose long navy sports trousers and simple running shoes; no Gulf clothing or national symbols. Center the entire child with all limbs safely inside generous white margins, about 73 percent of square height. Pure-white background with only a small soft gray-green ground shadow beneath him. Calm semi-realistic educational illustration with near-realistic child proportions, gentle hand-painted texture and soft natural lighting. No other people, no ball, no toys, no landscape, no buildings, no text, no arrows or drawn motion lines, no logos, no watermark, no border or frame.",
+      "generator": "built-in image_gen",
+      "sourceFile": "exec-437ad79f-3a52-4a07-868f-88167633350f.png",
+      "sourceSize": [
+        1254,
+        1254
+      ],
+      "file": "public/games/letter-catcher/sports-20261210/running.webp",
+      "url": "/games/letter-catcher/sports-20261210/running.webp",
+      "width": 768,
+      "height": 768,
+      "bytes": 28806,
+      "sha256": "c291a57d8f6f55844c5ad6b722dd0d369c729b9171bc60d3a708a29104cd5230",
+      "visualReview": "One child in a clear running flight phase; two arms and two legs, ordinary clothes, no extra object."
+    }
+  ]
+}

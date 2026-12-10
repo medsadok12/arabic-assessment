@@ -1,0 +1,404 @@
+{
+  "approvedAt": "2026-12-10",
+  "category": "الرياضة والألعاب",
+  "total": 24,
+  "retainedIds": 12,
+  "addedIds": 12,
+  "archivedIds": [
+    "151bb023-ef9f-442b-a035-3a8d2bd959e5",
+    "43f36d25-8dfa-4752-91ee-a001236f2867",
+    "4ff123ac-7dc5-4b11-8cc1-27c04f8d271f",
+    "581f2bc5-9725-4f58-86e2-b397aa78492a",
+    "954c2ef7-8d47-4d54-ad16-4e753cb455be",
+    "a1f3acfa-5ac0-4880-af7b-e5d225e29da1",
+    "a6ebf905-428d-4e73-ba55-f0490d2138f2",
+    "bbee12ac-1b63-4013-a231-e0825700e520",
+    "de8fac6e-a875-43f3-883b-879754577fbf"
+  ],
+  "words": [
+    {
+      "key": "swimming",
+      "word": "سباحة",
+      "sourceText": "سِبَاحَةٌ",
+      "id": "f909b482-cc3b-4cfc-991d-9752ca64250e",
+      "existingId": true,
+      "maskedWord": "سِبَا_ةٌ",
+      "missingLetter": "حَ",
+      "options": [
+        "ع",
+        "ح",
+        "ث"
+      ],
+      "imageUrl": "/games/letter-catcher/sports-20261210/swimming.webp",
+      "audioUrl": "/games/letter-catcher/sports-20261210/audio/swimming.mp3"
+    },
+    {
+      "key": "chess",
+      "word": "شطرنج",
+      "sourceText": "شَطْرَنْجٌ",
+      "id": "fd2eff6a-b872-4131-857a-de4ad4aeb8fb",
+      "existingId": true,
+      "maskedWord": "شَطْرَ_جٌ",
+      "missingLetter": "نْ",
+      "options": [
+        "ج",
+        "ن",
+        "ش"
+      ],
+      "imageUrl": "/games/letter-catcher/sports-20261210/chess.webp",
+      "audioUrl": "/games/letter-catcher/sports-20261210/audio/chess.mp3"
+    },
+    {
+      "key": "hide-and-seek",
+      "word": "غميضة",
+      "sourceText": "غُمَّيْضَةٌ",
+      "id": "1b677a04-455b-4531-a66e-57cb995876f3",
+      "existingId": true,
+      "maskedWord": "غُمَّ_ضَةٌ",
+      "missingLetter": "يْ",
+      "options": [
+        "ق",
+        "ل",
+        "ي"
+      ],
+      "imageUrl": "/games/letter-catcher/sports-20261210/hide-and-seek.webp",
+      "audioUrl": "/games/letter-catcher/sports-20261210/audio/hide-and-seek.mp3"
+    },
+    {
+      "key": "jump-rope",
+      "word": "قفز بالحبل",
+      "sourceText": "قَفْزٌ بِالْحَبْلِ",
+      "id": "f522bb5e-8759-44e2-a547-50b641f57d75",
+      "existingId": true,
+      "maskedWord": "قَفْزٌ بِالْ_بْلِ",
+      "missingLetter": "حَ",
+      "options": [
+        "خ",
+        "ص",
+        "ح"
+      ],
+      "imageUrl": "/games/letter-catcher/sports-20261210/jump-rope.webp",
+      "audioUrl": "/games/letter-catcher/sports-20261210/audio/jump-rope.mp3"
+    },
+    {
+      "key": "horse-riding",
+      "word": "ركوب الخيل",
+      "sourceText": "رُكُوبُ الْخَيْلِ",
+      "id": "153be8df-1b6a-463e-87c7-36f70ee05281",
+      "existingId": true,
+      "maskedWord": "رُكُوبُ الْخَ_لِ",
+      "missingLetter": "يْ",
+      "options": [
+        "ل",
+        "خ",
+        "ي"
+      ],
+      "imageUrl": "/games/letter-catcher/sports-20261210/horse-riding.webp",
+      "audioUrl": "/games/letter-catcher/sports-20261210/audio/horse-riding.mp3"
+    },
+    {
+      "key": "cycling",
+      "word": "ركوب الدراجة",
+      "sourceText": "رُكُوبُ الدَّرَّاجَةِ",
+      "id": "4fdee180-aeb4-4e47-be4d-c36333efd6c4",
+      "existingId": true,
+      "maskedWord": "رُكُوبُ الدَّرَّا_ةِ",
+      "missingLetter": "جَ",
+      "options": [
+        "ط",
+        "ن",
+        "ج"
+      ],
+      "imageUrl": "/games/letter-catcher/sports-20261210/cycling.webp",
+      "audioUrl": "/games/letter-catcher/sports-20261210/audio/cycling.mp3"
+    },
+    {
+      "key": "football",
+      "word": "كرة القدم",
+      "sourceText": "كُرَةُ الْقَدَمِ",
+      "id": "c74978eb-4716-49d8-8eb7-a7245947c1ca",
+      "existingId": true,
+      "maskedWord": "كُرَةُ الْقَ_مِ",
+      "missingLetter": "دَ",
+      "options": [
+        "د",
+        "م",
+        "ن"
+      ],
+      "imageUrl": "/games/letter-catcher/sports-20261210/football.webp",
+      "audioUrl": "/games/letter-catcher/sports-20261210/audio/football.mp3"
+    },
+    {
+      "key": "basketball",
+      "word": "كرة السلة",
+      "sourceText": "كُرَةُ السَّلَّةِ",
+      "id": "d3d81faa-22ee-49cb-9ac9-69932a867340",
+      "existingId": true,
+      "maskedWord": "كُرَةُ السَّلَّ_",
+      "missingLetter": "ةِ",
+      "options": [
+        "ع",
+        "ش",
+        "ة"
+      ],
+      "imageUrl": "/games/letter-catcher/sports-20261210/basketball.webp",
+      "audioUrl": "/games/letter-catcher/sports-20261210/audio/basketball.mp3"
+    },
+    {
+      "key": "handball",
+      "word": "كرة اليد",
+      "sourceText": "كُرَةُ الْيَدِ",
+      "id": "32500dd7-f05b-458b-a964-fda402c4705e",
+      "existingId": true,
+      "maskedWord": "كُرَةُ الْيَ_",
+      "missingLetter": "دِ",
+      "options": [
+        "م",
+        "ق",
+        "د"
+      ],
+      "imageUrl": "/games/letter-catcher/sports-20261210/handball.webp",
+      "audioUrl": "/games/letter-catcher/sports-20261210/audio/handball.mp3"
+    },
+    {
+      "key": "volleyball",
+      "word": "الكرة الطائرة",
+      "sourceText": "الْكُرَةُ الطَّائِرَةُ",
+      "id": "69a5195f-8a1f-449e-888e-acc6f105c832",
+      "existingId": true,
+      "maskedWord": "الْكُرَةُ الطَّا_رَةُ",
+      "missingLetter": "ئِ",
+      "options": [
+        "ئ",
+        "ر",
+        "ه"
+      ],
+      "imageUrl": "/games/letter-catcher/sports-20261210/volleyball.webp",
+      "audioUrl": "/games/letter-catcher/sports-20261210/audio/volleyball.mp3"
+    },
+    {
+      "key": "tennis",
+      "word": "تنس",
+      "sourceText": "تِنِسٌ",
+      "id": "5f88c319-330f-4694-a950-2c915b75cb7b",
+      "existingId": true,
+      "maskedWord": "_نِسٌ",
+      "missingLetter": "تِ",
+      "options": [
+        "غ",
+        "ت",
+        "ا"
+      ],
+      "imageUrl": "/games/letter-catcher/sports-20261210/tennis.webp",
+      "audioUrl": "/games/letter-catcher/sports-20261210/audio/tennis.mp3"
+    },
+    {
+      "key": "table-tennis",
+      "word": "كرة الطاولة",
+      "sourceText": "كُرَةُ الطَّاوِلَةِ",
+      "id": "0147d82f-4bb2-4678-aa58-c80566f229b0",
+      "existingId": true,
+      "maskedWord": "كُرَةُ الطَّا_لَةِ",
+      "missingLetter": "وِ",
+      "options": [
+        "ط",
+        "ض",
+        "و"
+      ],
+      "imageUrl": "/games/letter-catcher/sports-20261210/table-tennis.webp",
+      "audioUrl": "/games/letter-catcher/sports-20261210/audio/table-tennis.mp3"
+    },
+    {
+      "key": "running",
+      "word": "جري",
+      "sourceText": "جَرْيٌ",
+      "id": "f49586e1-3276-550f-a161-e137cca57071",
+      "existingId": false,
+      "maskedWord": "جَرْ_",
+      "missingLetter": "يٌ",
+      "options": [
+        "ن",
+        "ي",
+        "ب"
+      ],
+      "imageUrl": "/games/letter-catcher/sports-20261210/running.webp",
+      "audioUrl": "/games/letter-catcher/sports-20261210/audio/running.mp3"
+    },
+    {
+      "key": "ball",
+      "word": "كرة",
+      "sourceText": "كُرَةٌ",
+      "id": "2aa40332-1b98-579a-b869-38ad1b467f94",
+      "existingId": false,
+      "maskedWord": "كُ_ةٌ",
+      "missingLetter": "رَ",
+      "options": [
+        "ز",
+        "ر",
+        "د"
+      ],
+      "imageUrl": "/games/letter-catcher/sports-20261210/ball.webp",
+      "audioUrl": "/games/letter-catcher/sports-20261210/audio/ball.mp3"
+    },
+    {
+      "key": "rope",
+      "word": "حبل",
+      "sourceText": "حَبْلٌ",
+      "id": "a1317225-054f-59e0-a2bf-e954cad250c4",
+      "existingId": false,
+      "maskedWord": "حَ_لٌ",
+      "missingLetter": "بْ",
+      "options": [
+        "ت",
+        "ب",
+        "ث"
+      ],
+      "imageUrl": "/games/letter-catcher/sports-20261210/rope.webp",
+      "audioUrl": "/games/letter-catcher/sports-20261210/audio/rope.mp3"
+    },
+    {
+      "key": "racket",
+      "word": "مضرب",
+      "sourceText": "مِضْرَبٌ",
+      "id": "3305dbc9-cd2f-5c21-b024-7d3258e936e3",
+      "existingId": false,
+      "maskedWord": "مِ_رَبٌ",
+      "missingLetter": "ضْ",
+      "options": [
+        "ص",
+        "ض",
+        "ظ"
+      ],
+      "imageUrl": "/games/letter-catcher/sports-20261210/racket.webp",
+      "audioUrl": "/games/letter-catcher/sports-20261210/audio/racket.mp3"
+    },
+    {
+      "key": "goal",
+      "word": "مرمى",
+      "sourceText": "مَرْمًى",
+      "id": "60180665-4306-5fcf-bba5-bc17365721f1",
+      "existingId": false,
+      "maskedWord": "مَ_مًى",
+      "missingLetter": "رْ",
+      "options": [
+        "ز",
+        "ر",
+        "د"
+      ],
+      "imageUrl": "/games/letter-catcher/sports-20261210/goal.webp",
+      "audioUrl": "/games/letter-catcher/sports-20261210/audio/goal.mp3"
+    },
+    {
+      "key": "whistle",
+      "word": "صافرة",
+      "sourceText": "صَافِرَةٌ",
+      "id": "0e29d2fe-b3db-5f0e-9527-dc127e50051a",
+      "existingId": false,
+      "maskedWord": "صَا_رَةٌ",
+      "missingLetter": "فِ",
+      "options": [
+        "ق",
+        "ف",
+        "ن"
+      ],
+      "imageUrl": "/games/letter-catcher/sports-20261210/whistle.webp",
+      "audioUrl": "/games/letter-catcher/sports-20261210/audio/whistle.mp3"
+    },
+    {
+      "key": "doll",
+      "word": "دمية",
+      "sourceText": "دُمْيَةٌ",
+      "id": "e7d87ce5-5190-584b-8bff-0e7c5766226f",
+      "existingId": false,
+      "maskedWord": "دُ_يَةٌ",
+      "missingLetter": "مْ",
+      "options": [
+        "ن",
+        "م",
+        "ه"
+      ],
+      "imageUrl": "/games/letter-catcher/sports-20261210/doll.webp",
+      "audioUrl": "/games/letter-catcher/sports-20261210/audio/doll.mp3"
+    },
+    {
+      "key": "blocks",
+      "word": "مكعبات",
+      "sourceText": "مُكَعَّبَاتٌ",
+      "id": "c572619c-9e05-5f84-abba-671ea1f2aa46",
+      "existingId": false,
+      "maskedWord": "مُكَعَّ_اتٌ",
+      "missingLetter": "بَ",
+      "options": [
+        "ت",
+        "ب",
+        "ث"
+      ],
+      "imageUrl": "/games/letter-catcher/sports-20261210/blocks.webp",
+      "audioUrl": "/games/letter-catcher/sports-20261210/audio/blocks.mp3"
+    },
+    {
+      "key": "balloon",
+      "word": "بالون",
+      "sourceText": "بَالُونٌ",
+      "id": "4b570f1b-986f-57c3-8569-13e5db7d7cde",
+      "existingId": false,
+      "maskedWord": "بَا_ونٌ",
+      "missingLetter": "لُ",
+      "options": [
+        "ك",
+        "ل",
+        "ر"
+      ],
+      "imageUrl": "/games/letter-catcher/sports-20261210/balloon.webp",
+      "audioUrl": "/games/letter-catcher/sports-20261210/audio/balloon.mp3"
+    },
+    {
+      "key": "kite",
+      "word": "طائرة ورقية",
+      "sourceText": "طَائِرَةٌ وَرَقِيَّةٌ",
+      "id": "cde0b3fe-48e4-5835-b337-feb51d5e56f1",
+      "existingId": false,
+      "maskedWord": "طَا_رَةٌ وَرَقِيَّةٌ",
+      "missingLetter": "ئِ",
+      "options": [
+        "ي",
+        "ئ",
+        "ر"
+      ],
+      "imageUrl": "/games/letter-catcher/sports-20261210/kite.webp",
+      "audioUrl": "/games/letter-catcher/sports-20261210/audio/kite.mp3"
+    },
+    {
+      "key": "swing",
+      "word": "أرجوحة",
+      "sourceText": "أُرْجُوحَةٌ",
+      "id": "56153963-6bf4-5768-a553-15cefef04234",
+      "existingId": false,
+      "maskedWord": "أُرْ_وحَةٌ",
+      "missingLetter": "جُ",
+      "options": [
+        "ح",
+        "ج",
+        "خ"
+      ],
+      "imageUrl": "/games/letter-catcher/sports-20261210/swing.webp",
+      "audioUrl": "/games/letter-catcher/sports-20261210/audio/swing.mp3"
+    },
+    {
+      "key": "slide",
+      "word": "زحليقة",
+      "sourceText": "زُحْلَيْقَةٌ",
+      "id": "9c691cb6-fd23-55d4-a9d6-6ccd6f8d4d81",
+      "existingId": false,
+      "maskedWord": "زُحْلَ_قَةٌ",
+      "missingLetter": "يْ",
+      "options": [
+        "ب",
+        "ي",
+        "ن"
+      ],
+      "imageUrl": "/games/letter-catcher/sports-20261210/slide.webp",
+      "audioUrl": "/games/letter-catcher/sports-20261210/audio/slide.mp3"
+    }
+  ]
+}

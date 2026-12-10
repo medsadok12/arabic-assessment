@@ -2,6 +2,7 @@ import { NextResponse } from 'next/server';
 import { createAdminClient } from '../../../lib/supabase-admin';
 import { createClient } from '../../../lib/supabase-server';
 import { resolveActiveIdentity } from '../../../lib/active-child';
+import { normalizeLcCategory } from '../../../lib/letter-catcher-categories';
 
 export const dynamic = 'force-dynamic';
 
@@ -13,7 +14,8 @@ export async function GET(req) {
     const { data: { user } } = await supabase.auth.getUser();
     if (!user) return NextResponse.json({ results: [] });
 
-    const gameId = new URL(req.url).searchParams.get('game');
+    const params = new URL(req.url).searchParams;
+    const gameId = params.get('game');
     if (!gameId) return NextResponse.json({ results: [] });
 
     const admin = createAdminClient();
@@ -26,11 +28,17 @@ export async function GET(req) {
       .order('played_at', { ascending: false });
     if(error)throw error;
 
-    // Keep only the most recent result per category
+    // Existing callers retain one result per category. Letter Catcher can opt
+    // into distinct sports-bank totals so a late 21-word historical round does
+    // not hide a result already earned for the current 24-word bank. The child
+    // identity and selected result fields remain unchanged.
+    const sportsBankHistory = gameId === 'letter_catcher' && params.get('lcBankHistory') === '1';
     const seen    = new Set();
     const results = (data ?? []).filter(r => {
-      if (seen.has(r.category)) return false;
-      seen.add(r.category);
+      const key = sportsBankHistory && normalizeLcCategory(r.category) === 'الرياضة والألعاب'
+        ? JSON.stringify([r.category, r.total]) : r.category;
+      if (seen.has(key)) return false;
+      seen.add(key);
       return true;
     });
 

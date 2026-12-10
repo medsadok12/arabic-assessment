@@ -6,7 +6,7 @@ import LetterCatcherWordFrame from '../../../../components/LetterCatcherWordFram
 import LetterCatcherWorldLoading from './_world-loading';
 import LetterCatcherWorldPath from './_world-path';
 
-import { useState, useEffect, useLayoutEffect, useCallback, useRef } from 'react';
+import { useState, useEffect, useLayoutEffect, useCallback, useRef, useMemo } from 'react';
 import Link from 'next/link';
 import dynamic from 'next/dynamic';
 import { getRole } from '../../../../lib/auth-role';
@@ -343,7 +343,8 @@ export default function LetterCatcherGame() {
   const [ptPopupKey,    setPtPopupKey]    = useState(0);
   const [ptPopupActive, setPtPopupActive] = useState(false);
   const [ptPopupAmount, setPtPopupAmount] = useState(0);
-  const [catResults,    setCatResults]    = useState({});  // category → {correct,wrong,total}
+  const [catResultRows, setCatResultRows] = useState([]);
+  const catResults = useMemo(() => normalizeLcCategoryResults(catResultRows, gameWords), [catResultRows, gameWords]);
   const [currentUser,   setCurrentUser]   = useState(null);
   const [duelProfile, setDuelProfile] = useState(null);
   const duelProfileOwner = useRef();
@@ -462,7 +463,7 @@ export default function LetterCatcherGame() {
           const { data: { user }, error } = await createClient().auth.getUser();
           if (error) throw error;
           if (!user) return { user: null, results: [] };
-          const response = await childFetch('/api/game-results?game=letter_catcher', { cache: 'no-store' });
+          const response = await childFetch('/api/game-results?game=letter_catcher&lcBankHistory=1', { cache: 'no-store' });
           if (!response.ok) throw new Error();
           return { user, results: (await response.json()).results || [] };
         }),
@@ -471,7 +472,7 @@ export default function LetterCatcherGame() {
       setTotalPoints(points.points ?? 0);
       setCurrentUser(user || null);
       setIsTeacher(['super_admin', 'admin', 'teacher'].includes(getRole(user) ?? ''));
-      setCatResults(normalizeLcCategoryResults(results));
+      setCatResultRows(results);
       setPlayerReady(true);
     } catch {
       if (ticket === playerRequest.current && child === getActiveChildTab()) setPlayerError(true);
@@ -641,9 +642,9 @@ export default function LetterCatcherGame() {
     let active = true;
     const child = getActiveChildTab();
     const ticket = playerRequest.current;
-    childFetch('/api/game-results?game=letter_catcher').then(r => {if(!r.ok)throw new Error();return r.json();}).then(j => {
+    childFetch('/api/game-results?game=letter_catcher&lcBankHistory=1').then(r => {if(!r.ok)throw new Error();return r.json();}).then(j => {
       if (active && ticket === playerRequest.current && child === getActiveChildTab()) {
-        setCatResults(normalizeLcCategoryResults(j.results || []));
+        setCatResultRows(j.results || []);
       }
     }).catch(() => {});
     return () => { active = false; };

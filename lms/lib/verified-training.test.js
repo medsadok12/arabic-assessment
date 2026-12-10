@@ -214,6 +214,53 @@ describe('مواضيع صياد الحروف الكاملة', () => {
   expect(db.tables.game_settings.filter(row=>row.game_id.startsWith('lc-topic:'))).toHaveLength(3);
  });
 
+ it.each(['الرياضة والألعاب','الرّياضة والألعاب'])('يحفظ تقرير ووصل الرياضة السابق %s دون إتمام قائمة 24 أو منع وصلها الجديد',async savedCategory=>{
+  const sportsCategory='الرياضة والألعاب';
+  const oldWords=Array.from({length:21},(_,index)=>({id:`sport-old-${index}`,word:'كُرَةٌ',missing_letter:'ك',options:['ك','ق','ب'],category:sportsCategory}));
+  const current=[...oldWords.slice(0,12),...Array.from({length:12},(_,index)=>({id:`sport-new-${index}`,word:'حَبْلٌ',missing_letter:'ح',options:['ح','خ','ج'],category:sportsCategory}))];
+  const oldReport={user_id:'student',game_id:'letter_catcher',category:savedCategory,total:21,correct:21,wrong:0,played_at:'2026-12-09T00:00:00Z'};
+  const legacy={category:savedCategory,userId:'student',owner:'student',wordIds:oldWords.map(word=>word.id),total:21,correct:21,wrong:0,complete:true};
+  const oldKey=`lc-topic:student:${encodeURIComponent(savedCategory)}`;
+  db.tables.letter_catcher_words=[{id:'animal',word:'قط',missing_letter:'ق',options:['ق','ك','ب'],category},
+   ...current,...oldWords.slice(12).map(word=>({...word,is_active:false})),
+   {id:'clothes',word:'ثوب',missing_letter:'ث',options:['ث','ت','ب'],category:'الملابس والزينة'}];
+  db.tables.game_results.push(oldReport);
+  db.tables.game_settings.push({game_id:oldKey,settings:legacy});
+  let state=await progress();
+  expect(state.body.topicProgress[sportsCategory]).toBeUndefined();
+  expect(state.body.unlockedCategories).toContain(sportsCategory);
+  expect(state.body.unlockedCategories).toContain('الملابس والزينة');
+  const whole=await topic(current,{category:sportsCategory});expect(whole.status).toBe(200);expect(whole.body.items).toHaveLength(24);
+  for(let index=0;index<23;index++)await call(answer(whole.body,index,whole.body.items[index].missing_letter));
+  const finalAnswer=answer(whole.body,23,whole.body.items[23].missing_letter);
+  const settled=await call(finalAnswer);expect(settled.body.topicProgress).toBe('done');
+  const afterPoints=db.tables.user_points[0].total;
+  expect((await call(finalAnswer)).body.awarded).toBe(0);expect(db.tables.user_points[0].total).toBe(afterPoints);
+  state=await progress();expect(state.body.topicProgress[sportsCategory]).toMatchObject({complete:true,total:24});
+  const receipts=()=>db.tables.game_settings.filter(row=>row.game_id.startsWith('lc-topic:'));
+  expect(receipts()).toHaveLength(2);expect(receipts().find(row=>row.game_id===oldKey).settings).toEqual(legacy);
+  expect(db.tables.game_results[0]).toEqual(oldReport);
+  const newReceipt=receipts().find(row=>row.game_id!==oldKey);expect(newReceipt.game_id).toContain(':sports-v2:');
+  const replay=await topic(current.toReversed(),{category:sportsCategory});expect(replay.status).toBe(200);await finish(replay.body);
+  expect(receipts()).toHaveLength(2); // Same complete ID set, independently of question order.
+  db.tables.letter_catcher_words.push({id:'sport-future',word:'مضرب',missing_letter:'م',options:['م','ن','ب'],category:sportsCategory});
+  expect((await progress()).body.topicProgress[sportsCategory]).toBeUndefined();
+  expect((await progress()).body.unlockedCategories).toContain('الملابس والزينة');
+ });
+
+ it('يسوّي جولة الرياضة القديمة بعد الأرشفة دون تحويلها إلى إتمام بنك الرياضة الجديد',async()=>{
+  const sportsCategory='الرياضة والألعاب';
+  const oldWords=Array.from({length:21},(_,index)=>({id:`sport-${index}`,word:'كُرَةٌ',missing_letter:'ك',options:['ك','ق','ب'],category:sportsCategory}));
+  db.tables.letter_catcher_words=[...oldWords];
+  const oldRound=await topic(oldWords,{category:sportsCategory});expect(oldRound.status).toBe(200);
+  db.tables.letter_catcher_words=[...oldWords.slice(0,12),...oldWords.slice(12).map(word=>({...word,is_active:false})),
+   ...Array.from({length:12},(_,index)=>({id:`added-${index}`,word:'حَبْلٌ',missing_letter:'ح',options:['ح','خ','ج'],category:sportsCategory}))];
+  const resumed=await call({action:'resume',game:'letter_catcher',roundId:oldRound.body.roundId});expect(resumed.status).toBe(200);expect(resumed.body.items).toHaveLength(21);
+  expect((await finish(resumed.body)).body.summary).toMatchObject({complete:true,total:21});
+  expect((await progress()).body.topicProgress[sportsCategory]).toBeUndefined();
+  expect(db.tables.game_results).toMatchObject([{category:sportsCategory,total:21,correct:21}]);
+ });
+
  it('الأعداد في الموضوع الواحد تقبل التسلسل من الصفر',async()=>{
   db.tables.letter_catcher_words=[{id:'zero',word:'صِفْرٌ',missing_letter:'ص',options:['ص','ق','ت'],category:'الأعداد'},{id:'one',word:'وَاحِدٌ',missing_letter:'و',options:['و','ق','ب'],category:'الأعداد'}];
   const round=await topic([{id:'zero'},{id:'one'}],{category:'الأعداد'});

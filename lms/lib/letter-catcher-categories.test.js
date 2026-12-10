@@ -124,6 +124,35 @@ describe('Merged nature world', () => {
   });
 });
 
+describe('Revised sports bank results', () => {
+  const category = 'الرياضة والألعاب';
+  const currentWords = Array.from({ length: 24 }, (_, index) => word('كُرَةٌ', category, `sport-${index}`));
+  it('keeps the old 21-word score as history and access without giving mastery for 24 words', () => {
+    const source = { category: 'الرّياضة والألعاب', total: 21, correct: 21, wrong: 0, played_at: '2026-12-09T00:00:00Z' };
+    const reports = normalizeLcCategoryResults([source], currentWords);
+    expect(reports[category]).toMatchObject({ historical: true, total: 21, correct: 21, legacyAliases: ['الرّياضة والألعاب'] });
+    expect(isLcCategoryUnlocked(category, reports, LC_CATEGORY_ORDER)).toBe(true);
+    expect(isLcCategoryUnlocked('الملابس والزينة', reports, LC_CATEGORY_ORDER)).toBe(true);
+    expect(source).not.toHaveProperty('historical');
+  });
+  it('prefers a result for the live bank over a later historical round regardless of response order', () => {
+    const current = { category, total: 24, correct: 23, wrong: 1, played_at: '2026-12-10T12:00:00Z' };
+    const old = { category, total: 21, correct: 21, wrong: 0, played_at: '2026-12-11T12:00:00Z' };
+    for (const rows of [[old, current], [current, old]]) {
+      const selected = normalizeLcCategoryResults(rows, currentWords)[category];
+      expect(selected).toMatchObject(current);
+      expect(selected.historical).not.toBe(true);
+    }
+  });
+  it('uses live active counts instead of permanently assuming 24 words or changing other topics', () => {
+    const report = { category, total: 24, correct: 24 };
+    expect(normalizeLcCategoryResults([report], [...currentWords, { ...word('مؤجل', category), is_active: false }])[category].historical).not.toBe(true);
+    expect(normalizeLcCategoryResults([report], [...currentWords, word('جديد', category)])[category].historical).toBe(true);
+    const unrelated = { category: 'الحيوانات', total: 3, correct: 3 };
+    expect(normalizeLcCategoryResults([unrelated], currentWords)['الحيوانات']).toEqual(unrelated);
+  });
+});
+
 describe('Number ordering and progressive rounds', () => {
   const numbers = ['صِفْرٌ', 'وَاحِدٌ', 'اِثْنَانِ', 'ثَلَاثَةٌ', 'أَرْبَعَةٌ', 'خَمْسَةٌ', 'سِتَّةٌ', 'سَبْعَةٌ', 'ثَمَانِيَةٌ', 'تِسْعَةٌ'];
   const ids = numbers.map((_, n) => `n${n}`);

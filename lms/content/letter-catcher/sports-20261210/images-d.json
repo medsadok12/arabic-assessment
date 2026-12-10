@@ -1,0 +1,127 @@
+{
+  "createdAt": "2026-12-10",
+  "scope": "Six approved toys for الرياضة والألعاب",
+  "conversion": "RGB resize to 768x768 and WebP compression only; no image drawing/compositing or semantic editing",
+  "images": [
+    {
+      "key": "doll",
+      "prompt": "Use case: scientific-educational. Asset type: Arabic children's pictured vocabulary card, single toy doll. Primary request: A clearly recognizable small TOY DOLL, entirely alone, centered full body, seated with feet slightly forward. Show unmistakably manufactured toy construction: smooth matte plastic head and hands, subtle molded elbow and knee joints, soft cloth torso, simple stitched cotton dress in muted dusty rose, tiny painted eyes and sewn yarn hair. It must look like a toy object, never a real girl or living baby. Style: calm semi-realistic educational illustration with near-real material texture, gentle watercolor/gouache finish and precise natural proportions, consistent with quiet Arabic nature vocabulary art. White pure background with very soft small grounding shadow; generous clean white margins all around, object occupies about 75 percent of the square. Even gentle daylight, realistic muted colors. No people, other toys, packaging, room, frame, letters, numbers, logos, badges, labels or text. Square composition.",
+      "generator": "built-in image_gen",
+      "transparentBackground": false,
+      "sourceGeneratedFile": "exec-a62dbc7a-6ec9-4c06-87f1-4b65c049a96c.png",
+      "sourceSha256": "ca521862a763866d9f6acbe82335c02381d0f453dbdc134399def6762574965b",
+      "sourceDimensions": [
+        1254,
+        1254
+      ],
+      "file": "public/games/letter-catcher/sports-20261210/doll.webp",
+      "url": "/games/letter-catcher/sports-20261210/doll.webp",
+      "width": 768,
+      "height": 768,
+      "bytes": 96622,
+      "sha256": "af27d45472ade8cd244b97e8f3449c30ed1c5137a9989d2bd1d5d3a6d1ad5241",
+      "visuallyReviewed": true,
+      "review": "Clearly manufactured toy doll with molded joints, yarn hair, cloth dress; not a real child."
+    },
+    {
+      "key": "blocks",
+      "prompt": "Use case: scientific-educational. Asset type: Arabic children's pictured vocabulary card, toy building blocks. Primary request: A small group of SIX simple colored wooden toy cubes arranged as a stable little stepped stack on a white surface: three cubes bottom row, two cubes next row, one cube top. The entire subject is clearly a set of children's building blocks, every cube has straight square edges and softly rounded safe corners, with subtle natural painted wood grain. Muted red, blue, yellow and green paints. No other shapes, no studs, no letters or numbers. Calm semi-realistic educational illustration with near-real natural material texture and a gentle watercolor/gouache finish; accurate cube perspective, consistent with quiet Arabic nature vocabulary art. Pure white background, soft tiny grounding shadow, clean white margins, full stack centered and occupying 75 percent of square, nothing clipped. No children, hands, packaging, furniture, room, frame, labels, text, symbols or logos. Square composition.",
+      "generator": "built-in image_gen",
+      "transparentBackground": false,
+      "sourceGeneratedFile": "exec-39b2b3ea-a2a3-4b97-b4fb-9d8dc57cfc3f.png",
+      "sourceSha256": "2147cf311af7f352b29194352f40938f4752ecfd9e0afca59db24c5ce3d2a80f",
+      "sourceDimensions": [
+        1254,
+        1254
+      ],
+      "file": "public/games/letter-catcher/sports-20261210/blocks.webp",
+      "url": "/games/letter-catcher/sports-20261210/blocks.webp",
+      "width": 768,
+      "height": 768,
+      "bytes": 67970,
+      "sha256": "650b71499eb1a96e36f1574cfe7bf459749b5412cd12686ffd0b7cca0a2c885c",
+      "visuallyReviewed": true,
+      "review": "Six colored wooden cubes in a stable stepped stack, no letters or numerals."
+    },
+    {
+      "key": "balloon",
+      "prompt": "Use case: scientific-educational. Asset type: Arabic children's pictured vocabulary card, balloon. Primary request: ONE ordinary inflated red latex party balloon, completely alone, centered and fully visible. Rounded pear-shaped balloon with a small tied latex knot at the bottom, attached to one thin light-gray string hanging in a gentle natural curve. The balloon must clearly be a small handheld party balloon, not a hot air balloon and not a ball. Natural matte-satin latex with one restrained soft reflection, not a highly glossy 3D icon. Calm semi-realistic educational illustration with gently painted near-real material texture and accurate proportions, consistent with quiet Arabic nature vocabulary art. Pure white background, generous clean white margins, balloon plus entire string occupies about 75 percent of square. No child, hand, other balloons, scenery, decorations, faces, letters, numbers, text, labels, frame, logos or watermark. Square composition.",
+      "generator": "built-in image_gen",
+      "transparentBackground": false,
+      "sourceGeneratedFile": "exec-d3fc4549-cbc6-445b-8440-3e9ba9273bd1.png",
+      "sourceSha256": "42330f7811d6497d87d9f571fa34aaa79da2c7e4e73019ac3a81baebb046e362",
+      "sourceDimensions": [
+        1254,
+        1254
+      ],
+      "file": "public/games/letter-catcher/sports-20261210/balloon.webp",
+      "url": "/games/letter-catcher/sports-20261210/balloon.webp",
+      "width": 768,
+      "height": 768,
+      "bytes": 13560,
+      "sha256": "9ae19b139af1fec25f4c4a81f227d9883daa27dda7dfc7029974d90dd1150512",
+      "visuallyReviewed": true,
+      "review": "One red latex party balloon with tied neck and continuous string; not a ball or hot-air balloon."
+    },
+    {
+      "key": "kite",
+      "prompt": "Use case: scientific-educational. Asset type: Arabic children's pictured vocabulary card, paper kite. Primary request: ONE traditional diamond-shaped PAPER KITE, completely alone, viewed almost front-on with a slight natural angle so the paper surface is obvious. Show a very simple lightweight wooden cross of two thin spars, with the paper stretched taut into an unmistakable diamond shape; divide paper into four muted red, blue, yellow and green triangular panels. One long thin string visibly attached near the center bridle and extending down in a gentle curve; one ribbon tail attached to bottom tip with three small cloth bows. All parts mechanically sensible and continuous, no extra pieces or objects. Calm semi-realistic educational illustration with near-real paper, light wood and cloth texture, gently painted watercolor/gouache finish, accurate natural proportions consistent with quiet Arabic nature vocabulary art. Pure white background, generous clean white margins, entire kite and complete tail/string visible within square, occupies about 75 percent of square. No airplane, child, hands, sky, clouds, scenery, spool, other kites, frame, labels, letters, numbers, logos, text or watermark.",
+      "generator": "built-in image_gen",
+      "transparentBackground": false,
+      "sourceGeneratedFile": "exec-c13dc619-b516-4192-a22a-2071f51e89a8.png",
+      "sourceSha256": "3e75571b87eefbfbd4f424e65a52f2d5f067d12629c088af2eaaca6f52cf734f",
+      "sourceDimensions": [
+        1254,
+        1254
+      ],
+      "file": "public/games/letter-catcher/sports-20261210/kite.webp",
+      "url": "/games/letter-catcher/sports-20261210/kite.webp",
+      "width": 768,
+      "height": 768,
+      "bytes": 29012,
+      "sha256": "486bbd23a9dea09e84ce454674370e495b69721a782756acf1af93362900ebf0",
+      "visuallyReviewed": true,
+      "review": "One diamond paper kite with wooden cross spars, attached ribbon tail and flying string."
+    },
+    {
+      "key": "swing",
+      "prompt": "Use case: scientific-educational. Asset type: Arabic children's pictured vocabulary card, playground swing. Primary request: ONE simple empty PLAYGROUND SWING set, entirely alone, full object visible. A sturdy muted blue metal A-frame with two triangular side supports joined by one horizontal top beam, and ONE small flat red swing seat suspended horizontally from TWO continuous metal chains. The two chains attach at separate points on the top beam and at opposite sides of the seat, mechanically correct. Three-quarter view, seat hangs at rest, frame feet firmly on a tiny pale ground shadow. No second swing. Calm semi-realistic educational illustration with near-real painted metal, rubber seat and chain texture, gentle watercolor/gouache finish, accurate natural proportions consistent with quiet Arabic nature vocabulary art. Pure white background with generous clean white margins, centered complete set occupies 75 percent of square. No child, person, hands, trees, grass, park, other play equipment, fence, frames, labels, text, letters, numbers, logos or watermark. Safe simple playground construction.",
+      "generator": "built-in image_gen",
+      "transparentBackground": false,
+      "sourceGeneratedFile": "exec-1bba6c85-274b-47d0-95cb-95f4eaa76586.png",
+      "sourceSha256": "bbb6b279dfe16aea22208447da7c4334e8cf23d3619a0725cc1a95ccbfe19479",
+      "sourceDimensions": [
+        1254,
+        1254
+      ],
+      "file": "public/games/letter-catcher/sports-20261210/swing.webp",
+      "url": "/games/letter-catcher/sports-20261210/swing.webp",
+      "width": 768,
+      "height": 768,
+      "bytes": 39764,
+      "sha256": "d05ac9930d2dcfb3fdd05d8676844ad798e9618883055855a5b375c8823cd374",
+      "visuallyReviewed": true,
+      "review": "One swing seat on two continuous chains attached to a four-legged A-frame."
+    },
+    {
+      "key": "slide",
+      "prompt": "Use case: scientific-educational. Asset type: Arabic children's pictured vocabulary card, playground slide. Primary request: ONE simple freestanding children's PLAYGROUND SLIDE, entirely alone, empty and fully visible in three-quarter view. A short sturdy blue metal ladder with five evenly spaced safe steps leads up to a small elevated platform; two continuous blue handrails protect the top platform and ladder. A broad red smooth chute with raised side edges slopes gently down from the platform and curves into a short horizontal runout near the ground. All parts physically connected with ordinary safe playground engineering, support legs on the floor, believable natural scale. No swing or extra play equipment. Calm semi-realistic educational illustration with near-real painted metal and plastic texture, gentle watercolor/gouache finish, accurate proportions consistent with quiet Arabic nature vocabulary art. Pure white background, tiny soft grounding shadow, generous clean white margins; complete slide centered occupies about 75 percent of square, nothing clipped. No child, people, hands, park, trees, grass, fence, scenery, frame, text, letters, numbers, logos, labels or watermark.",
+      "generator": "built-in image_gen",
+      "transparentBackground": false,
+      "sourceGeneratedFile": "exec-d4966e5d-1ddc-489b-b8b4-3587c17207ad.png",
+      "sourceSha256": "8e607cce45960a2ebdb3f3a642e84887445a5c7b3675dbe2850f566839aad47d",
+      "sourceDimensions": [
+        1254,
+        1254
+      ],
+      "file": "public/games/letter-catcher/sports-20261210/slide.webp",
+      "url": "/games/letter-catcher/sports-20261210/slide.webp",
+      "width": 768,
+      "height": 768,
+      "bytes": 56060,
+      "sha256": "ab1d09a7dd8a5ae4a622411ac2a8a6dba5ee9f166ab8d2968280afb698f456f7",
+      "visuallyReviewed": true,
+      "review": "One recognizable playground slide with connected ladder, guarded platform, chute and supported runout."
+    }
+  ]
+}

@@ -1,7 +1,7 @@
 import React from 'react';
 import { renderToStaticMarkup } from 'react-dom/server';
 import { describe, expect, it, vi } from 'vitest';
-import { LC_CATEGORY_ORDER } from '../../../../lib/letter-catcher-categories';
+import { LC_CATEGORY_ORDER, normalizeLcCategoryResults } from '../../../../lib/letter-catcher-categories';
 import LetterCatcherWorldPath, { LC_ANIMALS_SCENE } from './_world-path';
 
 const render = props => renderToStaticMarkup(<LetterCatcherWorldPath {...props} />);
@@ -141,6 +141,20 @@ describe('Letter Catcher world selection path', () => {
     const current = render({ ...props, catResults: { 'الطبيعة': { correct: 24, wrong: 0, total: 24 } } });
     expect(island(current, 'الطبيعة')).toContain('24 إجابات صحيحة');
     expect(island(current, 'الطبيعة')).toContain('3 من 3 نجوم');
+  });
+
+  it('keeps the prior sports score as access while displaying mastery only for the 24-word bank', () => {
+    const category = 'الرياضة والألعاب', categories = [category, 'الملابس والزينة'];
+    const words = Array.from({ length: 24 }, (_, id) => ({ id, category }));
+    const previous = { category, correct: 21, wrong: 0, total: 21, played_at: '2026-12-09T00:00:00Z' };
+    const props = { categories, gameWords: words };
+    const historical = render({ ...props, catResults: normalizeLcCategoryResults([previous], words) });
+    expect(island(historical, category)).toContain('24 كلمة');
+    expect(island(historical, category)).not.toContain('إجابات صحيحة');
+    expect(island(historical, 'الملابس والزينة')).toContain('data-unlocked="true"');
+    const current = render({ ...props, catResults: normalizeLcCategoryResults([previous, { category, correct: 24, wrong: 0, total: 24, played_at: '2026-12-10T00:00:00Z' }], words) });
+    expect(island(current, category)).toContain('24 إجابات صحيحة');
+    expect(island(current, category)).toContain('3 من 3 نجوم');
   });
 
   it('keeps every canonical and custom world, its order and its own scene', () => {

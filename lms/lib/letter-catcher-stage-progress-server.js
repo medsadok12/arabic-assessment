@@ -40,8 +40,8 @@ export async function readLcStageContext(admin, user, userId, { words, settings,
       ...(saved.completedAt ? { completedAt: saved.completedAt } : {}),
     };
   }
-  const legacyResults = normalizeLcCategoryResults(Array.isArray(reports) ? reports : reports.data || []);
   const playableWords = (words || []).filter(isLcWordActive).map(canonicalLcWord).filter(validWord);
+  const legacyResults = normalizeLcCategoryResults(Array.isArray(reports) ? reports : reports.data || [], playableWords);
   const categories = sortLcCategories(playableWords.map(row => row.category).filter(Boolean));
   const stageSize = normalizeLcSettings(settings).stage_size;
   const unlockedCategories = categories.filter(category => preview || isLcStagedCategoryUnlocked(category, categories, playableWords, stageSize, progress, legacyResults));
