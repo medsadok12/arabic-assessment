@@ -1,0 +1,176 @@
+{
+  "storyId": "0c81ec56-3e59-4fac-8cc3-1679df195c1b",
+  "scope": "Split butterfly encounter from guiding flight, preserving all original narrative words and other pages.",
+  "sourceUpdatedAt": "2026-12-10 08:46:08.274+00",
+  "cutSeconds": 6.04,
+  "pageCount": 6,
+  "interactiveCounts": [
+    10,
+    9,
+    9,
+    9,
+    10,
+    10
+  ],
+  "interactiveTotal": 57,
+  "pageMapping": [
+    [
+      1,
+      1
+    ],
+    [
+      2,
+      2
+    ],
+    [
+      3,
+      3
+    ],
+    [
+      3,
+      4
+    ],
+    [
+      4,
+      5
+    ],
+    [
+      5,
+      6
+    ]
+  ],
+  "audio": [
+    "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/0c81ec56-3e59-4fac-8cc3-1679df195c1b-p1-1796890802150-7zngj2.mp3",
+    "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/0c81ec56-3e59-4fac-8cc3-1679df195c1b-p1-1796890826764-6hy9fu.mp3",
+    "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/0c81ec56-3e59-4fac-8cc3-1679df195c1b-p3-1796895404482-kjpl5r.mp3",
+    "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/0c81ec56-3e59-4fac-8cc3-1679df195c1b-p3-1796895411828-9jgb4q.mp3",
+    "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/0c81ec56-3e59-4fac-8cc3-1679df195c1b-p3-1792311548375-q03r77.mp3",
+    "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/0c81ec56-3e59-4fac-8cc3-1679df195c1b-p4-1792311626896-ni2ctq.mp3"
+  ],
+  "newAssets": {
+    "source": "/workspace/shared/zaqzouq/original-2.jpg",
+    "sourceEnvironmentManifest": "/workspace/shared/zaqzouq/p3/manifest.json",
+    "scene": "guiding butterfly along path",
+    "text": "فَطَارَ زَقْزُوقُ نَحْوَهَا وَأَرْشَدَهَا إِلَى الطَّرِيقِ بَيْنَ الْأَشْجَارِ.",
+    "mode": "imagegen-edited-scene-with-full-scene-transparent-character-layers",
+    "mainScene": {
+      "png": "/workspace/shared/zaqzouq/split-guiding-20261210/main-scene.png",
+      "file": "/workspace/shared/zaqzouq/split-guiding-20261210/main-scene.webp",
+      "canvas": [
+        1697,
+        927
+      ],
+      "aspectRatio": 1.8306364617044228
+    },
+    "assets": [
+      {
+        "id": "bird",
+        "word": "عُصْفُورٌ",
+        "png": "/workspace/shared/zaqzouq/split-guiding-20261210/bird.png",
+        "file": "/workspace/shared/zaqzouq/split-guiding-20261210/bird.webp",
+        "canvas": [
+          1697,
+          927
+        ],
+        "aspectRatio": 1.8306364617044228,
+        "bboxPixels": [
+          970,
+          476,
+          1311,
+          724
+        ],
+        "bboxXYWH": [
+          57.159693576900416,
+          51.34843581445523,
+          20.09428403064231,
+          26.7529665587918
+        ],
+        "bboxAlphaThreshold": 32,
+        "fullScenePlacement": {
+          "x": 0,
+          "y": 0,
+          "width": 100,
+          "height": 100
+        },
+        "fullCanvasLayer": true,
+        "liftFitToTarget": false,
+        "target": {
+          "x": 67.20683559222157,
+          "y": 64.72491909385113,
+          "width": 20.09428403064231,
+          "height": 26.7529665587918
+        },
+        "originX": 67.20683559222157,
+        "originY": 78.10140237324703,
+        "z": 50,
+        "parent": "",
+        "transparent": true
+      },
+      {
+        "id": "butterfly",
+        "word": "فَرَاشَةٌ",
+        "png": "/workspace/shared/zaqzouq/split-guiding-20261210/butterfly.png",
+        "file": "/workspace/shared/zaqzouq/split-guiding-20261210/butterfly.webp",
+        "canvas": [
+          1697,
+          927
+        ],
+        "aspectRatio": 1.8306364617044228,
+        "bboxPixels": [
+          688,
+          552,
+          927,
+          744
+        ],
+        "bboxXYWH": [
+          40.54213317619328,
+          59.54692556634305,
+          14.08367707719505,
+          20.711974110032365
+        ],
+        "bboxAlphaThreshold": 32,
+        "fullScenePlacement": {
+          "x": 0,
+          "y": 0,
+          "width": 100,
+          "height": 100
+        },
+        "fullCanvasLayer": true,
+        "liftFitToTarget": false,
+        "target": {
+          "x": 47.583971714790806,
+          "y": 69.90291262135923,
+          "width": 14.08367707719505,
+          "height": 20.711974110032365
+        },
+        "originX": 47.583971714790806,
+        "originY": 80.25889967637542,
+        "z": 55,
+        "parent": "",
+        "transparent": true
+      }
+    ],
+    "reuseEnvironmentIds": [
+      "background",
+      "tree-right",
+      "tree-left",
+      "house",
+      "flowers",
+      "grass",
+      "branch",
+      "path"
+    ],
+    "notes": [
+      "Only main scene and bird/butterfly character layers were generated. Reuse environmental layers from p3 manifest.",
+      "Same original yellow bird and ornate butterfly; bird leads rightward lower in scene, butterfly follows behind to left.",
+      "All new assets share the same 1697x927 canvas. Transparent character pixels retain their scene positions; do not recenter.",
+      "Main scene environment is imagegen-preserved as closely as possible, while reused p3 background layers remain authoritative for the interactive composition.",
+      "Generated with builtin imagegen: one precise scene edit and two transparent object extraction calls; WebP files are ffmpeg format transcodes quality85."
+    ]
+  },
+  "verification": {
+    "localContentPreserved": true,
+    "liveReadAlong": false,
+    "liveInteraction": false
+  }
+}
