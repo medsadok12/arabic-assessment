@@ -181,6 +181,28 @@ middleware session lookup. The route still verifies the current user with
 `auth.getUser` and refreshes cookies through its SSR route client. All protected
 pages, nested endpoints, other APIs and methods retain their middleware behavior.
 
+## Realistic journey pictures — 2026-12-10
+
+The journey projection replaces only the known built-in PQ SVG placeholders with
+the current exact-word Letter Catcher image. Teacher-uploaded/current raster
+images retain priority. Exact matching preserves qualifiers and vocalization
+conflicts; no recording, word, answer, native image URL or learner row is edited.
+House, rug and stairs have versioned journey-only WebP alternatives. A remaining
+legacy placeholder without a suitable picture cannot make a word ready.
+
+The same projected picture is used by discovery, written-word/letter teaching,
+choices and feedback. A simple two-word demonstrative with an old default image
+uses its target noun's picture too. Ownership/action scenes and teacher-supplied
+sentence images remain distinct. Existing image/audio switches still control
+readiness and retain configured media when disabled. The rule applies equally
+to later exact-word additions and current teacher image replacements.
+
+Image changes update the ordinary content versions and invalidate prepared
+screens/content snapshots. Old sessions/evidence are retained; they are not
+relabelled as responses to the new picture or automatically migrated. A session
+for changed content can require reopening its module under the existing contract.
+The native games, their topic order, rewards and saved progress remain unchanged.
+
 ## Earlier interaction latency fix — 2026-12-09
 
 The following records the earlier release. Its separate teaching acknowledgement

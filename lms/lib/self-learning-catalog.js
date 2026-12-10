@@ -1,6 +1,7 @@
 import { createHash } from 'node:crypto';
 import { canonicalLcWord, lcCategoryKey, normalizeLcCategory } from './letter-catcher-categories';
 import { journeyMediaUrl } from './learning-journey-catalog';
+import { isLegacyJourneyPicture, selfLearningSentencePicture, selfLearningWordPicture } from './self-learning-images';
 
 // Pure server-side projection: current content in, reusable child steps out.
 // No progress reads, speech generation, points, edits, or learner/teacher tasks.
@@ -90,14 +91,15 @@ export function buildSelfLearningCatalog(bundle = {}, options = {}) {
   }
   const words = [...records.values()].map(record => {
     const candidates = record.candidates.sort((a, b) => a.rank - b.rank || (a.order || 0) - (b.order || 0));
-    const primary = candidates[0], picture = candidates.find(source => source.imageUrl), audio = candidates.find(source => source.audioUrl);
+    const primary = candidates[0], picture = selfLearningWordPicture(candidates, record.key), audio = candidates.find(source => source.audioUrl);
     const imageEnabled = globalImage && primary.imageEnabled !== false && picture?.imageEnabled !== false;
     const audioEnabled = globalAudio && primary.audioEnabled !== false && audio?.audioEnabled !== false;
     const sourceRefs = candidates.map(source => source.ref).filter((ref, index, all) => all.findIndex(other => other.app === ref.app && other.id === ref.id) === index);
     const ambiguous = candidates.some((source, index) => candidates.slice(index + 1).some(other => vocalizationConflicts(source.ref.label, other.ref.label)));
     const out = { id: record.id, key: record.key, label: record.label, topicIds: record.topicIds, imageUrl: picture?.imageUrl || '', audioUrl: audio?.audioUrl || '', imageEnabled, audioEnabled, mediaEnabled: { image: imageEnabled, audio: audioEnabled }, sourceRefs, imageSource: picture?.ref || null, audioSource: audio?.ref || null, audioText: audio?.ref.label || '', letter: candidates.find(source => source.letter)?.letter || null };
-    out.ready = !!(out.imageUrl && out.audioUrl && imageEnabled && audioEnabled && !ambiguous);
-    if (!out.ready) addGap(ambiguous ? 'ambiguous-vocalized-forms' : !imageEnabled || !audioEnabled ? 'word-media-disabled' : !out.imageUrl ? 'word-image-missing' : 'word-audio-missing', { wordId: out.id, label: out.label, moduleIds: out.topicIds });
+    const pictureReady = !!out.imageUrl && !isLegacyJourneyPicture(out.imageUrl);
+    out.ready = !!(pictureReady && out.audioUrl && imageEnabled && audioEnabled && !ambiguous);
+    if (!out.ready) addGap(ambiguous ? 'ambiguous-vocalized-forms' : !imageEnabled || !audioEnabled ? 'word-media-disabled' : !out.imageUrl ? 'word-image-missing' : !out.audioUrl ? 'word-audio-missing' : 'word-realistic-image-missing', { wordId: out.id, label: out.label, moduleIds: out.topicIds });
     return out;
   });
   const byId = new Map(words.map(word => [word.id, word]));
@@ -111,7 +113,7 @@ export function buildSelfLearningCatalog(bundle = {}, options = {}) {
     const references = list(lesson.learning.vocabulary), vocabulary = references.map(ref => byQuestId.get(ref.questId));
     const target = byQuestId.get(lesson.learning.target);
     const linksCurrent = !!target && references.length > 0 && references.every((ref, index) => vocabulary[index] && vocabulary[index].sourceRefs.some(source => source.app === 'picture-quest' && source.id === ref.questId && selfLearningWordKey(source.label) === selfLearningWordKey(ref.questLabel)));
-    const imageUrl = media(lesson.image_url), audioUrl = media(lesson.audio_url), imageEnabled = globalImage && sentencePatch.imageEnabled !== false && lesson.imageEnabled !== false && lesson.mediaEnabled?.image_url !== false, audioEnabled = globalAudio && sentencePatch.audioEnabled !== false && lesson.answer_audio_enabled !== false && lesson.audioEnabled !== false;
+    const imageUrl = media(selfLearningSentencePicture(lesson, target, selfLearningWordKey)), audioUrl = media(lesson.audio_url), imageEnabled = globalImage && sentencePatch.imageEnabled !== false && lesson.imageEnabled !== false && lesson.mediaEnabled?.image_url !== false, audioEnabled = globalAudio && sentencePatch.audioEnabled !== false && lesson.answer_audio_enabled !== false && lesson.audioEnabled !== false;
     const asset = { id: `sentence-${lesson.id}`, lessonId: lesson.id, unitId: lesson.learning.unit, targetWordId: target?.id || null, wordIds: vocabulary.filter(Boolean).map(word => word.id), text: lesson.words.join(' ') + (lesson.end || ''), words: [...lesson.words], bank: [...list(lesson.bank)], imageUrl, audioUrl, imageEnabled, audioEnabled, sourceRefs: [compactRef('sentence-builder', lesson.id, lesson.words.join(' '), { unitId: lesson.learning.unit, epoch: sentenceConfig.epoch ?? null })], ready: !!(linksCurrent && imageUrl && audioUrl && imageEnabled && audioEnabled && vocabulary.every(word => word?.ready)) };
     sentenceAssets.push(asset);
     if (asset.ready) readyLessons.push(asset);

@@ -13,6 +13,80 @@ const bundle = () => ({ content: {
 const lesson = (id, unit, target, targetLabel, words, bank, requires = []) => ({ id, enabled: true, words, bank, end: '.', image_url: `/${id}.webp`, audio_url: `/${id}.mp3`, answer_audio_enabled: true, learning: { unit, target, vocabulary: [{ questId: target, questLabel: targetLabel }] } });
 
 describe('self learning content projection', () => {
+  it('reuses exact current Letter Catcher pictures across the whole journey, keeping speech and teacher replacements', () => {
+    const input = bundle();
+    input.content.pictureQuest.words[0].image_url = '/picture-quest/home-learning-v2/01.svg';
+    input.content.pictureQuest.words[5].image_url = '/picture-quest/curriculum-v1/school-01.svg';
+    const before = structuredClone(input), result = buildSelfLearningCatalog(input);
+    expect(input).toEqual(before);
+    const door = result.assets.words.find(word => word.key === 'باب'), book = result.assets.words.find(word => word.key === 'كتاب');
+    expect(door).toMatchObject({ ready: true, imageUrl: '/lc-door.webp', audioUrl: '/noun-0.mp3', imageSource: { app: 'letter-catcher', id: 'lc-door' } });
+    expect(book).toMatchObject({ ready: true, imageUrl: '/lc-book.webp', audioUrl: '/book.mp3' });
+    for (const step of result.steps.filter(step => step.target?.id === door.id || step.target?.wordId === door.id)) {
+      if (step.imageUrl) expect(step.imageUrl).toBe('/lc-door.webp');
+      if (step.feedback?.imageUrl) expect(step.feedback.imageUrl).toBe('/lc-door.webp');
+    }
+    for (const step of result.steps.filter(step => step.kind === 'listen-pick')) for (const choice of step.choices) {
+      if (choice.id === door.id) expect(choice.imageUrl).toBe('/lc-door.webp');
+    }
+    input.content.letterWords[0].image_url = '/teacher-updated-door.webp';
+    const refreshed = buildSelfLearningCatalog(input);
+    expect(refreshed.assets.words.find(word => word.key === 'باب').imageUrl).toBe('/teacher-updated-door.webp');
+    expect(refreshed.version).not.toBe(result.version);
+    input.content.pictureQuest.words[0].image_url = '/my-uploaded-door.webp';
+    expect(buildSelfLearningCatalog(input).assets.words.find(word => word.key === 'باب').imageUrl).toBe('/my-uploaded-door.webp');
+    input.content.pictureQuest.words[0].mediaEnabled.image_url = false;
+    expect(buildSelfLearningCatalog(input).assets.words.find(word => word.key === 'باب')).toMatchObject({ imageUrl: '/my-uploaded-door.webp', ready: false, imageEnabled: false });
+  });
+
+  it('adds realistic home-only pictures without creating new words, borrowing qualified meanings or changing source records', () => {
+    const input = bundle();
+    for (const [index, label] of ['بيت', 'سجادة', 'درج'].entries()) input.content.pictureQuest.words.push(picture('home-'+index, label, 'home', { image_url: '/picture-quest/home-learning-v2/'+(index+20)+'.svg', answer_audio: '/home-'+index+'.mp3' }));
+    input.content.pictureQuest.words.push(picture('plain-pen', 'قلم', 'school', { image_url: '/picture-quest/curriculum-v1/school-02.svg', answer_audio: '/plain-pen.mp3' }));
+    input.content.letterWords.push({ id: 'qualified-pen', word: 'قَلَمٌ جَافٌّ', missing_letter: 'ق', options: ['ق', 'ك'], image_url: '/qualified-pen.webp', audio_url: '/qualified-pen.mp3', category: 'المدرسة' });
+    const before = structuredClone(input), result = buildSelfLearningCatalog(input);
+    expect(input).toEqual(before);
+    for (const [index, key] of ['بيت', 'سجادة', 'درج'].entries()) {
+      const word = result.assets.words.find(word => word.key === key);
+      expect(word.ready).toBe(true);
+      expect(word.imageUrl).toMatch(/^\/learning-journey\/realistic-20261210\/.+\.webp$/);
+      expect(word.audioUrl).toBe('/home-'+index+'.mp3');
+      expect(word.sourceRefs).toHaveLength(1);
+      expect(word.sourceRefs[0]).toMatchObject({ app: 'picture-quest', id: 'home-'+index });
+    }
+    expect(result.assets.words.find(word => word.key === 'قلم')).toMatchObject({ ready: false, audioUrl: '/plain-pen.mp3' });
+    expect(result.gaps).toContainEqual(expect.objectContaining({ code: 'word-realistic-image-missing' }));
+  });
+
+  it('shares noun pictures with simple sentence models and checks, preserving ownership scenes, custom media and switches', () => {
+    const input = bundle();
+    input.content.pictureQuest.words[5].image_url = '/picture-quest/curriculum-v1/school-01.svg';
+    input.content.sentenceConfig = { enabled: true, learning: { enabled: true, units: [{ id: 'hadha', requires: [] }] }, lessons: [
+      { ...lesson('this-book', 'hadha', 'book', 'كتاب', ['هَذَا', 'كِتَابٌ'], ['كِتَابٌ', 'هَذَا']), image_url: '/picture-quest/curriculum-v1/school-01.svg' },
+      { ...lesson('my-book', 'hadha', 'book', 'كتاب', ['هَذَا', 'كِتَابِي'], ['كِتَابِي', 'هَذَا']), image_url: '/boy-holding-his-book.webp' },
+      { ...lesson('custom-book', 'hadha', 'book', 'كتاب', ['هَذَا', 'كِتَابٌ'], ['كِتَابٌ', 'هَذَا']), image_url: '/teachers-book.webp' },
+    ] };
+    const result = buildSelfLearningCatalog(input);
+    expect(result.assets.sentences.find(item => item.lessonId === 'this-book').imageUrl).toBe('/lc-book.webp');
+    for (const step of result.steps.filter(step => step.target?.id === 'sentence-this-book')) expect([step.imageUrl, step.feedback.imageUrl]).toEqual(['/lc-book.webp', '/lc-book.webp']);
+    expect(result.assets.sentences.find(item => item.lessonId === 'my-book').imageUrl).toBe('/boy-holding-his-book.webp');
+    expect(result.assets.sentences.find(item => item.lessonId === 'custom-book').imageUrl).toBe('/teachers-book.webp');
+    input.content.sentenceConfig.lessons[0].imageEnabled = false;
+    expect(buildSelfLearningCatalog(input).assets.sentences.find(item => item.lessonId === 'this-book')).toMatchObject({ imageUrl: '/lc-book.webp', imageEnabled: false, ready: false });
+  });
+
+  it('applies the same picture rule to later additions and never revives disabled or failed source media', () => {
+    const input = bundle();
+    input.content.pictureQuest.words.push(picture('new-cup', 'كوب', 'home', { image_url: '/picture-quest/home-learning-v2/33.svg', answer_audio: '/cup.mp3' }));
+    input.content.letterWords.push({ id: 'new-lc-cup', word: 'كُوبٌ', missing_letter: 'ك', options: ['ك', 'ق'], image_url: '/real-cup.webp', category: 'البيت' });
+    const first = buildSelfLearningCatalog(input);
+    expect(first.assets.words.find(word => word.key === 'كوب')).toMatchObject({ imageUrl: '/real-cup.webp', ready: true });
+    const disabled = buildSelfLearningCatalog(input, { activities: [{ id: 'letter-catcher:topic:home', imageEnabled: false }] });
+    expect(disabled.assets.words.find(word => word.key === 'كوب')).toMatchObject({ imageUrl: '/real-cup.webp', imageEnabled: false, ready: false });
+    input.sources.find(source => source.id === 'letter-catcher').status = 'error';
+    expect(buildSelfLearningCatalog(input).assets.words.find(word => word.key === 'كوب').ready).toBe(false);
+  });
+
   it('starts at home with current reused speech, preserves missing assets, and teaches before testing', () => {
     const input = bundle(), before = structuredClone(input), result = buildSelfLearningCatalog(input);
     expect(input).toEqual(before);
