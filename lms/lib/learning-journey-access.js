@@ -23,14 +23,20 @@ export function hasJourneyGrant(user, studentId, row) {
   return isAdmin(user) || (isStaff(user) && row?.settings?.studentId === studentId && Array.isArray(row.settings.teacherIds) && row.settings.teacherIds.includes(user.id));
 }
 
-async function learnerIdentity(admin, id) {
-  const { data, error } = await admin.auth.admin.getUserById(id);
-  const learner = data?.user;
-  if (error || !learner || isSuspended(learner) || getRole(learner) !== 'student') throw journeyError('هذا الحساب غير متاح للرحلة.', 404);
-  const { data: child, error: childError } = await admin.from('students').select('id,full_name,is_active,grade,age').eq('id', id).maybeSingle();
-  if (childError) throw journeyError('تعذّر التحقق من حساب المتعلم.', 503);
+function checkedLearnerIdentity(id, learner, child) {
+  if (!learner || learner.id !== id || isSuspended(learner) || getRole(learner) !== 'student') throw journeyError('هذا الحساب غير متاح للرحلة.', 404);
   if (child?.is_active === false) throw journeyError('هذا الحساب غير متاح للرحلة.', 403);
   return { id, name: child?.full_name || learner.user_metadata?.full_name || learner.user_metadata?.name || 'متعلم', role: 'student', preview: false, grade: child?.grade ?? null };
+}
+
+async function learnerIdentity(admin, id) {
+  const [auth, result] = await Promise.all([
+    admin.auth.admin.getUserById(id),
+    admin.from('students').select('id,full_name,is_active,grade,age').eq('id', id).maybeSingle(),
+  ]);
+  if (auth.error) throw journeyError('هذا الحساب غير متاح للرحلة.', 404);
+  if (result.error) throw journeyError('تعذّر التحقق من حساب المتعلم.', 503);
+  return checkedLearnerIdentity(id, auth.data?.user, result.data);
 }
 
 /** Authenticated actor and effective learner are distinct. Never infer grants from names/email. */
@@ -49,10 +55,10 @@ export async function resolveJourneyAccess(user, admin, req, { studentId, review
   let requested = cookieChild;
   try { requested = new URL(req.url).searchParams.get('child') || cookieChild; } catch {}
   if (requested && requested !== 'self' && !journeyUuid(requested)) throw journeyError('اختر حساب المتعلم مجددًا.', 403);
-  const selected = await resolveActiveIdentity(user, admin, req);
+  const selected = await resolveActiveIdentity(user, admin, req, { includeVerification: true });
   // The shared helper intentionally falls back for old routes. A journey write
   // must instead fail closed, avoiding a foreign/stale child's write to the parent.
   if (requested && requested !== 'self' && selected.effectiveUserId !== requested) throw journeyError('تغيّر حساب المتعلم. اختره مجددًا.', 403);
-  if (selected.effectiveUserId !== user.id) return learnerIdentity(admin, selected.effectiveUserId);
+  if (selected.effectiveUserId !== user.id) return checkedLearnerIdentity(selected.effectiveUserId, selected.verifiedUser, selected.viewingChild);
   return { id: user.id, name: user.user_metadata?.full_name || user.user_metadata?.name || 'متعلم', role: 'student', preview: false, grade: null };
 }

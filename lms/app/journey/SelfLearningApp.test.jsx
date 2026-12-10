@@ -5,7 +5,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { randomUUID } from 'node:crypto';
 import SelfLearningApp from './SelfLearningApp';
 import {
-  applySelfAction, freshSelfState, publicSelfSession, selfProgress, validateSelfAction,
+  applySelfAction, freshSelfState, publicSelfSession, publicPreparedNextSession, selfProgress, validateSelfAction,
 } from '../../lib/self-learning-state';
 
 vi.mock('next/link', () => ({ default: ({ href, children, ...props }) => <a href={href} {...props}>{children}</a> }));
@@ -37,7 +37,7 @@ function envelope() {
     identity, settings: { enabled: true, soundEnabled: true, imageEnabled: true, motionEnabled: false, mascotEnabled: false },
     catalog: { modules: catalog.modules.map(item => ({ ...item, unlocked: true, available: true })), activities: [], sources: [], gaps: [] },
     recommendations: [{ moduleId: 'home' }],
-    state: { version: 'one', session, progress: selfProgress(state, catalog) },
+    state: { version: 'one', session, preparedNext: publicPreparedNextSession(currentSession(), catalog), progress: selfProgress(state, catalog) },
   };
 }
 function useMockJourney() {
@@ -144,23 +144,21 @@ describe('child-facing self-learning flow against the server contract', () => {
     expect(currentRecord().correct).toBe(true);
   });
 
-  it('shows a teaching audio save wait and keeps Next closed until the server acknowledges it', async () => {
+  it('opens teaching Next on natural audio end and saves exposure with that one action', async () => {
     prepare([teachingStep()]);
     await mountAndStart(); await loadImages();
-    let release;
-    responseGate = { action: 'audio-ended', promise: new Promise(resolve => { release = resolve; }) };
     await finishAudio();
-    expect(actionCalls('audio-ended')).toHaveLength(1);
-    expect(document.querySelector('.sl-learn-mark .sl-request-spinner')).toBeTruthy();
-    expect(document.body.textContent).toContain('نحفظ الاستماع');
-    expect(buttonByText('نجرّب').disabled).toBe(true);
-    await click(buttonByText('نجرّب'));
-    expect(actionCalls('next')).toHaveLength(0);
-    await act(async () => release());
-    responseGate = null;
+    expect(actionCalls('audio-ended')).toHaveLength(0);
+    expect(send.mock.calls.map(([body]) => body.action)).toEqual(['start']);
+    expect(currentRecord().audioReady).toBe(false);
     expect(document.querySelector('.sl-learn-mark .sl-request-spinner')).toBeNull();
+    expect(document.body.textContent).toContain('اكتمل الاستماع');
     expect(buttonByText('نجرّب').disabled).toBe(false);
+    await click(buttonByText('نجرّب'));
+    expect(actionCalls('next')).toHaveLength(1);
+    expect(actionCalls('next')[0].audioCompleted).toBe(true);
     expect(currentRecord().audioReady).toBe(true);
+    expect(currentSession().status).toBe('completed');
   });
 
   it('recognizes cached pictures without load events and opens choices immediately after natural audio end', async () => {
@@ -234,9 +232,11 @@ describe('child-facing self-learning flow against the server contract', () => {
     expect(actionCalls('audio-ended')).toHaveLength(0);
     await click(buttonByText('أعد الصوت'));
     await finishAudio();
-    expect(currentRecord().audioReady).toBe(true);
+    expect(currentRecord().audioReady).toBe(false);
     expect(buttonByText('نجرّب').disabled).toBe(false);
     await click(buttonByText('نجرّب'));
+    expect(actionCalls('next')[0].audioCompleted).toBe(true);
+    expect(currentRecord().audioReady).toBe(true);
     expect(currentSession().status).toBe('completed');
   });
 
@@ -397,6 +397,128 @@ describe('child-facing self-learning flow against the server contract', () => {
     expect(currentRecord().correct).toBe(true);
   });
 
+  it('shows the prepared next exercise immediately, then preserves its completed voice across the save acknowledgement', async () => {
+    prepare([teachingStep(), choiceStep()]);
+    await mountAndStart(); await loadImages(); await finishAudio();
+    expect(document.querySelector('audio[preload="auto"]').getAttribute('src')).toBe('/door.mp3');
+    let release;
+    responseGate = { action: 'next', promise: new Promise(resolve => { release = resolve; }) };
+    await click(buttonByText('نجرّب'));
+    expect(currentSession().stepIndex).toBe(0);
+    expect(currentSession().steps).toHaveLength(1);
+    expect(currentRecord().audioReady).toBe(false);
+    expect(document.querySelector('[data-step-kind="listen-pick"][data-navigation-pending="true"]')).toBeTruthy();
+    expect(document.querySelector('.sl-counter').textContent).toBe('2 / 2');
+    expect(document.querySelector('.sl-request-status')).toBeNull();
+    expect(document.querySelector('.sl-correct-card')).toBeNull();
+    await loadImages();
+    const nextVoice = audios.at(-1);
+    await finishAudio();
+    expect(choiceButton('/door.webp').disabled).toBe(true);
+    await click(choiceButton('/door.webp'));
+    expect(actionCalls('answer')).toHaveLength(0);
+    const played = audios.length;
+
+    await act(async () => release());
+    responseGate = null;
+    expect(currentSession().stepIndex).toBe(1);
+    expect(currentSession().steps[0]).toMatchObject({ audioReady: true, completedAt: expect.any(String) });
+    expect(currentRecord().audioReady).toBe(false);
+    expect(document.querySelector('[data-navigation-pending]')).toBeNull();
+    expect(audios).toHaveLength(played);
+    expect(nextVoice.play).toHaveBeenCalledOnce();
+    expect(choiceButton('/door.webp').disabled).toBe(false);
+    await click(choiceButton('/door.webp'));
+    expect(actionCalls('answer')[0].audioCompleted).toBe(true);
+    expect(currentRecord().correct).toBe(true);
+  });
+
+  it('waits for the new teaching picture before playing a prepared successor voice', async () => {
+    prepare([teachingStep(), { ...teachingStep(), id: 'word-teach:window', kind: 'word-teach', imageUrl: '/window.webp', audioUrl: '/window.mp3', label: 'نَافِذَةٌ' }]);
+    await mountAndStart(); await loadImages(); await finishAudio();
+    const previousVoices = audios.length;
+    let release;
+    responseGate = { action: 'next', promise: new Promise(resolve => { release = resolve; }) };
+    await click(buttonByText('نجرّب'));
+    expect(document.querySelector('[data-step-kind="word-teach"][data-navigation-pending="true"]')).toBeTruthy();
+    expect(audios).toHaveLength(previousVoices);
+    await loadImages();
+    expect(audios).toHaveLength(previousVoices + 1);
+    expect(audios.at(-1).src).toBe('/window.mp3');
+    await act(async () => release());
+    responseGate = null;
+    expect(audios).toHaveLength(previousVoices + 1);
+  });
+
+  it('restores the saved step and stops the prepared voice if Next fails without recording exposure or progress', async () => {
+    prepare([teachingStep(), choiceStep()]);
+    await mountAndStart(); await loadImages(); await finishAudio();
+    let release;
+    const failure = new Promise(resolve => { release = resolve; });
+    send.mockImplementationOnce(async () => {
+      await failure;
+      lastError = 'تعذّر الحفظ.';
+      publish(envelope());
+      return null;
+    });
+    await click(buttonByText('نجرّب')); await loadImages();
+    expect(document.querySelector('[data-navigation-pending="true"]')).toBeTruthy();
+    const nextVoice = audios.at(-1);
+    const lateEnd = nextVoice.onended;
+    expect(currentSession().stepIndex).toBe(0);
+    await act(async () => release());
+    expect(document.querySelector('[data-step-kind="discover"]')).toBeTruthy();
+    expect(document.querySelector('[data-navigation-pending]')).toBeNull();
+    expect(nextVoice.pause).toHaveBeenCalled();
+    expect(document.querySelector('[role="alert"]').textContent).toContain('تعذّر الحفظ.');
+    expect(currentSession().steps).toHaveLength(1);
+    expect(currentRecord()).toMatchObject({ audioReady: false, completedAt: null });
+    expect(selfProgress(state, catalog).home.completedSteps).toBe(0);
+    await act(async () => lateEnd?.());
+    expect(buttonByText('نجرّب').disabled).toBe(true);
+    expect(actionCalls('answer')).toHaveLength(0);
+    expect(actionCalls('audio-ended')).toHaveLength(0);
+  });
+
+  it('ignores a prepared successor whose session or content identity does not match', async () => {
+    prepare([teachingStep(), choiceStep()]);
+    await mountAndStart(); await loadImages(); await finishAudio();
+    const value = envelope();
+    value.state.preparedNext.contentVersion = 'foreign';
+    await act(async () => publish(value));
+    let release;
+    responseGate = { action: 'next', promise: new Promise(resolve => { release = resolve; }) };
+    await click(buttonByText('نجرّب'));
+    expect(document.querySelector('[data-step-kind="discover"]')).toBeTruthy();
+    expect(document.querySelector('[data-navigation-pending]')).toBeNull();
+    expect(actionCalls('next')).toHaveLength(1);
+    await act(async () => release());
+    responseGate = null;
+    expect(currentSession().stepIndex).toBe(1);
+  });
+
+  it('drops a prepared step and its voice when the displayed learner changes', async () => {
+    prepare([teachingStep(), choiceStep()]);
+    await mountAndStart(); await loadImages(); await finishAudio();
+    let release;
+    send.mockImplementationOnce(() => new Promise(resolve => { release = resolve; }));
+    await click(buttonByText('نجرّب')); await loadImages();
+    const nextVoice = audios.at(-1), lateEnd = nextVoice.onended;
+    expect(document.querySelector('[data-navigation-pending="true"]')).toBeTruthy();
+    const another = envelope();
+    another.identity = { ...identity, id: '22222222-2222-4222-8222-222222222222' };
+    another.state = { version: null, session: null, preparedNext: null, progress: {} };
+    await act(async () => publish(another));
+    expect(document.querySelector('.sl-board')).toBeNull();
+    expect(nextVoice.pause).toHaveBeenCalled();
+    const audioCount = audios.length;
+    await act(async () => { lateEnd?.(); release(null); });
+    expect(document.querySelector('.sl-board')).toBeNull();
+    expect(audios).toHaveLength(audioCount);
+    expect(actionCalls('answer')).toHaveLength(0);
+    expect(actionCalls('audio-ended')).toHaveLength(0);
+  });
+
   it('keeps Exit open and the next step silent when a pending Next response arrives', async () => {
     prepare([
       teachingStep(),
@@ -407,7 +529,10 @@ describe('child-facing self-learning flow against the server contract', () => {
     responseGate = { action: 'next', promise: new Promise(resolve => { release = resolve; }) };
     await click(buttonByText('نجرّب'));
     expect(actionCalls('next')).toHaveLength(1);
+    await loadImages();
+    const pendingVoice = audios.at(-1);
     await click(document.querySelector('[aria-label="الخروج وحفظ مكاني"]'));
+    expect(pendingVoice.pause).toHaveBeenCalled();
     expect(document.querySelector('[role="dialog"][aria-label="حفظ مكاني"]')).toBeTruthy();
     const audioCount = audios.length;
 

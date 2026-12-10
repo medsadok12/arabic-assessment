@@ -41,3 +41,18 @@ it('يرفض استجابة تحميل قديمة إذا تغيّرت هوية �
   await act(async () => resolve(ok(envelope)));
   expect(api.data).toBeNull();
 });
+
+it('retries an ambiguous teaching Next with the exact UUID, version and audio report', async () => {
+  const advanced = { ...envelope, state: { version: 'two', session: { id: owner, stepIndex: 1 } } };
+  env.fetch.mockResolvedValueOnce(ok(envelope)).mockRejectedValueOnce(new Error('connection lost after save')).mockResolvedValueOnce(ok(advanced));
+  await act(async () => root.render(<Harness/>));
+  await act(async () => api.send({ action: 'next', sessionId: owner, stepId: 'discover:door', audioCompleted: true }));
+  expect(api.data).toEqual(envelope);
+  expect(api.canRetry).toBe(true);
+  const firstBody = env.fetch.mock.calls[1][1].body;
+  expect(JSON.parse(firstBody)).toMatchObject({ action: 'next', sessionId: owner, stepId: 'discover:door', audioCompleted: true, version: 'one', requestId: expect.any(String) });
+  await act(async () => api.retry());
+  expect(env.fetch.mock.calls[2][1].body).toBe(firstBody);
+  expect(api.data).toEqual(advanced);
+  expect(api.canRetry).toBe(false);
+});

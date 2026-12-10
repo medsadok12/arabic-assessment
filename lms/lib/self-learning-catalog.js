@@ -31,6 +31,7 @@ const SCHOOL_SCENE = { portraitUrl: '/picture-quest/school-scene-v1.webp', lands
 export function buildSelfLearningCatalog(bundle = {}, options = {}) {
   const content = bundle.content || {}, bank = content.pictureQuest || {}, sentenceConfig = content.sentenceConfig || {};
   const records = new Map(), topicMap = new Map(), topicByName = new Map(), gaps = [], steps = [], modules = [];
+  const stepVersions = new Map();
   const overrides = new Map(list(options.activities).map(activity => [activity.id, activity]));
   const override = id => overrides.get(id) || {};
   const globalImage = options.settings?.imageEnabled !== false;
@@ -131,7 +132,9 @@ export function buildSelfLearningCatalog(bundle = {}, options = {}) {
     const taught = new Map(), writtenModels = new Map(), wordChecks = new Map();
     const addStep = value => {
       const step = { moduleId: module.id, prompt: '', mediaEnabled: { image: true, audio: true }, assistance: { replay: true, model: true }, ...value };
-      step.contentVersion = selfLearningHash(step); steps.push(step); module.stepIds.push(step.id); return step.id;
+      step.contentVersion = selfLearningHash(step); steps.push(step); module.stepIds.push(step.id);
+      if (!stepVersions.has(step.id)) stepVersions.set(step.id, step.contentVersion);
+      return step.id;
     };
     const discover = word => {
       if (taught.has(word.id)) return taught.get(word.id);
@@ -193,12 +196,20 @@ export function buildSelfLearningCatalog(bundle = {}, options = {}) {
     }
     module.available = module.enabled && module.stepIds.length > 0;
     module.stepCount = module.stepIds.length;
-    module.contentVersion = selfLearningHash({ ...module, steps: module.stepIds.map(id => steps.find(step => step.id === id)?.contentVersion) });
+    module.contentVersion = selfLearningHash({ ...module, steps: module.stepIds.map(id => stepVersions.get(id)) });
     modules.push(module);
   }
   if (topicMap.has('home')) addGap('action-recording-unavailable', { moduleId: 'home', label: 'افتح الباب', detail: 'No current standalone action recording is supplied; no command comprehension step is claimed.' });
   const assets = { words, letters, sentences: sentenceAssets };
   const sources = list(bundle.sources).map(source => ({ ...source }));
-  const uniqueGaps = gaps.filter((gap, index, all) => all.findIndex(other => JSON.stringify(other) === JSON.stringify(gap)) === index);
+  // Preserve the first occurrence and its exact shape without serializing every
+  // pair of gaps again on each answer/Next request.
+  const seenGaps = new Set();
+  const uniqueGaps = gaps.filter(gap => {
+    const key = JSON.stringify(gap);
+    if (seenGaps.has(key)) return false;
+    seenGaps.add(key);
+    return true;
+  });
   return { schemaVersion: SELF_LEARNING_SCHEMA, version: selfLearningHash({ modules, steps }), modules, steps, assets, gaps: uniqueGaps, sources, summary: { modules: modules.filter(module => module.available).length, steps: steps.length, readyWords: words.filter(word => word.ready).length, words: words.length, sentences: sentenceAssets.filter(sentence => sentence.ready).length, gaps: uniqueGaps.length } };
 }

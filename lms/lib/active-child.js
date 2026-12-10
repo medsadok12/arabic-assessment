@@ -15,7 +15,7 @@ export const ACTIVE_CHILD_COOKIE = 'active_child';
  * helper instead of using the session's `user.id`/`user.email` directly —
  * otherwise all children under one family login collapse onto the same row.
  */
-export async function resolveActiveIdentity(user, admin, req = null) {
+export async function resolveActiveIdentity(user, admin, req = null, { includeVerification = false } = {}) {
   const self = {
     effectiveUserId: user.id,
     effectiveEmail: (user.email ?? '').toLowerCase(),
@@ -50,7 +50,7 @@ export async function resolveActiveIdentity(user, admin, req = null) {
 
   const { data: childRow } = await admin
     .from('students')
-    .select('id, full_name, age, grade')
+    .select(includeVerification ? 'id, full_name, age, grade, is_active' : 'id, full_name, age, grade')
     .eq('id', childId)
     .eq('parent_user_id', user.id)
     .maybeSingle();
@@ -63,5 +63,9 @@ export async function resolveActiveIdentity(user, admin, req = null) {
     effectiveUserId: childRow.id,
     effectiveEmail: childAuth.user.email.toLowerCase(),
     viewingChild: childRow,
+    // Server-only opt-in: journey authorization can validate this same fresh
+    // ownership/auth read without repeating both requests. Default callers do
+    // not receive the auth object, and callers must never serialize it.
+    ...(includeVerification ? { verifiedUser: childAuth.user } : {}),
   };
 }

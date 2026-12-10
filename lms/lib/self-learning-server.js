@@ -1,36 +1,19 @@
 import { cookies } from 'next/headers';
 import { ACTIVE_CHILD_COOKIE } from './active-child';
 import { isAdmin, isStaff, isSuspended, getRole } from './auth-role';
-import { journeyAuth, journeyBody, journeyJson, journeyFailure, JOURNEY_CONFIG_KEY } from './learning-journey-server';
+import { journeyAuth, journeyBody, journeyJson, journeyFailure } from './learning-journey-server';
 import { JOURNEY_PREFIX, journeyError, journeyUuid, journeyGrantKey, readJourneyRow, resolveJourneyAccess } from './learning-journey-access';
-import { loadSelfLearningSources, selfLearningCatalogFromSources } from './self-learning-sources';
-import { SELF_PREFIX, freshSelfState, selfStateKey, selfTrace, validateSelfAction, applySelfAction, moduleAvailable, publicSelfSession, selfProgress } from './self-learning-state';
+import { loadSelfContext } from './self-learning-context';
+import { SELF_PREFIX, freshSelfState, selfStateKey, selfTrace, validateSelfAction, applySelfAction, moduleAvailable, publicSelfSession, publicPreparedNextSession, selfProgress } from './self-learning-state';
 
 export { journeyJson as selfJson, journeyFailure as selfFailure };
 const list = value => Array.isArray(value) ? value : [];
-export const DEFAULT_SELF_SETTINGS = { enabled: true, soundEnabled: true, imageEnabled: true, motionEnabled: true, mascotEnabled: true };
+export { loadSelfContext, DEFAULT_SELF_SETTINGS } from './self-learning-context';
 
 async function selfIdentity(auth, req) {
   let cookieChild = null;
   try { cookieChild = cookies().get(ACTIVE_CHILD_COOKIE)?.value || null; } catch {}
   return resolveJourneyAccess(auth.user, auth.admin, req, { cookieChild });
-}
-
-export async function loadSelfContext(admin, identity) {
-  // Reuse the academy's existing independent controls, without returning its
-  // teacher lesson plans or copying native progress into the self state. JSON
-  // projection avoids transferring the large 343-goal reference on every tap.
-  const [config, bundle] = await Promise.all([
-    admin.from('game_settings').select('settings:settings->settings,activities:settings->activities').eq('game_id', JOURNEY_CONFIG_KEY).maybeSingle(),
-    loadSelfLearningSources(admin, { grade: identity.grade }),
-  ]);
-  if (config.error) throw journeyError('تعذّر قراءة إعدادات الرحلة الآن. أعد المحاولة.', 503);
-  const raw = config.data || {};
-  const settings = { ...DEFAULT_SELF_SETTINGS };
-  for (const key of Object.keys(settings)) if (typeof raw.settings?.[key] === 'boolean') settings[key] = raw.settings[key];
-  const loaded = selfLearningCatalogFromSources(bundle, { grade: identity.grade, settings, activities: list(raw.activities) });
-  const catalog = { ...loaded, modules: list(loaded.modules).map(module => ({ ...module, enabled: settings.enabled && module.enabled !== false })) };
-  return { settings, catalog, activityOverrides: list(raw.activities) };
 }
 
 function moduleSummary(module, catalog) {
@@ -52,9 +35,10 @@ function nativeActivities(context) {
 export function selfEnvelope(identity, row, context) {
   const state = row?.settings || freshSelfState(identity);
   if (state.learnerId !== identity.id || state.preview !== identity.preview) throw journeyError('تعارض في حساب الرحلة.', 409);
+  const session = state.sessions.find(session => session.id === state.activeSessionId);
   return { identity: { id: identity.id, name: identity.name, role: identity.role, preview: identity.preview }, settings: context.settings,
     catalog: { modules: context.catalog.modules.map(module => moduleSummary(module, context.catalog)), activities: nativeActivities(context), sources: context.catalog.sources || [], gaps: context.catalog.gaps || [] },
-    state: { version: row?.updated_at || null, session: publicSelfSession(state.sessions.find(session => session.id === state.activeSessionId), context.catalog), progress: selfProgress(state, context.catalog) } };
+    state: { version: row?.updated_at || null, session: publicSelfSession(session, context.catalog), preparedNext: publicPreparedNextSession(session, context.catalog), progress: selfProgress(state, context.catalog) } };
 }
 
 export async function changeSelfState(admin, identity, actorId, body, catalog, initialRow = undefined) {
@@ -91,14 +75,21 @@ export async function getSelfLearning(req) {
   return selfEnvelope(identity, row, context);
 }
 export async function postSelfLearning(req) {
-  const auth = await journeyAuth(), body = await journeyBody(req);
+  const began = performance.now();
+  const auth = await journeyAuth(), authEnd = performance.now(), body = await journeyBody(req);
   validateSelfAction(body);
-  const identity = await selfIdentity(auth, req);
+  const identity = await selfIdentity(auth, req), identityEnd = performance.now();
   const [context, initialRow] = await Promise.all([
     loadSelfContext(auth.admin, identity), readJourneyRow(auth.admin, selfStateKey(identity)),
   ]);
+  const contextEnd = performance.now();
   const row = await changeSelfState(auth.admin, identity, auth.user.id, body, context.catalog, initialRow);
-  return selfEnvelope(identity, row, context);
+  const writeEnd = performance.now(), envelope = selfEnvelope(identity, row, context), ended = performance.now();
+  // Durations only: no identities, answers, source content, request IDs or state.
+  // This separates actual backend latency from media/rendering delays in QA.
+  const ms = value => Math.round(value);
+  console.info('self-learning-timing', JSON.stringify({ action: body.action, authMs: ms(authEnd - began), identityMs: ms(identityEnd - authEnd), contextMs: ms(contextEnd - identityEnd), writeMs: ms(writeEnd - contextEnd), envelopeMs: ms(ended - writeEnd), totalMs: ms(ended - began), cache: context.contentRead || 'direct' }));
+  return envelope;
 }
 
 async function scopedRows(admin, prefix, teacherId) {

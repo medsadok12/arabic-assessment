@@ -54,7 +54,7 @@ vi.mock('./self-learning-sources', () => ({ loadSelfLearningSources: async () =>
 
 import * as api from '../app/api/learning-journey/self/route';
 import * as manage from '../app/api/learning-journey/self/manage/route';
-import { SELF_PREFIX, selfStateKey } from './self-learning-state';
+import { SELF_PREFIX, selfStateKey, publicPreparedNextSession } from './self-learning-state';
 import { journeyGrantKey } from './learning-journey-access';
 
 function fixture() {
@@ -93,6 +93,86 @@ beforeEach(() => {
 });
 
 describe('self learning server-owned journey', () => {
+  it('يفحص المسار الجلسة الحالية ويرفض الغائب والمعلق قبل قراءة المحتوى أو الكتابة', async () => {
+    db.user = null;
+    for (const body of [null, command('start', { moduleId: 'home', version: null })]) expect((await call(body)).status).toBe(401);
+    db.user = { ...db.users[PARENT], app_metadata: { role: 'student', suspended: true, status: 'suspended' } };
+    for (const body of [null, command('start', { moduleId: 'home', version: null })]) expect((await call(body)).status).toBe(401);
+    expect(db.sourceReads).toBe(0);
+    expect(db.writes).toHaveLength(0);
+  });
+  it.each(['discover', 'word-teach', 'letter-teach', 'sentence-teach'])('يحفظ انتهاء نموذج %s والانتقال مرة واحدة في الطلب نفسه', async kind => {
+    db.catalog.steps[0].kind = kind;
+    const data = await start();
+    const body = command('next', { sessionId: data.state.session.id, stepId: data.state.session.currentStep.id, version: data.state.version, audioCompleted: true });
+    const before = structuredClone(ownState());
+    expect((await send(data, 'next')).status).toBe(409);
+    db.fail = 'game_settings:update';
+    expect((await call(body)).status).toBe(503);
+    expect(ownState()).toEqual(before);
+    db.fail = null; db.conflictOnce = true;
+    const next = await call(body);
+    expect(next.status).toBe(200);
+    expect(next.body.state.session).toMatchObject({ stepIndex: 1, currentStep: { id: 'teach-b', audioReady: false } });
+    const session = ownState().settings.sessions[0], completed = session.steps[0];
+    expect(completed.audioReady).toBe(true);
+    expect(completed.completedAt).toBeTruthy();
+    expect(completed.exposures.map(item => item.kind)).toEqual(['model-offered', 'model-audio-reported-ended']);
+    expect(session.evidence).toHaveLength(0);
+    expect(session.events.filter(event => event.action === 'next')).toHaveLength(1);
+    const writes = db.writes.length;
+    expect((await call(body)).status).toBe(200);
+    expect(db.writes).toHaveLength(writes);
+    const { audioCompleted: _flag, ...differentBody } = body;
+    expect((await call(differentBody)).status).toBe(409);
+  });
+  it('يرفض انتقال النموذج المدمج عند تغير النسخة أو توقف الوسيط دون تغيير المحاولة', async () => {
+    const data = await start(), before = structuredClone(ownState());
+    for (const audioCompleted of [false, 'true', 1, null]) expect((await send(data, 'next', { audioCompleted })).status).toBe(400);
+    expect((await send(data, 'next', { audioCompleted: true, version: 'stale' })).status).toBe(409);
+    expect((await send(data, 'next', { audioCompleted: true, stepId: 'teach-b' })).status).toBe(409);
+    db.catalog.steps[0].mediaEnabled.audio = false;
+    expect((await send(data, 'next', { audioCompleted: true })).status).toBe(409);
+    db.catalog.steps[0].mediaEnabled.audio = true;
+    db.catalog.modules[0].contentVersion = 'changed';
+    expect((await send(data, 'next', { audioCompleted: true })).status).toBe(409);
+    expect(ownState()).toEqual(before);
+  });
+  it('يجهز شاشة تالية واحدة بلا حفظ أو كشف حل ولا يقبل إجاباتها قبل الانتقال', async () => {
+    let data = await start();
+    const saved = structuredClone(ownState()), session = ownState().settings.sessions[0];
+    const prepared = publicPreparedNextSession(session, db.catalog);
+    expect(prepared).toMatchObject({ id: session.id, moduleId: 'home', stepIndex: 1, currentStep: { id: 'teach-b', audioReady: false, canNext: false } });
+    expect(prepared.feedback).toBeNull();
+    expect(ownState()).toEqual(saved);
+    expect((await send(data, 'audio-ended', { stepId: prepared.currentStep.id })).status).toBe(409);
+    data = (await send(data, 'next', { audioCompleted: true })).body;
+    const choicePreview = publicPreparedNextSession(ownState().settings.sessions[0], db.catalog);
+    expect(choicePreview.currentStep.kind).toBe('listen-pick');
+    expect(choicePreview.currentStep.choices.every(choice => !choice.label && !choice.audioUrl && !['door', 'window'].includes(choice.id))).toBe(true);
+    for (const secret of ['correctChoiceId', 'correctTokenIds', 'private-source-ref', 'private-target']) expect(JSON.stringify(choicePreview)).not.toContain(secret);
+    data = (await send(data, 'next', { audioCompleted: true })).body;
+    expect(publicPreparedNextSession(ownState().settings.sessions[0], db.catalog)).toBeNull();
+    const step = data.state.session.currentStep;
+    data = (await send(data, 'answer', { choiceId: step.choices.find(choice => choice.imageUrl === '/b.png').id, audioCompleted: true })).body;
+    expect(publicPreparedNextSession(ownState().settings.sessions[0], db.catalog)).toBeNull();
+    data = (await send(data, 'help')).body;
+    expect(publicPreparedNextSession(ownState().settings.sessions[0], db.catalog)).toBeNull();
+    data = (await send(data, 'retry')).body;
+    data = (await send(data, 'answer', { choiceId: step.choices.find(choice => choice.imageUrl === '/a.png').id })).body;
+    expect(publicPreparedNextSession(ownState().settings.sessions[0], db.catalog)).toMatchObject({ stepIndex: 3, currentStep: { id: 'teach-letter' } });
+  });
+  it('لا يجهز شاشة من وحدة معطلة أو محتوى قديم أو نهاية غير محفوظة', async () => {
+    await start();
+    const session = ownState().settings.sessions[0];
+    const invalid = structuredClone(db.catalog); invalid.modules[0].contentVersion = 'changed';
+    expect(publicPreparedNextSession(session, invalid)).toBeNull();
+    invalid.modules[0].contentVersion = session.contentVersion; invalid.steps[1].mediaEnabled.audio = false;
+    expect(publicPreparedNextSession(session, invalid)).toBeNull();
+    expect(publicPreparedNextSession({ ...session, status: 'completed' }, db.catalog)).toBeNull();
+    expect(publicPreparedNextSession({ ...session, stepIndex: db.catalog.modules[0].stepIds.length - 1 }, db.catalog)).toBeNull();
+    expect(publicPreparedNextSession(null, db.catalog)).toBeNull();
+  });
   it.each([
     ['listen-pick', 'listen'], ['word-pick', 'listen'], ['letter-pick', 'letter'], ['sentence-build', 'sentence'],
   ])('يحفظ تقرير انتهاء الصوت مع إجابة %s دون طلب حفظ منفصل', async (kind, id) => {

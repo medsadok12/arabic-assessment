@@ -25,6 +25,12 @@ export async function middleware(request) {
   let supabaseResponse = NextResponse.next({ request });
   const { pathname } = request.nextUrl;
 
+  // This exact API authenticates every GET/POST in journeyAuth and refreshes
+  // session cookies in its route handler. It has no middleware-only page gate;
+  // checking the same session here adds a second serial auth round trip to
+  // every exercise tap. All pages and other API routes retain their checks.
+  if (pathname === '/api/learning-journey/self' && ['GET', 'POST'].includes(request.method)) return supabaseResponse;
+
   try {
     const supabase = createServerClient(
       process.env.NEXT_PUBLIC_SUPABASE_URL,

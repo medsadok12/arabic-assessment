@@ -25,7 +25,7 @@ export function freshSelfState(identity) { return { schemaVersion: 1, learnerId:
 
 export function validateSelfAction(body) {
   if (!body || typeof body !== 'object' || !ACTIONS.includes(body.action) || !journeyUuid(body.requestId)) throw journeyError('أعد المحاولة من النشاط.');
-  const fields = { start: ['moduleId'], resume: ['sessionId'], 'audio-ended': ['sessionId', 'stepId'], answer: ['sessionId', 'stepId', 'choiceId', 'tokenIds', 'audioCompleted'], next: ['sessionId', 'stepId'], help: ['sessionId', 'stepId', 'audioCompleted'], retry: ['sessionId', 'stepId'] }[body.action];
+  const fields = { start: ['moduleId'], resume: ['sessionId'], 'audio-ended': ['sessionId', 'stepId'], answer: ['sessionId', 'stepId', 'choiceId', 'tokenIds', 'audioCompleted'], next: ['sessionId', 'stepId', 'audioCompleted'], help: ['sessionId', 'stepId', 'audioCompleted'], retry: ['sessionId', 'stepId'] }[body.action];
   if (Object.keys(body).some(key => !['action', 'requestId', 'version', ...fields].includes(key))) throw journeyError('نتيجة النشاط يحفظها الخادم من إجابتك فقط.');
   if (Object.hasOwn(body, 'audioCompleted') && body.audioCompleted !== true) throw journeyError('تأكيد انتهاء التسجيل غير صالح.');
   if (body.version !== undefined && body.version !== null && (typeof body.version !== 'string' || body.version.length > 80)) throw journeyError('نسخة الحفظ غير صالحة.');
@@ -108,9 +108,11 @@ export function applySelfAction(input, body, { catalog, actorId, now = new Date(
       const record = stepRecord(session, step);
       if (!record || record.contentVersion !== step.contentVersion) throw journeyError('تغيّر محتوى الخطوة. افتح الرحلة مجددًا.', 409);
       if (Object.hasOwn(body, 'audioCompleted')) {
-        if (body.audioCompleted !== true || !['answer', 'help'].includes(body.action) || !INTERACTIVE_KINDS.has(step.kind)) throw journeyError('تأكيد التسجيل متاح مع محاولة النشاط فقط.');
+        const responseReport = ['answer', 'help'].includes(body.action) && INTERACTIVE_KINDS.has(step.kind);
+        const teachingReport = body.action === 'next' && isTeachingStep(step);
+        if (body.audioCompleted !== true || !responseReport && !teachingReport) throw journeyError('تأكيد التسجيل متاح مع محاولة النشاط أو متابعة النموذج فقط.');
         // The same player report as audio-ended, committed atomically with the
-        // response/help. The client must report only natural playback ending;
+        // response/help or teaching transition. Report only natural playback ending;
         // correctness remains server-owned, and any later failure saves neither.
         recordAudioCompletion(record, step, body.requestId, now);
       }
@@ -211,6 +213,30 @@ export function publicSelfSession(session, catalog) {
   }
   return { id: session.id, moduleId: session.moduleId, contentVersion: session.contentVersion, stepIndex: session.stepIndex, total: session.total,
     status: session.status, unavailable: !available, needsRestart: !available, currentStep, feedback, startedAt: session.startedAt, updatedAt: session.updatedAt };
+}
+
+/**
+ * Prepare only the immediately following public screen. This is presentation
+ * data, never a saved cursor, exposure or permission to submit its answers.
+ * Teaching models already disclose their target. Questions disclose no future
+ * screen until their current answer has been graded correct by the server.
+ */
+export function publicPreparedNextSession(session, catalog) {
+  if (!session || session.status !== 'active') return null;
+  const module = selfModule(catalog, session.moduleId);
+  if (!moduleAvailable(module, catalog) || module.contentVersion !== session.contentVersion) return null;
+  if (session.stepIndex + 1 >= module.stepIds.length) return null;
+  const step = currentPrivateStep(session, catalog), record = step && stepRecord(session, step);
+  if (!record || record.contentVersion !== step.contentVersion || !isTeachingStep(step) && !record.correct) return null;
+  // Clone the records before satisfying the next screen's prerequisites. The
+  // actual next command repeats all live-content and CAS checks before saving.
+  const projected = { ...session, stepIndex: session.stepIndex + 1,
+    steps: session.steps.map(item => item === record ? { ...item, completedAt: item.completedAt || session.updatedAt || session.startedAt } : item) };
+  const next = currentPrivateStep(projected, catalog);
+  if (!next) return null;
+  try { assertRequirements(projected, next); } catch { return null; }
+  beginStep(projected, next, session.updatedAt || session.startedAt);
+  return publicSelfSession(projected, catalog);
 }
 
 export function selfProgress(state, catalog) {

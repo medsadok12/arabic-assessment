@@ -24,6 +24,7 @@ from the existing teacher-reviewed journey and from native games and points.
       feedback: { kind, correct, assisted, choiceId, tokenIds, label, imageUrl, audioUrl },
       startedAt, updatedAt
     },
+    preparedNext: null, // or one public session projection at stepIndex + 1; never saved progress
     progress: {
       // [moduleId]: {status,completedSteps,totalSteps,independentResponses,assistedResponses,updatedAt}
     }
@@ -42,7 +43,8 @@ steps, it records exposure only. Module summaries retain `topicId`, `sourceTopic
 
 Public choices/tokens use stable opaque IDs and a stable shuffled order for the
 current session. Correct IDs, target metadata, requirements, raw source records
-and later steps are not returned. Listening choices have pictures without word
+are not returned. Only the next public screen can be prepared, under the rules
+below; no later sequence or answer key is returned. Listening choices have pictures without word
 labels or candidate pronunciation clips before answering. Correct feedback or
 explicit help can reveal the answer's image, text and audio. Instruction audio
 is distinct from the target/model audio.
@@ -60,21 +62,54 @@ request uses the same UUID/body. Reusing it for another action returns 409.
 | answer | `sessionId,stepId,choiceId` OR `tokenIds`; optional `audioCompleted:true` | Server validates against current private content. |
 | help | `sessionId,stepId`; optional `audioCompleted:true` | Save assistance before revealing the model/answer. |
 | retry | `sessionId,stepId` | Clear feedback while retaining prior errors and help. |
-| next | `sessionId,stepId` | Advance only after the required exposure or a correct response. |
+| next | `sessionId,stepId`; optional `audioCompleted:true` on a teaching step | Advance only after the required exposure or a correct response. |
 
 For interactive `listen-pick`, `word-pick`, `letter-pick` and `sentence-build`,
 the player enables a response after the current recording ends naturally. It
 sends `audioCompleted:true` with the first answer/help if completion is not yet
 saved, avoiding a standalone listening-save round trip. The server records the
 same listening exposure and grades/reveals in one atomic state transition. The
-flag must be literal true and is rejected on other actions, teaching steps, or
+flag must be literal true and is rejected on unrelated actions or
 missing/disabled audio. Invalid choices, stale content/version or a failed write
 persist neither completion nor an answer. Duplicate retries preserve both exactly
 once. Pausing, failing, blocking or stopping audio never creates the local report.
 If the child leaves a question before answering or asking for help, its unsent
 listening completion is not persisted; the saved place is unchanged and the
-recording is presented again on resume. Teaching/exposure steps still send their
-standalone `audio-ended` report and wait for acknowledgement before Next.
+recording is presented again on resume. Teaching/exposure steps also retain their
+natural completion locally and send `audioCompleted:true` with Next. The server
+records model exposure and advances atomically; a stale version/content, disabled
+recording or failed write saves neither. An ordinary Next without that report
+still requires previously saved completion. Standalone `audio-ended` remains
+supported for existing clients. Leaving a teaching screen before Next does not
+persist its locally held completion and its recording is presented again on resume.
+
+## Prepared transition — 2026-12-10
+
+`state.preparedNext` is at most one public session projection, at the immediately
+following index in the same session, module and content version. It is returned
+for a teaching screen or after a question's correct response has been saved. It
+is null for unanswered/wrong/help questions, unavailable or changed content, the
+last step and completed sessions. Preparing it does not change the saved cursor,
+records, exposures, evidence or completion counts. All choices remain opaque and
+use the same shuffle as the subsequent real step; private answers/source records
+are omitted by the ordinary public projection.
+
+After the current screen's natural-audio gate, Next can display that prepared
+screen while the authenticated Next command is saved. The client preloads only
+the prepared screen's image and recording assets. The new recording may start
+during the save, but answer/help/Next stay locked until the real response arrives.
+The acknowledged data and progress remain separate. Matching acknowledgement
+does not restart the recording or discard a natural end already reported locally.
+Failure rolls the display back, stops provisional audio and retains the existing
+same-UUID/body retry. Exit/account changes/unmount discard the provisional view;
+a late acknowledgement cannot dismiss an exit dialog or start audio behind it.
+
+The next command still rechecks fresh content, identity, current step, requirements
+and the exact saved version. A source change after preparation can therefore reject
+the transition. As with a current screen already on display, prepared media may
+briefly reflect its earlier snapshot until that check returns; rejected content
+is not accepted as a saved step or response. No optimistic correctness or module
+completion is displayed.
 
 Mutations return the same envelope. Stale session/step/content or state versions
 return 409; a foreign session is unavailable to the active learner. The existing
@@ -121,7 +156,35 @@ the new listening task, and historical item records do not always contain the
 exact image/audio versions needed for a comparable exemption. Points, visits,
 or old teacher observations never create a self-learning completion.
 
-## Interaction latency — 2026-12-09
+## Content reads and latency — 2026-12-10
+
+The server checks a read-only content snapshot fingerprint on every request.
+The database function reads exactly PQ, LC, Sentence Builder, Huroof, published
+Sami content and the journey's display/activity settings in one statement. Its
+fingerprint covers actual values, additions, removals and switches, not optional
+`updated_at` timestamps. An unchanged fingerprint permits reuse of a bounded
+server content/catalog cache; changed content returns a fresh snapshot. There is
+no time-based stale-content allowance and no learner state in this shared cache.
+The function is `SECURITY INVOKER`, executable only by the existing server service
+role; it cannot read/write a supplied learner key or modify native game data.
+
+If that named function is not installed, the loader uses the existing fresh
+source-read path. Other database errors fail closed instead of serving stale
+cached content. Pure catalog construction uses a single-pass gap deduplication
+and indexed step-version lookup while preserving content hashes. Fresh child
+ownership/auth results are reused within the same request rather than read twice;
+no identity is reused across requests. Per-phase timing logs contain durations,
+action and cache status only, without learner identifiers or answers.
+
+Only GET/POST at the exact `/api/learning-journey/self` path skip the duplicate
+middleware session lookup. The route still verifies the current user with
+`auth.getUser` and refreshes cookies through its SSR route client. All protected
+pages, nested endpoints, other APIs and methods retain their middleware behavior.
+
+## Earlier interaction latency fix — 2026-12-09
+
+The following records the earlier release. Its separate teaching acknowledgement
+and lack of a content cache are superseded by the 2026-12-10 contract above.
 
 The command envelope and server-owned grading are unchanged. The child shows a
 neutral pending selection immediately; it never shows success before the saved

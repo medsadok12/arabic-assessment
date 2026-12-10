@@ -18,8 +18,9 @@ vi.mock('./huroof-server', () => ({ loadHuroofLetters: async admin => {
 } }));
 
 import { loadSelfLearningSources, loadSelfLearningCatalog, selfLearningStoryWords } from './self-learning-sources';
+import { createSelfContextLoader, SELF_CONTENT_RPC } from './self-learning-context';
 import { loadLearningJourneySources } from './learning-journey-sources';
-import { buildSelfLearningCatalog } from './self-learning-catalog';
+import { buildSelfLearningCatalog, selfLearningHash } from './self-learning-catalog';
 import { writeStoryLearning } from './story-learning';
 
 class Query {
@@ -45,6 +46,104 @@ const storyContent = (audioEnabled = true, audioUrl = '/door.mp3') => writeStory
   imageEnabled: true, imageVocabulary: { enabled: true, audioEnabled, liftEnabled: true, items: [
     { id: 'door', enabled: true, word: 'بَابٌ', audioEnabled: true, audioUrl, liftEnabled: true, liftImageUrl: '/door.webp' },
   ] },
+});
+
+function currentSnapshot() {
+  const config = state.tables.game_settings.find(row => row.game_id === 'learning-journey:v1:config')?.settings || {};
+  return structuredClone({ config: { settings: config.settings, activities: config.activities },
+    game_settings: state.tables.game_settings.filter(row => ['picture-quest-word-bank-v1', 'picture-quest', 'sentence-builder', 'huroof'].includes(row.game_id)),
+    letter_catcher_words: state.tables.letter_catcher_words, lc_category_meta: state.tables.lc_category_meta,
+    huroof_letters: state.tables.huroof_letters, stories: state.tables.stories.filter(row => row.slug === 'where-is-the-red-ball' && row.status === 'published'),
+  });
+}
+function snapshotAdmin() {
+  return { ...admin, rpc: vi.fn(async (name, { known_fingerprint }) => {
+    expect(name).toBe(SELF_CONTENT_RPC);
+    const snapshot = currentSnapshot(), fingerprint = selfLearningHash(snapshot);
+    return { data: { fingerprint, snapshot: known_fingerprint === fingerprint ? null : snapshot }, error: null };
+  }) };
+}
+
+describe('fresh fingerprinted self-learning context', () => {
+  it('reuses the compiled catalog only after a current database fingerprint check', async () => {
+    const load = createSelfContextLoader(), remote = snapshotAdmin();
+    const direct = await load(admin, { grade: null });
+    const cold = await load(remote, { grade: null });
+    const comparable = catalog => ({ ...catalog, nativeCatalog: { ...catalog.nativeCatalog, loadedAt: null } });
+    expect(comparable(cold.catalog)).toEqual(comparable(direct.catalog));
+    expect(cold.settings).toEqual(direct.settings);
+    expect(cold.contentRead).toBe('cold');
+    const warm = await load(remote, { grade: null });
+    expect(warm.catalog).toBe(cold.catalog);
+    expect(warm.contentRead).toBe('warm');
+    expect(remote.rpc).toHaveBeenCalledTimes(2);
+    expect(remote.rpc.mock.calls[0][1]).toEqual({ known_fingerprint: null });
+    expect(remote.rpc.mock.calls[1][1].known_fingerprint).toMatch(/^[a-f0-9]{64}$/);
+    expect((await remote.rpc.mock.results[1].value).data.snapshot).toBeNull();
+  });
+
+  it('invalidates replacements, deletions and published switches without any updated_at change', async () => {
+    const load = createSelfContextLoader(), remote = snapshotAdmin();
+    const cold = await load(remote);
+    const word = context => context.catalog.assets.words.find(item => item.key === 'باب');
+    state.tables.stories[0].content = storyContent(true, '/replacement-without-timestamp.mp3');
+    const replaced = await load(remote);
+    expect(replaced.catalog).not.toBe(cold.catalog);
+    expect(word(replaced).audioUrl).toBe('/replacement-without-timestamp.mp3');
+    state.tables.stories[0].content = storyContent(false);
+    expect(word(await load(remote)).ready).toBe(false);
+    state.tables.stories[0].content = storyContent();
+    expect(word(await load(remote)).ready).toBe(true);
+    state.tables.stories[0].status = 'draft';
+    expect(word(await load(remote)).ready).toBe(false);
+    state.tables.stories = [];
+    expect(word(await load(remote)).ready).toBe(false);
+  });
+
+  it('fingerprints journey display controls and activity overrides with the sources', async () => {
+    const load = createSelfContextLoader(), remote = snapshotAdmin();
+    await load(remote);
+    state.tables.game_settings.push({ game_id: 'learning-journey:v1:config', settings: { settings: { soundEnabled: false }, activities: [] } });
+    const muted = await load(remote);
+    expect(muted.settings.soundEnabled).toBe(false);
+    expect(muted.catalog.assets.words.find(word => word.key === 'باب').ready).toBe(false);
+    state.tables.game_settings.at(-1).settings = { settings: { soundEnabled: true }, activities: [{ id: 'stories:story:sami', audioEnabled: false }] };
+    const activityMuted = await load(remote);
+    expect(activityMuted.settings.soundEnabled).toBe(true);
+    expect(activityMuted.catalog.assets.words.find(word => word.key === 'باب').ready).toBe(false);
+  });
+
+  it('never serves cached content on an RPC database error or malformed response', async () => {
+    const load = createSelfContextLoader(), remote = snapshotAdmin();
+    await load(remote);
+    remote.rpc.mockResolvedValueOnce({ data: null, error: { code: '42501', message: 'permission denied' } });
+    await expect(load(remote)).rejects.toMatchObject({ status: 503 });
+    remote.rpc.mockResolvedValueOnce({ data: { fingerprint: 'invalid', snapshot: null }, error: null });
+    await expect(load(remote)).rejects.toMatchObject({ status: 503 });
+    remote.rpc.mockResolvedValueOnce({ data: { fingerprint: '1'.repeat(64), snapshot: { config: {} } }, error: null });
+    await expect(load(remote)).rejects.toMatchObject({ status: 503 });
+  });
+
+  it('falls back to fresh direct reads only when this named function is not installed', async () => {
+    const load = createSelfContextLoader(), remote = snapshotAdmin();
+    remote.rpc.mockResolvedValue({ data: null, error: { code: 'PGRST202', message: `Could not find public.${SELF_CONTENT_RPC}` } });
+    expect((await load(remote)).contentRead).toBe('direct');
+    expect(state.queries).toHaveLength(8);
+    remote.rpc.mockResolvedValue({ data: null, error: { code: 'PGRST202', message: 'Could not find unrelated_function' } });
+    await expect(load(remote)).rejects.toMatchObject({ status: 503 });
+  });
+
+  it('keeps grade projections separate and refetches an unavailable snapshot instead of using another version', async () => {
+    const load = createSelfContextLoader({ maximumSnapshots: 1, maximumGrades: 1 }), remote = snapshotAdmin();
+    const first = await load(remote, { grade: 1 });
+    const second = await load(remote, { grade: 2 });
+    expect(second.catalog).not.toBe(first.catalog);
+    expect(second.contentRead).toBe('cold');
+    const absentFingerprint = 'f'.repeat(64);
+    remote.rpc.mockResolvedValueOnce({ data: { fingerprint: absentFingerprint, snapshot: null }, error: null });
+    expect((await load(remote, { grade: 2 })).catalog).toBe(second.catalog);
+    expect(remote.rpc.mock.calls.at(-1)[1]).toEqual({ known_fingerprint: null });
+  });
 });
 beforeEach(() => {
   state.queries = []; state.failures = new Set(); state.bytes = 0;
