@@ -21,6 +21,11 @@ export const SPORTS_AUDIO_WORDS = Object.freeze({
 });
 const assert = (condition, code) => { if (!condition) throw new Error(code); };
 const sha256 = bytes => createHash('sha256').update(bytes).digest('hex');
+// Azure can spell the same isolated noun with final ا instead of ى, or the
+// first noun of this exact compound with ه instead of ة. These two observed
+// full-label pairs are orthographic allowances, not phonetic/tanween proof.
+// Never generalize letter folding or remove repeated/extra words here.
+const asrSpellingAlternates = new Map([['مرمى', 'مرما'], ['كرة الطاولة', 'كره الطاولة']]);
 
 export function normalizeSportsAudioText(value) {
   return String(value ?? '').normalize('NFC').replace(/\p{M}|\u0640/gu, '')
@@ -32,10 +37,12 @@ export function sportsAudioLexicalProof(expected, result) {
   const best = result?.NBest?.[0];
   assert(result?.RecognitionStatus === 'Success' && typeof best?.Lexical === 'string', 'sports_audio_recognition_unavailable');
   const recognized = normalizeSportsAudioText(best.Lexical);
+  const orthographicEquivalent = asrSpellingAlternates.get(target) === recognized;
   // A compound label must be recognized in full, including its prepositions
   // and definite articles. Do not remove suffixes or match a word substring.
-  assert(/^[\p{Script=Arabic} ]+$/u.test(target) && target === recognized, 'sports_audio_lexical_mismatch');
-  return { text: recognized, confidence: Number.isFinite(best.Confidence) ? best.Confidence : null };
+  assert(/^[\p{Script=Arabic} ]+$/u.test(target) && (target === recognized || orthographicEquivalent), 'sports_audio_lexical_mismatch');
+  return { text: recognized, confidence: Number.isFinite(best.Confidence) ? best.Confidence : null,
+    ...(orthographicEquivalent ? { orthographicEquivalent: true } : {}) };
 }
 
 export async function validateSportsAudioAssets() {
@@ -69,7 +76,7 @@ export async function verifySportsAudioWords(files, { key, region, request = fet
   wait = ms => new Promise(resolve => setTimeout(resolve, ms)) }) {
   const failures = [];
   for (const file of files) {
-    let best;
+    let best, proof;
     try {
       let response;
       for (let attempt = 0; attempt < 2; attempt += 1) {
@@ -84,9 +91,10 @@ export async function verifySportsAudioWords(files, { key, region, request = fet
       assert(response.ok, 'sports_audio_speech_http_failed');
       const result = await response.json();
       best = result?.NBest?.[0];
-      sportsAudioLexicalProof(file.text, result);
+      proof = sportsAudioLexicalProof(file.text, result);
     } catch { failures.push(file.key); }
-    log(JSON.stringify({ key: file.key, text: normalizeSportsAudioText(best?.Lexical).slice(0, 120), confidence: Number.isFinite(best?.Confidence) ? best.Confidence : null }));
+    log(JSON.stringify({ key: file.key, text: normalizeSportsAudioText(best?.Lexical).slice(0, 120), confidence: Number.isFinite(best?.Confidence) ? best.Confidence : null,
+      ...(proof?.orthographicEquivalent ? { orthographicEquivalent: true } : {}) }));
   }
   assert(!failures.length, `sports_audio_lexical_checks_failed_${failures.join('_')}`);
 }

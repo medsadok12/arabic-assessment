@@ -7,6 +7,19 @@ describe('Independent sports recording identity', () => {
   it('accepts fully recognized compounds while ignoring only punctuation and vocalization', () => {
     expect(sportsAudioLexicalProof('قَفْزٌ بِالْحَبْلِ', recognition('قفز بالحبل.'))).toEqual({ text: 'قفز بالحبل', confidence: .95 });
   });
+  it.each([['مَرْمًى', 'مرما'], ['كُرَةُ الطَّاوِلَةِ', 'كره الطاولة']])('allows the exact observed ASR spelling pair %s → %s and preserves its text', (expected, actual) => {
+    expect(sportsAudioLexicalProof(expected, recognition(actual))).toEqual({ text: actual, confidence: .95, orthographicEquivalent: true });
+  });
+  it('does not extend spelling allowances to repeated labels, partial compounds, extra speech or other nouns', () => {
+    for (const actual of ['مرما مرما', 'المرما', 'مرما جديد', 'مرمي', 'رما']) {
+      expect(() => sportsAudioLexicalProof('مرمى', recognition(actual))).toThrow('sports_audio_lexical_mismatch');
+    }
+    for (const actual of ['كره', 'كرة', 'كره القدم', 'كره الطاولة كره الطاولة', 'هذه كره الطاولة', 'كرت الطاولة', 'كره الطاوله']) {
+      expect(() => sportsAudioLexicalProof('كرة الطاولة', recognition(actual))).toThrow('sports_audio_lexical_mismatch');
+    }
+    expect(() => sportsAudioLexicalProof('كرة', recognition('كره'))).toThrow('sports_audio_lexical_mismatch');
+    expect(() => sportsAudioLexicalProof('كرة القدم', recognition('كره القدم'))).toThrow('sports_audio_lexical_mismatch');
+  });
   it('rejects omitted compound words, wrong tools, repeated nouns and extra speech', () => {
     for (const actual of ['كرة', 'كرة القدم كرة القدم', 'هذه كرة القدم', 'كرة اليد']) {
       expect(() => sportsAudioLexicalProof('كرة القدم', recognition(actual))).toThrow('sports_audio_lexical_mismatch');
@@ -41,5 +54,13 @@ describe('Independent sports recording identity', () => {
         : { ok: true, status: 200, json: async () => recognition('مرمى') },
     });
     expect(calls).toBe(2); expect(waits).toEqual([2000]);
+  });
+  it('logs a permitted spelling alternate explicitly without changing the recognized words', async () => {
+    const logs = [];
+    await verifySportsAudioWords([{ key: 'goal', text: 'مرمى', wav: new Uint8Array([1]) }], {
+      key: 'test-only', region: 'eastus', log: entry => logs.push(JSON.parse(entry)),
+      request: async () => ({ ok: true, status: 200, json: async () => recognition('مرما') }),
+    });
+    expect(logs).toEqual([{ key: 'goal', text: 'مرما', confidence: .95, orthographicEquivalent: true }]);
   });
 });
