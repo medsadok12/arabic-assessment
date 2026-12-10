@@ -377,6 +377,68 @@
   },
   "verification": {
     "structural": true,
-    "live": false
+    "live": true,
+    "verifiedAt": "2026-12-10",
+    "officialUrl": "https://www.aarem.net/library/stories/%D9%82%D8%B7%D8%AA%D9%8A-mq3w0tbq",
+    "testedAssetCommit": "6977365d14a2edc5e0e0841cdd31a99f6a77f67c",
+    "deploymentId": "dpl_J6K5DNJ7isJo1qcpSmAHaunVeCk4",
+    "pageCount": 5,
+    "objectCount": 48,
+    "objectsPerPage": [
+      10,
+      9,
+      9,
+      10,
+      10
+    ],
+    "independentPathPages": [
+      1,
+      2,
+      3,
+      5
+    ],
+    "readAlong": {
+      "actualTimingsOnAllPages": true,
+      "wordCountsPerPage": [
+        13,
+        7,
+        18,
+        5,
+        20
+      ],
+      "observedHighlightedWordOnReplay": "عاد"
+    },
+    "interactions": {
+      "keyboardTargetsActivated": 48,
+      "nameMismatches": 0,
+      "pointerSamples": [
+        {
+          "page": 1,
+          "target": "bird"
+        },
+        {
+          "page": 2,
+          "target": "flower"
+        }
+      ],
+      "pointerSampleNameArrowAndAudioVerified": true,
+      "keyboardCoverageDoesNotAssertPointerTestingOfEveryAlphaMask": true
+    },
+    "replayGate": {
+      "verified": true,
+      "objectsRelocked": 10
+    },
+    "teacherEditor": {
+      "saveVerified": true,
+      "savedPageCount": 5,
+      "dbContentMatchesPrepared": true
+    },
+    "screenshots": {
+      "desktop": true
+    },
+    "mobileNotTested": true,
+    "limitations": [
+      "No live phone-device test was performed. All 48 target names were checked through Enter activation; actual pointer checks sampled the bird on page 1 and the flower on page 2, not every alpha-mask pixel. This is not a new detailed phonetic listening certification."
+    ]
   }
 }
