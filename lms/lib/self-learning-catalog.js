@@ -129,6 +129,10 @@ export function buildSelfLearningCatalog(bundle = {}, options = {}) {
     const module = { id: topic.id, topicId: topic.nativeTopicId || null, title: topic.title, mapImageUrl: topic.imageUrl || '', mapImageEnabled: topic.imageEnabled !== false, imageUrl: topic.imageEnabled !== false ? topic.imageUrl || '' : '', imageEnabled: topic.imageEnabled !== false, wordIds: [], sharedWordIds: [], sentenceIds: [], stepIds: [], available: false, enabled: topic.enabled !== false, sourceRefs: [], ...(topic.imageEnabled !== false && topic.id === 'home' ? { scene: { ...HOME_SCENE } } : topic.imageEnabled !== false && topic.id === 'school' ? { scene: { ...SCHOOL_SCENE } } : {}) };
     const pool = words.filter(word => word.ready && word.topicIds.includes(topic.id));
     pool.sort((a, b) => topic.id === 'home' ? (HOME_ORDER.indexOf(a.key) < 0 ? 100 : HOME_ORDER.indexOf(a.key)) - (HOME_ORDER.indexOf(b.key) < 0 ? 100 : HOME_ORDER.indexOf(b.key)) : Number(readyLessons.some(lesson => lesson.targetWordId === b.id)) - Number(readyLessons.some(lesson => lesson.targetWordId === a.id)));
+    if (module.imageEnabled && isLegacyJourneyPicture(module.mapImageUrl)) {
+      module.mapImageUrl = pool[0]?.imageUrl || '';
+      module.imageUrl = module.mapImageUrl;
+    }
     module.wordIds = pool.map(word => word.id); module.sharedWordIds = pool.filter(word => word.topicIds.length > 1).map(word => word.id);
     if (!module.imageUrl && module.imageEnabled) module.imageUrl = pool[0]?.imageUrl || '';
     const taught = new Map(), writtenModels = new Map(), wordChecks = new Map();

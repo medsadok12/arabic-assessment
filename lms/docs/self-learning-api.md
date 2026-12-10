@@ -190,6 +190,8 @@ conflicts; no recording, word, answer, native image URL or learner row is edited
 House, rug and stairs have versioned journey-only WebP alternatives. A remaining
 legacy placeholder without a suitable picture cannot make a word ready.
 
+World cards using those legacy default SVGs also use their first ready noun's
+realistic image. Custom world artwork and its independent switch are preserved.
 The same projected picture is used by discovery, written-word/letter teaching,
 choices and feedback. A simple two-word demonstrative with an old default image
 uses its target noun's picture too. Ownership/action scenes and teacher-supplied

@@ -174,6 +174,20 @@ describe('self learning content projection', () => {
     expect(home.scene).toBeUndefined();
   });
 
+  it('shows a realistic world-card picture instead of a legacy default while preserving custom artwork and disabling', () => {
+    const input = bundle();
+    input.content.pictureQuest.topics[0].map_image_url = '/picture-quest/curriculum-v1/home-01.svg';
+    input.content.pictureQuest.words[0].image_url = '/picture-quest/home-learning-v2/01.svg';
+    const before = structuredClone(input);
+    expect(buildSelfLearningCatalog(input).modules.find(module => module.id === 'home')).toMatchObject({ mapImageUrl: '/lc-door.webp', imageUrl: '/lc-door.webp' });
+    expect(input).toEqual(before);
+    input.content.pictureQuest.topics[0].mapImageEnabled = false;
+    expect(buildSelfLearningCatalog(input).modules.find(module => module.id === 'home')).toMatchObject({ mapImageUrl: '/picture-quest/curriculum-v1/home-01.svg', imageEnabled: false });
+    input.content.pictureQuest.topics[0].mapImageEnabled = true;
+    input.content.pictureQuest.topics[0].map_image_url = '/teacher-world-art.webp';
+    expect(buildSelfLearningCatalog(input).modules.find(module => module.id === 'home').mapImageUrl).toBe('/teacher-world-art.webp');
+  });
+
   it('extracts only enabled word media from current published story settings', () => {
     const content = writeStoryLearning('<p>قصة</p>', { imageEnabled: true, imageVocabulary: { enabled: true, audioEnabled: true, liftEnabled: true, items: [{ id: 'door', enabled: true, word: 'بابٌ', audioEnabled: true, audioUrl: '/door.mp3', liftEnabled: true, liftImageUrl: '/door.webp' }] } });
     expect(selfLearningStoryWords({ id: 's', status: 'published', content })).toMatchObject([{ id: 'door', word: 'بابٌ', audioUrl: '/door.mp3', imageUrl: '/door.webp' }]);
