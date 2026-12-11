@@ -1,0 +1,34 @@
+{
+  "url": "https://www.aarem.net/library/stories/%D9%85%D8%B1%D9%8A%D9%85-%D9%88%D8%A7%D9%84%D8%B2%D9%87%D8%B1%D8%A9-mvge0pe1",
+  "featureCommit": "e5599fe02b13abc1d9aeab22880c577393a6c041",
+  "touchAction": "pan-y pinch-zoom",
+  "initialGate": "locked",
+  "afterNarrationGate": "ready",
+  "afterNextPage": {
+    "page": 2,
+    "swipe": "locked",
+    "visual": "ready"
+  },
+  "afterPreviousPage": 1,
+  "objectSelection": {
+    "id": "maryam",
+    "label": "بِنْتٌ"
+  },
+  "physicalTouchGestureTested": false,
+  "schemaVersion": 1,
+  "date": "2026-12-11",
+  "scope": "Shared StoryFlipBook: all story pages and modes",
+  "deployment": {
+    "id": "dpl_AuEyWGHPjsmtpXyv3akHL6aKiaC3",
+    "state": "READY",
+    "officialDomain": "www.aarem.net"
+  },
+  "tests": {
+    "passed": 145,
+    "files": 11,
+    "newSwipeCases": 25,
+    "environment": "jsdom touch-event simulation"
+  },
+  "physicalIPhoneOrIPadTested": false,
+  "databaseContentChanged": false
+}
