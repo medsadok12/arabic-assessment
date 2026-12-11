@@ -481,6 +481,8 @@ export default function StoryImageVocabulary({ contentRef, contentKey, config, a
   return <>
     <style dangerouslySetInnerHTML={{__html:STORY_IMAGE_VOCABULARY_CSS}} />
     <div ref={layerRef} className="story-image-vocabulary-layer" data-story-image-vocabulary
+      data-story-visual-pending={liftRequested && !liftReady && !liftAssets.failed ? 'true' : undefined}
+      data-story-visual-fallback={liftAssets.failed ? 'true' : undefined}
       data-story-interactions-locked={String(locked)}
       data-story-image-playing={!locked && playingId || undefined} data-story-word-audio-playing={!locked && playingId || undefined}
       aria-hidden={failed || imageReady ? undefined : true}>

@@ -112,11 +112,13 @@ export default function StoryReadAlong({ html, enabled = false, activeWord = -1,
   const imageScene=learning.imageEnabled ? learning.imageScene : undefined;
   const useBalanced = balanced || paged;
   const needsWords = enabled || paged || !!imageVocabulary?.enabled;
-  const [clean, setClean] = useState(() => preparedPages.get(preparedKey(html,needsWords,useBalanced)) ?? null);
+  const markupKey = preparedKey(html,needsWords,useBalanced);
+  const [prepared, setPrepared] = useState(() => ({key:markupKey,markup:preparedPages.get(markupKey) ?? null}));
+  const clean = prepared.key === markupKey ? prepared.markup : null;
   const readingStyle=useMemo(()=>({...style,...storyReadingStyle(html)}),[html,style]);
   const safeMarkup = useMemo(() => ({ __html: clean || '' }), [clean]);
-  useEffect(() => {
-    setClean(prepareMarkup(html,needsWords,useBalanced));
+  useClientLayoutEffect(() => {
+    setPrepared({key:markupKey,markup:prepareMarkup(html,needsWords,useBalanced)});
   }, [html, needsWords, useBalanced]);
 
   useClientLayoutEffect(() => {
@@ -160,9 +162,9 @@ export default function StoryReadAlong({ html, enabled = false, activeWord = -1,
       {paged && <style>{STORY_READING_PAGER_CSS}</style>}
       {clean === null
         ? <div {...props} ref={rootRef} className={[className, useBalanced && 'story-balanced-content', paged && 'story-reading-paged'].filter(Boolean).join(' ') || undefined} data-story-balanced={String(useBalanced)} data-story-paged={String(paged)} data-story-active-word={enabled ? activeWord : -1}
-            data-story-read-along={String(enabled)} style={{ ...readingStyle, whiteSpace: 'pre-line' }}>{htmlToText(html)}</div>
+            data-story-read-along={String(enabled)} data-story-markup-ready="false" style={readingStyle} />
         : <div {...props} ref={rootRef} className={[className, useBalanced && 'story-balanced-content', paged && 'story-reading-paged'].filter(Boolean).join(' ') || undefined} data-story-balanced={String(useBalanced)} data-story-paged={String(paged)} data-story-active-word={enabled ? activeWord : -1}
-            data-story-read-along={String(enabled)} style={readingStyle} dangerouslySetInnerHTML={safeMarkup} />}
+            data-story-read-along={String(enabled)} data-story-markup-ready="true" style={readingStyle} dangerouslySetInnerHTML={safeMarkup} />}
       {clean !== null && imageScene?.enabled ? <StorySceneLayers key={clean} contentRef={rootRef} config={imageScene}
         active={imageVocabularyActive} locked={imageVocabularyLocked} sound={vocabularySound} onInteract={onVocabularyInteract}
         onAudioStop={onVocabularyAudioStop} resolveAudioSource={resolveAudioSource} /> : clean !== null && imageVocabulary?.enabled && <StoryImageVocabulary contentKey={clean}

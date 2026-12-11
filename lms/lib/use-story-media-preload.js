@@ -9,7 +9,9 @@ function sourceUrl(value) {
   const source=value.replace(/&amp;/g,'&');
   try {
     const url=new URL(source,window.location.href);
-    return url.protocol==='https:' ? url.href : null;
+    const localDevelopment=url.protocol==='http:' && url.origin===window.location.origin
+      && /^(localhost|127\.0\.0\.1|\[::1\])$/.test(window.location.hostname);
+    return url.protocol==='https:' || localDevelopment ? url.href : null;
   } catch {return null;}
 }
 
@@ -22,6 +24,11 @@ export function storyMediaWindow(pages, pageAudio, learning, current, sound=true
     if(learning[index]?.imageEnabled!==false) {
       for(const match of html.matchAll(/<img\b[^>]*\bsrc\s*=\s*["']([^"']+)["']/gi)) {
         const source=sourceUrl(match[1]);if(source)images.add(source);
+      }
+      // يطبع القارئ خلفية المحرر كصورة عادية؛ جهّز مرجعها أيضًا قبل الوصول إليها.
+      for(const match of html.matchAll(/<[^>]+\bdata-sp-layout\s*=\s*["']img-bg["'][^>]*>/gi)) {
+        const picture=match[0].match(/\bdata-sp-img\s*=\s*["']([^"']+)["']/i);
+        const source=sourceUrl(picture?.[1]);if(source)images.add(source);
       }
     }
     if(sound && pageAudio[index])audio.add(pageAudio[index]);
@@ -83,6 +90,9 @@ export function useStoryMediaPreload({pages,pageAudio,learning,current,sound=tru
   const media=useMemo(()=>enabled ? storyMediaWindow(pages,pageAudio,learning,current,sound) : {images:[],audio:[],markup:[]},
     [pages,pageAudio,learning,current,sound,enabled]);
   const key=useMemo(()=>JSON.stringify(media),[media]);
+  const currentImages=useMemo(()=>new Set(enabled && current>=0 && current<pages.length
+    ? storyMediaWindow([pages[current]],[],[learning[current]],0,false).images : []),
+    [pages,learning,current,enabled]);
   const dispose=entry=>{
     entry.controller?.abort();
     if(entry.url)URL.revokeObjectURL(entry.url);
@@ -92,9 +102,12 @@ export function useStoryMediaPreload({pages,pageAudio,learning,current,sound=tru
     const wanted=new Set([...media.images,...media.audio]);
     for(const [source,entry] of cache.current)if(!wanted.has(source)){dispose(entry);cache.current.delete(source);}
     for(const source of media.images) {
-      if(cache.current.has(source))continue;
-      const image=new Image();image.decoding='async';
+      const priority=currentImages.has(source) ? 'high' : 'low';
+      const existing=cache.current.get(source);
+      if(existing?.image) { existing.image.fetchPriority=priority; continue; }
+      const image=new Image();image.decoding='async';image.fetchPriority=priority;
       cache.current.set(source,{image});image.src=source;
+      // تُحفظ الصورة المفكوكة في النافذة عند التقدم والرجوع، دون طلب أو فك ثانٍ.
       image.decode?.().catch(()=>{});
     }
     for(const source of media.audio) {

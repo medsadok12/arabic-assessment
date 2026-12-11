@@ -9,17 +9,32 @@ import { useStoryFullscreen } from '../lib/use-story-fullscreen';
 import { hasStoryVocabulary, readableStoryPage, readStoryLearning } from '../lib/story-learning';
 import StoryVocabularyPopup from './StoryVocabularyPopup';
 import { useStoryMediaPreload } from '../lib/use-story-media-preload';
+import { useStoryPageVisualReady } from '../lib/use-story-page-visual-ready';
 
 /* ── صفحة واحدة ── */
 const StoryNarrationContext = createContext(null);
 const StoryPage = forwardRef(function StoryPage({ html, pageNum, total, isRight, mirrorX }, ref) {
   const narr = useContext(StoryNarrationContext);
+  const frameRef = useRef(null);
+  const setFrame = useCallback(node => {
+    frameRef.current = node;
+    if (typeof ref === 'function') ref(node);
+    else if (ref) ref.current = node;
+  }, [ref]);
+  const visual = useStoryPageVisualReady(frameRef,html,{enabled:!!narr?.quiet});
+  const visualReady = !narr?.quiet || visual.status === 'ready';
+  useEffect(() => {
+    narr?.registerVisualState?.(pageNum - 1,html,{status:visual.status,retry:visual.retry});
+  }, [narr?.registerVisualState,pageNum,html,visual.status,visual.retry]);
   const narration = narr?.stateOf(pageNum - 1);
   const receivePager = useCallback(controller => narr?.registerReadingPager?.(pageNum - 1, controller), [narr?.registerReadingPager, pageNum]);
   const receiveWordAudio = useCallback(stop => narr?.registerWordAudioStop?.(pageNum - 1, stop), [narr?.registerWordAudioStop, pageNum]);
   return (
-    <div ref={ref} data-story-page={pageNum - 1} style={{ overflow: 'hidden', background: 'transparent', height: narr?.quiet ? '100%' : undefined }}>
-      <div className={narr?.quiet ? 'sfb-quiet-sheet' : undefined} style={{
+    <div ref={setFrame} data-story-page={pageNum - 1} data-story-page-visual={visual.status}
+      style={{ position:'relative',overflow: 'hidden', background: 'transparent', height: narr?.quiet ? '100%' : undefined }}>
+      <div className={narr?.quiet ? 'sfb-quiet-sheet' : undefined} aria-hidden={!visualReady || undefined}
+        inert={!visualReady ? '' : undefined} style={{
+        opacity:visualReady ? 1 : 0,pointerEvents:visualReady ? undefined : 'none',
         background: '#fffdf5',
         height: '100%',
         padding: '14px 16px 32px',
@@ -38,7 +53,7 @@ const StoryPage = forwardRef(function StoryPage({ html, pageNum, total, isRight,
               borderRight: isRight ? 'none' : '1px solid #e8d9b8',
             }),
       }}>
-        <StoryReadAlong balanced paged={!!narr?.quiet} onReadingPager={receivePager}
+        <StoryReadAlong key={visual.attempt} balanced paged={!!narr?.quiet} onReadingPager={receivePager}
           initialReadingAnchor={narr?.getReadingAnchor?.(pageNum - 1) || 0}
           style={{ flex: '1 1 auto', minHeight: 0 }} html={html}
           enabled={narration?.readAlong} activeWord={narration?.activeWord ?? -1}
@@ -56,6 +71,9 @@ const StoryPage = forwardRef(function StoryPage({ html, pageNum, total, isRight,
           {displayNumber(pageNum)} / {displayNumber(total)}
         </div>}
       </div>
+      {!visualReady && <div className="sfb-page-preparing" role="status">
+        {visual.status === 'error' ? <><p>تعذّر تحميل الصورة.</p><button type="button" onClick={visual.retry}>إعادة المحاولة</button></> : 'تجهيز الصفحة…'}
+      </div>}
     </div>
   );
 });
@@ -63,6 +81,11 @@ const StoryPage = forwardRef(function StoryPage({ html, pageNum, total, isRight,
 /* ── أزرار التنقل ثلاثية الأبعاد (رجوع/التالي/انتهيت) — بنفس روح زر الاستماع:
       حافة سفلية أغمق + ظل، وتغوص عند الضغط. لون «التالي» = لون القصة نفسها ── */
 const NAV_CSS = `
+  .sfb-page-preparing { position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    gap:12px;color:#1A2B4A;font:700 1rem/1.8 var(--font-naskh),serif;background:#fff; }
+  .sfb-page-preparing p { margin:0; }
+  .sfb-page-preparing button { min-height:44px;padding:8px 20px;border:1px solid #1A2B4A;border-radius:12px;
+    background:#fff;color:#1A2B4A;font:inherit;cursor:pointer; }
   .sfb-quiet { --story-reading-size:1.55rem; }
   .sfb-quiet .sfb-page-area-inner { transform:none; touch-action:pan-x; }
   .sfb-quiet .sfb-fullscreen-header { border-bottom:none; padding-top:calc(4px + env(safe-area-inset-top,0px)); padding-bottom:0; }
@@ -247,9 +270,8 @@ export default function StoryFlipBook({
   const touchStart = useRef(null);
   const pageAreaRef = useRef(null);
   const [current, setCurrent] = useState(0);
-  const prepareNearbyMedia=useMemo(()=>vocabularyMode && learning.some(page=>hasStoryVocabulary(page) || page.imageVocabulary?.enabled || page.imageScene?.enabled),[vocabularyMode,learning]);
   const resolveAudioSource=useStoryMediaPreload({pages,pageAudio,learning,current,sound:audioEnabled,
-    enabled:prepareNearbyMedia});
+    enabled:vocabularyMode});
   const currentRef = useRef(current);
   currentRef.current = current;
   const [vocabularyPage, setVocabularyPage] = useState(null);
@@ -272,6 +294,20 @@ export default function StoryFlipBook({
   useEffect(() => { if (isImmersive && !readingStarted) setVocabularyPage(null); }, [isImmersive,readingStarted]);
   const readingPagers = useRef(new Map());
   const pendingPartNarration = useRef(null);
+  const visualPages = useRef(new Map());
+  const pendingVisualNarration = useRef(null);
+  const [visualVersion,refreshVisualState] = useState(0);
+  const registerVisualState = useCallback((page,html,state) => {
+    const previous = visualPages.current.get(page);
+    if (previous?.html === html && previous.status === state.status && previous.retry === state.retry) return;
+    visualPages.current.set(page,{html,...state});
+    refreshVisualState(value=>value+1);
+  }, []);
+  const visualStateOf = page => visualPages.current.get(page)?.html === pages[page] ? visualPages.current.get(page) : null;
+  const isVisualReady = page => !quiet || visualStateOf(page)?.status === 'ready';
+  const currentVisual = visualStateOf(current);
+  const currentVisualReady = isVisualReady(current);
+  useEffect(() => { pendingVisualNarration.current = null; }, [storyId,learningKey]);
   const quietMenuRef = useRef(null);
   const [,refreshReadingPager] = useState(0);
   const registerReadingPager = useCallback((page, controller) => {
@@ -378,11 +414,22 @@ export default function StoryFlipBook({
   });
   const narrationRef = useRef(narr);
   narrationRef.current = narr;
-  const canInteract = page => narr.canInteract(page)
-    || (manualRead.scope === manualScope && manualRead.pages.has(page));
+  useEffect(() => {
+    if (!isImmersive) return;
+    const hide = () => {
+      if (!document.hidden) return;
+      pendingVisualNarration.current = null;
+      pendingPartNarration.current = null;
+      stopWordAudio(); narrationRef.current.pause(); setReadingStarted(false);
+    };
+    document.addEventListener('visibilitychange',hide);
+    return () => document.removeEventListener('visibilitychange',hide);
+  }, [isImmersive,stopWordAudio]);
+  const canInteract = page => (!isImmersive || readingStarted) && isVisualReady(page) && (narr.canInteract(page)
+    || (manualRead.scope === manualScope && manualRead.pages.has(page)));
   const hasInteractivePage = page => hasStoryVocabulary(learning[page]) || (learning[page]?.imageEnabled
     && (learning[page].imageVocabulary?.enabled || learning[page].imageScene?.enabled));
-  const canConfirmRead = page => hasInteractivePage(page) && !canInteract(page)
+  const canConfirmRead = page => isVisualReady(page) && hasInteractivePage(page) && !canInteract(page)
     && (!audioEnabled || !narr.stateOf(page).hasAudio || narr.stateOf(page).failed);
   const manualConfirmationPending = (!quiet || !!currentReading) && !hasNextPart && visiblePages.some(canConfirmRead);
   const confirmManualRead = () => {
@@ -397,6 +444,7 @@ export default function StoryFlipBook({
     if (fullscreen.fullscreen) { wasFullscreen.current = true; return; }
     if (wasFullscreen.current) {
       wasFullscreen.current = false;
+      pendingVisualNarration.current = null;
       stopWordAudio();
       narrationRef.current.pause();
       setReadingStarted(false);
@@ -404,6 +452,7 @@ export default function StoryFlipBook({
   }, [isImmersive, fullscreen.fullscreen,stopWordAudio]);
 
   const beginReading = (requestFullscreen = true) => {
+    if (!currentVisualReady) { if (currentVisual?.status === 'error') currentVisual.retry?.(); return; }
     stopWordAudio();
     setFullscreenFailed(false);
     setHasBegun(true);
@@ -425,12 +474,14 @@ export default function StoryFlipBook({
     });
   };
   const leaveReading = () => {
+    pendingVisualNarration.current = null;
     stopWordAudio();
     setVocabularyPage(null);
     narr.stop();
     void fullscreen.exit();
   };
   const replayCompletedNarration = () => {
+    if (!currentVisualReady) return;
     const state = narr.stateOf(current);
     // Screen taps never interrupt an unfinished recording. Starting a replay
     // synchronously clears readingComplete, so repeated taps cannot restart it.
@@ -447,9 +498,10 @@ export default function StoryFlipBook({
     <PageListenButton state={narr.stateOf(p)} onClick={() => { stopWordAudio(); quietMenuRef.current?.removeAttribute('open'); narr.toggle(p); }} pageNumber={p + 1} variant={variant} />
   );
   const navigateReading = useCallback((dir, confirmedVocabulary = false) => {
+    if (dir === 'next' && !isVisualReady(current)) return;
     stopWordAudio();
     quietMenuRef.current?.removeAttribute('open');
-    const pager = quiet ? readingPagers.current.get(current)?.controller : null;
+    const pager = quiet && isVisualReady(current) ? readingPagers.current.get(current)?.controller : null;
     const snapshot = pager?.snapshot?.();
     if (snapshot && (dir === 'next' ? snapshot.canNext : snapshot.canPrevious)) {
       if (narr.stateOf(current).playing) narr.pause();
@@ -472,10 +524,20 @@ export default function StoryFlipBook({
     pendingPartNarration.current = null;
     if (isImmersive && audioEnabled) {
       const nextPage = current + (dir === 'next' ? 1 : -1);
-      if (nextPage >= 0 && nextPage < totalPages && narr.stateOf(nextPage).hasAudio) narr.start(nextPage, true);
+      if (nextPage >= 0 && nextPage < totalPages && narr.stateOf(nextPage).hasAudio) {
+        narr.pause();
+        pendingVisualNarration.current = {page:nextPage,scope:learningKey};
+      } else pendingVisualNarration.current = null;
     }
     safeFlip(dir);
-  }, [quiet, current, narr, safeFlip, isImmersive, audioEnabled, totalPages, learning, vocabularyMode,stopWordAudio,manualRead,manualScope,hasNextPart]);
+  }, [quiet, current, narr, safeFlip, isImmersive, audioEnabled, totalPages, learning, vocabularyMode,stopWordAudio,manualRead,manualScope,hasNextPart,learningKey]);
+  useEffect(() => {
+    const pending = pendingVisualNarration.current;
+    if (!pending || pending.page !== current || pending.scope !== learningKey || !readingStarted || !audioEnabled
+      || !isVisualReady(current) || document.hidden) return;
+    pendingVisualNarration.current = null;
+    narrationRef.current.start(current,true);
+  }, [current,visualVersion,readingStarted,audioEnabled,learningKey]);
   const continueVocabulary = () => {
     if (vocabularyPage !== current) { setVocabularyPage(null); return; }
     vocabularyRead.current.add(current);
@@ -493,6 +555,7 @@ export default function StoryFlipBook({
   const narrationPending = vocabularyPending && audioEnabled && narr.stateOf(current).hasAudio
     && !canInteract(current) && !narr.stateOf(current).failed && !hasNextPart;
   const finishReading = () => {
+    if (!currentVisualReady) return;
     if (confirmManualRead()) return;
     if (vocabularyPending) {
       if (!narrationPending) { narr.pause(); setVocabularyPage(current); }
@@ -502,8 +565,8 @@ export default function StoryFlipBook({
   };
   const narrationContext = { ...narr, canInteract, quiet, registerReadingPager, getReadingAnchor,
     registerWordAudioStop, imageVocabularySeen:imageVocabularySeen.current,
-    wordSound:audioEnabled, wordInteractionsActive:!isImmersive || readingStarted,
-    wordVisiblePages:visiblePages, resolveAudioSource };
+    wordSound:audioEnabled, wordInteractionsActive:true,
+    registerVisualState,wordVisiblePages:visiblePages, resolveAudioSource };
   // react-pageflip rebuilds its page collection when children change. Keep the
   // collection stable while the context updates only each page's spoken word.
   const bookPages = useMemo(() => pages.map((html, i) => (
@@ -646,7 +709,7 @@ export default function StoryFlipBook({
               أنهيت القراءة
             </NavBtn>
           ) : !isLastPage || hasNextPart ? (
-            <NavBtn kind="next" onClick={() => navigateReading('next')} disabled={narrationPending}
+            <NavBtn kind="next" onClick={() => navigateReading('next')} disabled={narrationPending || !currentVisualReady}
               style={{ flex: '1 1 0', maxWidth: isImmersive ? 104 : 150, minWidth: 0, padding: '0 10px' }}>
               {quiet ? 'التالي' : 'التالي ◀'}
             </NavBtn>
@@ -685,8 +748,8 @@ export default function StoryFlipBook({
             </>}
             {!fullscreen.supported && <p>إذا لم يدعم متصفحك ملء الشاشة، يمكنك متابعة القراءة هنا.</p>}
             {fullscreenFailed && <p role="status">تعذّر تفعيل ملء الشاشة. حاول مجددًا أو تابع القراءة.</p>}
-            <button type="button" className="sfb-reading-start" data-story-start onClick={() => beginReading()}>
-              {hasBegun ? 'متابعة القراءة' : 'ابدأ القراءة'}
+            <button type="button" className="sfb-reading-start" data-story-start disabled={!currentVisualReady && currentVisual?.status !== 'error'} onClick={() => beginReading()}>
+              {!currentVisualReady ? currentVisual?.status === 'error' ? 'إعادة تحميل الصورة' : 'تجهيز الصفحة…' : hasBegun ? 'متابعة القراءة' : 'ابدأ القراءة'}
             </button>
             {fullscreenFailed && <button type="button" className="sfb-reading-fallback" onClick={() => beginReading(false)}>متابعة دون ملء الشاشة</button>}
           </div>

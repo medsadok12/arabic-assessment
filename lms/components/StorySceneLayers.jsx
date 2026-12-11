@@ -236,9 +236,9 @@ export default function StorySceneLayers({contentRef,config,active=true,locked=f
     const picture=pictureRef.current;
     if(!enabled||!picture)return;
     const previous=picture.style.visibility;
-    if(!assetError)picture.style.visibility='hidden';
+    if(ready&&!assetError)picture.style.visibility='hidden';
     return()=>{picture.style.visibility=previous;};
-  },[enabled,assetError]);
+  },[enabled,ready,assetError]);
   const sourceRect=useCallback(item=>pictureBox.current?storySceneItemRect(pictureBox.current,item):null,[]);
   const sourceSpriteRect=useCallback(item=>{
     const rect=sourceRect(item),mask=masks.current.get(item.id);
@@ -272,7 +272,9 @@ export default function StorySceneLayers({contentRef,config,active=true,locked=f
   };
   const restore=id=>{stop();setSelection(null);setTimeout(()=>{if(interactionAllowed.current)buttons.current.get(id)?.focus({preventScroll:true});},0);};
   if(!enabled)return null;
-  return <><style>{CSS}</style><div ref={layer} className="story-scene-layer" data-story-scene-layer data-story-scene-locked={locked||undefined} data-story-word-audio-playing={canInteract?playingId||undefined:undefined}>
+  return <><style>{CSS}</style><div ref={layer} className="story-scene-layer" data-story-scene-layer
+    data-story-visual-pending={!ready&&!assetError ? 'true' : undefined} data-story-visual-fallback={assetError ? 'true' : undefined}
+    data-story-scene-locked={locked||undefined} data-story-word-audio-playing={canInteract?playingId||undefined:undefined}>
     {geometry&&<div className="story-scene-picture" style={{...geometry,backgroundColor:config.backgroundEnabled?config.backgroundColor:undefined,pointerEvents:canInteract&&ready&&!assetError?'auto':'none',visibility:ready&&!assetError?'visible':'hidden'}}
       role="group" aria-label="عناصر صورة القصة" aria-disabled={!canInteract} onClick={click}
       onPointerMove={event=>{event.currentTarget.style.cursor=canInteract&&hit(event.clientX,event.clientY)?'pointer':'default';}}

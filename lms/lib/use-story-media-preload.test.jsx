@@ -26,6 +26,52 @@ beforeEach(()=>{
 afterEach(()=>{act(()=>root.unmount());host.remove();vi.unstubAllGlobals();delete globalThis.IS_REACT_ACT_ENVIRONMENT;});
 async function render(props={}) {await act(async()=>root.render(<Harness {...props}/>));}
 describe('bounded preparation of nearby story media',()=>{
+  it('prepares ordinary pictured stories without vocabulary in current, next and back order',()=>{
+    const ordinary=pages.map(()=>normalizeStoryLearning({}));
+    const prepared=storyMediaWindow(pages,[],ordinary,1,false);
+    expect(prepared.images).toEqual([
+      'https://media.test/page-1.webp','https://media.test/page-2.webp','https://media.test/page-0.webp',
+    ]);
+    expect(prepared.markup).toEqual([pages[1],pages[2],pages[0]]);
+    expect(prepared.audio).toEqual([]);
+    expect(prepared.images).not.toContain('https://media.test/page-3.webp');
+  });
+  it('prepares relative pictures and the validated editor background reference, excluding unsafe sources',()=>{
+    const ordinary=[normalizeStoryLearning({})];
+    const html='<div data-sp-img="https://media.test/background.webp" data-sp-layout="img-bg">'
+      +'<img src="/story-vocabulary/flower.webp"><img src="javascript:alert(1)">'
+      +'<img src="http://untrusted.test/image.webp"></div>';
+    const prepared=storyMediaWindow([html],[],ordinary,0,false);
+    expect(prepared.images).toEqual([
+      new URL('/story-vocabulary/flower.webp',window.location.href).href,
+      'https://media.test/background.webp',
+    ]);
+    expect(storyMediaWindow([html],[],[{...ordinary[0],imageEnabled:false}],0,false).images).toEqual([]);
+  });
+  it('prioritizes the current ordinary scene and retains decoded nearby images on navigation',async()=>{
+    const images=[];
+    class PreparedImage {
+      constructor(){this.removeAttribute=vi.fn();this.decode=vi.fn(()=>Promise.resolve());images.push(this);}
+    }
+    vi.stubGlobal('Image',PreparedImage);
+    const ordinary=pages.map(()=>normalizeStoryLearning({}));
+    await render({current:1,pageLearning:ordinary,sound:false});
+    expect(images.map(image=>image.src)).toEqual([
+      'https://media.test/page-1.webp','https://media.test/page-2.webp','https://media.test/page-0.webp',
+    ]);
+    const current=images[0],next=images[1],back=images[2];
+    expect(current.fetchPriority).toBe('high');
+    expect(next.fetchPriority).toBe('low');expect(back.fetchPriority).toBe('low');
+    await render({current:2,pageLearning:ordinary,sound:false});
+    expect(images).toHaveLength(4);
+    expect(next.fetchPriority).toBe('high');expect(current.fetchPriority).toBe('low');
+    expect(next.decode).toHaveBeenCalledTimes(1);expect(current.decode).toHaveBeenCalledTimes(1);
+    expect(next.removeAttribute).not.toHaveBeenCalled();expect(current.removeAttribute).not.toHaveBeenCalled();
+    expect(back.removeAttribute).toHaveBeenCalledWith('src');
+    await render({current:1,pageLearning:ordinary,sound:false});
+    expect(next.decode).toHaveBeenCalledTimes(1);expect(current.decode).toHaveBeenCalledTimes(1);
+    expect(current.fetchPriority).toBe('high');expect(next.fetchPriority).toBe('low');
+  });
   it('prepares each nearby clip once, reuses it on navigation and releases clips outside the window',async()=>{
     await render();await render({nonce:1});
     expect(fetcher).toHaveBeenCalledTimes(4);
