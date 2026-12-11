@@ -1,0 +1,44 @@
+{
+  "count": 6,
+  "page1": {
+    "targets": 26,
+    "selected": "maryam",
+    "label": "بِنْتٌ"
+  },
+  "pages": [
+    {
+      "label": "أَصِيصٌ",
+      "page": 2,
+      "selected": "pot",
+      "targets": 26
+    },
+    {
+      "label": "مَاءٌ",
+      "page": 3,
+      "selected": "water_stream",
+      "targets": 26
+    },
+    {
+      "label": "أَشْجَارٌ",
+      "page": 4,
+      "selected": "background-trees",
+      "targets": 24
+    },
+    {
+      "label": "أَزْهَارٌ",
+      "page": 5,
+      "selected": "left-flower-cluster",
+      "targets": 6
+    },
+    {
+      "label": "زَهْرَةٌ",
+      "page": 6,
+      "selected": "main-bloom",
+      "targets": 29
+    }
+  ],
+  "adminSaveReturnedToList": true,
+  "adminLastPageItems": 30,
+  "adminLastPageEnabled": 29,
+  "originalVoicePreserved": true
+}

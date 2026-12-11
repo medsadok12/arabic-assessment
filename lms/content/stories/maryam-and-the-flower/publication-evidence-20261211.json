@@ -1,0 +1,194 @@
+{
+  "schemaVersion": 1,
+  "recordType": "production-publication-evidence",
+  "preparedAt": "2026-12-11T10:29:00.508176+00:00",
+  "storyId": "eb848761-77a7-47ed-adc3-0f71dabad33c",
+  "publication": {
+    "deploymentCommit": "c384ffb603a0f1f37f3f5a85f0b5e4d58963ec00",
+    "deploymentId": "dpl_8cxoQwjTSvC1EV7W9zF2Hi5auyJF",
+    "deploymentStatus": "READY",
+    "officialUrl": "https://www.aarem.net/library/stories/%D9%85%D8%B1%D9%8A%D9%85-%D9%88%D8%A7%D9%84%D8%B2%D9%87%D8%B1%D8%A9-mvge0pe1",
+    "databaseCASUpdatedAt": "2026-12-11T10:27:20.847506Z",
+    "adminSaveUpdatedAt": "2026-12-11T10:28:23.866Z",
+    "contentMD5Before": "5974de534f3024dea586bf16be7aff01",
+    "contentMD5After": "731b4028f90b9451fe06cea9fa7be05d",
+    "contentSHA256After": "173ab668757b073bde70f478bfb3d49a877e1ad15f3ca76886927d3f8a90beb3",
+    "adminSavedContentExactlyMatchesPublishedContent": true,
+    "originalNarrationUrlsUnchanged": true,
+    "originalStoryIdPreserved": true,
+    "narrativeAndOriginalSourceImagesPreservedByGuardedApplier": true
+  },
+  "counts": {
+    "pages": 6,
+    "renderedObjectLayers": 138,
+    "enabledTargets": 137,
+    "uniqueNouns": 36,
+    "layersByPage": [
+      26,
+      26,
+      26,
+      24,
+      6,
+      30
+    ],
+    "enabledTargetsByPage": [
+      26,
+      26,
+      26,
+      24,
+      6,
+      29
+    ],
+    "backgroundAndSpriteAssets": 144,
+    "newIndividualPotAssets": 48,
+    "activeNewAudioRecordings": 20
+  },
+  "automatedTests": {
+    "passed": 84,
+    "source": "npm test -- lib/maryam-flower-object-layers.test.js lib/story-learning.test.js components/StoryImageVocabularyEditor.test.jsx scripts/verify-maryam-flower-audio.test.js; four files passed"
+  },
+  "independentRecheck": {
+    "productionManifestCountsMatchConfiguration": true,
+    "productionManifestItemsMatchConfiguration": true,
+    "assetFilesFound": 144,
+    "recordedAssetSha256Matches": 144,
+    "missingAssets": [],
+    "hashMismatches": [],
+    "configurationAndManifestUnchangedDuringDraft": true,
+    "oldGroupedPotLayersAbsent": true,
+    "pluralPotAudioReferencesAbsent": true
+  },
+  "browserPreview": {
+    "checksFile": "browser-preview-checks-20261211.json",
+    "commit": "c384ffb603a0f1f37f3f5a85f0b5e4d58963ec00",
+    "keyboardSelections": 137,
+    "uniqueSelections": 137,
+    "correctIdsLabelsAndArrows": 137,
+    "countsByPage": [
+      26,
+      26,
+      26,
+      24,
+      6,
+      29
+    ],
+    "allSixPageScreenshotsReviewed": {
+      "value": true,
+      "source": "Coordinating agent session report"
+    },
+    "actualPointerSelection": {
+      "page": 6,
+      "id": "main-bloom",
+      "passed": true,
+      "source": "Coordinating agent session report"
+    }
+  },
+  "offlineAudio": {
+    "validationPassed": true,
+    "activeRecordings": 20,
+    "approvedLexicalProofsMatched": 20,
+    "asrRequestsDuringRecheck": 0,
+    "credentialsAccessedDuringRecheck": false,
+    "networkRequestsDuringRecheck": 0,
+    "proofProviders": {
+      "Azure Speech": 19,
+      "ElevenLabs Scribe": 1
+    },
+    "retiredPlural": "Archived and hash/duration validated by the offline verifier; not referenced by active target audio.",
+    "phonemesVerified": false,
+    "tanweenVerified": false
+  },
+  "nativeGeometry": {
+    "newPlantParentPairsValid": 24,
+    "newAssetsWithRealNonemptyAlpha": 48,
+    "page4CroppedTallPotRightEdgePx": 1408,
+    "page6CroppedGeraniumPotRightEdgePx": 1407,
+    "page6MidgroundPotBehindWateringCan": true,
+    "page6GeraniumFullBodyTarget": {
+      "x": 1245,
+      "y": 513,
+      "width": 162,
+      "height": 237.36898395721926,
+      "lowerBodyOccludedByNearerPot": true
+    }
+  },
+  "nonInteractiveCarrier": {
+    "page": 6,
+    "id": "left-foreground-pot",
+    "reason": "Completely hidden behind its plant (one mask pixel); retained as a rendered carrier with editable word/audio, without a misleading tap target."
+  },
+  "limitations": [
+    "No physical phone or tablet test is recorded in this evidence.",
+    "Keyboard selection was checked for all 137 targets; actual pointer selection was reported for the main bloom, not every target.",
+    "Independent ASR establishes lexical identity only. A full phonetic or tanween listening audit is not claimed."
+  ],
+  "evidenceFiles": [
+    {
+      "path": "content/stories/maryam-and-the-flower/image-vocabulary-20261211.json",
+      "sha256": "ebbb6f10fb3db11d74484262f031df8d6c34ef4d468a946ba0023f0da095b8fd"
+    },
+    {
+      "path": "content/stories/maryam-and-the-flower/production-manifest-20261211.json",
+      "sha256": "a2a6c9a9cc218ab687424ef83cceda635e9e878f80829a145489d3ca2ffa2b4e"
+    },
+    {
+      "path": "browser-qa/final-preview-checks.json",
+      "sha256": "bbf16a83e535185e7e36e3004adbea08b5d69e84fa4c81e6aeaf76a1e893deb5"
+    },
+    {
+      "path": "content/stories/maryam-and-the-flower/audio-production-20261211.json",
+      "sha256": "29db2854e40a4988be2e9da589ec576c77c2e18ea54dc02afe8c019b830a02a8"
+    },
+    {
+      "path": "content/stories/maryam-and-the-flower/audio-approved-lexical-proofs-20261211.json",
+      "sha256": "4004b51b741c27e73f50ee1f178ce4b4166b15a78c36c16c59067afee8e0dd89"
+    },
+    {
+      "path": "p2-individual-pots/manifest.json",
+      "sha256": "d2469b9ebd4f779c31a2d805da00cbbe33341627222c9d8db020ef1291ee5e51"
+    },
+    {
+      "path": "p3-individual-pots/manifest.json",
+      "sha256": "6295f62abb861e3dbdb35d0895a1fcef5372ea4e70d7d86ffb66f5a2d3240594"
+    },
+    {
+      "path": "p4-individual-pots/manifest.json",
+      "sha256": "4c51ea05f7fb8454ca9ad3b0242283452efcb650526e2ca25ff4bdb7b733acaf"
+    },
+    {
+      "path": "p6-individual-pots/manifest.json",
+      "sha256": "61d0c1b40d3307d0595230c0e68e7731cbae309d2953fb1159741482d628ef37"
+    }
+  ],
+  "assetHashSetSha256": "fa5ae2a32823659e299010f6851e006338976352a856f57ce49c582d9f5209f0",
+  "officialAndAdminUiVerification": {
+    "allSixPagesReadWithOriginalNarration": true,
+    "gateClosedDuringReading": true,
+    "gateOpensAfterNarration": true,
+    "targetsByPage": [
+      26,
+      26,
+      26,
+      24,
+      6,
+      29
+    ],
+    "actualPointerSelections": [
+      {
+        "page": 1,
+        "id": "maryam",
+        "label": "بِنْتٌ"
+      },
+      {
+        "page": 6,
+        "id": "main-bloom",
+        "label": "زَهْرَةٌ"
+      }
+    ],
+    "adminCorrectStoryAndSixPages": true,
+    "adminPage6WordImageAndAudioInputsEach": 30,
+    "adminPage6Enabled": 29,
+    "adminSaveReturnedToList": true,
+    "databaseAfterSaveExactlyMatchesContent": true
+  }
+}
