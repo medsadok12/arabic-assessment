@@ -162,7 +162,8 @@ export default function StoryReadAlong({ html, enabled = false, activeWord = -1,
       {paged && <style>{STORY_READING_PAGER_CSS}</style>}
       {clean === null
         ? <div {...props} ref={rootRef} className={[className, useBalanced && 'story-balanced-content', paged && 'story-reading-paged'].filter(Boolean).join(' ') || undefined} data-story-balanced={String(useBalanced)} data-story-paged={String(paged)} data-story-active-word={enabled ? activeWord : -1}
-            data-story-read-along={String(enabled)} data-story-markup-ready="false" style={readingStyle} />
+            data-story-read-along={String(enabled)} data-story-markup-ready="false"
+            style={{...readingStyle,...(!paged ? {whiteSpace:'pre-line'} : {})}}>{!paged ? htmlToText(html) : null}</div>
         : <div {...props} ref={rootRef} className={[className, useBalanced && 'story-balanced-content', paged && 'story-reading-paged'].filter(Boolean).join(' ') || undefined} data-story-balanced={String(useBalanced)} data-story-paged={String(paged)} data-story-active-word={enabled ? activeWord : -1}
             data-story-read-along={String(enabled)} data-story-markup-ready="true" style={readingStyle} dangerouslySetInnerHTML={safeMarkup} />}
       {clean !== null && imageScene?.enabled ? <StorySceneLayers key={clean} contentRef={rootRef} config={imageScene}
