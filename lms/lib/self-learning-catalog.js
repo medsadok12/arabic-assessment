@@ -24,6 +24,31 @@ function vocalizationConflicts(left, right) {
 }
 const idFor = key => `word-${selfLearningHash(key).slice(0, 20)}`;
 const compactRef = (app, id, label, extra = {}) => ({ app, id: String(id), label, ...extra });
+const journeyNounRecordings = new Map([
+  ['fruit-apple', 'تُفَّاحَةٌ'],
+  ['transport-car', 'سَيَّارَةٌ'],
+]);
+
+function reviewedJourneyNoun(sources) {
+  for (const source of sources) {
+    if (source.ref.app !== 'picture-quest') continue;
+    const spoken = journeyNounRecordings.get(source.ref.id);
+    if (!spoken || selfLearningWordKey(source.ref.label) !== selfLearningWordKey(spoken)) continue;
+    // A native label can omit marks. Every mark it does specify must agree
+    // with the recording, including shadda and word-final case/tanween.
+    const letters = text => text.normalize('NFC').replaceAll('ـ', '').trim().match(/[^\p{M}]\p{M}*/gu) || [];
+    const expected = letters(spoken);
+    const agrees = candidate => letters(candidate.ref.label).every((letter, i) => [...letter].every(char => expected[i]?.includes(char)));
+    if (!sources.every(agrees)) continue;
+    return {
+      wordAudioUrl: `/learning-journey/word-audio-20261211/${source.ref.id}.mp3`,
+      audioEnabled: source.audioEnabled,
+      ref: { ...source.ref, audioVariant: 'journey-isolated-word-20261211', spokenText: spoken },
+    };
+  }
+  return null;
+}
+
 const HOME_ORDER = ['باب', 'نافذة', 'كرسي', 'طاولة', 'بيت', 'كرة'];
 const FOUNDATION_ORDER = ['hadha', 'hadhihi', 'demonstratives-review', 'my-object'];
 const HOME_SCENE = { portraitUrl: '/picture-quest/home-story-portrait-v1.webp', landscapeUrl: '/picture-quest/home-story-wide-v1.webp', openPortraitUrl: '/picture-quest/home-story-open-portrait-v1.webp', openLandscapeUrl: '/picture-quest/home-story-open-wide-v1.webp', source: 'picture-quest' };
@@ -72,7 +97,9 @@ export function buildSelfLearningCatalog(bundle = {}, options = {}) {
     const topic = topicMap.get(word.topicId);
     if (!topic || !topic.enabled || word.enabled === false) continue;
     const patch = override(`picture-quest:topic:${word.topicId}`);
-    addWord(word.label, { rank: 0, order: word.curriculumOrder || 0, topicId: word.topicId, imageUrl: media(word.image_url), audioUrl: media(word.answer_audio), imageEnabled: globalImage && word.mediaEnabled?.image_url !== false && patch.imageEnabled !== false, audioEnabled: globalAudio && word.mediaEnabled?.answer_audio !== false && patch.audioEnabled !== false, ref: compactRef('picture-quest', word.id, word.label, { topicId: word.topicId, epoch: bank.epoch ?? null }) });
+    // Picture Quest answer_audio can include praise and a complete sentence.
+    // Its media switch still applies, but the recording is not a noun prompt.
+    addWord(word.label, { rank: 0, order: word.curriculumOrder || 0, topicId: word.topicId, imageUrl: media(word.image_url), imageEnabled: globalImage && word.mediaEnabled?.image_url !== false && patch.imageEnabled !== false, audioEnabled: globalAudio && word.mediaEnabled?.answer_audio !== false && patch.audioEnabled !== false, ref: compactRef('picture-quest', word.id, word.label, { topicId: word.topicId, epoch: bank.epoch ?? null }) });
   }
   if (!sourceFailed('letter-catcher')) for (const raw of list(content.letterWords)) {
     const word = canonicalLcWord(raw);
@@ -80,23 +107,24 @@ export function buildSelfLearningCatalog(bundle = {}, options = {}) {
     const patch = override(`letter-catcher:topic:${lcCategoryKey(word.category || word.topic)}`);
     if (!globallyEnabled || patch.enabled === false) continue;
     const label = fullLetterWord(word), topicId = topicForLc(word);
-    addWord(label, { rank: 1, topicId, imageUrl: media(word.image_url), audioUrl: media(word.audio_url), imageEnabled: globalImage && patch.imageEnabled !== false, audioEnabled: globalAudio && patch.audioEnabled !== false, letter: { missingLetter: word.missing_letter, maskedWord: word.word, options: list(word.options) }, ref: compactRef('letter-catcher', word.id, label, { category: word.category || word.topic }) });
+    addWord(label, { rank: 1, topicId, imageUrl: media(word.image_url), wordAudioUrl: media(word.audio_url), imageEnabled: globalImage && patch.imageEnabled !== false, audioEnabled: globalAudio && patch.audioEnabled !== false, letter: { missingLetter: word.missing_letter, maskedWord: word.word, options: list(word.options) }, ref: compactRef('letter-catcher', word.id, label, { category: word.category || word.topic }) });
   }
   // These are extracted from current published story content by the new loader.
   // A local historical manifest is never substituted for a failed live read.
   if (!sourceFailed('story-vocabulary')) for (const word of list(content.storyVocabulary)) {
     const patch = override(`stories:story:${word.storyId}`);
     if (word.enabled === false || word.audioEnabled === false || patch.enabled === false || patch.audioEnabled === false || !records.has(selfLearningWordKey(word.word))) continue;
-    addWord(word.word, { rank: 2, imageUrl: media(word.imageUrl), audioUrl: media(word.audioUrl), imageEnabled: word.imageEnabled !== false, audioEnabled: word.audioEnabled !== false, ref: compactRef('stories', `${word.storyId}:${word.page}:${word.id}`, word.word, { storyId: word.storyId, page: word.page, itemId: word.id }) });
+    addWord(word.word, { rank: 2, imageUrl: media(word.imageUrl), wordAudioUrl: media(word.audioUrl), imageEnabled: word.imageEnabled !== false, audioEnabled: word.audioEnabled !== false, ref: compactRef('stories', `${word.storyId}:${word.page}:${word.id}`, word.word, { storyId: word.storyId, page: word.page, itemId: word.id }) });
   }
   const words = [...records.values()].map(record => {
     const candidates = record.candidates.sort((a, b) => a.rank - b.rank || (a.order || 0) - (b.order || 0));
-    const primary = candidates[0], picture = selfLearningWordPicture(candidates, record.key), audio = candidates.find(source => source.audioUrl);
+    const primary = candidates[0], picture = selfLearningWordPicture(candidates, record.key);
+    const audio = candidates.find(source => source.wordAudioUrl) || reviewedJourneyNoun(candidates);
     const imageEnabled = globalImage && primary.imageEnabled !== false && picture?.imageEnabled !== false;
     const audioEnabled = globalAudio && primary.audioEnabled !== false && audio?.audioEnabled !== false;
     const sourceRefs = candidates.map(source => source.ref).filter((ref, index, all) => all.findIndex(other => other.app === ref.app && other.id === ref.id) === index);
     const ambiguous = candidates.some((source, index) => candidates.slice(index + 1).some(other => vocalizationConflicts(source.ref.label, other.ref.label)));
-    const out = { id: record.id, key: record.key, label: record.label, topicIds: record.topicIds, imageUrl: picture?.imageUrl || '', audioUrl: audio?.audioUrl || '', imageEnabled, audioEnabled, mediaEnabled: { image: imageEnabled, audio: audioEnabled }, sourceRefs, imageSource: picture?.ref || null, audioSource: audio?.ref || null, audioText: audio?.ref.label || '', letter: candidates.find(source => source.letter)?.letter || null };
+    const out = { id: record.id, key: record.key, label: record.label, topicIds: record.topicIds, imageUrl: picture?.imageUrl || '', audioUrl: audio?.wordAudioUrl || '', imageEnabled, audioEnabled, mediaEnabled: { image: imageEnabled, audio: audioEnabled }, sourceRefs, imageSource: picture?.ref || null, audioSource: audio?.ref || null, audioText: audio?.ref.spokenText || audio?.ref.label || '', letter: candidates.find(source => source.letter)?.letter || null };
     const pictureReady = !!out.imageUrl && !isLegacyJourneyPicture(out.imageUrl);
     out.ready = !!(pictureReady && out.audioUrl && imageEnabled && audioEnabled && !ambiguous);
     if (!out.ready) addGap(ambiguous ? 'ambiguous-vocalized-forms' : !imageEnabled || !audioEnabled ? 'word-media-disabled' : !out.imageUrl ? 'word-image-missing' : !out.audioUrl ? 'word-audio-missing' : 'word-realistic-image-missing', { wordId: out.id, label: out.label, moduleIds: out.topicIds });

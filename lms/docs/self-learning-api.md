@@ -41,6 +41,10 @@ after meaning discovery and before written-word choices. Like other teaching
 steps, it records exposure only. Module summaries retain `topicId`, `sourceTopicId`,
 `mapImageUrl` and `mapImageEnabled` for the existing native world artwork.
 
+Vocabulary steps and their replay use an isolated recording of the exact word.
+Picture Quest's `answer_audio` belongs to native answer feedback and can contain
+praise and a sentence. The journey keeps that feedback out of its word prompts.
+
 Public choices/tokens use stable opaque IDs and a stable shuffled order for the
 current session. Correct IDs, target metadata, requirements, raw source records
 are not returned. Only the next public screen can be prepared, under the rules
