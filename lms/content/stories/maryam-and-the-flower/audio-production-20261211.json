@@ -105,11 +105,11 @@
         "fullScaleOrOverSamples": 0,
         "nearFullScaleSamplesAt0999": 0,
         "leading10ms": {
-          "peakAmplitude": 0.000001028624183163629,
+          "peakAmplitude": 1.028624183163629e-06,
           "rmsDbFS": -134.97438584664604
         },
         "trailing10ms": {
-          "peakAmplitude": 8.307543453156541e-7,
+          "peakAmplitude": 8.307543453156541e-07,
           "rmsDbFS": -137.56660014995668
         }
       },
@@ -175,7 +175,7 @@
           "fullScaleOrOverSamples": 0,
           "nearFullScaleSamplesAt0999": 0,
           "leading10ms": {
-            "peakAmplitude": 0.0000020136872080911417,
+            "peakAmplitude": 2.0136872080911417e-06,
             "rmsDbFS": -126.21539438692847
           },
           "trailing10ms": {
@@ -1085,9 +1085,13 @@
       "sourceHashBeforeAfterMatches": true,
       "singularPotHashMatchesAndDiffersFromPluralPots": true,
       "pencilExtraPaddingSamples": 38,
-      "pencilExtraPaddingPeakAmplitude": 0.000028514,
+      "pencilExtraPaddingPeakAmplitude": 2.8514e-05,
       "pencilExtraPaddingPeakDbFS": -90.9,
       "noASRListeningOrPhonemeClaim": true
     }
-  }
+  },
+  "excludedKeys": [
+    "pots"
+  ],
+  "exclusionReason": "All physical flower pots are individually separated and named أَصِيصٌ; grouped plural is not used. Original unapproved plural remains archived evidence only."
 }

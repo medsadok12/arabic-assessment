@@ -1,0 +1,384 @@
+[
+  {
+    "page": 3,
+    "record": "prompts.json",
+    "data": [
+      {
+        "id": "left_bg_hydrangea_pot",
+        "raw": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-b59f5775-f5d0-424e-bd97-93eb9fce8714.png",
+        "prompt": "Use case: background-extraction. Edit the supplied transparent grouped-pot reference, full 1408x768 transparent canvas, into a SINGLE individual-pot asset. Preserve warm 3D illustration style, colors, camera and approximate source position. Keep ONLY the single LARGE LEFTMOST plain terracotta empty pot. Remove other two pots completely. Original intended target x49..270 y486..641. Plain unadorned pot with simple thick rim, exactly like reference. NO embossed ornament, NO floral relief, NO pattern, NO flowers, NO leaves, NO stems, NO soil, NO table. Only one empty pot. All removed pixels fully transparent. Do not center or enlarge."
+      },
+      {
+        "id": "left_bg_hydrangea_plant",
+        "raw": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-f49d098c-ed09-4eb7-a9ba-21cf2ba5c804.png",
+        "prompt": "Use case: background-extraction. Only one original far-left hydrangea plant x0..281 y252..527; blue/white hydrangea heads, green broad leaves; no pot or other plant. Preserve 1408x768 original camera, position, scale and warm 3D illustration style. Fully transparent background."
+      },
+      {
+        "id": "left_bg_peach_pot",
+        "raw": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-47b2a06c-e36e-4967-b1a1-065bd281631b.png",
+        "prompt": "Use case: background-extraction. Edit the supplied transparent grouped-pot reference, full 1408x768 transparent canvas, into a SINGLE individual-pot asset. Preserve warm 3D illustration style, colors, camera and approximate source position. Keep ONLY the single MEDIUM MIDDLE plain terracotta empty pot. Remove large leftmost pot and small rightmost pot completely. Intended target x257..368 y530..633. Plain unadorned pot with simple thick rim exactly as reference. NO embossed ornament, NO floral relief, NO pattern, NO flowers, NO leaves, NO stems, NO soil, NO table. Only one empty pot. All removed pixels fully transparent. Do not center or enlarge."
+      },
+      {
+        "id": "left_bg_peach_plant",
+        "raw": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-6cba6b3d-e3f9-479f-9c7e-ebea713ef3ef.png",
+        "prompt": "Use case: background-extraction. Edit the supplied ORIGINAL illustration into one isolated sprite on a fully transparent 1408x768 landscape canvas. Keep camera, pixel placement, scale, original warm children's 3D painterly style, colors and depth blur. Do not center or enlarge. Remove absolutely every other object, background, shadows from other objects, girl, table, text. Exactly ONE object only. Preserve original clipping. Keep ONLY the single peach-flowered leafy plant in the middle of the left row, rooted at original x310 y552. Plant target bounds x226..363 y382..561. Its one pale peach round flower head and green lance-shaped leaves belong to the medium pot immediately right of hydrangea. No pot. Exclude blue/white hydrangeas to left, and exclude orange/red flowers to right. No invented stems, flowers or gray cloud matte."
+      },
+      {
+        "id": "left_bg_small_pot",
+        "raw": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-1b190e10-cb37-470c-ab4c-e9e87fcd9cb2.png",
+        "prompt": "Use case: background-extraction. Edit the supplied ORIGINAL illustration into one isolated sprite on a fully transparent 1408x768 landscape canvas. Keep camera, pixel placement, scale, original warm children's 3D painterly style, colors and depth blur. Do not center or enlarge. Remove absolutely every other object, background, shadows from other objects, girl, table, text. Exactly ONE object only. Preserve original clipping. Keep ONLY the single smallest terracotta pot at RIGHT end of the LEFT row of pots in the garden, original target bounds x361..450 y509..617. This pot sits to the right of the medium pot, under the blurry orange/red little flowers. Empty vessel only: remove ALL leaves, stems, flowers and soil. No other pots."
+      },
+      {
+        "id": "left_bg_small_plant",
+        "raw": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-f48cb0e2-841e-458a-aba1-e09da0662a52.png",
+        "prompt": "Use case: background-extraction. Edit the supplied ORIGINAL illustration into one isolated sprite on a fully transparent 1408x768 landscape canvas. Keep camera, pixel placement, scale, original warm children's 3D painterly style, colors and depth blur. Do not center or enlarge. Remove absolutely every other object, background, shadows from other objects, girl, table, text. Exactly ONE object only. Preserve original clipping. Keep ONLY the single small plant in the smallest pot at RIGHT end of the LEFT row in the garden. Root at x402 y525. Plant target bounds x309..478 y354..536. Blurry small warm orange/yellow/red flowers, their green stems and lance leaves. No pot. Exclude the peach round flower plant at x245..307 y390..450, exclude blue hydrangeas, exclude unrelated garden background plants. Maintain source blur and modest sparse density, no new flower heads, no cloud matte."
+      },
+      {
+        "id": "right_midground_pot",
+        "raw": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-af68a02f-e6e0-4f17-bdfc-bafa611ac2b8.png",
+        "prompt": "Use case: background-extraction. Edit the supplied ORIGINAL illustration into one isolated sprite on a fully transparent 1408x768 landscape canvas. Keep camera, pixel placement, scale, original warm children's 3D painterly style, colors and original depth blur. Do not center or enlarge. Remove absolutely every other object, background, shadows from other objects, girl, table, text. Exactly ONE pot only. Preserve original clipping. Empty vessel only, remove leaves, stems, flowers, soil. Keep ONLY the single small terracotta garden pot behind the blue watering can at original x1064..1212 y496..613. This is the small pot below the distant pink/red flowering bush, left of the foreground geranium. Reconstruct only tiny body portions obscured by blue can; no can, no extra pots."
+      },
+      {
+        "id": "right_front_geranium_pot",
+        "raw": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-1ac502eb-0601-4295-8e5e-294ee1024010.png",
+        "prompt": "Use case: background-extraction. Edit the supplied transparent grouped-pot reference, full 1408x768 transparent canvas, into a SINGLE individual-pot asset. Preserve warm 3D illustration style, colors, camera and approximate source position. Keep ONLY the tall middle-depth right-edge empty terracotta pot at x1243..1408 y511..676. This is the UPPER of the two right-edge pots, NOT the small pot at x1064 and NOT the bottom-edge pot. Remove both other pots. EMPTY vessel only: absolutely no flowers, no plants, no leaves, no stems, no soil. Keep plain undecorated terracotta; no patterns or floral relief. Preserve right-edge crop and minimal natural continuation of body hidden by lower pot. All removed pixels fully transparent. Do not center or enlarge."
+      },
+      {
+        "id": "right_bottom_pot",
+        "raw": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-df55e701-3ba9-4049-979c-946166b874cb.png",
+        "prompt": "Use case: background-extraction. Edit the supplied ORIGINAL illustration into one isolated sprite on a fully transparent 1408x768 landscape canvas. Keep camera, pixel placement, scale, original warm children's 3D painterly style, colors and original depth blur. Do not center or enlarge. Remove absolutely every other object, background, shadows from other objects, girl, table, text. Exactly ONE pot only. Preserve original clipping. Empty vessel only, remove leaves, stems, flowers, soil. Keep ONLY the single closest terracotta pot at BOTTOM RIGHT corner, original bounds x1236..1408 y627..768. It held the small green leafy plant. Preserve clipping by bottom AND right canvas edges. Rim and partial vessel body only, no full invented pot outside canvas. No other pots."
+      },
+      {
+        "id": "right_midground_flowering_plant",
+        "raw": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-0e18c461-9633-4866-876b-2a53b894c711.png",
+        "prompt": "Use case: background-extraction. Edit the supplied ORIGINAL illustration into one isolated plant sprite on a fully transparent 1408x768 landscape canvas. Keep camera, pixel placement, scale, original warm children's 3D painterly style, colors and original depth blur. Do not center or enlarge. Remove absolutely every other object, background, shadows from other objects, girl, table, text. Exactly ONE plant only, no pots or soil. Preserve original clipping and transparent gaps between leaves/petals. Keep ONLY the single small blurry pink and coral red flowering bush rooted in the small garden pot left of the foreground geranium and behind blue watering can. Original plant target x1039..1237 y379..528, root near x1136 y514. Keep its original soft focus, leaves, stems and flowers. Exclude all large foreground geranium flowers and their leaves; no invented new flower heads, no opaque cloud matte."
+      },
+      {
+        "id": "right_front_geranium_plant",
+        "raw": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-6ed13713-a6c2-4967-b591-2addd304ce46.png",
+        "prompt": "Use case: background-extraction. Edit the supplied ORIGINAL illustration into one isolated plant sprite on a fully transparent 1408x768 landscape canvas. Keep camera, pixel placement, scale, original warm children's 3D painterly style, colors and original depth blur. Do not center or enlarge. Remove absolutely every other object, background, shadows from other objects, girl, table, text. Exactly ONE plant only, no pots or soil. Preserve original clipping and transparent gaps between leaves/petals. Keep ONLY the single large coral-red flowering geranium rooted in the tall right-edge terracotta pot. Original plant target x1216..1408 y245..551, with largest red flowers at x1260 y330 and clipped x1390 y278; round scalloped leaves below. Preserve RIGHT edge clipping. Exclude distant small pink/red bush at x1100 and bottom-right small green succulent. No pot, no other plant, no background cloud matte."
+      },
+      {
+        "id": "right_bottom_green_plant",
+        "raw": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-423d538f-44af-4c37-aea8-50fcf3ad815e.png",
+        "prompt": "Use case: background-extraction. Edit the supplied ORIGINAL illustration into one isolated plant sprite on a fully transparent 1408x768 landscape canvas. Keep camera, pixel placement, scale, original warm children's 3D painterly style, colors and original depth blur. Do not center or enlarge. Remove absolutely every other object, background, shadows from other objects, girl, table, text. Exactly ONE plant only, no pots or soil. Preserve original clipping and transparent gaps between leaves/petals. Keep ONLY the single small green leafy succulent-like plant rooted in bottom-right closest pot. Original target x1272..1408 y533..690, base near x1365 y675. Smooth small oval fleshy leaves and slender green stems, no flowers. Preserve right-edge clipping. Exclude large scalloped geranium leaves above, exclude all red flowers. No pot, no other plant, no cloud matte."
+      }
+    ]
+  },
+  {
+    "page": 4,
+    "record": "prompts.json",
+    "data": [
+      {
+        "assetId": "left-back-large-pot",
+        "prompt": "Use case: background-extraction. Asset type: independent interactive storybook alpha layer. Edit target is the ORIGINAL first reference. Supporting grouped reference is for material/identity only, not for grouping. Extract exactly ONE specified object as a single transparent asset on FULL original 1408x768 landscape canvas at the SAME original position, size, perspective, proportions, camera and muted gloomy sad lighting. Every pixel outside that single object must be actual alpha transparency. Do not brighten, recenter, zoom, add text or include ground, furniture, child, cast shadow or unrelated object. ONLY the single broad terracotta flowerpot in LEFT BACKGROUND directly beneath the blue and pale hydrangea flowers, around x49..269 y485..636. It is behind the lower-left foreground leafy plant. Remove all plants, soil, other pots, scene and shadows. Keep the pot EMPTY with dark inner hollow. Reconstruct only the minimally occluded single tapered pot edge behind foliage, no new decorative pattern.",
+        "reference": "originals/page-4.jpg",
+        "sourceGeneratedPath": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-b84812b8-627d-4c45-9586-a9640efe856e.png",
+        "sourceTargetBBox": {
+          "x": 49,
+          "y": 485,
+          "w": 220,
+          "h": 151
+        }
+      },
+      {
+        "assetId": "left-back-hydrangea-flowers",
+        "prompt": "Use case: background-extraction. Asset type: independent interactive storybook alpha layer. Edit target is the ORIGINAL first reference. Supporting grouped reference is for material/identity only, not for grouping. Extract exactly ONE specified object as a single transparent asset on FULL original 1408x768 landscape canvas at the SAME original position, size, perspective, proportions, camera and muted gloomy sad lighting. Every pixel outside that single object must be actual alpha transparency. Do not brighten, recenter, zoom, add text or include ground, furniture, child, cast shadow or unrelated object. ONLY the single LEFT BACKGROUND hydrangea flowering plant belonging to the broad leftmost background pot. Keep its blue, cream and pale pink round flower clusters, green broad leaves, and the few purple upright flower spikes rising behind them. Its exact original silhouette occupies x0..285 y180..531. Remove the pot, all soil, nearby orange-flowering small plants, foreground greenery, and all environment. Preserve original overlapping natural leaves rather than adding new flowers.",
+        "reference": "originals/page-4.jpg",
+        "sourceGeneratedPath": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-8d12c97c-dfb9-43a3-8221-6fc3ccea2082.png",
+        "sourceTargetBBox": {
+          "x": 0,
+          "y": 180,
+          "w": 285,
+          "h": 351
+        }
+      },
+      {
+        "assetId": "left-back-middle-pot",
+        "prompt": "Use case: background-extraction. Asset type: independent interactive storybook alpha layer. Edit ORIGINAL reference. Extract exactly ONE specified object as a single transparent asset on FULL original 1408x768 landscape canvas at the SAME original position, size, perspective, proportions, camera and muted gloomy sad lighting. Everything outside that single object must be actual alpha transparency. Do not brighten, recenter, zoom, add text or include ground, furniture, child, cast shadow or unrelated object. ONLY the single medium-small terracotta flowerpot in LEFT BACKGROUND centered near x300 y581, roughly x239..362 y532..638. This is the middle of the three left background pots, with the peach flower cluster growing from it. Remove every plant, all soil and every other object. Keep this one pot EMPTY with dark inner hollow. Reconstruct minimally occluded rim/body, consistent with source. No second pot.",
+        "reference": "originals/page-4.jpg",
+        "sourceGeneratedPath": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-1ef19538-a83a-42c6-80b7-858d725fe5f1.png",
+        "sourceTargetBBox": {
+          "x": 239,
+          "y": 532,
+          "w": 123,
+          "h": 106
+        }
+      },
+      {
+        "assetId": "left-back-middle-flowers",
+        "prompt": "Use case: background-extraction. Asset type: independent interactive storybook alpha layer. Edit ORIGINAL reference. Extract exactly ONE specified object as a single transparent asset on FULL original 1408x768 landscape canvas at the SAME original position, size, perspective, proportions, camera and muted gloomy sad lighting. Everything outside that single object must be actual alpha transparency. Do not brighten, recenter, zoom, add text or include ground, furniture, child, cast shadow or unrelated object. ONLY the single medium-small LEFT BACKGROUND flowering plant rooted in the middle terracotta pot around x300 y552. Keep its peach/pink rounded flower cluster at x250..307 y391..452, its associated stems and long green leaves in x220..367 y380..557. Remove the pot, other hydrangea flowers to its left, orange-flowering plant to its right, foreground plant and entire environment. One plant only.",
+        "reference": "originals/page-4.jpg",
+        "sourceGeneratedPath": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-73dbd85f-8368-491d-8369-5dfd31ecb687.png",
+        "sourceTargetBBox": {
+          "x": 220,
+          "y": 380,
+          "w": 147,
+          "h": 177
+        }
+      },
+      {
+        "assetId": "left-back-small-pot",
+        "prompt": "Use case: background-extraction. Asset type: independent interactive storybook alpha layer. Edit ORIGINAL reference. Extract exactly ONE specified object as a single transparent asset on FULL original 1408x768 landscape canvas at the SAME original position, size, perspective, proportions, camera and muted gloomy sad lighting. Everything outside that single object must be actual alpha transparency. Do not brighten, recenter, zoom, add text or include ground, furniture, child, cast shadow or unrelated object. ONLY the single smallest/rearmost terracotta flowerpot in LEFT BACKGROUND around x350..451 y514..603, just to the left of the girl's hand and right of the middle background pot. Remove all plants, all soil, all other pots and environment. Keep it EMPTY with dark inner hollow, its original small size, original defocused background depth and proportions. Minimal reconstruction of occlusion only.",
+        "reference": "originals/page-4.jpg",
+        "sourceGeneratedPath": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-00d95949-2b25-4afc-99d8-631482235be1.png",
+        "sourceTargetBBox": {
+          "x": 350,
+          "y": 514,
+          "w": 101,
+          "h": 89
+        }
+      },
+      {
+        "assetId": "left-back-small-flowers",
+        "prompt": "Use case: background-extraction. Asset type: independent interactive storybook alpha layer. Edit ORIGINAL reference. Extract exactly ONE specified object as a single transparent asset on FULL original 1408x768 landscape canvas at the SAME original position, size, perspective, proportions, camera and muted gloomy sad lighting. Everything outside that single object must be actual alpha transparency. Do not brighten, recenter, zoom, add text or include ground, furniture, child, cast shadow or unrelated object. ONLY the single smallest/rearmost LEFT BACKGROUND flowering plant rooted in the small pot at x350..451 y514..603. Keep its small warm orange-pink flower clusters near x382 y411 and long green leaves spreading x312..485 y340..535. Remove the pot, other hydrangea and peach flowers on left, all foreground plant and entire environment. One plant only, preserve original defocused distant look.",
+        "reference": "originals/page-4.jpg",
+        "sourceGeneratedPath": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-f25cd8f1-e0b8-4e1c-af60-5449c3d0149e.png",
+        "sourceTargetBBox": {
+          "x": 312,
+          "y": 340,
+          "w": 173,
+          "h": 195
+        }
+      },
+      {
+        "assetId": "right-middle-small-pot",
+        "prompt": "Use case: background-extraction. Asset type: independent interactive storybook alpha layer. Edit ORIGINAL reference. Extract exactly ONE specified object as a single transparent asset on FULL original 1408x768 landscape canvas at the SAME original position, size, perspective, proportions, camera and muted gloomy sad lighting. Everything outside that single object must be actual alpha transparency. Do not brighten, recenter, zoom, add text or include ground, furniture, child, cast shadow or unrelated object. ONLY the single small terracotta pot in RIGHT MIDGROUND around x1060..1211 y503..612, behind the little blue watering can, holding the distant pink/orange flower plant. Remove plants, all soil, watering can and every other object. EMPTY pot with dark inner hollow. Reconstruct minimally occluded lower edge behind watering can. Retain same background blur.",
+        "reference": "originals/page-4.jpg",
+        "sourceGeneratedPath": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-99e311e9-26d2-487a-8eb4-1d9033d6487d.png",
+        "sourceTargetBBox": {
+          "x": 1060,
+          "y": 503,
+          "w": 151,
+          "h": 109
+        }
+      },
+      {
+        "assetId": "right-middle-small-flowers",
+        "prompt": "Use case: background-extraction. Asset type: independent interactive storybook alpha layer. Edit ORIGINAL reference. Extract exactly ONE specified object as a single transparent asset on FULL original 1408x768 landscape canvas at the SAME original position, size, perspective, proportions, camera and muted gloomy sad lighting. Everything outside that single object must be actual alpha transparency. Do not brighten, recenter, zoom, add text or include ground, furniture, child, cast shadow or unrelated object. ONLY the single distant flowering plant rooted in RIGHT MIDGROUND small pot around x1060..1211 y503..612. Its original pink and orange small flower clusters and green leaf mound occupy x1042..1229 y377..532. Remove the pot, blue watering can, tall sharp geranium on right and all environment. Keep the original softly blurred background depth. Exactly this one plant.",
+        "reference": "originals/page-4.jpg",
+        "sourceGeneratedPath": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-eaaaa676-6662-4687-bb92-7b0ae481f260.png",
+        "sourceTargetBBox": {
+          "x": 1042,
+          "y": 377,
+          "w": 187,
+          "h": 155
+        }
+      },
+      {
+        "assetId": "right-front-tall-pot",
+        "prompt": "Use case: background-extraction. Asset type: independent interactive storybook alpha layer. Edit ORIGINAL reference. Extract exactly ONE specified object as a single transparent asset on FULL original 1408x768 landscape canvas at the SAME original position, size, perspective, proportions, camera and muted gloomy sad lighting. Everything outside that single object must be actual alpha transparency. Do not brighten, recenter, zoom, add text or include ground, furniture, child, cast shadow or unrelated object. ONLY the single taller terracotta pot at RIGHT EDGE, beneath the tall coral-red geranium flowers, x1241..1408 y515..665. It is behind the bottom-right foreground pot. Keep right-edge original clipping at canvas. Remove all plants, all soil, foreground pot and entire environment. EMPTY dark inner hollow; minimally reconstruct its occluded lower single form. No second pot.",
+        "reference": "originals/page-4.jpg",
+        "sourceGeneratedPath": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-838ec2b0-6cca-4652-9f3c-a60dfecc8f9e.png",
+        "sourceTargetBBox": {
+          "x": 1241,
+          "y": 515,
+          "w": 167,
+          "h": 150
+        }
+      },
+      {
+        "assetId": "right-front-geranium-flowers",
+        "prompt": "Use case: background-extraction. Asset type: independent interactive storybook alpha layer. Edit ORIGINAL reference. Extract exactly ONE specified object as a single transparent asset on FULL original 1408x768 landscape canvas at the SAME original position, size, perspective, proportions, camera and muted gloomy sad lighting. Everything outside that single object must be actual alpha transparency. Do not brighten, recenter, zoom, add text or include ground, furniture, child, cast shadow or unrelated object. ONLY the single tall coral-red GERANIUM flowering plant at RIGHT EDGE growing from the taller pot. Original bright coral flower heads, green stems and scalloped round green leaves in x1218..1408 y245..568. Keep original right-edge clipping. Remove its pot, distant small plant, foreground small succulent, soil and all environment. Exactly this one flowering plant.",
+        "reference": "originals/page-4.jpg",
+        "sourceGeneratedPath": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-1eebdd84-181e-452f-ac18-10263bb1926d.png",
+        "sourceTargetBBox": {
+          "x": 1218,
+          "y": 245,
+          "w": 190,
+          "h": 323
+        }
+      },
+      {
+        "assetId": "right-front-low-pot",
+        "prompt": "Use case: background-extraction. Asset type: independent interactive storybook alpha layer. Edit ORIGINAL reference. Extract exactly ONE specified object as a single transparent asset on FULL original 1408x768 landscape canvas at the SAME original position, size, perspective, proportions, camera and muted gloomy sad lighting. Everything outside that single object must be actual alpha transparency. Do not brighten, recenter, zoom, add text or include ground, furniture, child, cast shadow or unrelated object. ONLY the single bottom-RIGHT FOREGROUND terracotta pot, partly clipped by right and bottom edges, x1235..1408 y632..768. Remove its succulent, all soil, tall pot behind it, watering-can spout and entire environment. Keep this one pot EMPTY with original dark inner hollow and exact original perspective, edge clipping and size.",
+        "reference": "originals/page-4.jpg",
+        "sourceGeneratedPath": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-fcfde7da-5e83-4f7f-8570-6dd6123fea80.png",
+        "sourceTargetBBox": {
+          "x": 1235,
+          "y": 632,
+          "w": 173,
+          "h": 136
+        }
+      },
+      {
+        "assetId": "right-front-succulent",
+        "prompt": "Use case: background-extraction. Asset type: independent interactive storybook alpha layer. Edit ORIGINAL reference. Extract exactly ONE specified object as a single transparent asset on FULL original 1408x768 landscape canvas at the SAME original position, size, perspective, proportions, camera and muted gloomy sad lighting. Everything outside that single object must be actual alpha transparency. Do not brighten, recenter, zoom, add text or include ground, furniture, child, cast shadow or unrelated object. ONLY the single small green succulent/leafy sprout rooted in the bottom-RIGHT FOREGROUND pot. Keep fleshy oval leaves and short stems at x1274..1408 y540..689, with original right-edge clipping. Remove its pot, all soil, tall geranium behind it, watering can and entire environment. Exactly this one green plant, no blossoms.",
+        "reference": "originals/page-4.jpg",
+        "sourceGeneratedPath": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-a84870fd-925f-4699-af4c-dc6755a18c52.png",
+        "sourceTargetBBox": {
+          "x": 1274,
+          "y": 540,
+          "w": 134,
+          "h": 149
+        }
+      }
+    ]
+  },
+  {
+    "page": 4,
+    "record": "repair-prompts.json",
+    "data": [
+      {
+        "id": "left-back-hydrangea-flowers",
+        "b": [
+          0,
+          253,
+          275,
+          279
+        ],
+        "prompt": "Use case: background-extraction. Edit target: second reference transparent plant asset. First reference is original scene authority. Repair ONLY by deleting neighboring plant parts from this asset. Keep ONE broad leftmost hydrangea plant with its round blue, cream, pale lavender flower heads and associated broad dark green leaves. REMOVE ALL upright purple/pink spike flowers at x155..250 y180..310; they belong to a different background plant. REMOVE ALL separate peach/pink rounded flower cluster near x275 y420 and its narrow pointed leaves on right; it belongs to neighboring middle pot. Keep only the original blue/pale hydrangea's own broad foliage. No purple spikes, no peach rounded flower cluster at lower right, no separate orange plants. Final own-plant bounds roughly x0..275 y253..532 in original 1408x768 canvas. Preserve original left edge clipping, gloomy muted light, style, size, camera, proportions, and position. Full 1408x768 canvas, actual alpha transparency everywhere else. No pot, soil, shadows, scene, girl, text, or other objects. Do not recenter or enlarge.",
+        "sourceGeneratedPath": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-ef00f679-efad-4e1a-97a0-c40bfba29642.png",
+        "bbox": [
+          0,
+          254,
+          341,
+          281
+        ]
+      },
+      {
+        "id": "right-front-tall-pot",
+        "b": [
+          1241,
+          515,
+          167,
+          168
+        ],
+        "prompt": "Use case: background-extraction. First reference ORIGINAL scene is absolute authority. Second reference is the flawed current transparent tall-pot asset to correct. Extract ONLY the ORIGINAL VISIBLE CROPPED PORTION of the one taller right edge terracotta pot supporting the coral geranium, exactly x1241..1408 and y515..665 on FULL 1408x768 canvas. Preserve the ORIGINAL cut-off right canvas edge at x1408. Critical: current asset incorrectly reconstructs a whole tall pot extending down to y743. DELETE that invented lower extension; do not reconstruct any hidden or whole pot base. Original lower pot body is hidden by the separate bottom-right foreground pot: stop this tall pot at that original occlusion boundary near y632..665 with transparent pixels where foreground pot hides it. Desired visible tall-pot alpha width about167px and height150px, landscape visible fragment. Keep upper rim and visible upper tapered terracotta body only, same original appearance, perspective, size, muted gloomy lighting. Remove all plants, soil, other pot, watering can, shadows, child and environment. True transparent background. Keep rim empty with dark hollow. Do not recenter, zoom, brighten, extend downward or turn into a complete pot.",
+        "sourceGeneratedPath": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-db49ec15-d92e-4a58-b7d4-d91dbe2ec0a3.png",
+        "bbox": [
+          1229,
+          496,
+          179,
+          180
+        ]
+      }
+    ]
+  },
+  {
+    "page": 6,
+    "record": "prompts.json",
+    "data": [
+      {
+        "assetid": "left-background-large-pot",
+        "mode": "built-in image_gen edit",
+        "transparent_background": true,
+        "referenced_image_paths": [
+          "/workspace/shared/maryam-flower-interactive-20261211/originals/page-6.jpg"
+        ],
+        "prompt": "Use case: background-extraction. Asset for layered children's-book interactive illustration. Image 1 is the exact original 1407x768 edit target. Retain its 3D storybook style, lighting, original camera, depth blur, colors, exact proportions and placement. Output on a full 1407x768 fully transparent alpha canvas. Remove absolutely everything except the specified single object, with no other objects, no scene background, no cast background shadows, no text, no contact sheet. Do not enlarge or reposition the object. Extract ONLY the EMPTY large left background terracotta pot that supports the blue/lavender/cream hydrangea bush, visible around x42..261 y475..594. Reconstruct only its minimally occluded lower/rim contour behind foreground leaves. Keep this one round terracotta pot at x42..261 y475..612, without any flowers, leaves, stems, soil or other pots. All vegetation must be removed. The plant will be a separate asset.",
+        "generatedSource": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-ca7aca29-0c19-4257-a2b2-8b4968c0cf76.png"
+      },
+      {
+        "assetid": "left-background-hydrangea-plant",
+        "mode": "built-in image_gen edit",
+        "transparent_background": true,
+        "referenced_image_paths": [
+          "/workspace/shared/maryam-flower-interactive-20261211/originals/page-6.jpg"
+        ],
+        "prompt": "Use case: background-extraction. Asset for layered children's-book interactive illustration. Image 1 is the exact original 1407x768 edit target. Retain its 3D storybook style, lighting, original camera, depth blur, colors, exact proportions and placement. Output on a full 1407x768 fully transparent alpha canvas. Remove absolutely everything except the specified single object, with no other objects, no scene background, no cast background shadows, no text, no contact sheet. Do not enlarge or reposition the object. Extract ONLY the single large blue/lavender/cream/yellow hydrangea bush in the large far-left background pot, approximately x0..254 y253..526. Include this bush's own leafy stems down to its pot rim around y501, remove its pot completely. Exclude the neighboring peach flower bush at x235..321 and the tall pink spikes at x324..452. No foreground succulent leaves or neighboring plants. Preserve left-edge clipping and original blurred depth.",
+        "generatedSource": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-0b0b4c23-7bf6-4c7f-b140-2e09e162c9a5.png"
+      },
+      {
+        "assetid": "left-background-middle-pot",
+        "mode": "built-in image_gen edit",
+        "transparent_background": true,
+        "referenced_image_paths": [
+          "/workspace/shared/maryam-flower-interactive-20261211/originals/page-6.jpg"
+        ],
+        "prompt": "Use case: background-extraction. Asset for layered children's-book interactive illustration. Image 1 is the exact original 1407x768 edit target. Retain its 3D storybook style, lighting, original camera, depth blur, colors, exact proportions and placement. Output on a full 1407x768 fully transparent alpha canvas. Remove absolutely everything except the specified single object, with no other objects, no scene background, no cast background shadows, no text, no contact sheet. Do not enlarge or reposition the object. Extract ONLY the EMPTY middle small left background terracotta pot at approximately x239..362 y536..633, beneath the small peach/pink hydrangea blossom. This is between the large hydrangea pot on its left and the taller flower pot on its right. Reconstruct minimally occluded pot silhouette behind leaves but no new design. Keep this single pot EMPTY, without any flowers, leaves, stems, soil, foreground succulent or other pots.",
+        "generatedSource": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-3bfc4c7b-0734-4fa4-b6d2-223d7835d8a6.png"
+      },
+      {
+        "assetid": "left-background-peach-flower-plant",
+        "mode": "built-in image_gen edit",
+        "transparent_background": true,
+        "referenced_image_paths": [
+          "/workspace/shared/maryam-flower-interactive-20261211/originals/page-6.jpg"
+        ],
+        "prompt": "Use case: background-extraction. Asset for layered children's-book interactive illustration. Image 1 is the exact original 1407x768 edit target. Retain its 3D storybook style, lighting, original camera, depth blur, colors, exact proportions and placement. Output on a full 1407x768 fully transparent alpha canvas. Remove absolutely everything except the specified single object, with no other objects, no scene background, no cast background shadows, no text, no contact sheet. Do not enlarge or reposition the object. Extract ONLY the single small peach/pink hydrangea flowering plant in the MIDDLE small left background pot, approximately x215..354 y376..558. It has a round pale peach-pink flower cluster near x275 y423, with its own green leaves and stems down to the small pot around x296 y548. Exclude the big blue hydrangea bush on left and all tall pink flowering spikes on right. Remove the pot entirely. No foreground succulent. Preserve original soft depth blur.",
+        "generatedSource": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-5bf311d0-6903-4522-8e84-b71ec3719132.png"
+      },
+      {
+        "assetid": "left-background-right-pot",
+        "mode": "built-in image_gen edit",
+        "transparent_background": true,
+        "referenced_image_paths": [
+          "/workspace/shared/maryam-flower-interactive-20261211/originals/page-6.jpg"
+        ],
+        "prompt": "Use case: background-extraction. Image 1 is the original 1407x768 edit target for a layered children's-book illustration. Extract ONLY the EMPTY tall small terracotta pot at the RIGHT end of the LEFT BACKGROUND row, behind the foreground succulent and left of the girl's main pot. Its original bounds are approximately x348..455 y512..612 and it holds tall pink spike flowers. Keep it at the original position, scale, blur, 3D storybook style and warm lighting on a full 1407x768 TRANSPARENT canvas. Remove every other object including all leaves, flowers, stems, soil, grass, neighboring pots. Reconstruct only the minimally hidden pot contour. One empty pot only, no scenery, no ground shadow, no atlas, no text.",
+        "generatedSource": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-3a575e0e-82ac-4032-8449-877eb9fcbdc3.png"
+      },
+      {
+        "assetid": "left-background-pink-spike-plant",
+        "mode": "built-in image_gen edit",
+        "transparent_background": true,
+        "referenced_image_paths": [
+          "/workspace/shared/maryam-flower-interactive-20261211/originals/page-6.jpg"
+        ],
+        "prompt": "Use case: background-extraction. Image 1 is the original 1407x768 edit target for a layered children's-book illustration. Extract ONLY the plant belonging to the small pot at the RIGHT end of the LEFT BACKGROUND row: the tall narrow PINK flowering spikes with yellow/orange accents, green leaves and stems around x293..465 y339..560, rooted near x401 y532. Exclude the neighboring round peach hydrangea flower at x272,y423 and the large blue hydrangea bush to the left. Remove the pot, grass and all other objects. Keep this plant's original position, scale, depth blur, 3D storybook style and warm lighting on a full 1407x768 TRANSPARENT alpha canvas. No ground shadow, background, atlas, text or invented new plants.",
+        "generatedSource": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-6b752b45-ea48-4057-9ac5-2ea3daeabaae.png"
+      },
+      {
+        "assetid": "right-midground-pot",
+        "mode": "built-in image_gen edit",
+        "transparent_background": true,
+        "referenced_image_paths": [
+          "/workspace/shared/maryam-flower-interactive-20261211/originals/page-6.jpg"
+        ],
+        "prompt": "Use case: background-extraction. Image 1 is the original 1407x768 edit target for a layered children's-book illustration. Extract ONLY the single EMPTY small terracotta pot in the RIGHT MIDGROUND around x1062..1214 y490..623, with the blurry small peach-pink flower bush above it. It sits BEHIND the blue watering can; remove that can entirely, minimally reconstruct only the pot contour hidden by the can. Keep its original position, scale, warm lighting, strong depth blur and children's-book 3D style on a full 1407x768 TRANSPARENT alpha canvas. Remove flowers, leaves, stems, soil, can, background, foreground pots, ground shadows, text. Exactly one empty pot.",
+        "generatedSource": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-a999e29c-0de8-45ea-988d-523806812570.png"
+      },
+      {
+        "assetid": "right-midground-flower-plant",
+        "mode": "built-in image_gen edit",
+        "transparent_background": true,
+        "referenced_image_paths": [
+          "/workspace/shared/maryam-flower-interactive-20261211/originals/page-6.jpg"
+        ],
+        "prompt": "Use case: background-extraction. Image 1 is the original 1407x768 edit target for a layered children's-book illustration. Extract ONLY the single blurry round small pink/peach flowering bush in the RIGHT MIDGROUND around x1047..1237 y372..526, growing in the small pot behind the blue watering can. Keep its own green leaves and stems down to the pot rim near y516, but remove the pot completely. Exclude the tall sharp coral geranium plant at the far-right and the front succulent. Keep exact original position, scale, color, warm lighting, strong depth blur and children's-book 3D style on a full 1407x768 fully TRANSPARENT alpha canvas. Remove all other objects, ground shadows, scenery, text. Exactly one plant asset.",
+        "generatedSource": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-61433512-1eb9-4241-a42b-611d177e0d1d.png"
+      },
+      {
+        "assetid": "right-foreground-geranium-pot",
+        "mode": "built-in image_gen edit",
+        "transparent_background": true,
+        "referenced_image_paths": [
+          "/workspace/shared/maryam-flower-interactive-20261211/originals/page-6.jpg"
+        ],
+        "prompt": "Use case: background-extraction. Image 1 is the original 1407x768 edit target for a layered children's-book illustration. Extract ONLY the single EMPTY large terracotta pot on the FAR RIGHT behind the front succulent pot, supporting the tall coral-red geranium plant. Original visible bounds approximately x1245..1407 y513..654. Keep exact original right-edge clipping, perspective, scale, warm lighting, terracotta material and children's-book 3D style on a full 1407x768 TRANSPARENT alpha canvas. Remove flowers, leaves, stems, soil, front succulent pot, can and background. Only minimally reconstruct the lower pot portion hidden by the front pot, preserve canvas edge crop. Exactly one empty pot, no scene, no ground shadow, no text.",
+        "generatedSource": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-861d57f5-0baf-4d00-a2e1-53663c8c7ad7.png"
+      },
+      {
+        "assetid": "right-foreground-geranium-plant",
+        "mode": "built-in image_gen edit",
+        "transparent_background": true,
+        "referenced_image_paths": [
+          "/workspace/shared/maryam-flower-interactive-20261211/originals/page-6.jpg"
+        ],
+        "prompt": "Use case: background-extraction. Image 1 is the original 1407x768 edit target for a layered children's-book illustration. Extract ONLY the single TALL CORAL-RED GERANIUM flowering plant on the far RIGHT, growing in the large pot behind the front succulent pot. Its coral flower heads are at x1214..1340 y293..390 and x1343..1407 y244..343; round scalloped green leaves and stems extend to its pot rim near y542. Overall original bounds x1214..1407 y244..554. Preserve original right-edge cropping, perspective, exact position, scale, bright warm lighting, sharp foreground detail and 3D storybook style on a full 1407x768 TRANSPARENT alpha canvas. Remove its pot, all soil, front succulent, blurry small pink bush on the left, can, scenery, text. Exactly one plant asset, no extra plants.",
+        "generatedSource": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-9b467952-88dc-407d-ad6b-938814442e90.png"
+      },
+      {
+        "assetid": "right-foreground-succulent-pot",
+        "mode": "built-in image_gen edit",
+        "transparent_background": true,
+        "referenced_image_paths": [
+          "/workspace/shared/maryam-flower-interactive-20261211/originals/page-6.jpg"
+        ],
+        "prompt": "Use case: background-extraction. Image 1 is the original 1407x768 edit target for a layered children's-book illustration. Extract ONLY the single EMPTY terracotta pot in the extreme BOTTOM RIGHT foreground, in front of the tall geranium pot, supporting the small green succulent. Original bounds x1233..1407 y632..768, with right and bottom naturally clipped by the page. Preserve exact original framing, position, size, perspective, warm lighting, terracotta texture and 3D storybook style on a full 1407x768 TRANSPARENT alpha canvas. Remove all vegetation, flowers, leaves, stems, soil, other pots, table, can, background and text. Exactly one empty pot, no ground shadow. Retain the original right and bottom edge clipping.",
+        "generatedSource": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-7ba8c95e-c906-47ff-ac13-1834da32247d.png"
+      },
+      {
+        "assetid": "right-foreground-succulent-plant",
+        "mode": "built-in image_gen edit",
+        "transparent_background": true,
+        "referenced_image_paths": [
+          "/workspace/shared/maryam-flower-interactive-20261211/originals/page-6.jpg"
+        ],
+        "prompt": "Use case: background-extraction. Image 1 is the original 1407x768 edit target for a layered children's-book illustration. Extract ONLY the single small GREEN SUCCULENT plant in the extreme BOTTOM RIGHT foreground pot, in front of the tall geranium. Its fleshy oval bright green leaves and short branching stems occupy approximately x1281..1407 y530..683 and grow into the front pot at y665. Preserve exact original right-edge crop, position, proportions, camera, warm lighting, sharp foreground detail and 3D storybook style on a full 1407x768 fully TRANSPARENT alpha canvas. Remove the pot, all soil, geranium flowers and round scalloped geranium leaves behind it, other pots, table, can, scenery and text. Exactly one succulent plant asset, no invented extra leaves.",
+        "generatedSource": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-a92ba240-f165-44ee-9d40-ec3119a0080f.png"
+      }
+    ]
+  }
+]

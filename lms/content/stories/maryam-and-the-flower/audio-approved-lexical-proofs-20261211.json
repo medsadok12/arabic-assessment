@@ -1,0 +1,206 @@
+{
+  "schemaVersion": 1,
+  "referenceTextUsed": false,
+  "tanweenVerifiedByAsr": false,
+  "proofs": [
+    {
+      "key": "seed",
+      "expected": "بذرة",
+      "recognized": "بذرة",
+      "sha256": "0f9296e0786853a54c7a60cc337d5fc3e0c5e21f02fe20c2b9a6ff72007e01a7",
+      "confidence": 0.9238086,
+      "provider": "Azure Speech",
+      "date": "2026-12-11",
+      "sourceUri": "https://vercel.com/gandouzimohamed9-6580s-projects/aarem-lms/BpssH2nPWepu6WnsvbVtZhjxfTuj"
+    },
+    {
+      "key": "plant",
+      "expected": "نبتة",
+      "recognized": "نبتة",
+      "sha256": "68897403b5335396ed3c63c252e2ba139a0ff1241321c70a7e11a38d7a2dcc78",
+      "confidence": 0.92715406,
+      "provider": "Azure Speech",
+      "date": "2026-12-11",
+      "sourceUri": "https://vercel.com/gandouzimohamed9-6580s-projects/aarem-lms/BpssH2nPWepu6WnsvbVtZhjxfTuj"
+    },
+    {
+      "key": "trees",
+      "expected": "أشجار",
+      "recognized": "أشجار",
+      "sha256": "59954a0684e16df6fb54d94641765c5204a1ad86a8aa4f64791440e4dd9592b8",
+      "confidence": 0.98314905,
+      "provider": "Azure Speech",
+      "date": "2026-12-11",
+      "sourceUri": "https://vercel.com/gandouzimohamed9-6580s-projects/aarem-lms/BpssH2nPWepu6WnsvbVtZhjxfTuj"
+    },
+    {
+      "key": "fence",
+      "expected": "سياج",
+      "recognized": "سياج",
+      "sha256": "02b2de2cfc1db4d4fa2dabb878aae2a3cfbb5314267942fe94edc0094d797e10",
+      "confidence": 0.9053359,
+      "provider": "Azure Speech",
+      "date": "2026-12-11",
+      "sourceUri": "https://vercel.com/gandouzimohamed9-6580s-projects/aarem-lms/BpssH2nPWepu6WnsvbVtZhjxfTuj"
+    },
+    {
+      "key": "watering-can",
+      "expected": "مرشة",
+      "recognized": "مرشة",
+      "sha256": "3ab59041cf26044d2f177056d450f9e76b9d729894012fd1a63ff3b583401b0d",
+      "confidence": 0.7483762,
+      "provider": "Azure Speech",
+      "date": "2026-12-11",
+      "sourceUri": "https://vercel.com/gandouzimohamed9-6580s-projects/aarem-lms/BpssH2nPWepu6WnsvbVtZhjxfTuj"
+    },
+    {
+      "key": "pencil",
+      "expected": "قلم",
+      "recognized": "قلم",
+      "sha256": "4538b9cb8fe9dea7da2025ae9646e8e6fb718c40fc8c428870b0621c7cecb7cf",
+      "confidence": 0.8915585,
+      "provider": "Azure Speech",
+      "date": "2026-12-11",
+      "sourceUri": "https://vercel.com/gandouzimohamed9-6580s-projects/aarem-lms/BpssH2nPWepu6WnsvbVtZhjxfTuj"
+    },
+    {
+      "key": "pencils",
+      "expected": "أقلام",
+      "recognized": "أقلام",
+      "sha256": "f39ec8f6bf561dccb78290d7c0de78060d11f74cbdfaf630384c7edf10b74531",
+      "confidence": 0.8743484,
+      "provider": "Azure Speech",
+      "date": "2026-12-11",
+      "sourceUri": "https://vercel.com/gandouzimohamed9-6580s-projects/aarem-lms/BpssH2nPWepu6WnsvbVtZhjxfTuj"
+    },
+    {
+      "key": "cup",
+      "expected": "كوب",
+      "recognized": "كوب",
+      "sha256": "63126166028bc43c18cab71195199c5e3d654a07acaf74c5dd74d89caaf85506",
+      "confidence": 0.8598914,
+      "provider": "Azure Speech",
+      "date": "2026-12-11",
+      "sourceUri": "https://vercel.com/gandouzimohamed9-6580s-projects/aarem-lms/BpssH2nPWepu6WnsvbVtZhjxfTuj"
+    },
+    {
+      "key": "books",
+      "expected": "كتب",
+      "recognized": "كتب",
+      "sha256": "aa3e0785a5fa587564d5a8491a4cf9c53a58002bdc01b9812aa7651a2f34fb8f",
+      "confidence": 0.86578107,
+      "provider": "Azure Speech",
+      "date": "2026-12-11",
+      "sourceUri": "https://vercel.com/gandouzimohamed9-6580s-projects/aarem-lms/BpssH2nPWepu6WnsvbVtZhjxfTuj"
+    },
+    {
+      "key": "toys",
+      "expected": "ألعاب",
+      "recognized": "ألعاب",
+      "sha256": "121a86f7a2b911d2f8ef6175fc97a992e94158ce48cfc33abe67a5806727797d",
+      "confidence": 0.98530537,
+      "provider": "Azure Speech",
+      "date": "2026-12-11",
+      "sourceUri": "https://vercel.com/gandouzimohamed9-6580s-projects/aarem-lms/BpssH2nPWepu6WnsvbVtZhjxfTuj"
+    },
+    {
+      "key": "bed",
+      "expected": "سرير",
+      "recognized": "سرير",
+      "sha256": "4a5cd0d108968c2c7b7a2a86a12543c43a06a10971af7a3ba29f86b477361f22",
+      "confidence": 0.96572155,
+      "provider": "Azure Speech",
+      "date": "2026-12-11",
+      "sourceUri": "https://vercel.com/gandouzimohamed9-6580s-projects/aarem-lms/BpssH2nPWepu6WnsvbVtZhjxfTuj"
+    },
+    {
+      "key": "pillow",
+      "expected": "وسادة",
+      "recognized": "وسادة",
+      "sha256": "c4272fc12401ddf2fbd0e2a11e93b0a213cefaaac725b3835132163fb2e17410",
+      "confidence": 0.98091036,
+      "provider": "Azure Speech",
+      "date": "2026-12-11",
+      "sourceUri": "https://vercel.com/gandouzimohamed9-6580s-projects/aarem-lms/BpssH2nPWepu6WnsvbVtZhjxfTuj"
+    },
+    {
+      "key": "blanket",
+      "expected": "بطانية",
+      "recognized": "بطانية",
+      "sha256": "1b8cbe80e2d1cc1609a87516bab8f4c05f812adeacd2af1051f35e89b9db24c5",
+      "confidence": 0.90494466,
+      "provider": "Azure Speech",
+      "date": "2026-12-11",
+      "sourceUri": "https://vercel.com/gandouzimohamed9-6580s-projects/aarem-lms/BpssH2nPWepu6WnsvbVtZhjxfTuj"
+    },
+    {
+      "key": "curtain",
+      "expected": "ستارة",
+      "recognized": "ستارة",
+      "sha256": "b56205d06eda1a76bd4b0136303ce0b927fbabfabe418b880870b34dfdf30942",
+      "confidence": 0.8003099,
+      "provider": "Azure Speech",
+      "date": "2026-12-11",
+      "sourceUri": "https://vercel.com/gandouzimohamed9-6580s-projects/aarem-lms/BpssH2nPWepu6WnsvbVtZhjxfTuj"
+    },
+    {
+      "key": "pictures",
+      "expected": "صور",
+      "recognized": "صور",
+      "sha256": "b503802c6033c61c0e992a43ebc982a545f7412056e8a2e46dc1885506e257de",
+      "confidence": 0.8233198,
+      "provider": "Azure Speech",
+      "date": "2026-12-11",
+      "sourceUri": "https://vercel.com/gandouzimohamed9-6580s-projects/aarem-lms/BpssH2nPWepu6WnsvbVtZhjxfTuj"
+    },
+    {
+      "key": "basket",
+      "expected": "سلة",
+      "recognized": "سلة",
+      "sha256": "3d21ca480c391c13cc49dffffb7aeef266e8a19fa8b5451e97421b18f46b9cf3",
+      "confidence": 0.8193443,
+      "provider": "Azure Speech",
+      "date": "2026-12-11",
+      "sourceUri": "https://vercel.com/gandouzimohamed9-6580s-projects/aarem-lms/BpssH2nPWepu6WnsvbVtZhjxfTuj"
+    },
+    {
+      "key": "paper",
+      "expected": "ورقة",
+      "recognized": "ورقة",
+      "sha256": "73f46692927c757bff8324ee74b2d7b1a2a53883d022ad7f1ed08937aff01b3b",
+      "confidence": 0.9777765,
+      "provider": "Azure Speech",
+      "date": "2026-12-11",
+      "sourceUri": "https://vercel.com/gandouzimohamed9-6580s-projects/aarem-lms/BpssH2nPWepu6WnsvbVtZhjxfTuj"
+    },
+    {
+      "key": "stones",
+      "expected": "حجارة",
+      "recognized": "حجارة",
+      "sha256": "7333b28047ba7c77d6850c58f7d44e78df568683ee26bf5baaf1642e6aff5252",
+      "confidence": 0.972505,
+      "provider": "Azure Speech",
+      "date": "2026-12-11",
+      "sourceUri": "https://vercel.com/gandouzimohamed9-6580s-projects/aarem-lms/BpssH2nPWepu6WnsvbVtZhjxfTuj"
+    },
+    {
+      "key": "shelves",
+      "expected": "رفوف",
+      "recognized": "رفوف",
+      "sha256": "42422d16ba336b367b05fb285c8ae011b166e97369cc41de2a65df20988be5fd",
+      "confidence": 0.90294343,
+      "provider": "Azure Speech",
+      "date": "2026-12-11",
+      "sourceUri": "https://vercel.com/gandouzimohamed9-6580s-projects/aarem-lms/BpssH2nPWepu6WnsvbVtZhjxfTuj"
+    },
+    {
+      "key": "pot",
+      "expected": "أصيص",
+      "recognized": "أصيص.",
+      "sha256": "a0f1afe5936964c8e4afc58670bcab4188643f8be1e6fab6cd75f44e70a90ff0",
+      "provider": "ElevenLabs Scribe",
+      "date": "2026-12-11",
+      "sourceUri": "https://elevenlabs.io/app/speech-to-text/editor/POTM2G32mlI2VJpVetVW"
+    }
+  ]
+}

@@ -5,6 +5,7 @@
     {
       "pageNumber": 1,
       "sourceImage": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/1792482839244-muquxqz9j7k.jpg",
+      "layerCount": 26,
       "objectCount": 26,
       "items": [
         {
@@ -241,13 +242,13 @@
           "fit": false,
           "enabled": true
         }
-      ],
-      "layerCount": 26
+      ]
     },
     {
       "pageNumber": 2,
       "sourceImage": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/1792483057745-7d3qfy9iehx.jpg",
-      "objectCount": 18,
+      "layerCount": 26,
+      "objectCount": 26,
       "items": [
         {
           "id": "trees",
@@ -277,20 +278,74 @@
           "enabled": true
         },
         {
-          "id": "left_background_pots",
-          "word": "أُصُصٌ",
-          "sprite": "/story-vocabulary/maryam-flower-20261211/p2/left_background_pots.webp",
-          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pots.mp3",
+          "id": "left_hydrangea_pot",
+          "word": "أَصِيصٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p2/left_hydrangea_pot.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pot.mp3",
           "parent": "",
           "fit": true,
           "enabled": true
         },
         {
-          "id": "left_flowering_plants",
+          "id": "left_peach_pot",
+          "word": "أَصِيصٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p2/left_peach_pot.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pot.mp3",
+          "parent": "",
+          "fit": true,
+          "enabled": true
+        },
+        {
+          "id": "left_yellow_pot",
+          "word": "أَصِيصٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p2/left_yellow_pot.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pot.mp3",
+          "parent": "",
+          "fit": true,
+          "enabled": true
+        },
+        {
+          "id": "right_midground_pot",
+          "word": "أَصِيصٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p2/right_midground_pot.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pot.mp3",
+          "parent": "",
+          "fit": true,
+          "enabled": true
+        },
+        {
+          "id": "left_hydrangea_flowers",
           "word": "أَزْهَارٌ",
-          "sprite": "/story-vocabulary/maryam-flower-20261211/p2/left_flowering_plants.webp",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p2/left_hydrangea_flowers.webp",
           "audio": "/story-vocabulary/zaqzouq-20261210/flowers-hamid.mp3",
-          "parent": "left_background_pots",
+          "parent": "left_hydrangea_pot",
+          "fit": true,
+          "enabled": true
+        },
+        {
+          "id": "left_peach_flowers",
+          "word": "أَزْهَارٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p2/left_peach_flowers.webp",
+          "audio": "/story-vocabulary/zaqzouq-20261210/flowers-hamid.mp3",
+          "parent": "left_peach_pot",
+          "fit": true,
+          "enabled": true
+        },
+        {
+          "id": "left_yellow_flowers",
+          "word": "أَزْهَارٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p2/left_yellow_flowers.webp",
+          "audio": "/story-vocabulary/zaqzouq-20261210/flowers-hamid.mp3",
+          "parent": "left_yellow_pot",
+          "fit": true,
+          "enabled": true
+        },
+        {
+          "id": "right_midground_flowers",
+          "word": "أَزْهَارٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p2/right_midground_flowers.webp",
+          "audio": "/story-vocabulary/zaqzouq-20261210/flowers-hamid.mp3",
+          "parent": "right_midground_pot",
           "fit": true,
           "enabled": true
         },
@@ -376,10 +431,19 @@
           "enabled": true
         },
         {
-          "id": "right_pots",
-          "word": "أُصُصٌ",
-          "sprite": "/story-vocabulary/maryam-flower-20261211/p2/right_pots.webp",
-          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pots.mp3",
+          "id": "right_tall_pot",
+          "word": "أَصِيصٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p2/right_tall_pot.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pot.mp3",
+          "parent": "",
+          "fit": true,
+          "enabled": true
+        },
+        {
+          "id": "right_foreground_pot",
+          "word": "أَصِيصٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p2/right_foreground_pot.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pot.mp3",
           "parent": "",
           "fit": true,
           "enabled": true
@@ -394,11 +458,20 @@
           "enabled": true
         },
         {
-          "id": "right_flowering_plants",
+          "id": "right_tall_flowers",
           "word": "أَزْهَارٌ",
-          "sprite": "/story-vocabulary/maryam-flower-20261211/p2/right_flowering_plants.webp",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p2/right_tall_flowers.webp",
           "audio": "/story-vocabulary/zaqzouq-20261210/flowers-hamid.mp3",
-          "parent": "right_pots",
+          "parent": "right_tall_pot",
+          "fit": true,
+          "enabled": true
+        },
+        {
+          "id": "right_foreground_plant",
+          "word": "نَبْتَةٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p2/right_foreground_plant.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/plant.mp3",
+          "parent": "right_foreground_pot",
           "fit": true,
           "enabled": true
         },
@@ -411,13 +484,13 @@
           "fit": true,
           "enabled": true
         }
-      ],
-      "layerCount": 18
+      ]
     },
     {
       "pageNumber": 3,
       "sourceImage": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/1792483235500-3f468y0ekfb.jpg",
-      "objectCount": 18,
+      "layerCount": 26,
+      "objectCount": 26,
       "items": [
         {
           "id": "background_trees",
@@ -447,20 +520,74 @@
           "enabled": true
         },
         {
-          "id": "left_background_pots",
-          "word": "أُصُصٌ",
-          "sprite": "/story-vocabulary/maryam-flower-20261211/p3/left_background_pots.webp",
-          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pots.mp3",
+          "id": "left_bg_hydrangea_pot",
+          "word": "أَصِيصٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p3/left_bg_hydrangea_pot.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pot.mp3",
           "parent": "",
           "fit": true,
           "enabled": true
         },
         {
-          "id": "left_flowering_plants",
+          "id": "left_bg_peach_pot",
+          "word": "أَصِيصٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p3/left_bg_peach_pot.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pot.mp3",
+          "parent": "",
+          "fit": true,
+          "enabled": true
+        },
+        {
+          "id": "left_bg_small_pot",
+          "word": "أَصِيصٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p3/left_bg_small_pot.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pot.mp3",
+          "parent": "",
+          "fit": true,
+          "enabled": true
+        },
+        {
+          "id": "right_midground_pot",
+          "word": "أَصِيصٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p3/right_midground_pot.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pot.mp3",
+          "parent": "",
+          "fit": true,
+          "enabled": true
+        },
+        {
+          "id": "left_bg_hydrangea_plant",
           "word": "أَزْهَارٌ",
-          "sprite": "/story-vocabulary/maryam-flower-20261211/p3/left_flowering_plants.webp",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p3/left_bg_hydrangea_plant.webp",
           "audio": "/story-vocabulary/zaqzouq-20261210/flowers-hamid.mp3",
-          "parent": "left_background_pots",
+          "parent": "left_bg_hydrangea_pot",
+          "fit": true,
+          "enabled": true
+        },
+        {
+          "id": "left_bg_peach_plant",
+          "word": "أَزْهَارٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p3/left_bg_peach_plant.webp",
+          "audio": "/story-vocabulary/zaqzouq-20261210/flowers-hamid.mp3",
+          "parent": "left_bg_peach_pot",
+          "fit": true,
+          "enabled": true
+        },
+        {
+          "id": "left_bg_small_plant",
+          "word": "أَزْهَارٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p3/left_bg_small_plant.webp",
+          "audio": "/story-vocabulary/zaqzouq-20261210/flowers-hamid.mp3",
+          "parent": "left_bg_small_pot",
+          "fit": true,
+          "enabled": true
+        },
+        {
+          "id": "right_midground_flowering_plant",
+          "word": "أَزْهَارٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p3/right_midground_flowering_plant.webp",
+          "audio": "/story-vocabulary/zaqzouq-20261210/flowers-hamid.mp3",
+          "parent": "right_midground_pot",
           "fit": true,
           "enabled": true
         },
@@ -546,10 +673,19 @@
           "enabled": true
         },
         {
-          "id": "right_foreground_pots",
-          "word": "أُصُصٌ",
-          "sprite": "/story-vocabulary/maryam-flower-20261211/p3/right_foreground_pots.webp",
-          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pots.mp3",
+          "id": "right_front_geranium_pot",
+          "word": "أَصِيصٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p3/right_front_geranium_pot.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pot.mp3",
+          "parent": "",
+          "fit": true,
+          "enabled": true
+        },
+        {
+          "id": "right_bottom_pot",
+          "word": "أَصِيصٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p3/right_bottom_pot.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pot.mp3",
           "parent": "",
           "fit": true,
           "enabled": true
@@ -573,21 +709,30 @@
           "enabled": true
         },
         {
-          "id": "right_flowering_plants",
+          "id": "right_front_geranium_plant",
           "word": "أَزْهَارٌ",
-          "sprite": "/story-vocabulary/maryam-flower-20261211/p3/right_flowering_plants.webp",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p3/right_front_geranium_plant.webp",
           "audio": "/story-vocabulary/zaqzouq-20261210/flowers-hamid.mp3",
-          "parent": "right_foreground_pots",
+          "parent": "right_front_geranium_pot",
+          "fit": true,
+          "enabled": true
+        },
+        {
+          "id": "right_bottom_green_plant",
+          "word": "نَبْتَةٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p3/right_bottom_green_plant.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/plant.mp3",
+          "parent": "right_bottom_pot",
           "fit": true,
           "enabled": true
         }
-      ],
-      "layerCount": 18
+      ]
     },
     {
       "pageNumber": 4,
       "sourceImage": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/1792483285063-1kbxgdeb00v.jpg",
-      "objectCount": 16,
+      "layerCount": 24,
+      "objectCount": 24,
       "items": [
         {
           "id": "background-trees",
@@ -617,20 +762,74 @@
           "enabled": true
         },
         {
-          "id": "left-background-pots",
-          "word": "أُصُصٌ",
-          "sprite": "/story-vocabulary/maryam-flower-20261211/p4/left-background-pots.webp",
-          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pots.mp3",
+          "id": "left-back-large-pot",
+          "word": "أَصِيصٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p4/left-back-large-pot.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pot.mp3",
           "parent": "",
           "fit": true,
           "enabled": true
         },
         {
-          "id": "left-flowering-plants",
+          "id": "left-back-middle-pot",
+          "word": "أَصِيصٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p4/left-back-middle-pot.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pot.mp3",
+          "parent": "",
+          "fit": true,
+          "enabled": true
+        },
+        {
+          "id": "left-back-small-pot",
+          "word": "أَصِيصٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p4/left-back-small-pot.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pot.mp3",
+          "parent": "",
+          "fit": true,
+          "enabled": true
+        },
+        {
+          "id": "right-middle-small-pot",
+          "word": "أَصِيصٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p4/right-middle-small-pot.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pot.mp3",
+          "parent": "",
+          "fit": true,
+          "enabled": true
+        },
+        {
+          "id": "left-back-hydrangea-flowers",
           "word": "أَزْهَارٌ",
-          "sprite": "/story-vocabulary/maryam-flower-20261211/p4/left-flowering-plants.webp",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p4/left-back-hydrangea-flowers.webp",
           "audio": "/story-vocabulary/zaqzouq-20261210/flowers-hamid.mp3",
-          "parent": "left-background-pots",
+          "parent": "left-back-large-pot",
+          "fit": true,
+          "enabled": true
+        },
+        {
+          "id": "left-back-middle-flowers",
+          "word": "أَزْهَارٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p4/left-back-middle-flowers.webp",
+          "audio": "/story-vocabulary/zaqzouq-20261210/flowers-hamid.mp3",
+          "parent": "left-back-middle-pot",
+          "fit": true,
+          "enabled": true
+        },
+        {
+          "id": "left-back-small-flowers",
+          "word": "أَزْهَارٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p4/left-back-small-flowers.webp",
+          "audio": "/story-vocabulary/zaqzouq-20261210/flowers-hamid.mp3",
+          "parent": "left-back-small-pot",
+          "fit": true,
+          "enabled": true
+        },
+        {
+          "id": "right-middle-small-flowers",
+          "word": "أَزْهَارٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p4/right-middle-small-flowers.webp",
+          "audio": "/story-vocabulary/zaqzouq-20261210/flowers-hamid.mp3",
+          "parent": "right-middle-small-pot",
           "fit": true,
           "enabled": true
         },
@@ -698,10 +897,19 @@
           "enabled": true
         },
         {
-          "id": "right-pots",
-          "word": "أُصُصٌ",
-          "sprite": "/story-vocabulary/maryam-flower-20261211/p4/right-pots.webp",
-          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pots.mp3",
+          "id": "right-front-tall-pot",
+          "word": "أَصِيصٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p4/right-front-tall-pot.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pot.mp3",
+          "parent": "",
+          "fit": true,
+          "enabled": true
+        },
+        {
+          "id": "right-front-low-pot",
+          "word": "أَصِيصٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p4/right-front-low-pot.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pot.mp3",
           "parent": "",
           "fit": true,
           "enabled": true
@@ -716,11 +924,20 @@
           "enabled": true
         },
         {
-          "id": "right-flowering-plants",
+          "id": "right-front-geranium-flowers",
           "word": "أَزْهَارٌ",
-          "sprite": "/story-vocabulary/maryam-flower-20261211/p4/right-flowering-plants.webp",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p4/right-front-geranium-flowers.webp",
           "audio": "/story-vocabulary/zaqzouq-20261210/flowers-hamid.mp3",
-          "parent": "right-pots",
+          "parent": "right-front-tall-pot",
+          "fit": true,
+          "enabled": true
+        },
+        {
+          "id": "right-front-succulent",
+          "word": "نَبْتَةٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p4/right-front-succulent.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/plant.mp3",
+          "parent": "right-front-low-pot",
           "fit": true,
           "enabled": true
         },
@@ -733,12 +950,12 @@
           "fit": true,
           "enabled": true
         }
-      ],
-      "layerCount": 16
+      ]
     },
     {
       "pageNumber": 5,
       "sourceImage": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/1792483333662-mg6m1zd4kp.jpg",
+      "layerCount": 6,
       "objectCount": 6,
       "items": [
         {
@@ -795,13 +1012,13 @@
           "fit": false,
           "enabled": true
         }
-      ],
-      "layerCount": 6
+      ]
     },
     {
       "pageNumber": 6,
       "sourceImage": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/1792483386278-8lkb14bq2fx.jpg",
-      "objectCount": 21,
+      "layerCount": 30,
+      "objectCount": 29,
       "items": [
         {
           "id": "background-trees",
@@ -831,20 +1048,74 @@
           "enabled": true
         },
         {
-          "id": "left-background-pots",
-          "word": "أُصُصٌ",
-          "sprite": "/story-vocabulary/maryam-flower-20261211/p6/left-background-pots.webp",
-          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pots.mp3",
+          "id": "left-background-large-pot",
+          "word": "أَصِيصٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p6/left-background-large-pot.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pot.mp3",
           "parent": "",
           "fit": true,
           "enabled": true
         },
         {
-          "id": "left-flowering-plants",
+          "id": "left-background-middle-pot",
+          "word": "أَصِيصٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p6/left-background-middle-pot.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pot.mp3",
+          "parent": "",
+          "fit": true,
+          "enabled": true
+        },
+        {
+          "id": "left-background-right-pot",
+          "word": "أَصِيصٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p6/left-background-right-pot.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pot.mp3",
+          "parent": "",
+          "fit": true,
+          "enabled": true
+        },
+        {
+          "id": "right-midground-pot",
+          "word": "أَصِيصٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p6/right-midground-pot.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pot.mp3",
+          "parent": "",
+          "fit": true,
+          "enabled": true
+        },
+        {
+          "id": "left-background-hydrangea-plant",
           "word": "أَزْهَارٌ",
-          "sprite": "/story-vocabulary/maryam-flower-20261211/p6/left-flowering-plants.webp",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p6/left-background-hydrangea-plant.webp",
           "audio": "/story-vocabulary/zaqzouq-20261210/flowers-hamid.mp3",
-          "parent": "left-background-pots",
+          "parent": "left-background-large-pot",
+          "fit": true,
+          "enabled": true
+        },
+        {
+          "id": "left-background-peach-flower-plant",
+          "word": "أَزْهَارٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p6/left-background-peach-flower-plant.webp",
+          "audio": "/story-vocabulary/zaqzouq-20261210/flowers-hamid.mp3",
+          "parent": "left-background-middle-pot",
+          "fit": true,
+          "enabled": true
+        },
+        {
+          "id": "left-background-pink-spike-plant",
+          "word": "أَزْهَارٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p6/left-background-pink-spike-plant.webp",
+          "audio": "/story-vocabulary/zaqzouq-20261210/flowers-hamid.mp3",
+          "parent": "left-background-right-pot",
+          "fit": true,
+          "enabled": true
+        },
+        {
+          "id": "right-midground-flower-plant",
+          "word": "أَزْهَارٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p6/right-midground-flower-plant.webp",
+          "audio": "/story-vocabulary/zaqzouq-20261210/flowers-hamid.mp3",
+          "parent": "right-midground-pot",
           "fit": true,
           "enabled": true
         },
@@ -930,6 +1201,24 @@
           "enabled": true
         },
         {
+          "id": "right-foreground-geranium-pot",
+          "word": "أَصِيصٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p6/right-foreground-geranium-pot.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pot.mp3",
+          "parent": "",
+          "fit": true,
+          "enabled": true
+        },
+        {
+          "id": "right-foreground-succulent-pot",
+          "word": "أَصِيصٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p6/right-foreground-succulent-pot.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pot.mp3",
+          "parent": "",
+          "fit": true,
+          "enabled": true
+        },
+        {
           "id": "watering-can",
           "word": "مِرَشَّةٌ",
           "sprite": "/story-vocabulary/maryam-flower-20261211/p6/watering-can.webp",
@@ -939,29 +1228,29 @@
           "enabled": true
         },
         {
-          "id": "right-foreground-pots",
-          "word": "أُصُصٌ",
-          "sprite": "/story-vocabulary/maryam-flower-20261211/p6/right-foreground-pots.webp",
-          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pots.mp3",
-          "parent": "",
-          "fit": true,
-          "enabled": true
-        },
-        {
-          "id": "right-flowering-plants",
-          "word": "أَزْهَارٌ",
-          "sprite": "/story-vocabulary/maryam-flower-20261211/p6/right-flowering-plants.webp",
-          "audio": "/story-vocabulary/zaqzouq-20261210/flowers-hamid.mp3",
-          "parent": "right-foreground-pots",
-          "fit": true,
-          "enabled": true
-        },
-        {
           "id": "watch-complete",
           "word": "سَاعَةٌ",
           "sprite": "/story-vocabulary/maryam-flower-20261211/p6/watch-complete.webp",
           "audio": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1795103195444-4ttif1.mp3",
           "parent": "watering-can",
+          "fit": true,
+          "enabled": true
+        },
+        {
+          "id": "right-foreground-geranium-plant",
+          "word": "أَزْهَارٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p6/right-foreground-geranium-plant.webp",
+          "audio": "/story-vocabulary/zaqzouq-20261210/flowers-hamid.mp3",
+          "parent": "right-foreground-geranium-pot",
+          "fit": true,
+          "enabled": true
+        },
+        {
+          "id": "right-foreground-succulent-plant",
+          "word": "نَبْتَةٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p6/right-foreground-succulent-plant.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/plant.mp3",
+          "parent": "right-foreground-succulent-pot",
           "fit": true,
           "enabled": true
         },
@@ -1001,11 +1290,10 @@
           "fit": true,
           "enabled": true
         }
-      ],
-      "layerCount": 22
+      ]
     }
   ],
-  "objectCount": 105,
+  "objectCount": 137,
   "vocabulary": [
     {
       "noun": "سجادة",
@@ -1158,12 +1446,6 @@
       "generated": false
     },
     {
-      "noun": "أصص",
-      "word": "أُصُصٌ",
-      "audioUrl": "/story-vocabulary/maryam-flower-20261211/audio/pots.mp3",
-      "generated": true
-    },
-    {
       "noun": "مرشة",
       "word": "مِرَشَّةٌ",
       "audioUrl": "/story-vocabulary/maryam-flower-20261211/audio/watering-can.mp3",
@@ -1230,7 +1512,7 @@
       "generated": false
     }
   ],
-  "audioNote": "21 new Hamid Eleven v4 recordings; batch split using verified silence boundaries, not a phonetic/listening audit. Existing approved recordings retained. Six original narrative tracks unchanged. Separate ElevenLabs Scribe result confirms singular pot noun identity: أصيص. This is not a tanween check.",
+  "audioNote": "20 active new Hamid recordings:19 exact lexical matches in independent Azure ASR; singular أصيص independently matched by ElevenLabs Scribe. Ambiguous unused plural remains archived only. Lexical recognition is not detailed phonetic/tanween listening QA. Six original story narratives unchanged.",
   "assets": [
     {
       "page": 1,
@@ -2040,58 +2322,6 @@
     },
     {
       "page": 2,
-      "id": "left_background_pots",
-      "role": "sprite",
-      "canvas": {
-        "width": 1407,
-        "height": 768
-      },
-      "bbox": {
-        "x": 53,
-        "y": 499,
-        "width": 407,
-        "height": 152
-      },
-      "target": {
-        "x": 18.12366,
-        "y": 73.63281,
-        "width": 27.71855,
-        "height": 18.61979,
-        "unit": "percent",
-        "xyOrigin": "center"
-      },
-      "z": 5,
-      "parent": null,
-      "sha256": "86b2fa974083d6587ecdf86029b8b0c64129c4c1f1e8486fe5102138e8aafbd7"
-    },
-    {
-      "page": 2,
-      "id": "left_flowering_plants",
-      "role": "sprite",
-      "canvas": {
-        "width": 1407,
-        "height": 768
-      },
-      "bbox": {
-        "x": 0,
-        "y": 254,
-        "width": 578,
-        "height": 320
-      },
-      "target": {
-        "x": 17.55508,
-        "y": 53.97136,
-        "width": 35.11016,
-        "height": 43.88021,
-        "unit": "percent",
-        "xyOrigin": "center"
-      },
-      "z": 6,
-      "parent": "left_background_pots",
-      "sha256": "0a507b2bae759f588713e10990da193b09d27fe6ba73f757e59e3cb669e3c545"
-    },
-    {
-      "page": 2,
       "id": "background_watering_can",
       "role": "sprite",
       "canvas": {
@@ -2326,32 +2556,6 @@
     },
     {
       "page": 2,
-      "id": "right_pots",
-      "role": "sprite",
-      "canvas": {
-        "width": 1407,
-        "height": 768
-      },
-      "bbox": {
-        "x": 1066,
-        "y": 503,
-        "width": 341,
-        "height": 265
-      },
-      "target": {
-        "x": 87.6688,
-        "y": 82.48698,
-        "width": 24.6624,
-        "height": 35.02604,
-        "unit": "percent",
-        "xyOrigin": "center"
-      },
-      "z": 50,
-      "parent": null,
-      "sha256": "329549d97fdc44085c60c35dd552c446841fe77c2ad49799c61f9407b3af5515"
-    },
-    {
-      "page": 2,
       "id": "left_green_plant",
       "role": "sprite",
       "canvas": {
@@ -2375,32 +2579,6 @@
       "z": 55,
       "parent": "left_plant_pot",
       "sha256": "360149370ca00750033cec85ec003348021852cee98a7a30f81d022ce4330d5f"
-    },
-    {
-      "page": 2,
-      "id": "right_flowering_plants",
-      "role": "sprite",
-      "canvas": {
-        "width": 1407,
-        "height": 768
-      },
-      "bbox": {
-        "x": 1037,
-        "y": 248,
-        "width": 370,
-        "height": 432
-      },
-      "target": {
-        "x": 87.17128,
-        "y": 61.78386,
-        "width": 25.65743,
-        "height": 59.50521,
-        "unit": "percent",
-        "xyOrigin": "center"
-      },
-      "z": 55,
-      "parent": "right_pots",
-      "sha256": "29774b4725aaf07e1661233eef0a0c1797ecc0d7eb2d6630014ee2711b3c5454"
     },
     {
       "page": 2,
@@ -2531,58 +2709,6 @@
       "z": 3,
       "parent": null,
       "sha256": "a9f38a386eba8fec5bfb73d4577343fa566be6eacbc342041e89f3a6a51d6064"
-    },
-    {
-      "page": 3,
-      "id": "left_background_pots",
-      "role": "sprite",
-      "canvas": {
-        "width": 1408,
-        "height": 768
-      },
-      "bbox": {
-        "x": 9,
-        "y": 483,
-        "width": 457,
-        "height": 202
-      },
-      "target": {
-        "x": 17.57812,
-        "y": 73.30729,
-        "width": 29.0483,
-        "height": 21.61458,
-        "unit": "percent",
-        "xyOrigin": "center"
-      },
-      "z": 5,
-      "parent": null,
-      "sha256": "f688435a5d919e3f7c83db1429a2753fb159bda1dbdd6c8a2b10e54a4f7877ca"
-    },
-    {
-      "page": 3,
-      "id": "left_flowering_plants",
-      "role": "sprite",
-      "canvas": {
-        "width": 1408,
-        "height": 768
-      },
-      "bbox": {
-        "x": 0,
-        "y": 189,
-        "width": 540,
-        "height": 397
-      },
-      "target": {
-        "x": 16.97443,
-        "y": 51.5625,
-        "width": 33.94886,
-        "height": 49.73958,
-        "unit": "percent",
-        "xyOrigin": "center"
-      },
-      "z": 6,
-      "parent": "left_background_pots",
-      "sha256": "dbdd60b799f2f943c9f8c502b670c161f672208e4393dcaef89c3aa49a5bdc99"
     },
     {
       "page": 3,
@@ -2820,32 +2946,6 @@
     },
     {
       "page": 3,
-      "id": "right_foreground_pots",
-      "role": "sprite",
-      "canvas": {
-        "width": 1408,
-        "height": 768
-      },
-      "bbox": {
-        "x": 1064,
-        "y": 498,
-        "width": 344,
-        "height": 270
-      },
-      "target": {
-        "x": 87.71307,
-        "y": 81.83594,
-        "width": 24.57386,
-        "height": 36.32812,
-        "unit": "percent",
-        "xyOrigin": "center"
-      },
-      "z": 50,
-      "parent": null,
-      "sha256": "c10fe342cefcf357472aa2ac9f97e7ca8b153b14652af596ea17adffcc2b8fe0"
-    },
-    {
-      "page": 3,
       "id": "foreground_can_spout",
       "role": "sprite",
       "canvas": {
@@ -2895,32 +2995,6 @@
       "z": 55,
       "parent": "left_front_pot",
       "sha256": "2d2f33cf1745cb80a859d9404f3092a85df52fddfeff4fa8311c419bf4526bef"
-    },
-    {
-      "page": 3,
-      "id": "right_flowering_plants",
-      "role": "sprite",
-      "canvas": {
-        "width": 1408,
-        "height": 768
-      },
-      "bbox": {
-        "x": 1017,
-        "y": 244,
-        "width": 391,
-        "height": 457
-      },
-      "target": {
-        "x": 86.8608,
-        "y": 61.58854,
-        "width": 26.27841,
-        "height": 59.63542,
-        "unit": "percent",
-        "xyOrigin": "center"
-      },
-      "z": 55,
-      "parent": "right_foreground_pots",
-      "sha256": "ca509c8528c61a3b229a1aadf925a524277654ff1bb1f8a60409ae21fc046533"
     },
     {
       "page": 4,
@@ -3025,58 +3099,6 @@
       "z": 3,
       "parent": null,
       "sha256": "dddc7fc2d5988bf53b884cc8236b250f87bbbc947e84a604c09ffc33bb9c6271"
-    },
-    {
-      "page": 4,
-      "id": "left-background-pots",
-      "role": "sprite",
-      "canvas": {
-        "width": 1408,
-        "height": 768
-      },
-      "bbox": {
-        "x": 38,
-        "y": 497,
-        "width": 422,
-        "height": 182
-      },
-      "target": {
-        "x": 17.7202,
-        "y": 73.9583,
-        "width": 28.4801,
-        "height": 21.6146,
-        "unit": "percent",
-        "xyOrigin": "center"
-      },
-      "z": 5,
-      "parent": null,
-      "sha256": "777dad2e870ece5a2b45b4cab77dd7ee3b14404278c29604925df4d4a686812a"
-    },
-    {
-      "page": 4,
-      "id": "left-flowering-plants",
-      "role": "sprite",
-      "canvas": {
-        "width": 1408,
-        "height": 768
-      },
-      "bbox": {
-        "x": 0,
-        "y": 179,
-        "width": 485,
-        "height": 362
-      },
-      "target": {
-        "x": 15.9801,
-        "y": 48.5026,
-        "width": 31.9602,
-        "height": 50.1302,
-        "unit": "percent",
-        "xyOrigin": "center"
-      },
-      "z": 6,
-      "parent": "left-background-pots",
-      "sha256": "4e899d8438966783d72b14a1669e4f61f81f98f7be91e1aba07e8507e146d1d2"
     },
     {
       "page": 4,
@@ -3262,32 +3284,6 @@
     },
     {
       "page": 4,
-      "id": "right-pots",
-      "role": "sprite",
-      "canvas": {
-        "width": 1408,
-        "height": 768
-      },
-      "bbox": {
-        "x": 1058,
-        "y": 499,
-        "width": 350,
-        "height": 269
-      },
-      "target": {
-        "x": 87.642,
-        "y": 82.7474,
-        "width": 24.7159,
-        "height": 34.5052,
-        "unit": "percent",
-        "xyOrigin": "center"
-      },
-      "z": 50,
-      "parent": null,
-      "sha256": "f57c4c0121f4aaadddf43c3a031fee7a5219ca00f42e282f5be3fd8ec1b184db"
-    },
-    {
-      "page": 4,
       "id": "left-foreground-green-plant",
       "role": "sprite",
       "canvas": {
@@ -3311,32 +3307,6 @@
       "z": 55,
       "parent": "left-foreground-pot",
       "sha256": "1c50f72497b16ff5c888e7fb46f6c6b6092f0381462eab4bc911d4aa97a4c4c0"
-    },
-    {
-      "page": 4,
-      "id": "right-flowering-plants",
-      "role": "sprite",
-      "canvas": {
-        "width": 1408,
-        "height": 768
-      },
-      "bbox": {
-        "x": 854,
-        "y": 120,
-        "width": 554,
-        "height": 648
-      },
-      "target": {
-        "x": 87.0028,
-        "y": 61.5234,
-        "width": 25.9943,
-        "height": 59.2448,
-        "unit": "percent",
-        "xyOrigin": "center"
-      },
-      "z": 55,
-      "parent": "right-pots",
-      "sha256": "577ff1e4c417af178cda4dd6976ef98a52478ea5fa752112c90c20fa7d8c5ec2"
     },
     {
       "page": 4,
@@ -3652,58 +3622,6 @@
     },
     {
       "page": 6,
-      "id": "left-background-pots",
-      "role": "sprite",
-      "canvas": {
-        "width": 1407,
-        "height": 768
-      },
-      "bbox": {
-        "x": 39,
-        "y": 502,
-        "width": 418,
-        "height": 183
-      },
-      "target": {
-        "x": 17.66169154228856,
-        "y": 72.59114583333334,
-        "width": 29.35323383084577,
-        "height": 21.484375,
-        "unit": "percent",
-        "xyOrigin": "center"
-      },
-      "z": 5,
-      "parent": null,
-      "sha256": "3f1f4dfc45b01318db81fe3f12f7037db4cf72cd6b6f1aabea21205bcf68095b"
-    },
-    {
-      "page": 6,
-      "id": "left-flowering-plants",
-      "role": "sprite",
-      "canvas": {
-        "width": 1407,
-        "height": 768
-      },
-      "bbox": {
-        "x": 0,
-        "y": 207,
-        "width": 501,
-        "height": 327
-      },
-      "target": {
-        "x": 16.453447050461975,
-        "y": 49.54427083333333,
-        "width": 32.90689410092395,
-        "height": 47.78645833333333,
-        "unit": "percent",
-        "xyOrigin": "center"
-      },
-      "z": 6,
-      "parent": "left-background-pots",
-      "sha256": "c9a30fdcd125911f4f4f00ca1aa203053fc5fd9bd3781cd6ece12125422f4f1d"
-    },
-    {
-      "page": 6,
       "id": "wooden-table",
       "role": "sprite",
       "canvas": {
@@ -3964,58 +3882,6 @@
     },
     {
       "page": 6,
-      "id": "right-foreground-pots",
-      "role": "sprite",
-      "canvas": {
-        "width": 1407,
-        "height": 768
-      },
-      "bbox": {
-        "x": 1062,
-        "y": 491,
-        "width": 345,
-        "height": 277
-      },
-      "target": {
-        "x": 87.73987206823027,
-        "y": 81.8359375,
-        "width": 24.520255863539443,
-        "height": 36.328125,
-        "unit": "percent",
-        "xyOrigin": "center"
-      },
-      "z": 51,
-      "parent": null,
-      "sha256": "414e5e2d69873c0b07054d7b19923d4afb6952c93e165d4392d88bb76717187f"
-    },
-    {
-      "page": 6,
-      "id": "right-flowering-plants",
-      "role": "sprite",
-      "canvas": {
-        "width": 1407,
-        "height": 768
-      },
-      "bbox": {
-        "x": 1048,
-        "y": 245,
-        "width": 359,
-        "height": 428
-      },
-      "target": {
-        "x": 87.31343283582089,
-        "y": 59.700520833333336,
-        "width": 25.37313432835821,
-        "height": 55.859375,
-        "unit": "percent",
-        "xyOrigin": "center"
-      },
-      "z": 52,
-      "parent": "right-foreground-pots",
-      "sha256": "840f57710d193e17068c01961d6a9ced2fa6e6d3da7d2c076e8c8d5ef36434aa"
-    },
-    {
-      "page": 6,
       "id": "watch-complete",
       "role": "sprite",
       "canvas": {
@@ -4143,12 +4009,1261 @@
       "z": 60,
       "parent": null,
       "sha256": "3a841503260ccec97009f1a0039a84c48addbea31749b750c02bb3b44bcd147b"
+    },
+    {
+      "page": 2,
+      "id": "left_hydrangea_pot",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 37,
+        "y": 494,
+        "width": 231,
+        "height": 113
+      },
+      "target": {
+        "x": 11.47832,
+        "y": 71.54948,
+        "width": 14.42786,
+        "height": 14.71354,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 5,
+      "parent": null,
+      "sha256": "14c07089d427921b8ace6ba6bb3e3755f14e882f655b1f1de6b8879a3b400094"
+    },
+    {
+      "page": 2,
+      "id": "left_hydrangea_flowers",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 0,
+        "y": 252,
+        "width": 285,
+        "height": 265
+      },
+      "target": {
+        "x": 10.05686,
+        "y": 50.19531,
+        "width": 20.11372,
+        "height": 36.32812,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 6,
+      "parent": "left_hydrangea_pot",
+      "sha256": "cd07a83a65948ab33e08abead3e922df573adbac589ca8b3bbce54da995e2265"
+    },
+    {
+      "page": 2,
+      "id": "left_peach_pot",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 239,
+        "y": 531,
+        "width": 119,
+        "height": 100
+      },
+      "target": {
+        "x": 21.10874,
+        "y": 76.5625,
+        "width": 7.53376,
+        "height": 13.02083,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 5,
+      "parent": null,
+      "sha256": "0fa8c03f3763f91c2fa05c476b76edf69ad457c997ab6635893c34fcf770251d"
+    },
+    {
+      "page": 2,
+      "id": "left_peach_flowers",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 172,
+        "y": 345,
+        "width": 191,
+        "height": 168
+      },
+      "target": {
+        "x": 20.93106,
+        "y": 60.41667,
+        "width": 10.660980810234541,
+        "height": 22.13542,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 6,
+      "parent": "left_peach_pot",
+      "sha256": "0f09b6f5cd66bc0c182cd2c5eb869e1e05eed928805f2c4e28376b14a9df38c4"
+    },
+    {
+      "page": 2,
+      "id": "left_yellow_pot",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 355,
+        "y": 513,
+        "width": 93,
+        "height": 83
+      },
+      "target": {
+        "x": 28.82018,
+        "y": 73.11198,
+        "width": 6.32552,
+        "height": 11.84896,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 5,
+      "parent": null,
+      "sha256": "f58c9021e8b940448a875b98506395ace2ca57ca3664e70aa69675d679df861a"
+    },
+    {
+      "page": 2,
+      "id": "left_yellow_flowers",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 288,
+        "y": 362,
+        "width": 211,
+        "height": 204
+      },
+      "target": {
+        "x": 29.38877,
+        "y": 61.65365,
+        "width": 14.214641080312724,
+        "height": 27.47396,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 6,
+      "parent": "left_yellow_pot",
+      "sha256": "585ff4c3553bd9522abc0f0967321be8141afabe6a789ee6d8ed81b6413e4f3f"
+    },
+    {
+      "page": 2,
+      "id": "right_midground_pot",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 1063,
+        "y": 502,
+        "width": 148,
+        "height": 110
+      },
+      "target": {
+        "x": 80.84577114427861,
+        "y": 70.57291666666666,
+        "width": 11.01634683724236,
+        "height": 11.197916666666668,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 5,
+      "parent": null,
+      "sha256": "89be9c9073fe4d7c539b55e9af5cd41d014bc67690c6d6109e658a743ae0e6b1"
+    },
+    {
+      "page": 2,
+      "id": "right_midground_flowers",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 1035,
+        "y": 375,
+        "width": 210,
+        "height": 159
+      },
+      "target": {
+        "x": 80.98791755508174,
+        "y": 58.528645833333336,
+        "width": 13.290689410092396,
+        "height": 20.442708333333336,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 6,
+      "parent": "right_midground_pot",
+      "sha256": "b3267a5d2d1524cf135c1807222514135e26c4e96894870d27c537b3fc75409f"
+    },
+    {
+      "page": 2,
+      "id": "right_tall_pot",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 1242,
+        "y": 511,
+        "width": 165,
+        "height": 147
+      },
+      "target": {
+        "x": 94.06538734896944,
+        "y": 77.27864583333334,
+        "width": 11.869225302061123,
+        "height": 21.223958333333336,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 50,
+      "parent": null,
+      "sha256": "873293e277059901d4336010d27ef133222e4d80725af7fb5172f7e009140d37"
+    },
+    {
+      "page": 2,
+      "id": "right_tall_flowers",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 1215,
+        "y": 246,
+        "width": 192,
+        "height": 303
+      },
+      "target": {
+        "x": 93.1414356787491,
+        "y": 52.994791666666664,
+        "width": 13.717128642501777,
+        "height": 41.92708333333333,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 55,
+      "parent": "right_tall_pot",
+      "sha256": "720c752f5083ae34408bb47308db82ee819a354fb3292d9f0f2487501b5b2c1a"
+    },
+    {
+      "page": 2,
+      "id": "right_foreground_pot",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 1232,
+        "y": 626,
+        "width": 175,
+        "height": 142
+      },
+      "target": {
+        "x": 93.63894811656006,
+        "y": 91.08072916666666,
+        "width": 12.722103766879886,
+        "height": 17.838541666666664,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 50,
+      "parent": null,
+      "sha256": "cf86015710cd001303e4dafa556a3e59b36fadb43563692c74f813a23c6e72d6"
+    },
+    {
+      "page": 2,
+      "id": "right_foreground_plant",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 1281,
+        "y": 541,
+        "width": 126,
+        "height": 143
+      },
+      "target": {
+        "x": 95.34470504619759,
+        "y": 81.25,
+        "width": 9.310589907604832,
+        "height": 21.09375,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 55,
+      "parent": "right_foreground_pot",
+      "sha256": "f8f9315d2dcb05430f9addfb3a90bbeb55b3263edf0b6fdefab67adbaf689038"
+    },
+    {
+      "page": 3,
+      "id": "left_bg_hydrangea_pot",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 10,
+        "y": 485,
+        "width": 257,
+        "height": 188
+      },
+      "target": {
+        "x": 11.32812,
+        "y": 73.3724,
+        "width": 15.69602,
+        "height": 20.18229,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 5,
+      "parent": null,
+      "sha256": "e078a4c69d412514ed8f151a5ca6bc1d00ace4ed2c8265abaa51f3d9dfdd5868"
+    },
+    {
+      "page": 3,
+      "id": "left_bg_hydrangea_plant",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 0,
+        "y": 249,
+        "width": 283,
+        "height": 270
+      },
+      "target": {
+        "x": 9.97869,
+        "y": 50.71615,
+        "width": 19.95739,
+        "height": 35.80729,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 6,
+      "parent": "left_bg_hydrangea_pot",
+      "sha256": "95a9b33cbc8139cde51340d58b4f3f4d603485e3a5184d8cc2c5b3b06bbf99eb"
+    },
+    {
+      "page": 3,
+      "id": "left_bg_peach_pot",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 204,
+        "y": 558,
+        "width": 173,
+        "height": 131
+      },
+      "target": {
+        "x": 22.1946,
+        "y": 75.71615,
+        "width": 7.88352,
+        "height": 13.41146,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 5,
+      "parent": null,
+      "sha256": "bd9569a21a3c130333d0eecf58e2399224c9167dbf2379f04a01bc4f6b5f4536"
+    },
+    {
+      "page": 3,
+      "id": "left_bg_peach_plant",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 176,
+        "y": 353,
+        "width": 207,
+        "height": 172
+      },
+      "target": {
+        "x": 20.91619,
+        "y": 61.39323,
+        "width": 9.73011,
+        "height": 23.30729,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 6,
+      "parent": "left_bg_peach_pot",
+      "sha256": "e0802fac2858061bde16715a6d5dc943168ffc3852ea5c795aa5d5c43fae0503"
+    },
+    {
+      "page": 3,
+      "id": "left_bg_small_pot",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 320,
+        "y": 531,
+        "width": 129,
+        "height": 121
+      },
+      "target": {
+        "x": 28.79972,
+        "y": 73.30729,
+        "width": 6.32102,
+        "height": 14.0625,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 5,
+      "parent": null,
+      "sha256": "7931e19a68125b989c0417b041f59426bdf3879f20498826c6672ecba81b1107"
+    },
+    {
+      "page": 3,
+      "id": "left_bg_small_plant",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 314,
+        "y": 356,
+        "width": 173,
+        "height": 176
+      },
+      "target": {
+        "x": 27.94744,
+        "y": 57.94271,
+        "width": 12.00284,
+        "height": 23.69792,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 6,
+      "parent": "left_bg_small_pot",
+      "sha256": "7d4b2178fb360fe862587a7bbdc243451df702c3ab7abffe7833f171590bdec7"
+    },
+    {
+      "page": 3,
+      "id": "right_midground_pot",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 1048,
+        "y": 486,
+        "width": 163,
+        "height": 139
+      },
+      "target": {
+        "x": 80.82386,
+        "y": 72.20052,
+        "width": 10.51136,
+        "height": 15.23438,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 5,
+      "parent": null,
+      "sha256": "5347f0d7a20ce3aa4bd0fe83cf69c089518282f00094063c2211e5a302fe4bea"
+    },
+    {
+      "page": 3,
+      "id": "right_midground_flowering_plant",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 972,
+        "y": 368,
+        "width": 254,
+        "height": 198
+      },
+      "target": {
+        "x": 80.82386,
+        "y": 59.04948,
+        "width": 14.0625,
+        "height": 19.40104,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 6,
+      "parent": "right_midground_pot",
+      "sha256": "cd1cdc0d0f26e0637e9350063afd0e761d40c28d15194b1fbbaa8659094e4174"
+    },
+    {
+      "page": 3,
+      "id": "right_front_geranium_pot",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 1245,
+        "y": 515,
+        "width": 163,
+        "height": 155
+      },
+      "target": {
+        "x": 94.14062,
+        "y": 77.27865,
+        "width": 11.71875,
+        "height": 21.48438,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 50,
+      "parent": null,
+      "sha256": "ecae5c3c8850dfce3c27894c5067c9cb8e69e9e297847c825697d3e661062981"
+    },
+    {
+      "page": 3,
+      "id": "right_front_geranium_plant",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 1129,
+        "y": 191,
+        "width": 279,
+        "height": 468
+      },
+      "target": {
+        "x": 93.18182,
+        "y": 51.82292,
+        "width": 13.63636,
+        "height": 39.84375,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 55,
+      "parent": "right_front_geranium_pot",
+      "sha256": "248dfb61197352de792110f8c2f26b36c4a4a76323aea7313fc364e621d2e9d4"
+    },
+    {
+      "page": 3,
+      "id": "right_bottom_pot",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 1234,
+        "y": 623,
+        "width": 174,
+        "height": 145
+      },
+      "target": {
+        "x": 93.89205,
+        "y": 90.82031,
+        "width": 12.21591,
+        "height": 18.35938,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 50,
+      "parent": null,
+      "sha256": "ce3371cdd95ebb2cf26ad1c774a49f890d31ee2cfd32e7532546b49c724b5773"
+    },
+    {
+      "page": 3,
+      "id": "right_bottom_green_plant",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 1192,
+        "y": 514,
+        "width": 216,
+        "height": 222
+      },
+      "target": {
+        "x": 95.17045,
+        "y": 79.6224,
+        "width": 9.65909,
+        "height": 20.44271,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 55,
+      "parent": "right_bottom_pot",
+      "sha256": "e941582ceecf63eead0279338ab46c47f3281b04a286fd611b49505ca71a0729"
+    },
+    {
+      "page": 4,
+      "id": "left-back-large-pot",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 38,
+        "y": 504,
+        "width": 231,
+        "height": 161
+      },
+      "target": {
+        "x": 11.2926,
+        "y": 72.9818,
+        "width": 15.625,
+        "height": 19.6615,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 5,
+      "parent": null,
+      "sha256": "a5a69f3fd8bcbf46030fd82a98f1724771d1b69700a5f4b7f57cd42aedeaf3ec"
+    },
+    {
+      "page": 4,
+      "id": "left-back-hydrangea-flowers",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 0,
+        "y": 254,
+        "width": 341,
+        "height": 281
+      },
+      "target": {
+        "x": 9.7656,
+        "y": 51.1068,
+        "width": 19.5312,
+        "height": 36.3281,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 6,
+      "parent": "left-back-large-pot",
+      "sha256": "464c5885da333286d33c01f451f3ef5054146dd414058bfc9f5b8fd07736db0d"
+    },
+    {
+      "page": 4,
+      "id": "left-back-middle-pot",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 218,
+        "y": 532,
+        "width": 141,
+        "height": 119
+      },
+      "target": {
+        "x": 21.3423,
+        "y": 76.1719,
+        "width": 8.7358,
+        "height": 13.8021,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 5,
+      "parent": null,
+      "sha256": "b0cc04333aca02fcfb697362786c5be7ee8512b79cea6b16e0a47b9a043d312c"
+    },
+    {
+      "page": 4,
+      "id": "left-back-middle-flowers",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 146,
+        "y": 335,
+        "width": 190,
+        "height": 168
+      },
+      "target": {
+        "x": 20.8452,
+        "y": 61.0026,
+        "width": 10.4403,
+        "height": 23.0469,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 6,
+      "parent": "left-back-middle-pot",
+      "sha256": "a1c5f1b6380af843d61652d1c69870a24b82e1765c270343166a6bfc3d21fa57"
+    },
+    {
+      "page": 4,
+      "id": "left-back-small-pot",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 354,
+        "y": 513,
+        "width": 92,
+        "height": 88
+      },
+      "target": {
+        "x": 28.4446,
+        "y": 72.7214,
+        "width": 7.1733,
+        "height": 11.5885,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 5,
+      "parent": null,
+      "sha256": "8d8e812827fe21e79c732fd83062cda8155d23598ccf69cc17f64557563fbd24"
+    },
+    {
+      "page": 4,
+      "id": "left-back-small-flowers",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 272,
+        "y": 333,
+        "width": 222,
+        "height": 181
+      },
+      "target": {
+        "x": 28.3026,
+        "y": 56.9661,
+        "width": 12.2869,
+        "height": 25.3906,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 6,
+      "parent": "left-back-small-pot",
+      "sha256": "764d6497d12373bf3a9f46b1b2e74f61535f593f630393dcaf4f597557526fed"
+    },
+    {
+      "page": 4,
+      "id": "right-middle-small-pot",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 1063,
+        "y": 503,
+        "width": 144,
+        "height": 113
+      },
+      "target": {
+        "x": 80.6463,
+        "y": 72.5911,
+        "width": 10.7244,
+        "height": 14.1927,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 5,
+      "parent": null,
+      "sha256": "66c6200037aaf37ba122803934d4a497e299a098be8066360496be7239edcdea"
+    },
+    {
+      "page": 4,
+      "id": "right-middle-small-flowers",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 1052,
+        "y": 378,
+        "width": 182,
+        "height": 140
+      },
+      "target": {
+        "x": 80.6463,
+        "y": 59.1797,
+        "width": 13.2813,
+        "height": 20.1823,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 6,
+      "parent": "right-middle-small-pot",
+      "sha256": "6f2e44890f797a3239324d7d3bbeda0162e76824680faf5ac910c89570488d72"
+    },
+    {
+      "page": 4,
+      "id": "right-front-tall-pot",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 1229,
+        "y": 496,
+        "width": 179,
+        "height": 180
+      },
+      "target": {
+        "x": 94.0696,
+        "y": 77.9948,
+        "width": 11.8608,
+        "height": 21.875,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 50,
+      "parent": null,
+      "sha256": "62adc8c77464680a486e84cd9a840551ea32b12a67d62bbbcd7b120048a42a0e"
+    },
+    {
+      "page": 4,
+      "id": "right-front-geranium-flowers",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 1202,
+        "y": 243,
+        "width": 206,
+        "height": 328
+      },
+      "target": {
+        "x": 93.2528,
+        "y": 52.9297,
+        "width": 13.4943,
+        "height": 42.0573,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 55,
+      "parent": "right-front-tall-pot",
+      "sha256": "6ccc9a8d4b5d6d8cd6eb7e10bf4b4dcaf89d67ea31204eebc0de5e3bc19aa16e"
+    },
+    {
+      "page": 4,
+      "id": "right-front-low-pot",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 1235,
+        "y": 627,
+        "width": 173,
+        "height": 141
+      },
+      "target": {
+        "x": 93.8565,
+        "y": 91.1458,
+        "width": 12.2869,
+        "height": 17.7083,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 50,
+      "parent": null,
+      "sha256": "0471378eba585d2f5d12ff0445db9a9d22deb9e468bcc9cd7b5d54be9b0a1ecf"
+    },
+    {
+      "page": 4,
+      "id": "right-front-succulent",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 1288,
+        "y": 539,
+        "width": 120,
+        "height": 143
+      },
+      "target": {
+        "x": 95.2415,
+        "y": 80.013,
+        "width": 9.517,
+        "height": 19.401,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 55,
+      "parent": "right-front-low-pot",
+      "sha256": "7d0a369558c5c374b4733bbb0ac80bc52b656d7c674601be9b0627da62bb1cca"
+    },
+    {
+      "page": 6,
+      "id": "left-background-large-pot",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 35,
+        "y": 500,
+        "width": 239,
+        "height": 150
+      },
+      "target": {
+        "x": 10.803127221037668,
+        "y": 71.41927083333334,
+        "width": 15.636105188343993,
+        "height": 19.140625,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 5,
+      "parent": null,
+      "sha256": "6a984c7ef5b18d32d005f6724ff4a2e7d738a0f2ae3130356274a74101860bbe"
+    },
+    {
+      "page": 6,
+      "id": "left-background-hydrangea-plant",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 0,
+        "y": 255,
+        "width": 277,
+        "height": 256
+      },
+      "target": {
+        "x": 9.914712153518124,
+        "y": 51.497395833333336,
+        "width": 19.82942430703625,
+        "height": 37.109375,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 6,
+      "parent": "left-background-large-pot",
+      "sha256": "061536cbf693580ac100ad06bed29aca55498407f23f5156308d23a6fe0832ef"
+    },
+    {
+      "page": 6,
+      "id": "left-background-middle-pot",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 250,
+        "y": 529,
+        "width": 137,
+        "height": 118
+      },
+      "target": {
+        "x": 21.393034825870647,
+        "y": 76.23697916666666,
+        "width": 8.813077469793889,
+        "height": 12.890625,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 5,
+      "parent": null,
+      "sha256": "5cc1932152ca447e63cc821bea6da881bf5528515cede1215e6e137a2675a8a2"
+    },
+    {
+      "page": 6,
+      "id": "left-background-peach-flower-plant",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 211,
+        "y": 385,
+        "width": 142,
+        "height": 149
+      },
+      "target": {
+        "x": 20.220326936744847,
+        "y": 60.807291666666664,
+        "width": 9.879175550817342,
+        "height": 23.697916666666664,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 6,
+      "parent": "left-background-middle-pot",
+      "sha256": "4ec2fa16b752d41c0c085c1c7a7d024a07876b8117f75e1c61a35e7b7bb5795c"
+    },
+    {
+      "page": 6,
+      "id": "left-background-right-pot",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 331,
+        "y": 495,
+        "width": 124,
+        "height": 114
+      },
+      "target": {
+        "x": 28.53589196872779,
+        "y": 73.17708333333334,
+        "width": 7.604832977967306,
+        "height": 13.020833333333334,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 5,
+      "parent": null,
+      "sha256": "8f5bb37cbaf4d313ea43fbd3f0134ab6358fec92843949f752bff4bf1b54b130"
+    },
+    {
+      "page": 6,
+      "id": "left-background-pink-spike-plant",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 211,
+        "y": 240,
+        "width": 304,
+        "height": 357
+      },
+      "target": {
+        "x": 26.936744847192607,
+        "y": 58.528645833333336,
+        "width": 12.224591329068941,
+        "height": 28.776041666666668,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 6,
+      "parent": "left-background-right-pot",
+      "sha256": "ddce68ac2ea543193f67891c74b3c8cd49107cd51b0a4607ed2554889fbd5f72"
+    },
+    {
+      "page": 6,
+      "id": "right-midground-pot",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 1035,
+        "y": 500,
+        "width": 188,
+        "height": 159
+      },
+      "target": {
+        "x": 80.88130774697939,
+        "y": 72.91666666666666,
+        "width": 10.803127221037668,
+        "height": 18.229166666666664,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 5,
+      "parent": null,
+      "sha256": "97418fe4e066e74b7c74fe47dc8b22b4e09da640bb7afa1b30f94381e88f8051"
+    },
+    {
+      "page": 6,
+      "id": "right-midground-flower-plant",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 1034,
+        "y": 372,
+        "width": 213,
+        "height": 155
+      },
+      "target": {
+        "x": 81.20113717128643,
+        "y": 58.463541666666664,
+        "width": 13.574982231698648,
+        "height": 20.052083333333336,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 6,
+      "parent": "right-midground-pot",
+      "sha256": "46d1791d793fcbd86439620ba21bee35b85cc3b0f4a6db26ef8e6fa7c1435e5a"
+    },
+    {
+      "page": 6,
+      "id": "right-foreground-geranium-pot",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 1220,
+        "y": 494,
+        "width": 187,
+        "height": 274
+      },
+      "target": {
+        "x": 94.24307036247335,
+        "y": 82.25058489304814,
+        "width": 11.513859275053305,
+        "height": 30.907419786096256,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 50,
+      "parent": null,
+      "sha256": "52fc1fd1243e32e5ccf9a9ae091793615f30fbfb7e25109b50f37925c079a2ff"
+    },
+    {
+      "page": 6,
+      "id": "right-foreground-geranium-plant",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 1019,
+        "y": 100,
+        "width": 384,
+        "height": 600
+      },
+      "target": {
+        "x": 93.1414356787491,
+        "y": 51.953125,
+        "width": 13.717128642501777,
+        "height": 40.36458333333333,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 55,
+      "parent": "right-foreground-geranium-pot",
+      "sha256": "0ec34b4f9d17fc092ad990c12024977ef2685d4515610c2813a9816cf2977983"
+    },
+    {
+      "page": 6,
+      "id": "right-foreground-succulent-pot",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 1235,
+        "y": 625,
+        "width": 172,
+        "height": 143
+      },
+      "target": {
+        "x": 93.81663113006397,
+        "y": 91.14583333333334,
+        "width": 12.366737739872068,
+        "height": 17.708333333333336,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 50,
+      "parent": null,
+      "sha256": "effa16e6688b4c000b5897c04fdc8fc22c2bee618864b87be387643f11f2d552"
+    },
+    {
+      "page": 6,
+      "id": "right-foreground-succulent-plant",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 1143,
+        "y": 498,
+        "width": 264,
+        "height": 231
+      },
+      "target": {
+        "x": 95.52238805970148,
+        "y": 78.97135416666666,
+        "width": 8.955223880597014,
+        "height": 19.921875,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 55,
+      "parent": "right-foreground-succulent-pot",
+      "sha256": "554aa22590718d2bcfeb3c3598cbfbdb72657da38e7744b5f545f052514a851f"
     }
   ],
-  "layerCount": 106,
+  "layerCount": 138,
   "nonInteractiveCarrier": {
     "page": 6,
     "id": "left-foreground-pot",
     "reason": "Completely hidden behind its plant (one mask pixel); retained as a rendered carrier with editable word/audio, without a misleading tap target."
-  }
+  },
+  "groupingNote": "Every clear flower pot in the garden is an individual pot sprite with its own plant parented to it. No plural pot target or plural pot audio is used."
 }

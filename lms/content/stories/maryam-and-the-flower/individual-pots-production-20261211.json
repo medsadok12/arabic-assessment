@@ -1,0 +1,2336 @@
+[
+  {
+    "page": 2,
+    "sourceGroupsReplaced": [
+      "left_background_pots",
+      "left_flowering_plants",
+      "right_pots",
+      "right_flowering_plants"
+    ],
+    "assets": [
+      {
+        "id": "left_hydrangea_pot",
+        "assetid": "left_hydrangea_pot",
+        "file": "left_hydrangea_pot.webp",
+        "png": "left_hydrangea_pot.png",
+        "webp": "left_hydrangea_pot.webp",
+        "canvas": {
+          "width": 1407,
+          "height": 768
+        },
+        "bboxPixels": {
+          "x": 37,
+          "y": 494,
+          "width": 231,
+          "height": 113
+        },
+        "bboxAlphaThreshold": 32,
+        "sourceTargetBBox": {
+          "x": 60,
+          "y": 493,
+          "width": 203,
+          "height": 113
+        },
+        "target": {
+          "centerX": 11.47832,
+          "centerY": 71.54948,
+          "width": 14.42786,
+          "height": 14.71354,
+          "unit": "percent"
+        },
+        "z": 5,
+        "parent": null,
+        "transparent": true,
+        "liftFitToTarget": true,
+        "semanticNoun": "أصيص",
+        "prompt": "Use case: background-extraction. Edit target: the attached original 1407x768 story garden illustration. Output ONE transparent sprite on the SAME FULL 1407x768 landscape canvas, aspect ratio 1.83203125. Preserve exact original position and scale, warm 3D children's-book style, sunlight from upperleft, material, soft focus and camera perspective. Do not crop, recenter, enlarge, shrink, rotate, move, redesign or add objects. All other scene pixels completely transparent, true alpha including holes between leaves. No text, no circle, no backdrop, no shadows outside subject. ONLY the single wide terracotta pot in the LEFT midground underneath the hydrangeas, source x=60..263 y=493..606. It is the leftmost of the THREE background pots, immediately behind the large foreground green plant. Keep its original broad low reddish clay body and thick round rim. Remove every flower, leaf, stem, soil, neighboring pot, and foreground object. Empty pot only; minimally reconstruct plant-hidden rim/body consistent with original. Do not include either of the other two left pots.",
+        "noun": "أصيص",
+        "originX": "center",
+        "originY": "bottom",
+        "targetCenterXPercent": 11.47832,
+        "targetCenterYPercent": 71.54948,
+        "targetWidthPercent": 14.42786,
+        "targetHeightPercent": 14.71354
+      },
+      {
+        "id": "left_hydrangea_flowers",
+        "assetid": "left_hydrangea_flowers",
+        "file": "left_hydrangea_flowers.webp",
+        "png": "left_hydrangea_flowers.png",
+        "webp": "left_hydrangea_flowers.webp",
+        "canvas": {
+          "width": 1407,
+          "height": 768
+        },
+        "bboxPixels": {
+          "x": 0,
+          "y": 252,
+          "width": 285,
+          "height": 265
+        },
+        "bboxAlphaThreshold": 32,
+        "sourceTargetBBox": {
+          "x": 0,
+          "y": 246,
+          "width": 283,
+          "height": 279
+        },
+        "target": {
+          "centerX": 10.05686,
+          "centerY": 50.19531,
+          "width": 20.11372,
+          "height": 36.32812,
+          "unit": "percent"
+        },
+        "z": 6,
+        "parent": "left_hydrangea_pot",
+        "transparent": true,
+        "liftFitToTarget": true,
+        "semanticNoun": "أزهار",
+        "prompt": "Use case: background-extraction. Edit target: the attached original 1407x768 story garden illustration. Output ONE transparent sprite on the SAME FULL 1407x768 landscape canvas, aspect ratio 1.83203125. Preserve exact original position and scale, warm 3D children's-book style, sunlight from upperleft, material, soft focus and camera perspective. Do not crop, recenter, enlarge, shrink, rotate, move, redesign or add objects. All other scene pixels completely transparent, true alpha including holes between leaves. No text, no circle, no backdrop, no shadows outside subject. ONLY the single large hydrangea flowering plant growing in the LEFTMOST wide pot, original x=0..283 y=246..525. Keep its blue/purple/pale green/cream rounded hydrangea blossom clusters and broad green leaves and stems, same exact native positions and original left-edge crop. Remove the pot completely. Exclude the separate peach flowering plant centered x~272 y~419 and the separate smaller yellow flowering plant centered x~400 y~411. Exclude large foreground green plant. Foliage and flowers only, no pots or soil.",
+        "noun": "أزهار",
+        "originX": "center",
+        "originY": "bottom",
+        "cleanupPrompt": "Use case: precise-object-edit. Edit target is the FIRST image: a full 1407x768 transparent hydrangea sprite; second image is the original garden story scene for identity reference. Delete ONLY the unwanted separate PEACH flower cluster at the extreme RIGHT of the sprite, approximately x=242..311 y=389..458, and the small stems/leaves belonging solely to that peach plant. This peach bloom belongs to a DIFFERENT pot and must not exist in this hydrangea sprite. Preserve ALL the remaining rounded hydrangea blossoms (blue, purple, cream, pale green), broad hydrangea leaves and stems, exact native canvas, original 1407x768 size, original positions, scale, colors and lighting. No recenter, resize, crop, redesign. True transparent alpha background. Keep hydrangea only; no new pixels outside hydrangea. Do not delete the cream hydrangea cluster centered around x230 y340.",
+        "targetCenterXPercent": 10.05686,
+        "targetCenterYPercent": 50.19531,
+        "targetWidthPercent": 20.11372,
+        "targetHeightPercent": 36.32812
+      },
+      {
+        "id": "left_peach_pot",
+        "assetid": "left_peach_pot",
+        "file": "left_peach_pot.webp",
+        "png": "left_peach_pot.png",
+        "webp": "left_peach_pot.webp",
+        "canvas": {
+          "width": 1407,
+          "height": 768
+        },
+        "bboxPixels": {
+          "x": 239,
+          "y": 531,
+          "width": 119,
+          "height": 100
+        },
+        "bboxAlphaThreshold": 32,
+        "sourceTargetBBox": {
+          "x": 244,
+          "y": 538,
+          "width": 106,
+          "height": 100
+        },
+        "target": {
+          "centerX": 21.10874,
+          "centerY": 76.5625,
+          "width": 7.53376,
+          "height": 13.02083,
+          "unit": "percent"
+        },
+        "z": 5,
+        "parent": null,
+        "transparent": true,
+        "liftFitToTarget": true,
+        "semanticNoun": "أصيص",
+        "prompt": "Use case: background-extraction. Edit target: the attached original 1407x768 story garden illustration. Output ONE transparent sprite on the SAME FULL 1407x768 landscape canvas, aspect ratio 1.83203125. Preserve exact original position and scale, warm 3D children's-book style, sunlight from upperleft, material, soft focus and camera perspective. Do not crop, recenter, enlarge, shrink, rotate, move, redesign or add objects. All other scene pixels completely transparent, true alpha including holes between leaves. No text, no circle, no backdrop, no shadows outside subject. ONLY the single smaller terracotta pot in the LEFT midground at x=244..350 y=538..638. It is the MIDDLE of the three left background pots, in front of the wide hydrangea pot, underneath the single peach flower cluster centered x~272 y~419. Preserve original reddish clay, scale and body silhouette. Empty pot only. Remove foliage, flowers, stems, soil, every other pot and object. Reconstruct only its locally plant-hidden clay rim/body minimally.",
+        "noun": "أصيص",
+        "originX": "center",
+        "originY": "bottom",
+        "targetCenterXPercent": 21.10874,
+        "targetCenterYPercent": 76.5625,
+        "targetWidthPercent": 7.53376,
+        "targetHeightPercent": 13.02083
+      },
+      {
+        "id": "left_peach_flowers",
+        "assetid": "left_peach_flowers",
+        "file": "left_peach_flowers.webp",
+        "png": "left_peach_flowers.png",
+        "webp": "left_peach_flowers.webp",
+        "canvas": {
+          "width": 1407,
+          "height": 768
+        },
+        "bboxPixels": {
+          "x": 172,
+          "y": 345,
+          "width": 191,
+          "height": 168
+        },
+        "bboxAlphaThreshold": 32,
+        "sourceTargetBBox": {
+          "x": 219.5,
+          "y": 379,
+          "width": 150,
+          "height": 170
+        },
+        "target": {
+          "centerX": 20.93106,
+          "centerY": 60.41667,
+          "width": 10.660980810234541,
+          "height": 22.13542,
+          "unit": "percent"
+        },
+        "z": 6,
+        "parent": "left_peach_pot",
+        "transparent": true,
+        "liftFitToTarget": true,
+        "semanticNoun": "أزهار",
+        "prompt": "Use case: background-extraction. Edit target: the attached original 1407x768 story garden illustration. Output ONE transparent sprite on the SAME FULL 1407x768 landscape canvas, aspect ratio 1.83203125. Preserve exact original position and scale, warm 3D children's-book style, sunlight from upperleft, material, soft focus and camera perspective. Do not crop, recenter, enlarge, shrink, rotate, move, redesign or add objects. All other scene pixels completely transparent, true alpha including holes between leaves. No text, no circle, no backdrop, no shadows outside subject. ONLY the single peach flowering plant growing in the MIDDLE left background pot centered x~296 y~588. Retain just the distinct peach/pale pink rounded flower cluster centered x~273 y~419 with its own green leaves and stems running down into that middle pot; source footprint approximately x=235..354 y=379..549. Remove the pot completely. Exclude all blue/purple hydrangea blooms to the left, exclude the separate small yellow flower plant to the right, exclude foreground green plant. Original soft-focus plant. Foliage and its peach flowers only.",
+        "noun": "أزهار",
+        "originX": "center",
+        "originY": "bottom",
+        "targetCenterXPercent": 20.93106,
+        "targetCenterYPercent": 60.41667,
+        "targetWidthPercent": 8.45771,
+        "targetHeightPercent": 22.13542,
+        "originalSourceTargetBBox": {
+          "x": 235,
+          "y": 379,
+          "width": 119,
+          "height": 170
+        },
+        "geometryReview": "Wider complete plant foliage envelope reviewed against source. Uniform native fitting retained; no nonuniform stretching."
+      },
+      {
+        "id": "left_yellow_pot",
+        "assetid": "left_yellow_pot",
+        "file": "left_yellow_pot.webp",
+        "png": "left_yellow_pot.png",
+        "webp": "left_yellow_pot.webp",
+        "canvas": {
+          "width": 1407,
+          "height": 768
+        },
+        "bboxPixels": {
+          "x": 355,
+          "y": 513,
+          "width": 93,
+          "height": 83
+        },
+        "bboxAlphaThreshold": 32,
+        "sourceTargetBBox": {
+          "x": 361,
+          "y": 516,
+          "width": 89,
+          "height": 91
+        },
+        "target": {
+          "centerX": 28.82018,
+          "centerY": 73.11198,
+          "width": 6.32552,
+          "height": 11.84896,
+          "unit": "percent"
+        },
+        "z": 5,
+        "parent": null,
+        "transparent": true,
+        "liftFitToTarget": true,
+        "semanticNoun": "أصيص",
+        "prompt": "Use case: background-extraction. Edit target: the attached original 1407x768 story garden illustration. Output ONE transparent sprite on the SAME FULL 1407x768 landscape canvas, aspect ratio 1.83203125. Preserve exact original position and scale, warm 3D children's-book style, sunlight from upperleft, material, soft focus and camera perspective. Do not crop, recenter, enlarge, shrink, rotate, move, redesign or add objects. All other scene pixels completely transparent, true alpha including holes between leaves. No text, no circle, no backdrop, no shadows outside subject. ONLY the single small terracotta pot in the LEFT midground at x=361..450 y=516..607. It is the RIGHTMOST of the three left background pots, underneath the small yellow/pink flowering plant just left of Maryam's elbow. Preserve its original soft focus, clay hue and scale. Empty pot only. Remove all plants, flowers, stems, soil and every neighboring pot and all scenery. Reconstruct only plant-hidden rim/body minimally.",
+        "noun": "أصيص",
+        "originX": "center",
+        "originY": "bottom",
+        "targetCenterXPercent": 28.82018,
+        "targetCenterYPercent": 73.11198,
+        "targetWidthPercent": 6.32552,
+        "targetHeightPercent": 11.84896
+      },
+      {
+        "id": "left_yellow_flowers",
+        "assetid": "left_yellow_flowers",
+        "file": "left_yellow_flowers.webp",
+        "png": "left_yellow_flowers.png",
+        "webp": "left_yellow_flowers.webp",
+        "canvas": {
+          "width": 1407,
+          "height": 768
+        },
+        "bboxPixels": {
+          "x": 288,
+          "y": 362,
+          "width": 211,
+          "height": 204
+        },
+        "bboxAlphaThreshold": 32,
+        "sourceTargetBBox": {
+          "x": 313.5,
+          "y": 368,
+          "width": 200,
+          "height": 211
+        },
+        "target": {
+          "centerX": 29.38877,
+          "centerY": 61.65365,
+          "width": 14.214641080312724,
+          "height": 27.47396,
+          "unit": "percent"
+        },
+        "z": 6,
+        "parent": "left_yellow_pot",
+        "transparent": true,
+        "liftFitToTarget": true,
+        "semanticNoun": "أزهار",
+        "prompt": "Use case: background-extraction. Edit target: the attached original 1407x768 story garden illustration. Output ONE transparent sprite on the SAME FULL 1407x768 landscape canvas, aspect ratio 1.83203125. Preserve exact original position and scale, warm 3D children's-book style, sunlight from upperleft, material, soft focus and camera perspective. Do not crop, recenter, enlarge, shrink, rotate, move, redesign or add objects. All other scene pixels completely transparent, true alpha including holes between leaves. No text, no circle, no backdrop, no shadows outside subject. ONLY the single small yellow and pink flowering plant growing in the RIGHTMOST left background pot centered x~405 y~563, just left of Maryam's elbow. Keep its own small yellow/pink flowers centered x~398 y~408, upright green leaves and stems descending to its pot; approximate source footprint x=333..494 y=368..579. Remove its pot entirely. Exclude the distinct peach flower cluster centered x~273 y~419 and all hydrangeas to the left. Exclude indistinct garden bushes behind. Original source blurry focus. Foliage and its own flowers only.",
+        "noun": "أزهار",
+        "originX": "center",
+        "originY": "bottom",
+        "targetCenterXPercent": 29.38877,
+        "targetCenterYPercent": 61.65365,
+        "targetWidthPercent": 11.44279,
+        "targetHeightPercent": 27.47396,
+        "originalSourceTargetBBox": {
+          "x": 333,
+          "y": 368,
+          "width": 161,
+          "height": 211
+        },
+        "geometryReview": "Wider complete plant foliage envelope reviewed against source. Uniform native fitting retained; no nonuniform stretching."
+      },
+      {
+        "id": "right_midground_pot",
+        "assetid": "right_midground_pot",
+        "file": "right_midground_pot.webp",
+        "png": "right_midground_pot.png",
+        "webp": "right_midground_pot.webp",
+        "canvas": {
+          "width": 1407,
+          "height": 768
+        },
+        "bboxPixels": {
+          "x": 1063,
+          "y": 502,
+          "width": 148,
+          "height": 110
+        },
+        "bboxAlphaThreshold": 32,
+        "sourceTargetBBox": {
+          "x": 1060,
+          "y": 499,
+          "width": 155,
+          "height": 86
+        },
+        "target": {
+          "centerX": 80.84577114427861,
+          "centerY": 70.57291666666666,
+          "width": 11.01634683724236,
+          "height": 11.197916666666668,
+          "unit": "percent"
+        },
+        "z": 5,
+        "parent": null,
+        "liftFitToTarget": true,
+        "semanticNoun": "أصيص",
+        "transparent": true,
+        "prompt": "Use case: background-extraction. Edit target image 1 is original 1407x768 illustration. Image 2 is supporting grouped pot cutout showing correct pot identities and positions. Deliver only ONE specified object as true transparent PNG on the SAME full 1407x768 landscape canvas. Preserve EXACT original native screen position, scale, camera, perspective, warm 3D children's story style, focus, light and terracotta identity. Do not crop, recenter, move, enlarge or redesign. Keep only named object's pixels; all other pixels must be transparent, no backdrop, no shadow patch, no circle, no atlas, no text. Subject: ONLY the small softly blurred terracotta pot in the right MIDGROUND beneath peach/pink flowers, approximately source x=1060..1215 y=499..585. Remove plant entirely leaving empty open rim/interior and pot body. Preserve source visible silhouette; minimally reconstruct pot where flowers or watering can obscured it. Exclude both much larger right edge pots, all foliage, cans, table, girl and scenery.",
+        "noun": "أصيص",
+        "originX": "center",
+        "originY": "bottom",
+        "targetCenterXPercent": 80.84577114427861,
+        "targetCenterYPercent": 70.57291666666666,
+        "targetWidthPercent": 11.01634683724236,
+        "targetHeightPercent": 11.197916666666668
+      },
+      {
+        "id": "right_midground_flowers",
+        "assetid": "right_midground_flowers",
+        "file": "right_midground_flowers.webp",
+        "png": "right_midground_flowers.png",
+        "webp": "right_midground_flowers.webp",
+        "canvas": {
+          "width": 1407,
+          "height": 768
+        },
+        "bboxPixels": {
+          "x": 1035,
+          "y": 375,
+          "width": 210,
+          "height": 159
+        },
+        "bboxAlphaThreshold": 32,
+        "sourceTargetBBox": {
+          "x": 1046,
+          "y": 371,
+          "width": 187,
+          "height": 157
+        },
+        "target": {
+          "centerX": 80.98791755508174,
+          "centerY": 58.528645833333336,
+          "width": 13.290689410092396,
+          "height": 20.442708333333336,
+          "unit": "percent"
+        },
+        "z": 6,
+        "parent": "right_midground_pot",
+        "liftFitToTarget": true,
+        "semanticNoun": "أزهار",
+        "transparent": true,
+        "prompt": "Use case: background-extraction. Edit target image 1 is original 1407x768 illustration. Image 2 is supporting grouped foliage cutout showing correct plant identities and positions. Deliver only ONE specified plant as true transparent PNG on SAME full 1407x768 landscape canvas. Preserve EXACT original native screen position, scale, camera, perspective, warm 3D children's story style, focus, colors and light. Do not crop, recenter, move, enlarge or redesign. Keep only named leaves/stems/flowers; all other pixels must be transparent, no pot, no backdrop, no shadow patch, no circle, no atlas, no text. Subject: ONLY small softly blurred peach/pink flowering plant in right MIDGROUND above small pot: source x=1046..1233 y=371..528. All its peach and pink flower heads, green leaves and connecting stems only; keep original deliberate distant blur. Exclude neighboring taller coral geranium foliage at x1214+, exclude small foreground green plant, all pots, cans, scenery and girl. Minimal reconstruction at occluded stem ends; do not add or invent blooms.",
+        "noun": "أزهار",
+        "originX": "center",
+        "originY": "bottom",
+        "targetCenterXPercent": 80.98791755508174,
+        "targetCenterYPercent": 58.528645833333336,
+        "targetWidthPercent": 13.290689410092396,
+        "targetHeightPercent": 20.442708333333336
+      },
+      {
+        "id": "right_tall_pot",
+        "assetid": "right_tall_pot",
+        "file": "right_tall_pot.webp",
+        "png": "right_tall_pot.png",
+        "webp": "right_tall_pot.webp",
+        "canvas": {
+          "width": 1407,
+          "height": 768
+        },
+        "bboxPixels": {
+          "x": 1242,
+          "y": 511,
+          "width": 165,
+          "height": 147
+        },
+        "bboxAlphaThreshold": 32,
+        "sourceTargetBBox": {
+          "x": 1240,
+          "y": 512,
+          "width": 167,
+          "height": 163
+        },
+        "target": {
+          "centerX": 94.06538734896944,
+          "centerY": 77.27864583333334,
+          "width": 11.869225302061123,
+          "height": 21.223958333333336,
+          "unit": "percent"
+        },
+        "z": 50,
+        "parent": null,
+        "liftFitToTarget": true,
+        "semanticNoun": "أصيص",
+        "transparent": true,
+        "prompt": "Use case: background-extraction. Edit target image 1 is original 1407x768 illustration. Image 2 is supporting grouped pot cutout showing correct pot identities and positions. Deliver only ONE specified object as true transparent PNG on the SAME full 1407x768 landscape canvas. Preserve EXACT original native screen position, scale, camera, perspective, warm 3D children's story style, focus, light and terracotta identity. Do not crop, recenter, move, enlarge or redesign. Keep only named object's pixels; all other pixels must be transparent, no backdrop, no shadow patch, no circle, no atlas, no text. Subject: ONLY the tall upper foreground terracotta pot cropped at RIGHT edge beneath coral geraniums, approximately source x=1240..1407 y=512..675. Preserve right frame cropping and native size. Remove foliage entirely leaving empty open rim/interior and pot body. Minimally reconstruct its lower part occluded by nearer pot; do not extend outside intended source bounds. Exclude lower foreground pot, small midground pot, all foliage and all other objects.",
+        "noun": "أصيص",
+        "originX": "center",
+        "originY": "bottom",
+        "targetCenterXPercent": 94.06538734896944,
+        "targetCenterYPercent": 77.27864583333334,
+        "targetWidthPercent": 11.869225302061123,
+        "targetHeightPercent": 21.223958333333336
+      },
+      {
+        "id": "right_tall_flowers",
+        "assetid": "right_tall_flowers",
+        "file": "right_tall_flowers.webp",
+        "png": "right_tall_flowers.png",
+        "webp": "right_tall_flowers.webp",
+        "canvas": {
+          "width": 1407,
+          "height": 768
+        },
+        "bboxPixels": {
+          "x": 1215,
+          "y": 246,
+          "width": 192,
+          "height": 303
+        },
+        "bboxAlphaThreshold": 32,
+        "sourceTargetBBox": {
+          "x": 1214,
+          "y": 246,
+          "width": 193,
+          "height": 322
+        },
+        "target": {
+          "centerX": 93.1414356787491,
+          "centerY": 52.994791666666664,
+          "width": 13.717128642501777,
+          "height": 41.92708333333333,
+          "unit": "percent"
+        },
+        "z": 55,
+        "parent": "right_tall_pot",
+        "liftFitToTarget": true,
+        "semanticNoun": "أزهار",
+        "transparent": true,
+        "prompt": "Use case: background-extraction. Edit target image 1 is original 1407x768 illustration. Image 2 is supporting grouped foliage cutout showing correct plant identities and positions. Deliver only ONE specified plant as true transparent PNG on SAME full 1407x768 landscape canvas. Preserve EXACT original native screen position, scale, camera, perspective, warm 3D children's story style, focus, colors and light. Do not crop, recenter, move, enlarge or redesign. Keep only named leaves/stems/flowers; all other pixels must be transparent, no pot, no backdrop, no shadow patch, no circle, no atlas, no text. Subject: ONLY tall coral geranium flowering plant at far RIGHT edge above upper large pot, source x=1214..1407 y=246..568, with coral flower heads at upper-right and scalloped round green leaves and stems. Keep original right-edge crop. Exclude peach/pink distant midground plant on its left, exclude the small pointed-leaf green foreground plant below, and exclude every pot, can and background. Retain original flower shapes, lighting, focus and natural gaps between leaves.",
+        "noun": "أزهار",
+        "originX": "center",
+        "originY": "bottom",
+        "targetCenterXPercent": 93.1414356787491,
+        "targetCenterYPercent": 52.994791666666664,
+        "targetWidthPercent": 13.717128642501777,
+        "targetHeightPercent": 41.92708333333333
+      },
+      {
+        "id": "right_foreground_pot",
+        "assetid": "right_foreground_pot",
+        "file": "right_foreground_pot.webp",
+        "png": "right_foreground_pot.png",
+        "webp": "right_foreground_pot.webp",
+        "canvas": {
+          "width": 1407,
+          "height": 768
+        },
+        "bboxPixels": {
+          "x": 1232,
+          "y": 626,
+          "width": 175,
+          "height": 142
+        },
+        "bboxAlphaThreshold": 32,
+        "sourceTargetBBox": {
+          "x": 1228,
+          "y": 631,
+          "width": 179,
+          "height": 137
+        },
+        "target": {
+          "centerX": 93.63894811656006,
+          "centerY": 91.08072916666666,
+          "width": 12.722103766879886,
+          "height": 17.838541666666664,
+          "unit": "percent"
+        },
+        "z": 50,
+        "parent": null,
+        "liftFitToTarget": true,
+        "semanticNoun": "أصيص",
+        "transparent": true,
+        "prompt": "Use case: background-extraction. Edit target image 1 is original 1407x768 illustration. Image 2 is supporting grouped cutout of matching object type. Deliver only ONE specified object as true transparent PNG on SAME full 1407x768 landscape canvas. Preserve EXACT original native screen position, scale, camera, perspective, warm 3D children's story style, focus, colors and light. Do not crop, recenter, move, enlarge or redesign. All pixels outside this subject must be transparent, no backdrop, no shadow patch, no circle, no atlas, no text. Subject: ONLY the nearest lower terracotta pot cropped along BOTTOM and RIGHT edges beneath small pointed green plant, source x=1228..1407 y=631..768. Preserve original frame cropping and large rim. Remove all leaves/stems/plant entirely leaving an empty open pot interior and body. Keep its terracotta texture and warm light. Exclude upper taller pot, little midground pot, watering can spout, table, soil debris and scenery. Reconstruct foliage-occluded rim/interior minimally.",
+        "noun": "أصيص",
+        "originX": "center",
+        "originY": "bottom",
+        "targetCenterXPercent": 93.63894811656006,
+        "targetCenterYPercent": 91.08072916666666,
+        "targetWidthPercent": 12.722103766879886,
+        "targetHeightPercent": 17.838541666666664
+      },
+      {
+        "id": "right_foreground_plant",
+        "assetid": "right_foreground_plant",
+        "file": "right_foreground_plant.webp",
+        "png": "right_foreground_plant.png",
+        "webp": "right_foreground_plant.webp",
+        "canvas": {
+          "width": 1407,
+          "height": 768
+        },
+        "bboxPixels": {
+          "x": 1281,
+          "y": 541,
+          "width": 126,
+          "height": 143
+        },
+        "bboxAlphaThreshold": 32,
+        "sourceTargetBBox": {
+          "x": 1276,
+          "y": 543,
+          "width": 131,
+          "height": 162
+        },
+        "target": {
+          "centerX": 95.34470504619759,
+          "centerY": 81.25,
+          "width": 9.310589907604832,
+          "height": 21.09375,
+          "unit": "percent"
+        },
+        "z": 55,
+        "parent": "right_foreground_pot",
+        "liftFitToTarget": true,
+        "semanticNoun": "نبتة",
+        "transparent": true,
+        "prompt": "Use case: background-extraction. Edit target image 1 is original 1407x768 illustration. Image 2 is supporting grouped cutout of matching object type. Deliver only ONE specified object as true transparent PNG on SAME full 1407x768 landscape canvas. Preserve EXACT original native screen position, scale, camera, perspective, warm 3D children's story style, focus, colors and light. Do not crop, recenter, move, enlarge or redesign. All pixels outside this subject must be transparent, no backdrop, no shadow patch, no circle, no atlas, no text. Subject: ONLY the nearest small pointed-leaf GREEN plant emerging from bottom-right foreground pot, source x=1276..1407 y=543..705. Its smooth oval/pointed green leaves and short stems only. Preserve right-edge crop, native position and scale. Remove pot completely. Exclude tall scalloped geranium leaves/flowers above and behind, exclude blurred peach midground flowers, all other subjects. Do not add flowers; this is purely a green plant.",
+        "noun": "نبتة",
+        "originX": "center",
+        "originY": "bottom",
+        "targetCenterXPercent": 95.34470504619759,
+        "targetCenterYPercent": 81.25,
+        "targetWidthPercent": 9.310589907604832,
+        "targetHeightPercent": 21.09375
+      }
+    ]
+  },
+  {
+    "page": 3,
+    "sourceGroupsReplaced": [
+      "left_background_pots",
+      "left_flowering_plants",
+      "right_foreground_pots",
+      "right_flowering_plants"
+    ],
+    "assets": [
+      {
+        "id": "left_bg_hydrangea_pot",
+        "assetid": "left_bg_hydrangea_pot",
+        "label": "Large left hydrangea pot",
+        "noun": "أصيص",
+        "semanticNoun": "أصيص",
+        "file": "left_bg_hydrangea_pot.webp",
+        "png": "left_bg_hydrangea_pot.png",
+        "webp": "left_bg_hydrangea_pot.webp",
+        "canvas": {
+          "width": 1408,
+          "height": 768
+        },
+        "bboxPixels": {
+          "x": 10,
+          "y": 485,
+          "width": 257,
+          "height": 188
+        },
+        "bboxAlphaThreshold": 32,
+        "sourceTargetBBox": {
+          "x": 49,
+          "y": 486,
+          "width": 221,
+          "height": 155
+        },
+        "target": {
+          "x": 11.32812,
+          "y": 73.3724,
+          "w": 15.69602,
+          "h": 20.18229,
+          "centerX": 11.32812,
+          "centerY": 73.3724,
+          "width": 15.69602,
+          "height": 20.18229,
+          "unit": "percent",
+          "position": "center"
+        },
+        "targetCenterXPercent": 11.32812,
+        "targetCenterYPercent": 73.3724,
+        "targetWidthPercent": 15.69602,
+        "targetHeightPercent": 20.18229,
+        "z": 5,
+        "parent": null,
+        "transparent": true,
+        "liftFitToTarget": true,
+        "originX": "center",
+        "originY": "bottom",
+        "raw": "raw/left_bg_hydrangea_pot.png",
+        "prompt": "Use case: background-extraction. Edit the supplied transparent grouped-pot reference, full 1408x768 transparent canvas, into a SINGLE individual-pot asset. Preserve warm 3D illustration style, colors, camera and approximate source position. Keep ONLY the single LARGE LEFTMOST plain terracotta empty pot. Remove other two pots completely. Original intended target x49..270 y486..641. Plain unadorned pot with simple thick rim, exactly like reference. NO embossed ornament, NO floral relief, NO pattern, NO flowers, NO leaves, NO stems, NO soil, NO table. Only one empty pot. All removed pixels fully transparent. Do not center or enlarge.",
+        "alphaZeroPixels": 1040714,
+        "alphaNonzeroPixels": 40630
+      },
+      {
+        "id": "left_bg_hydrangea_plant",
+        "assetid": "left_bg_hydrangea_plant",
+        "label": "Left hydrangea flowers and plant",
+        "noun": "أزهار",
+        "semanticNoun": "أزهار",
+        "file": "left_bg_hydrangea_plant.webp",
+        "png": "left_bg_hydrangea_plant.png",
+        "webp": "left_bg_hydrangea_plant.webp",
+        "canvas": {
+          "width": 1408,
+          "height": 768
+        },
+        "bboxPixels": {
+          "x": 0,
+          "y": 249,
+          "width": 283,
+          "height": 270
+        },
+        "bboxAlphaThreshold": 32,
+        "sourceTargetBBox": {
+          "x": 0,
+          "y": 252,
+          "width": 281,
+          "height": 275
+        },
+        "target": {
+          "x": 9.97869,
+          "y": 50.71615,
+          "w": 19.95739,
+          "h": 35.80729,
+          "centerX": 9.97869,
+          "centerY": 50.71615,
+          "width": 19.95739,
+          "height": 35.80729,
+          "unit": "percent",
+          "position": "center"
+        },
+        "targetCenterXPercent": 9.97869,
+        "targetCenterYPercent": 50.71615,
+        "targetWidthPercent": 19.95739,
+        "targetHeightPercent": 35.80729,
+        "z": 6,
+        "parent": "left_bg_hydrangea_pot",
+        "transparent": true,
+        "liftFitToTarget": true,
+        "originX": "center",
+        "originY": "bottom",
+        "raw": "raw/left_bg_hydrangea_plant.png",
+        "prompt": "Use case: background-extraction. Only one original far-left hydrangea plant x0..281 y252..527; blue/white hydrangea heads, green broad leaves; no pot or other plant. Preserve 1408x768 original camera, position, scale and warm 3D illustration style. Fully transparent background.",
+        "alphaZeroPixels": 1021273,
+        "alphaNonzeroPixels": 60071
+      },
+      {
+        "id": "left_bg_peach_pot",
+        "assetid": "left_bg_peach_pot",
+        "label": "Middle left peach-flower pot",
+        "noun": "أصيص",
+        "semanticNoun": "أصيص",
+        "file": "left_bg_peach_pot.webp",
+        "png": "left_bg_peach_pot.png",
+        "webp": "left_bg_peach_pot.webp",
+        "canvas": {
+          "width": 1408,
+          "height": 768
+        },
+        "bboxPixels": {
+          "x": 204,
+          "y": 558,
+          "width": 173,
+          "height": 131
+        },
+        "bboxAlphaThreshold": 32,
+        "sourceTargetBBox": {
+          "x": 257,
+          "y": 530,
+          "width": 111,
+          "height": 103
+        },
+        "target": {
+          "x": 22.1946,
+          "y": 75.71615,
+          "w": 7.88352,
+          "h": 13.41146,
+          "centerX": 22.1946,
+          "centerY": 75.71615,
+          "width": 7.88352,
+          "height": 13.41146,
+          "unit": "percent",
+          "position": "center"
+        },
+        "targetCenterXPercent": 22.1946,
+        "targetCenterYPercent": 75.71615,
+        "targetWidthPercent": 7.88352,
+        "targetHeightPercent": 13.41146,
+        "z": 5,
+        "parent": null,
+        "transparent": true,
+        "liftFitToTarget": true,
+        "originX": "center",
+        "originY": "bottom",
+        "raw": "raw/left_bg_peach_pot.png",
+        "prompt": "Use case: background-extraction. Edit the supplied transparent grouped-pot reference, full 1408x768 transparent canvas, into a SINGLE individual-pot asset. Preserve warm 3D illustration style, colors, camera and approximate source position. Keep ONLY the single MEDIUM MIDDLE plain terracotta empty pot. Remove large leftmost pot and small rightmost pot completely. Intended target x257..368 y530..633. Plain unadorned pot with simple thick rim exactly as reference. NO embossed ornament, NO floral relief, NO pattern, NO flowers, NO leaves, NO stems, NO soil, NO table. Only one empty pot. All removed pixels fully transparent. Do not center or enlarge.",
+        "alphaZeroPixels": 1061512,
+        "alphaNonzeroPixels": 19832
+      },
+      {
+        "id": "left_bg_peach_plant",
+        "assetid": "left_bg_peach_plant",
+        "label": "Middle left peach flowers and plant",
+        "noun": "أزهار",
+        "semanticNoun": "أزهار",
+        "file": "left_bg_peach_plant.webp",
+        "png": "left_bg_peach_plant.png",
+        "webp": "left_bg_peach_plant.webp",
+        "canvas": {
+          "width": 1408,
+          "height": 768
+        },
+        "bboxPixels": {
+          "x": 176,
+          "y": 353,
+          "width": 207,
+          "height": 172
+        },
+        "bboxAlphaThreshold": 32,
+        "sourceTargetBBox": {
+          "x": 226,
+          "y": 382,
+          "width": 137,
+          "height": 179
+        },
+        "target": {
+          "x": 20.91619,
+          "y": 61.39323,
+          "w": 9.73011,
+          "h": 23.30729,
+          "centerX": 20.91619,
+          "centerY": 61.39323,
+          "width": 9.73011,
+          "height": 23.30729,
+          "unit": "percent",
+          "position": "center"
+        },
+        "targetCenterXPercent": 20.91619,
+        "targetCenterYPercent": 61.39323,
+        "targetWidthPercent": 9.73011,
+        "targetHeightPercent": 23.30729,
+        "z": 6,
+        "parent": "left_bg_peach_pot",
+        "transparent": true,
+        "liftFitToTarget": true,
+        "originX": "center",
+        "originY": "bottom",
+        "raw": "raw/left_bg_peach_plant.png",
+        "prompt": "Use case: background-extraction. Edit the supplied ORIGINAL illustration into one isolated sprite on a fully transparent 1408x768 landscape canvas. Keep camera, pixel placement, scale, original warm children's 3D painterly style, colors and depth blur. Do not center or enlarge. Remove absolutely every other object, background, shadows from other objects, girl, table, text. Exactly ONE object only. Preserve original clipping. Keep ONLY the single peach-flowered leafy plant in the middle of the left row, rooted at original x310 y552. Plant target bounds x226..363 y382..561. Its one pale peach round flower head and green lance-shaped leaves belong to the medium pot immediately right of hydrangea. No pot. Exclude blue/white hydrangeas to left, and exclude orange/red flowers to right. No invented stems, flowers or gray cloud matte.",
+        "alphaZeroPixels": 1059871,
+        "alphaNonzeroPixels": 21473
+      },
+      {
+        "id": "left_bg_small_pot",
+        "assetid": "left_bg_small_pot",
+        "label": "Small rightmost left-background pot",
+        "noun": "أصيص",
+        "semanticNoun": "أصيص",
+        "file": "left_bg_small_pot.webp",
+        "png": "left_bg_small_pot.png",
+        "webp": "left_bg_small_pot.webp",
+        "canvas": {
+          "width": 1408,
+          "height": 768
+        },
+        "bboxPixels": {
+          "x": 320,
+          "y": 531,
+          "width": 129,
+          "height": 121
+        },
+        "bboxAlphaThreshold": 32,
+        "sourceTargetBBox": {
+          "x": 361,
+          "y": 509,
+          "width": 89,
+          "height": 108
+        },
+        "target": {
+          "x": 28.79972,
+          "y": 73.30729,
+          "w": 6.32102,
+          "h": 14.0625,
+          "centerX": 28.79972,
+          "centerY": 73.30729,
+          "width": 6.32102,
+          "height": 14.0625,
+          "unit": "percent",
+          "position": "center"
+        },
+        "targetCenterXPercent": 28.79972,
+        "targetCenterYPercent": 73.30729,
+        "targetWidthPercent": 6.32102,
+        "targetHeightPercent": 14.0625,
+        "z": 5,
+        "parent": null,
+        "transparent": true,
+        "liftFitToTarget": true,
+        "originX": "center",
+        "originY": "bottom",
+        "raw": "raw/left_bg_small_pot.png",
+        "prompt": "Use case: background-extraction. Edit the supplied ORIGINAL illustration into one isolated sprite on a fully transparent 1408x768 landscape canvas. Keep camera, pixel placement, scale, original warm children's 3D painterly style, colors and depth blur. Do not center or enlarge. Remove absolutely every other object, background, shadows from other objects, girl, table, text. Exactly ONE object only. Preserve original clipping. Keep ONLY the single smallest terracotta pot at RIGHT end of the LEFT row of pots in the garden, original target bounds x361..450 y509..617. This pot sits to the right of the medium pot, under the blurry orange/red little flowers. Empty vessel only: remove ALL leaves, stems, flowers and soil. No other pots.",
+        "alphaZeroPixels": 1068314,
+        "alphaNonzeroPixels": 13030
+      },
+      {
+        "id": "left_bg_small_plant",
+        "assetid": "left_bg_small_plant",
+        "label": "Small warm flowers in rightmost left-background pot",
+        "noun": "أزهار",
+        "semanticNoun": "أزهار",
+        "file": "left_bg_small_plant.webp",
+        "png": "left_bg_small_plant.png",
+        "webp": "left_bg_small_plant.webp",
+        "canvas": {
+          "width": 1408,
+          "height": 768
+        },
+        "bboxPixels": {
+          "x": 314,
+          "y": 356,
+          "width": 173,
+          "height": 176
+        },
+        "bboxAlphaThreshold": 32,
+        "sourceTargetBBox": {
+          "x": 309,
+          "y": 354,
+          "width": 169,
+          "height": 182
+        },
+        "target": {
+          "x": 27.94744,
+          "y": 57.94271,
+          "w": 12.00284,
+          "h": 23.69792,
+          "centerX": 27.94744,
+          "centerY": 57.94271,
+          "width": 12.00284,
+          "height": 23.69792,
+          "unit": "percent",
+          "position": "center"
+        },
+        "targetCenterXPercent": 27.94744,
+        "targetCenterYPercent": 57.94271,
+        "targetWidthPercent": 12.00284,
+        "targetHeightPercent": 23.69792,
+        "z": 6,
+        "parent": "left_bg_small_pot",
+        "transparent": true,
+        "liftFitToTarget": true,
+        "originX": "center",
+        "originY": "bottom",
+        "raw": "raw/left_bg_small_plant.png",
+        "prompt": "Use case: background-extraction. Edit the supplied ORIGINAL illustration into one isolated sprite on a fully transparent 1408x768 landscape canvas. Keep camera, pixel placement, scale, original warm children's 3D painterly style, colors and depth blur. Do not center or enlarge. Remove absolutely every other object, background, shadows from other objects, girl, table, text. Exactly ONE object only. Preserve original clipping. Keep ONLY the single small plant in the smallest pot at RIGHT end of the LEFT row in the garden. Root at x402 y525. Plant target bounds x309..478 y354..536. Blurry small warm orange/yellow/red flowers, their green stems and lance leaves. No pot. Exclude the peach round flower plant at x245..307 y390..450, exclude blue hydrangeas, exclude unrelated garden background plants. Maintain source blur and modest sparse density, no new flower heads, no cloud matte.",
+        "alphaZeroPixels": 1061012,
+        "alphaNonzeroPixels": 20332
+      },
+      {
+        "id": "right_midground_pot",
+        "assetid": "right_midground_pot",
+        "label": "Small right midground pot",
+        "noun": "أصيص",
+        "semanticNoun": "أصيص",
+        "file": "right_midground_pot.webp",
+        "png": "right_midground_pot.png",
+        "webp": "right_midground_pot.webp",
+        "canvas": {
+          "width": 1408,
+          "height": 768
+        },
+        "bboxPixels": {
+          "x": 1048,
+          "y": 486,
+          "width": 163,
+          "height": 139
+        },
+        "bboxAlphaThreshold": 32,
+        "sourceTargetBBox": {
+          "x": 1064,
+          "y": 496,
+          "width": 148,
+          "height": 117
+        },
+        "target": {
+          "x": 80.82386,
+          "y": 72.20052,
+          "w": 10.51136,
+          "h": 15.23438,
+          "centerX": 80.82386,
+          "centerY": 72.20052,
+          "width": 10.51136,
+          "height": 15.23438,
+          "unit": "percent",
+          "position": "center"
+        },
+        "targetCenterXPercent": 80.82386,
+        "targetCenterYPercent": 72.20052,
+        "targetWidthPercent": 10.51136,
+        "targetHeightPercent": 15.23438,
+        "z": 5,
+        "parent": null,
+        "transparent": true,
+        "liftFitToTarget": true,
+        "originX": "center",
+        "originY": "bottom",
+        "raw": "raw/right_midground_pot.png",
+        "prompt": "Use case: background-extraction. Edit the supplied ORIGINAL illustration into one isolated sprite on a fully transparent 1408x768 landscape canvas. Keep camera, pixel placement, scale, original warm children's 3D painterly style, colors and original depth blur. Do not center or enlarge. Remove absolutely every other object, background, shadows from other objects, girl, table, text. Exactly ONE pot only. Preserve original clipping. Empty vessel only, remove leaves, stems, flowers, soil. Keep ONLY the single small terracotta garden pot behind the blue watering can at original x1064..1212 y496..613. This is the small pot below the distant pink/red flowering bush, left of the foreground geranium. Reconstruct only tiny body portions obscured by blue can; no can, no extra pots.",
+        "alphaZeroPixels": 1062739,
+        "alphaNonzeroPixels": 18605
+      },
+      {
+        "id": "right_midground_flowering_plant",
+        "assetid": "right_midground_flowering_plant",
+        "label": "Small right midground flowers and plant",
+        "noun": "أزهار",
+        "semanticNoun": "أزهار",
+        "file": "right_midground_flowering_plant.webp",
+        "png": "right_midground_flowering_plant.png",
+        "webp": "right_midground_flowering_plant.webp",
+        "canvas": {
+          "width": 1408,
+          "height": 768
+        },
+        "bboxPixels": {
+          "x": 972,
+          "y": 368,
+          "width": 254,
+          "height": 198
+        },
+        "bboxAlphaThreshold": 32,
+        "sourceTargetBBox": {
+          "x": 1039,
+          "y": 379,
+          "width": 198,
+          "height": 149
+        },
+        "target": {
+          "x": 80.82386,
+          "y": 59.04948,
+          "w": 14.0625,
+          "h": 19.40104,
+          "centerX": 80.82386,
+          "centerY": 59.04948,
+          "width": 14.0625,
+          "height": 19.40104,
+          "unit": "percent",
+          "position": "center"
+        },
+        "targetCenterXPercent": 80.82386,
+        "targetCenterYPercent": 59.04948,
+        "targetWidthPercent": 14.0625,
+        "targetHeightPercent": 19.40104,
+        "z": 6,
+        "parent": "right_midground_pot",
+        "transparent": true,
+        "liftFitToTarget": true,
+        "originX": "center",
+        "originY": "bottom",
+        "raw": "raw/right_midground_flowering_plant.png",
+        "prompt": "Use case: background-extraction. Edit the supplied ORIGINAL illustration into one isolated plant sprite on a fully transparent 1408x768 landscape canvas. Keep camera, pixel placement, scale, original warm children's 3D painterly style, colors and original depth blur. Do not center or enlarge. Remove absolutely every other object, background, shadows from other objects, girl, table, text. Exactly ONE plant only, no pots or soil. Preserve original clipping and transparent gaps between leaves/petals. Keep ONLY the single small blurry pink and coral red flowering bush rooted in the small garden pot left of the foreground geranium and behind blue watering can. Original plant target x1039..1237 y379..528, root near x1136 y514. Keep its original soft focus, leaves, stems and flowers. Exclude all large foreground geranium flowers and their leaves; no invented new flower heads, no opaque cloud matte.",
+        "alphaZeroPixels": 1046224,
+        "alphaNonzeroPixels": 35120
+      },
+      {
+        "id": "right_front_geranium_pot",
+        "assetid": "right_front_geranium_pot",
+        "label": "Tall right foreground geranium pot",
+        "noun": "أصيص",
+        "semanticNoun": "أصيص",
+        "file": "right_front_geranium_pot.webp",
+        "png": "right_front_geranium_pot.png",
+        "webp": "right_front_geranium_pot.webp",
+        "canvas": {
+          "width": 1408,
+          "height": 768
+        },
+        "bboxPixels": {
+          "x": 1245,
+          "y": 515,
+          "width": 163,
+          "height": 155
+        },
+        "bboxAlphaThreshold": 32,
+        "sourceTargetBBox": {
+          "x": 1243,
+          "y": 511,
+          "width": 165,
+          "height": 165
+        },
+        "target": {
+          "x": 94.14062,
+          "y": 77.27865,
+          "w": 11.71875,
+          "h": 21.48438,
+          "centerX": 94.14062,
+          "centerY": 77.27865,
+          "width": 11.71875,
+          "height": 21.48438,
+          "unit": "percent",
+          "position": "center"
+        },
+        "targetCenterXPercent": 94.14062,
+        "targetCenterYPercent": 77.27865,
+        "targetWidthPercent": 11.71875,
+        "targetHeightPercent": 21.48438,
+        "z": 50,
+        "parent": null,
+        "transparent": true,
+        "liftFitToTarget": true,
+        "originX": "center",
+        "originY": "bottom",
+        "raw": "raw/right_front_geranium_pot.png",
+        "prompt": "Use case: background-extraction. Edit the supplied transparent grouped-pot reference, full 1408x768 transparent canvas, into a SINGLE individual-pot asset. Preserve warm 3D illustration style, colors, camera and approximate source position. Keep ONLY the tall middle-depth right-edge empty terracotta pot at x1243..1408 y511..676. This is the UPPER of the two right-edge pots, NOT the small pot at x1064 and NOT the bottom-edge pot. Remove both other pots. EMPTY vessel only: absolutely no flowers, no plants, no leaves, no stems, no soil. Keep plain undecorated terracotta; no patterns or floral relief. Preserve right-edge crop and minimal natural continuation of body hidden by lower pot. All removed pixels fully transparent. Do not center or enlarge.",
+        "alphaZeroPixels": 1058052,
+        "alphaNonzeroPixels": 23292
+      },
+      {
+        "id": "right_front_geranium_plant",
+        "assetid": "right_front_geranium_plant",
+        "label": "Right foreground geranium flowers and plant",
+        "noun": "أزهار",
+        "semanticNoun": "أزهار",
+        "file": "right_front_geranium_plant.webp",
+        "png": "right_front_geranium_plant.png",
+        "webp": "right_front_geranium_plant.webp",
+        "canvas": {
+          "width": 1408,
+          "height": 768
+        },
+        "bboxPixels": {
+          "x": 1129,
+          "y": 191,
+          "width": 279,
+          "height": 468
+        },
+        "bboxAlphaThreshold": 32,
+        "sourceTargetBBox": {
+          "x": 1216,
+          "y": 245,
+          "width": 192,
+          "height": 306
+        },
+        "target": {
+          "x": 93.18182,
+          "y": 51.82292,
+          "w": 13.63636,
+          "h": 39.84375,
+          "centerX": 93.18182,
+          "centerY": 51.82292,
+          "width": 13.63636,
+          "height": 39.84375,
+          "unit": "percent",
+          "position": "center"
+        },
+        "targetCenterXPercent": 93.18182,
+        "targetCenterYPercent": 51.82292,
+        "targetWidthPercent": 13.63636,
+        "targetHeightPercent": 39.84375,
+        "z": 55,
+        "parent": "right_front_geranium_pot",
+        "transparent": true,
+        "liftFitToTarget": true,
+        "originX": "center",
+        "originY": "bottom",
+        "raw": "raw/right_front_geranium_plant.png",
+        "prompt": "Use case: background-extraction. Edit the supplied ORIGINAL illustration into one isolated plant sprite on a fully transparent 1408x768 landscape canvas. Keep camera, pixel placement, scale, original warm children's 3D painterly style, colors and original depth blur. Do not center or enlarge. Remove absolutely every other object, background, shadows from other objects, girl, table, text. Exactly ONE plant only, no pots or soil. Preserve original clipping and transparent gaps between leaves/petals. Keep ONLY the single large coral-red flowering geranium rooted in the tall right-edge terracotta pot. Original plant target x1216..1408 y245..551, with largest red flowers at x1260 y330 and clipped x1390 y278; round scalloped leaves below. Preserve RIGHT edge clipping. Exclude distant small pink/red bush at x1100 and bottom-right small green succulent. No pot, no other plant, no background cloud matte.",
+        "alphaZeroPixels": 997488,
+        "alphaNonzeroPixels": 83856
+      },
+      {
+        "id": "right_bottom_pot",
+        "assetid": "right_bottom_pot",
+        "label": "Cropped bottom-right foreground pot",
+        "noun": "أصيص",
+        "semanticNoun": "أصيص",
+        "file": "right_bottom_pot.webp",
+        "png": "right_bottom_pot.png",
+        "webp": "right_bottom_pot.webp",
+        "canvas": {
+          "width": 1408,
+          "height": 768
+        },
+        "bboxPixels": {
+          "x": 1234,
+          "y": 623,
+          "width": 174,
+          "height": 145
+        },
+        "bboxAlphaThreshold": 32,
+        "sourceTargetBBox": {
+          "x": 1236,
+          "y": 627,
+          "width": 172,
+          "height": 141
+        },
+        "target": {
+          "x": 93.89205,
+          "y": 90.82031,
+          "w": 12.21591,
+          "h": 18.35938,
+          "centerX": 93.89205,
+          "centerY": 90.82031,
+          "width": 12.21591,
+          "height": 18.35938,
+          "unit": "percent",
+          "position": "center"
+        },
+        "targetCenterXPercent": 93.89205,
+        "targetCenterYPercent": 90.82031,
+        "targetWidthPercent": 12.21591,
+        "targetHeightPercent": 18.35938,
+        "z": 50,
+        "parent": null,
+        "transparent": true,
+        "liftFitToTarget": true,
+        "originX": "center",
+        "originY": "bottom",
+        "raw": "raw/right_bottom_pot.png",
+        "prompt": "Use case: background-extraction. Edit the supplied ORIGINAL illustration into one isolated sprite on a fully transparent 1408x768 landscape canvas. Keep camera, pixel placement, scale, original warm children's 3D painterly style, colors and original depth blur. Do not center or enlarge. Remove absolutely every other object, background, shadows from other objects, girl, table, text. Exactly ONE pot only. Preserve original clipping. Empty vessel only, remove leaves, stems, flowers, soil. Keep ONLY the single closest terracotta pot at BOTTOM RIGHT corner, original bounds x1236..1408 y627..768. It held the small green leafy plant. Preserve clipping by bottom AND right canvas edges. Rim and partial vessel body only, no full invented pot outside canvas. No other pots.",
+        "alphaZeroPixels": 1057691,
+        "alphaNonzeroPixels": 23653
+      },
+      {
+        "id": "right_bottom_green_plant",
+        "assetid": "right_bottom_green_plant",
+        "label": "Bottom-right green plant",
+        "noun": "نبتة",
+        "semanticNoun": "نبتة",
+        "file": "right_bottom_green_plant.webp",
+        "png": "right_bottom_green_plant.png",
+        "webp": "right_bottom_green_plant.webp",
+        "canvas": {
+          "width": 1408,
+          "height": 768
+        },
+        "bboxPixels": {
+          "x": 1192,
+          "y": 514,
+          "width": 216,
+          "height": 222
+        },
+        "bboxAlphaThreshold": 32,
+        "sourceTargetBBox": {
+          "x": 1272,
+          "y": 533,
+          "width": 136,
+          "height": 157
+        },
+        "target": {
+          "x": 95.17045,
+          "y": 79.6224,
+          "w": 9.65909,
+          "h": 20.44271,
+          "centerX": 95.17045,
+          "centerY": 79.6224,
+          "width": 9.65909,
+          "height": 20.44271,
+          "unit": "percent",
+          "position": "center"
+        },
+        "targetCenterXPercent": 95.17045,
+        "targetCenterYPercent": 79.6224,
+        "targetWidthPercent": 9.65909,
+        "targetHeightPercent": 20.44271,
+        "z": 55,
+        "parent": "right_bottom_pot",
+        "transparent": true,
+        "liftFitToTarget": true,
+        "originX": "center",
+        "originY": "bottom",
+        "raw": "raw/right_bottom_green_plant.png",
+        "prompt": "Use case: background-extraction. Edit the supplied ORIGINAL illustration into one isolated plant sprite on a fully transparent 1408x768 landscape canvas. Keep camera, pixel placement, scale, original warm children's 3D painterly style, colors and original depth blur. Do not center or enlarge. Remove absolutely every other object, background, shadows from other objects, girl, table, text. Exactly ONE plant only, no pots or soil. Preserve original clipping and transparent gaps between leaves/petals. Keep ONLY the single small green leafy succulent-like plant rooted in bottom-right closest pot. Original target x1272..1408 y533..690, base near x1365 y675. Smooth small oval fleshy leaves and slender green stems, no flowers. Preserve right-edge clipping. Exclude large scalloped geranium leaves above, exclude all red flowers. No pot, no other plant, no cloud matte.",
+        "alphaZeroPixels": 1050217,
+        "alphaNonzeroPixels": 31127
+      }
+    ]
+  },
+  {
+    "page": 4,
+    "sourceGroupsReplaced": [
+      "left-background-pots",
+      "left-flowering-plants",
+      "right-pots",
+      "right-flowering-plants"
+    ],
+    "assets": [
+      {
+        "assetId": "left-back-large-pot",
+        "file": "p4-individual-pots/left-back-large-pot.png",
+        "png": "p4-individual-pots/left-back-large-pot.png",
+        "webp": "p4-individual-pots/left-back-large-pot.webp",
+        "canvas": {
+          "width": 1408,
+          "height": 768
+        },
+        "bboxPixels": {
+          "x": 38,
+          "y": 504,
+          "w": 231,
+          "h": 161
+        },
+        "bboxAlphaThreshold": 32,
+        "sourceTargetBBox": {
+          "x": 49,
+          "y": 485,
+          "w": 220,
+          "h": 151
+        },
+        "intendedSourceBBoxPixels": {
+          "x": 49,
+          "y": 485,
+          "w": 220,
+          "h": 151
+        },
+        "target": {
+          "x": 11.2926,
+          "y": 72.9818,
+          "w": 15.625,
+          "h": 19.6615
+        },
+        "targetUnits": "percent",
+        "targetXYOrigin": "center",
+        "originX": "center",
+        "originY": "bottom",
+        "z": 5,
+        "parent": null,
+        "liftFitToTarget": true,
+        "transparent": true,
+        "semanticNoun": "أصيص",
+        "label": "أصيص"
+      },
+      {
+        "assetId": "left-back-hydrangea-flowers",
+        "file": "p4-individual-pots/left-back-hydrangea-flowers.png",
+        "png": "p4-individual-pots/left-back-hydrangea-flowers.png",
+        "webp": "p4-individual-pots/left-back-hydrangea-flowers.webp",
+        "canvas": {
+          "width": 1408,
+          "height": 768
+        },
+        "bboxPixels": {
+          "x": 0,
+          "y": 254,
+          "w": 341,
+          "h": 281
+        },
+        "bboxAlphaThreshold": 32,
+        "sourceTargetBBox": {
+          "x": 0,
+          "y": 253,
+          "w": 275,
+          "h": 279
+        },
+        "intendedSourceBBoxPixels": {
+          "x": 0,
+          "y": 253,
+          "w": 275,
+          "h": 279
+        },
+        "target": {
+          "x": 9.7656,
+          "y": 51.1068,
+          "w": 19.5312,
+          "h": 36.3281
+        },
+        "targetUnits": "percent",
+        "targetXYOrigin": "center",
+        "originX": "center",
+        "originY": "bottom",
+        "z": 6,
+        "parent": "left-back-large-pot",
+        "liftFitToTarget": true,
+        "transparent": true,
+        "semanticNoun": "أزهار",
+        "label": "أزهار"
+      },
+      {
+        "assetId": "left-back-middle-pot",
+        "file": "p4-individual-pots/left-back-middle-pot.png",
+        "png": "p4-individual-pots/left-back-middle-pot.png",
+        "webp": "p4-individual-pots/left-back-middle-pot.webp",
+        "canvas": {
+          "width": 1408,
+          "height": 768
+        },
+        "bboxPixels": {
+          "x": 218,
+          "y": 532,
+          "w": 141,
+          "h": 119
+        },
+        "bboxAlphaThreshold": 32,
+        "sourceTargetBBox": {
+          "x": 239,
+          "y": 532,
+          "w": 123,
+          "h": 106
+        },
+        "intendedSourceBBoxPixels": {
+          "x": 239,
+          "y": 532,
+          "w": 123,
+          "h": 106
+        },
+        "target": {
+          "x": 21.3423,
+          "y": 76.1719,
+          "w": 8.7358,
+          "h": 13.8021
+        },
+        "targetUnits": "percent",
+        "targetXYOrigin": "center",
+        "originX": "center",
+        "originY": "bottom",
+        "z": 5,
+        "parent": null,
+        "liftFitToTarget": true,
+        "transparent": true,
+        "semanticNoun": "أصيص",
+        "label": "أصيص"
+      },
+      {
+        "assetId": "left-back-middle-flowers",
+        "file": "p4-individual-pots/left-back-middle-flowers.png",
+        "png": "p4-individual-pots/left-back-middle-flowers.png",
+        "webp": "p4-individual-pots/left-back-middle-flowers.webp",
+        "canvas": {
+          "width": 1408,
+          "height": 768
+        },
+        "bboxPixels": {
+          "x": 146,
+          "y": 335,
+          "w": 190,
+          "h": 168
+        },
+        "bboxAlphaThreshold": 32,
+        "sourceTargetBBox": {
+          "x": 220,
+          "y": 380,
+          "w": 147,
+          "h": 177
+        },
+        "intendedSourceBBoxPixels": {
+          "x": 220,
+          "y": 380,
+          "w": 147,
+          "h": 177
+        },
+        "target": {
+          "x": 20.8452,
+          "y": 61.0026,
+          "w": 10.4403,
+          "h": 23.0469
+        },
+        "targetUnits": "percent",
+        "targetXYOrigin": "center",
+        "originX": "center",
+        "originY": "bottom",
+        "z": 6,
+        "parent": "left-back-middle-pot",
+        "liftFitToTarget": true,
+        "transparent": true,
+        "semanticNoun": "أزهار",
+        "label": "أزهار"
+      },
+      {
+        "assetId": "left-back-small-pot",
+        "file": "p4-individual-pots/left-back-small-pot.png",
+        "png": "p4-individual-pots/left-back-small-pot.png",
+        "webp": "p4-individual-pots/left-back-small-pot.webp",
+        "canvas": {
+          "width": 1408,
+          "height": 768
+        },
+        "bboxPixels": {
+          "x": 354,
+          "y": 513,
+          "w": 92,
+          "h": 88
+        },
+        "bboxAlphaThreshold": 32,
+        "sourceTargetBBox": {
+          "x": 350,
+          "y": 514,
+          "w": 101,
+          "h": 89
+        },
+        "intendedSourceBBoxPixels": {
+          "x": 350,
+          "y": 514,
+          "w": 101,
+          "h": 89
+        },
+        "target": {
+          "x": 28.4446,
+          "y": 72.7214,
+          "w": 7.1733,
+          "h": 11.5885
+        },
+        "targetUnits": "percent",
+        "targetXYOrigin": "center",
+        "originX": "center",
+        "originY": "bottom",
+        "z": 5,
+        "parent": null,
+        "liftFitToTarget": true,
+        "transparent": true,
+        "semanticNoun": "أصيص",
+        "label": "أصيص"
+      },
+      {
+        "assetId": "left-back-small-flowers",
+        "file": "p4-individual-pots/left-back-small-flowers.png",
+        "png": "p4-individual-pots/left-back-small-flowers.png",
+        "webp": "p4-individual-pots/left-back-small-flowers.webp",
+        "canvas": {
+          "width": 1408,
+          "height": 768
+        },
+        "bboxPixels": {
+          "x": 272,
+          "y": 333,
+          "w": 222,
+          "h": 181
+        },
+        "bboxAlphaThreshold": 32,
+        "sourceTargetBBox": {
+          "x": 312,
+          "y": 340,
+          "w": 173,
+          "h": 195
+        },
+        "intendedSourceBBoxPixels": {
+          "x": 312,
+          "y": 340,
+          "w": 173,
+          "h": 195
+        },
+        "target": {
+          "x": 28.3026,
+          "y": 56.9661,
+          "w": 12.2869,
+          "h": 25.3906
+        },
+        "targetUnits": "percent",
+        "targetXYOrigin": "center",
+        "originX": "center",
+        "originY": "bottom",
+        "z": 6,
+        "parent": "left-back-small-pot",
+        "liftFitToTarget": true,
+        "transparent": true,
+        "semanticNoun": "أزهار",
+        "label": "أزهار"
+      },
+      {
+        "assetId": "right-middle-small-pot",
+        "file": "p4-individual-pots/right-middle-small-pot.png",
+        "png": "p4-individual-pots/right-middle-small-pot.png",
+        "webp": "p4-individual-pots/right-middle-small-pot.webp",
+        "canvas": {
+          "width": 1408,
+          "height": 768
+        },
+        "bboxPixels": {
+          "x": 1063,
+          "y": 503,
+          "w": 144,
+          "h": 113
+        },
+        "bboxAlphaThreshold": 32,
+        "sourceTargetBBox": {
+          "x": 1060,
+          "y": 503,
+          "w": 151,
+          "h": 109
+        },
+        "intendedSourceBBoxPixels": {
+          "x": 1060,
+          "y": 503,
+          "w": 151,
+          "h": 109
+        },
+        "target": {
+          "x": 80.6463,
+          "y": 72.5911,
+          "w": 10.7244,
+          "h": 14.1927
+        },
+        "targetUnits": "percent",
+        "targetXYOrigin": "center",
+        "originX": "center",
+        "originY": "bottom",
+        "z": 5,
+        "parent": null,
+        "liftFitToTarget": true,
+        "transparent": true,
+        "semanticNoun": "أصيص",
+        "label": "أصيص"
+      },
+      {
+        "assetId": "right-middle-small-flowers",
+        "file": "p4-individual-pots/right-middle-small-flowers.png",
+        "png": "p4-individual-pots/right-middle-small-flowers.png",
+        "webp": "p4-individual-pots/right-middle-small-flowers.webp",
+        "canvas": {
+          "width": 1408,
+          "height": 768
+        },
+        "bboxPixels": {
+          "x": 1052,
+          "y": 378,
+          "w": 182,
+          "h": 140
+        },
+        "bboxAlphaThreshold": 32,
+        "sourceTargetBBox": {
+          "x": 1042,
+          "y": 377,
+          "w": 187,
+          "h": 155
+        },
+        "intendedSourceBBoxPixels": {
+          "x": 1042,
+          "y": 377,
+          "w": 187,
+          "h": 155
+        },
+        "target": {
+          "x": 80.6463,
+          "y": 59.1797,
+          "w": 13.2813,
+          "h": 20.1823
+        },
+        "targetUnits": "percent",
+        "targetXYOrigin": "center",
+        "originX": "center",
+        "originY": "bottom",
+        "z": 6,
+        "parent": "right-middle-small-pot",
+        "liftFitToTarget": true,
+        "transparent": true,
+        "semanticNoun": "أزهار",
+        "label": "أزهار"
+      },
+      {
+        "assetId": "right-front-tall-pot",
+        "file": "p4-individual-pots/right-front-tall-pot.png",
+        "png": "p4-individual-pots/right-front-tall-pot.png",
+        "webp": "p4-individual-pots/right-front-tall-pot.webp",
+        "canvas": {
+          "width": 1408,
+          "height": 768
+        },
+        "bboxPixels": {
+          "x": 1229,
+          "y": 496,
+          "w": 179,
+          "h": 180
+        },
+        "bboxAlphaThreshold": 32,
+        "sourceTargetBBox": {
+          "x": 1241,
+          "y": 515,
+          "w": 167,
+          "h": 168
+        },
+        "intendedSourceBBoxPixels": {
+          "x": 1241,
+          "y": 515,
+          "w": 167,
+          "h": 168
+        },
+        "target": {
+          "x": 94.0696,
+          "y": 77.9948,
+          "w": 11.8608,
+          "h": 21.875
+        },
+        "targetUnits": "percent",
+        "targetXYOrigin": "center",
+        "originX": "center",
+        "originY": "bottom",
+        "z": 50,
+        "parent": null,
+        "liftFitToTarget": true,
+        "transparent": true,
+        "semanticNoun": "أصيص",
+        "label": "أصيص"
+      },
+      {
+        "assetId": "right-front-geranium-flowers",
+        "file": "p4-individual-pots/right-front-geranium-flowers.png",
+        "png": "p4-individual-pots/right-front-geranium-flowers.png",
+        "webp": "p4-individual-pots/right-front-geranium-flowers.webp",
+        "canvas": {
+          "width": 1408,
+          "height": 768
+        },
+        "bboxPixels": {
+          "x": 1202,
+          "y": 243,
+          "w": 206,
+          "h": 328
+        },
+        "bboxAlphaThreshold": 32,
+        "sourceTargetBBox": {
+          "x": 1218,
+          "y": 245,
+          "w": 190,
+          "h": 323
+        },
+        "intendedSourceBBoxPixels": {
+          "x": 1218,
+          "y": 245,
+          "w": 190,
+          "h": 323
+        },
+        "target": {
+          "x": 93.2528,
+          "y": 52.9297,
+          "w": 13.4943,
+          "h": 42.0573
+        },
+        "targetUnits": "percent",
+        "targetXYOrigin": "center",
+        "originX": "center",
+        "originY": "bottom",
+        "z": 55,
+        "parent": "right-front-tall-pot",
+        "liftFitToTarget": true,
+        "transparent": true,
+        "semanticNoun": "أزهار",
+        "label": "أزهار"
+      },
+      {
+        "assetId": "right-front-low-pot",
+        "file": "p4-individual-pots/right-front-low-pot.png",
+        "png": "p4-individual-pots/right-front-low-pot.png",
+        "webp": "p4-individual-pots/right-front-low-pot.webp",
+        "canvas": {
+          "width": 1408,
+          "height": 768
+        },
+        "bboxPixels": {
+          "x": 1235,
+          "y": 627,
+          "w": 173,
+          "h": 141
+        },
+        "bboxAlphaThreshold": 32,
+        "sourceTargetBBox": {
+          "x": 1235,
+          "y": 632,
+          "w": 173,
+          "h": 136
+        },
+        "intendedSourceBBoxPixels": {
+          "x": 1235,
+          "y": 632,
+          "w": 173,
+          "h": 136
+        },
+        "target": {
+          "x": 93.8565,
+          "y": 91.1458,
+          "w": 12.2869,
+          "h": 17.7083
+        },
+        "targetUnits": "percent",
+        "targetXYOrigin": "center",
+        "originX": "center",
+        "originY": "bottom",
+        "z": 50,
+        "parent": null,
+        "liftFitToTarget": true,
+        "transparent": true,
+        "semanticNoun": "أصيص",
+        "label": "أصيص"
+      },
+      {
+        "assetId": "right-front-succulent",
+        "file": "p4-individual-pots/right-front-succulent.png",
+        "png": "p4-individual-pots/right-front-succulent.png",
+        "webp": "p4-individual-pots/right-front-succulent.webp",
+        "canvas": {
+          "width": 1408,
+          "height": 768
+        },
+        "bboxPixels": {
+          "x": 1288,
+          "y": 539,
+          "w": 120,
+          "h": 143
+        },
+        "bboxAlphaThreshold": 32,
+        "sourceTargetBBox": {
+          "x": 1274,
+          "y": 540,
+          "w": 134,
+          "h": 149
+        },
+        "intendedSourceBBoxPixels": {
+          "x": 1274,
+          "y": 540,
+          "w": 134,
+          "h": 149
+        },
+        "target": {
+          "x": 95.2415,
+          "y": 80.013,
+          "w": 9.517,
+          "h": 19.401
+        },
+        "targetUnits": "percent",
+        "targetXYOrigin": "center",
+        "originX": "center",
+        "originY": "bottom",
+        "z": 55,
+        "parent": "right-front-low-pot",
+        "liftFitToTarget": true,
+        "transparent": true,
+        "semanticNoun": "نبتة",
+        "label": "نبتة"
+      }
+    ]
+  },
+  {
+    "page": 6,
+    "sourceGroupsReplaced": [
+      "left-background-pots",
+      "left-flowering-plants",
+      "right-foreground-pots",
+      "right-flowering-plants"
+    ],
+    "assets": [
+      {
+        "assetid": "left-background-large-pot",
+        "file": "/workspace/shared/maryam-flower-interactive-20261211/p6-individual-pots/left-background-large-pot.png",
+        "webp": "/workspace/shared/maryam-flower-interactive-20261211/p6-individual-pots/left-background-large-pot.webp",
+        "canvas": [
+          1407,
+          768
+        ],
+        "bboxPixels": {
+          "x": 35,
+          "y": 500,
+          "w": 239,
+          "h": 150
+        },
+        "bboxAlphaThreshold": 32,
+        "bboxXYWH": {
+          "x": 2.4875621890547266,
+          "y": 65.10416666666666,
+          "w": 16.986496090973702,
+          "h": 19.53125
+        },
+        "sourceTargetBBox": {
+          "x": 42,
+          "y": 475,
+          "w": 220,
+          "h": 147
+        },
+        "target": {
+          "x": 10.803127221037668,
+          "y": 71.41927083333334,
+          "w": 15.636105188343993,
+          "h": 19.140625
+        },
+        "z": 5,
+        "parent": null,
+        "originX": "center",
+        "originY": "bottom",
+        "nativeFit": false,
+        "liftFitToTarget": true,
+        "transparent": true,
+        "alphaRange": [
+          0,
+          255
+        ],
+        "semanticNoun": "أصيص",
+        "noun": "أصيص"
+      },
+      {
+        "assetid": "left-background-hydrangea-plant",
+        "file": "/workspace/shared/maryam-flower-interactive-20261211/p6-individual-pots/left-background-hydrangea-plant.png",
+        "webp": "/workspace/shared/maryam-flower-interactive-20261211/p6-individual-pots/left-background-hydrangea-plant.webp",
+        "canvas": [
+          1407,
+          768
+        ],
+        "bboxPixels": {
+          "x": 0,
+          "y": 255,
+          "w": 277,
+          "h": 256
+        },
+        "bboxAlphaThreshold": 32,
+        "bboxXYWH": {
+          "x": 0,
+          "y": 33.203125,
+          "w": 19.68727789623312,
+          "h": 33.33333333333333
+        },
+        "sourceTargetBBox": {
+          "x": 0,
+          "y": 253,
+          "w": 279,
+          "h": 285
+        },
+        "target": {
+          "x": 9.914712153518124,
+          "y": 51.497395833333336,
+          "w": 19.82942430703625,
+          "h": 37.109375
+        },
+        "z": 6,
+        "parent": "left-background-large-pot",
+        "originX": "center",
+        "originY": "bottom",
+        "nativeFit": false,
+        "liftFitToTarget": true,
+        "transparent": true,
+        "alphaRange": [
+          0,
+          255
+        ],
+        "semanticNoun": "أزهار",
+        "noun": "أزهار"
+      },
+      {
+        "assetid": "left-background-middle-pot",
+        "file": "/workspace/shared/maryam-flower-interactive-20261211/p6-individual-pots/left-background-middle-pot.png",
+        "webp": "/workspace/shared/maryam-flower-interactive-20261211/p6-individual-pots/left-background-middle-pot.webp",
+        "canvas": [
+          1407,
+          768
+        ],
+        "bboxPixels": {
+          "x": 250,
+          "y": 529,
+          "w": 137,
+          "h": 118
+        },
+        "bboxAlphaThreshold": 32,
+        "bboxXYWH": {
+          "x": 17.768301350390903,
+          "y": 68.88020833333334,
+          "w": 9.737029140014215,
+          "h": 15.364583333333334
+        },
+        "sourceTargetBBox": {
+          "x": 239,
+          "y": 536,
+          "w": 124,
+          "h": 99
+        },
+        "target": {
+          "x": 21.393034825870647,
+          "y": 76.23697916666666,
+          "w": 8.813077469793889,
+          "h": 12.890625
+        },
+        "z": 5,
+        "parent": null,
+        "originX": "center",
+        "originY": "bottom",
+        "nativeFit": false,
+        "liftFitToTarget": true,
+        "transparent": true,
+        "alphaRange": [
+          0,
+          255
+        ],
+        "semanticNoun": "أصيص",
+        "noun": "أصيص"
+      },
+      {
+        "assetid": "left-background-peach-flower-plant",
+        "file": "/workspace/shared/maryam-flower-interactive-20261211/p6-individual-pots/left-background-peach-flower-plant.png",
+        "webp": "/workspace/shared/maryam-flower-interactive-20261211/p6-individual-pots/left-background-peach-flower-plant.webp",
+        "canvas": [
+          1407,
+          768
+        ],
+        "bboxPixels": {
+          "x": 211,
+          "y": 385,
+          "w": 142,
+          "h": 149
+        },
+        "bboxAlphaThreshold": 32,
+        "bboxXYWH": {
+          "x": 14.996446339729921,
+          "y": 50.130208333333336,
+          "w": 10.092395167022032,
+          "h": 19.401041666666664
+        },
+        "sourceTargetBBox": {
+          "x": 215,
+          "y": 376,
+          "w": 139,
+          "h": 182
+        },
+        "target": {
+          "x": 20.220326936744847,
+          "y": 60.807291666666664,
+          "w": 9.879175550817342,
+          "h": 23.697916666666664
+        },
+        "z": 6,
+        "parent": "left-background-middle-pot",
+        "originX": "center",
+        "originY": "bottom",
+        "nativeFit": false,
+        "liftFitToTarget": true,
+        "transparent": true,
+        "alphaRange": [
+          0,
+          255
+        ],
+        "semanticNoun": "أزهار",
+        "noun": "أزهار"
+      },
+      {
+        "assetid": "left-background-right-pot",
+        "file": "/workspace/shared/maryam-flower-interactive-20261211/p6-individual-pots/left-background-right-pot.png",
+        "webp": "/workspace/shared/maryam-flower-interactive-20261211/p6-individual-pots/left-background-right-pot.webp",
+        "canvas": [
+          1407,
+          768
+        ],
+        "bboxPixels": {
+          "x": 331,
+          "y": 495,
+          "w": 124,
+          "h": 114
+        },
+        "bboxAlphaThreshold": 32,
+        "bboxXYWH": {
+          "x": 23.525230987917556,
+          "y": 64.453125,
+          "w": 8.813077469793889,
+          "h": 14.84375
+        },
+        "sourceTargetBBox": {
+          "x": 348,
+          "y": 512,
+          "w": 107,
+          "h": 100
+        },
+        "target": {
+          "x": 28.53589196872779,
+          "y": 73.17708333333334,
+          "w": 7.604832977967306,
+          "h": 13.020833333333334
+        },
+        "z": 5,
+        "parent": null,
+        "originX": "center",
+        "originY": "bottom",
+        "nativeFit": false,
+        "liftFitToTarget": true,
+        "transparent": true,
+        "alphaRange": [
+          0,
+          255
+        ],
+        "semanticNoun": "أصيص",
+        "noun": "أصيص"
+      },
+      {
+        "assetid": "left-background-pink-spike-plant",
+        "file": "/workspace/shared/maryam-flower-interactive-20261211/p6-individual-pots/left-background-pink-spike-plant.png",
+        "webp": "/workspace/shared/maryam-flower-interactive-20261211/p6-individual-pots/left-background-pink-spike-plant.webp",
+        "canvas": [
+          1407,
+          768
+        ],
+        "bboxPixels": {
+          "x": 211,
+          "y": 240,
+          "w": 304,
+          "h": 357
+        },
+        "bboxAlphaThreshold": 32,
+        "bboxXYWH": {
+          "x": 14.996446339729921,
+          "y": 31.25,
+          "w": 21.606254442075336,
+          "h": 46.484375
+        },
+        "sourceTargetBBox": {
+          "x": 293,
+          "y": 339,
+          "w": 172,
+          "h": 221
+        },
+        "target": {
+          "x": 26.936744847192607,
+          "y": 58.528645833333336,
+          "w": 12.224591329068941,
+          "h": 28.776041666666668
+        },
+        "z": 6,
+        "parent": "left-background-right-pot",
+        "originX": "center",
+        "originY": "bottom",
+        "nativeFit": false,
+        "liftFitToTarget": true,
+        "transparent": true,
+        "alphaRange": [
+          0,
+          255
+        ],
+        "semanticNoun": "أزهار",
+        "noun": "أزهار"
+      },
+      {
+        "assetid": "right-midground-pot",
+        "file": "/workspace/shared/maryam-flower-interactive-20261211/p6-individual-pots/right-midground-pot.png",
+        "webp": "/workspace/shared/maryam-flower-interactive-20261211/p6-individual-pots/right-midground-pot.webp",
+        "canvas": [
+          1407,
+          768
+        ],
+        "bboxPixels": {
+          "x": 1035,
+          "y": 500,
+          "w": 188,
+          "h": 159
+        },
+        "bboxAlphaThreshold": 32,
+        "bboxXYWH": {
+          "x": 73.56076759061834,
+          "y": 65.10416666666666,
+          "w": 13.361762615493959,
+          "h": 20.703125
+        },
+        "sourceTargetBBox": {
+          "x": 1062,
+          "y": 490,
+          "w": 152,
+          "h": 140
+        },
+        "target": {
+          "x": 80.88130774697939,
+          "y": 72.91666666666666,
+          "w": 10.803127221037668,
+          "h": 18.229166666666664
+        },
+        "z": 5,
+        "parent": null,
+        "originX": "center",
+        "originY": "bottom",
+        "nativeFit": false,
+        "liftFitToTarget": true,
+        "transparent": true,
+        "alphaRange": [
+          0,
+          255
+        ],
+        "semanticNoun": "أصيص",
+        "noun": "أصيص"
+      },
+      {
+        "assetid": "right-midground-flower-plant",
+        "file": "/workspace/shared/maryam-flower-interactive-20261211/p6-individual-pots/right-midground-flower-plant.png",
+        "webp": "/workspace/shared/maryam-flower-interactive-20261211/p6-individual-pots/right-midground-flower-plant.webp",
+        "canvas": [
+          1407,
+          768
+        ],
+        "bboxPixels": {
+          "x": 1034,
+          "y": 372,
+          "w": 213,
+          "h": 155
+        },
+        "bboxAlphaThreshold": 32,
+        "bboxXYWH": {
+          "x": 73.48969438521678,
+          "y": 48.4375,
+          "w": 15.13859275053305,
+          "h": 20.182291666666664
+        },
+        "sourceTargetBBox": {
+          "x": 1047,
+          "y": 372,
+          "w": 191,
+          "h": 154
+        },
+        "target": {
+          "x": 81.20113717128643,
+          "y": 58.463541666666664,
+          "w": 13.574982231698648,
+          "h": 20.052083333333336
+        },
+        "z": 6,
+        "parent": "right-midground-pot",
+        "originX": "center",
+        "originY": "bottom",
+        "nativeFit": false,
+        "liftFitToTarget": true,
+        "transparent": true,
+        "alphaRange": [
+          0,
+          255
+        ],
+        "semanticNoun": "أزهار",
+        "noun": "أزهار"
+      },
+      {
+        "assetid": "right-foreground-geranium-pot",
+        "file": "/workspace/shared/maryam-flower-interactive-20261211/p6-individual-pots/right-foreground-geranium-pot.png",
+        "webp": "/workspace/shared/maryam-flower-interactive-20261211/p6-individual-pots/right-foreground-geranium-pot.webp",
+        "canvas": [
+          1407,
+          768
+        ],
+        "bboxPixels": {
+          "x": 1220,
+          "y": 494,
+          "w": 187,
+          "h": 274
+        },
+        "bboxAlphaThreshold": 32,
+        "bboxXYWH": {
+          "x": 86.7093105899076,
+          "y": 64.32291666666666,
+          "w": 13.290689410092396,
+          "h": 35.67708333333333
+        },
+        "sourceTargetBBox": {
+          "x": 1245,
+          "y": 513,
+          "w": 162,
+          "h": 237.36898395721926
+        },
+        "target": {
+          "x": 94.24307036247335,
+          "y": 82.25058489304814,
+          "w": 11.513859275053305,
+          "h": 30.907419786096256
+        },
+        "z": 50,
+        "parent": null,
+        "originX": "center",
+        "originY": "bottom",
+        "nativeFit": false,
+        "liftFitToTarget": true,
+        "transparent": true,
+        "alphaRange": [
+          0,
+          255
+        ],
+        "semanticNoun": "أصيص",
+        "noun": "أصيص",
+        "visibleSourceBBox": {
+          "x": 1245,
+          "y": 513,
+          "w": 162,
+          "h": 150
+        },
+        "occlusionNotes": "Full reconstructed pot body uses its native aspect ratio and remains anchored to the right canvas edge. The nearer succulent pot at y632..768 occludes the reconstructed lower body. visibleSourceBBox preserves the original source-visible footprint."
+      },
+      {
+        "assetid": "right-foreground-geranium-plant",
+        "file": "/workspace/shared/maryam-flower-interactive-20261211/p6-individual-pots/right-foreground-geranium-plant.png",
+        "webp": "/workspace/shared/maryam-flower-interactive-20261211/p6-individual-pots/right-foreground-geranium-plant.webp",
+        "canvas": [
+          1407,
+          768
+        ],
+        "bboxPixels": {
+          "x": 1019,
+          "y": 100,
+          "w": 384,
+          "h": 600
+        },
+        "bboxAlphaThreshold": 32,
+        "bboxXYWH": {
+          "x": 72.42359630419331,
+          "y": 13.020833333333334,
+          "w": 27.292110874200425,
+          "h": 78.125
+        },
+        "sourceTargetBBox": {
+          "x": 1214,
+          "y": 244,
+          "w": 193,
+          "h": 310
+        },
+        "target": {
+          "x": 93.1414356787491,
+          "y": 51.953125,
+          "w": 13.717128642501777,
+          "h": 40.36458333333333
+        },
+        "z": 55,
+        "parent": "right-foreground-geranium-pot",
+        "originX": "center",
+        "originY": "bottom",
+        "nativeFit": false,
+        "liftFitToTarget": true,
+        "transparent": true,
+        "alphaRange": [
+          0,
+          255
+        ],
+        "semanticNoun": "أزهار",
+        "noun": "أزهار"
+      },
+      {
+        "assetid": "right-foreground-succulent-pot",
+        "file": "/workspace/shared/maryam-flower-interactive-20261211/p6-individual-pots/right-foreground-succulent-pot.png",
+        "webp": "/workspace/shared/maryam-flower-interactive-20261211/p6-individual-pots/right-foreground-succulent-pot.webp",
+        "canvas": [
+          1407,
+          768
+        ],
+        "bboxPixels": {
+          "x": 1235,
+          "y": 625,
+          "w": 172,
+          "h": 143
+        },
+        "bboxAlphaThreshold": 32,
+        "bboxXYWH": {
+          "x": 87.77540867093106,
+          "y": 81.38020833333334,
+          "w": 12.224591329068941,
+          "h": 18.619791666666664
+        },
+        "sourceTargetBBox": {
+          "x": 1233,
+          "y": 632,
+          "w": 174,
+          "h": 136
+        },
+        "target": {
+          "x": 93.81663113006397,
+          "y": 91.14583333333334,
+          "w": 12.366737739872068,
+          "h": 17.708333333333336
+        },
+        "z": 50,
+        "parent": null,
+        "originX": "center",
+        "originY": "bottom",
+        "nativeFit": false,
+        "liftFitToTarget": true,
+        "transparent": true,
+        "alphaRange": [
+          0,
+          255
+        ],
+        "semanticNoun": "أصيص",
+        "noun": "أصيص"
+      },
+      {
+        "assetid": "right-foreground-succulent-plant",
+        "file": "/workspace/shared/maryam-flower-interactive-20261211/p6-individual-pots/right-foreground-succulent-plant.png",
+        "webp": "/workspace/shared/maryam-flower-interactive-20261211/p6-individual-pots/right-foreground-succulent-plant.webp",
+        "canvas": [
+          1407,
+          768
+        ],
+        "bboxPixels": {
+          "x": 1143,
+          "y": 498,
+          "w": 264,
+          "h": 231
+        },
+        "bboxAlphaThreshold": 32,
+        "bboxXYWH": {
+          "x": 81.2366737739872,
+          "y": 64.84375,
+          "w": 18.763326226012794,
+          "h": 30.078125
+        },
+        "sourceTargetBBox": {
+          "x": 1281,
+          "y": 530,
+          "w": 126,
+          "h": 153
+        },
+        "target": {
+          "x": 95.52238805970148,
+          "y": 78.97135416666666,
+          "w": 8.955223880597014,
+          "h": 19.921875
+        },
+        "z": 55,
+        "parent": "right-foreground-succulent-pot",
+        "originX": "center",
+        "originY": "bottom",
+        "nativeFit": false,
+        "liftFitToTarget": true,
+        "transparent": true,
+        "alphaRange": [
+          0,
+          255
+        ],
+        "semanticNoun": "نبتة",
+        "noun": "نبتة"
+      }
+    ]
+  }
+]

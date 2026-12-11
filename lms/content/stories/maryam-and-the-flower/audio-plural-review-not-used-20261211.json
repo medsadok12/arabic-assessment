@@ -1,0 +1,19 @@
+{
+  "sourceFile": "pots.mp3",
+  "sourceSha256": "ca38c2dfb5233f803fa1e6851dfba3e6290820ce842cd7103415172d4d6fff1d",
+  "provider": "ElevenLabs Speech to Text",
+  "attempts": [
+    {
+      "language": "Auto-detect → Turkish",
+      "text": "Ososun.",
+      "url": "https://elevenlabs.io/app/speech-to-text/editor/V0hRRSzPGHN9zrUXYt9h"
+    },
+    {
+      "language": "Arabic",
+      "text": "أسس.",
+      "url": "https://elevenlabs.io/app/speech-to-text/editor/gK5iYY6tYaRXyhUEuPsK"
+    }
+  ],
+  "passed": false,
+  "next": "Review alternate already-generated Hamid waveform, do not accept spelling mismatch."
+}

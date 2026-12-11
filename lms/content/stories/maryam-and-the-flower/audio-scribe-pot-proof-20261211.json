@@ -1,0 +1,10 @@
+{
+  "sourceFile": "pot.mp3",
+  "provider": "ElevenLabs Speech to Text",
+  "url": "https://elevenlabs.io/app/speech-to-text/editor/POTM2G32mlI2VJpVetVW",
+  "observedTranscript": "أصيص.",
+  "language": "Arabic",
+  "segmentStart": 0.08,
+  "segmentEnd": 0.58,
+  "limitation": "ASR confirms noun identity only; no detailed phonetic or tanween listening audit. Other20 source words not transcribed: estimate357credits exceeded balance49."
+}
