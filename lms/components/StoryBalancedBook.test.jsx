@@ -96,7 +96,11 @@ function button(text) { return [...host.querySelectorAll('button')].find(b => b.
 function engine() { return host.querySelector('[data-test-page-engine]'); }
 function touch(target, type, x, y) {
   const event = new Event(type, { bubbles: true, cancelable: true });
-  Object.defineProperty(event, type === 'touchstart' ? 'touches' : 'changedTouches', { value: [{ clientX: x, clientY: y }] });
+  const finger = { identifier:1, clientX:x, clientY:y };
+  Object.defineProperties(event, {
+    touches:{ value:type === 'touchend' ? [] : [finger] },
+    changedTouches:{ value:[finger] },
+  });
   target.dispatchEvent(event);
   return event;
 }
@@ -146,23 +150,30 @@ describe('balanced story book integration', () => {
     expect(host.querySelector('audio')).toBe(audio);
   });
 
-  it('does not turn pages when the child taps, scrolls or uses arrows in the reading region', async () => {
+  it('does not turn pages when the child taps, scrolls vertically or uses arrows in the reading region', async () => {
     await render();
     const reading = host.querySelector('.story-page-reading');
     expect(reading).not.toBeNull();
     act(() => reading.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: 2 })));
-    act(() => { touch(reading, 'touchstart', 290, 150); touch(reading, 'touchend', 20, 154); });
+    act(() => { touch(reading, 'touchstart', 290, 150); touch(reading, 'touchend', 285, 310); });
     act(() => reading.dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, key: 'ArrowDown' })));
     expect(engine().dataset.enginePage).toBe('0');
     expect(button('رجوع').disabled).toBe(true);
   });
 
   it('uses only a deliberate horizontal swipe to turn a page outside the reading region', async () => {
-    await render();
+    await render({pageAudio:[]});
     const area = host.querySelector('.sfb-page-area-inner');
     act(() => { touch(area, 'touchstart', 290, 100); touch(area, 'touchend', 230, 300); });
     expect(engine().dataset.enginePage).toBe('0');
     act(() => { touch(area, 'touchstart', 290, 100); touch(area, 'touchend', 40, 106); });
+    expect(engine().dataset.enginePage).toBe('1');
+  });
+
+  it('also turns from a deliberate swipe over the reading text', async () => {
+    await render({pageAudio:[]});
+    const reading = host.querySelector('.story-page-reading');
+    act(() => { touch(reading, 'touchstart', 290, 150); touch(reading, 'touchend', 20, 154); });
     expect(engine().dataset.enginePage).toBe('1');
   });
 

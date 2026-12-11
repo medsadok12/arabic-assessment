@@ -10,6 +10,7 @@ import { hasStoryVocabulary, readableStoryPage, readStoryLearning } from '../lib
 import StoryVocabularyPopup from './StoryVocabularyPopup';
 import { useStoryMediaPreload } from '../lib/use-story-media-preload';
 import { useStoryPageVisualReady } from '../lib/use-story-page-visual-ready';
+import { useStorySwipe } from '../lib/use-story-swipe';
 
 /* ── صفحة واحدة ── */
 const StoryNarrationContext = createContext(null);
@@ -87,7 +88,7 @@ const NAV_CSS = `
   .sfb-page-preparing button { min-height:44px;padding:8px 20px;border:1px solid #1A2B4A;border-radius:12px;
     background:#fff;color:#1A2B4A;font:inherit;cursor:pointer; }
   .sfb-quiet { --story-reading-size:1.55rem; }
-  .sfb-quiet .sfb-page-area-inner { transform:none; touch-action:pan-x; }
+  .sfb-quiet .sfb-page-area-inner { transform:none; touch-action:pan-y pinch-zoom; }
   .sfb-quiet .sfb-fullscreen-header { border-bottom:none; padding-top:calc(4px + env(safe-area-inset-top,0px)); padding-bottom:0; }
   .sfb-quiet .sfb-header-actions { flex-wrap:nowrap; min-height:44px; }
   .sfb-quiet-counter { display:inline-block; font-size:.8rem; color:#756c59; direction:ltr; unicode-bidi:isolate; }
@@ -132,7 +133,7 @@ const NAV_CSS = `
   .sfb-progress-dots { display:flex; justify-content:center; align-items:center; flex-wrap:wrap;
     gap:6px; min-height:24px; padding-top:6px; }
   .sfb-page-area { min-height:0; min-width:0; overflow:hidden; position:relative; }
-  .sfb-page-area-inner { height:100%; width:100%; transform:scaleX(-1); touch-action:pan-y; }
+  .sfb-page-area-inner { height:100%; width:100%; transform:scaleX(-1); touch-action:pan-y pinch-zoom; }
   .sfb-fullscreen-footer { box-sizing:border-box; min-height:calc(100px + env(safe-area-inset-bottom,0px));
     padding:8px max(12px,env(safe-area-inset-right,0px)) calc(8px + env(safe-area-inset-bottom,0px)) max(12px,env(safe-area-inset-left,0px));
     display:flex; align-items:center; justify-content:space-between; gap:10px;
@@ -267,7 +268,6 @@ export default function StoryFlipBook({
   useEffect(() => { mounted.current = true; return () => { mounted.current = false; }; }, []);
   const bookRef     = useRef(null);
   const isFlipping  = useRef(false);
-  const touchStart = useRef(null);
   const pageAreaRef = useRef(null);
   const [current, setCurrent] = useState(0);
   const resolveAudioSource=useStoryMediaPreload({pages,pageAudio,learning,current,sound:audioEnabled,
@@ -594,19 +594,17 @@ export default function StoryFlipBook({
     return () => window.removeEventListener('keydown', fn);
   }, [navigateReading, quiet, isImmersive, readingStarted, audioEnabled, narr, current, vocabularyPage]);
 
-  /* لمس ── */
-  const onTouchStart = useCallback((e) => {
-    if (e.target?.closest?.('.story-page-reading,button,a,input,select,textarea')) { touchStart.current = null; return; }
-    touchStart.current = { x: e.touches[0].clientX, y: e.touches[0].clientY };
-  }, []);
-  const onTouchEnd   = useCallback((e) => {
-    if (!touchStart.current) return;
-    const delta = touchStart.current.x - e.changedTouches[0].clientX;
-    const vertical = touchStart.current.y - e.changedTouches[0].clientY;
-    touchStart.current = null;
-    if (Math.abs(delta) < 48 || Math.abs(delta) <= Math.abs(vertical) * 1.25) return;
-    navigateReading(delta > 0 ? 'next' : 'prev');
-  }, [navigateReading]);
+  const readingState = narr.stateOf(current);
+  const swipeScope = useMemo(() => ({}), [manualScope,current,currentReading?.part,dims?.w,dims?.h]);
+  const swipeHandlers = useStorySwipe({
+    enabled:(!isImmersive || readingStarted) && currentVisualReady && vocabularyPage === null
+      && !readingState.playing && !readingState.waiting
+      && (!audioEnabled || !readingState.hasAudio || readingState.failed || readingState.readingComplete),
+    resetKey:swipeScope,
+    // Preserve text parts, manual confirmation and vocabulary cards. Swiping
+    // past the final page never calls the story-completion/points endpoint.
+    onSwipe:navigateReading,
+  });
 
   /* HTMLFlipBook props مشتركة */
   const flipProps = (portrait) => ({
@@ -668,7 +666,7 @@ export default function StoryFlipBook({
         {/* This measured grid row excludes the header, footer and safe areas. */}
         <div className="sfb-page-area" ref={pageAreaRef} data-story-page-area aria-hidden={isImmersive && !readingStarted ? true : undefined}>
         <div className="sfb-page-area-inner"
-          onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}
+          {...swipeHandlers}
           onClick={isImmersive ? event => {
             if (!readingStarted || !audioEnabled || !event.target.closest?.('.story-page-reading')
               || event.target.closest?.('a,button,input,select,textarea')) return;
@@ -782,6 +780,7 @@ export default function StoryFlipBook({
         {/* غلاف الكتاب المفتوح */}
         {dims && (
           <div
+            {...swipeHandlers}
             style={{
               /* ظل الكتاب المفتوح */
               filter: `
@@ -793,6 +792,7 @@ export default function StoryFlipBook({
               `,
               borderRadius: 6,
               position: 'relative',
+              touchAction:'pan-y pinch-zoom',
               /* عكس ترتيب الصفحات لتصبح الصفحة 1 يميناً (اتجاه العربية) */
               transform: 'scaleX(-1)',
             }}
@@ -887,10 +887,10 @@ export default function StoryFlipBook({
 
       {dims && (
         <div
-          onTouchStart={onTouchStart} onTouchEnd={onTouchEnd}
+          {...swipeHandlers}
           style={{
             filter: 'drop-shadow(2px 4px 0 #e8d9b8) drop-shadow(4px 8px 0 #ddd0a8) drop-shadow(0 12px 24px rgba(0,0,0,.15))',
-            borderRadius: 6, touchAction: 'pan-y',
+            borderRadius: 6, touchAction: 'pan-y pinch-zoom',
           }}
         >
           <StoryNarrationContext.Provider value={narrationContext}>

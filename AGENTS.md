@@ -6,7 +6,9 @@
 
 - Letter Catcher audio balance (Mohamed, 2026-12-07): keep victory music moderate and slightly below clear word pronunciation. The Carnival cue asset is attenuated by 7 dB (about -25 LUFS before the shared 0.9 playback level); do not restore its louder original. Version its URL when replacing it. Apply the same speech level to direct listening, pronunciation after the cue, teacher preview and device speech; reset reused media volume before each playback. Preserve the independent victory-sound toggle and pronunciation-completion gate.
 
-## قواعد القصص المعتمدة — آخر تحديث 2026-12-09
+## قواعد القصص المعتمدة — آخر تحديث 2026-12-11
+
+التنقل بالسحب (طلب محمد، 2026-12-11): جميع صفحات القصص في القارئ المشترك تدعم سحب إصبع واحد فوق الصورة والنص والعناصر التفاعلية على الهاتف والآيباد؛ السحب إلى اليسار للتالي وإلى اليمين للرجوع، وفق الاتجاه السابق للقارئ. تُميز السحبة الأفقية المقصودة عن الضغطة والتمرير العمودي والتكبير بإصبعين، ولا تشغل السحبة اسم عنصر أو إعادة قراءة. تُحفظ بوابات بدء القراءة وجاهزية المشهد ونهاية النطق وبطاقات المفردات، ومقاطع النص الطويل وأزرار التنقل. لا تمنح السحبة نقاط إكمال. المرجع `lms/docs/story-conventions.md`.
 
 سامي، لون مفردات القصة (تصحيح محمد، 2026-12-09): جميع الكلمات التفاعلية في صفحات القصة الاثنتي عشرة تظهر بالأحمر الواضح `#C62828` بعد اكتمال قراءة الصفحة وفتح التفاعل. تُحفظ العلامة `data-sp-vocabulary-accent="red"` على كل فقرة داخل محتوى المحرر، وتشمل المفردات المتكررة والصفحات المضافة عند التقسيم. أثناء القراءة والإعادة والرجوع تبقى بوابة الكلمات والعناصر والتتبّع المتزامن كما هي؛ يعود الأحمر بعد انتهاء القراءة الطبيعية. لا تتغير النصوص أو الصور أو الأصوات أو 173 جزءًا مستقلاً. المرجع `lms/content/stories/where-is-the-red-ball/red-vocabulary-20261209.json`.
 
