@@ -21,7 +21,7 @@ export function applyMaryamFlowerImageObjects(content, pages) {
     if (withoutSettings(next) !== withoutSettings(html)) throw new Error('تغير متن القصة أو رسمها الأصلي');
     const restored = readStoryLearning(next).imageVocabulary;
     if (restored.items.length !== page.imageVocabulary.items.length) throw new Error('لم تحفظ عناصر الصفحة كاملة');
-    if (restored.items.some(item => !item.enabled || !item.word || !item.audioUrl || !item.liftImageUrl || item.recognitionOnly)) {
+    if (restored.items.some(item => !item.word || !item.audioUrl || !item.liftImageUrl || item.recognitionOnly)) {
       throw new Error('عنصر دون صورة مستقلة أو اسم أو تسجيل');
     }
     return next;

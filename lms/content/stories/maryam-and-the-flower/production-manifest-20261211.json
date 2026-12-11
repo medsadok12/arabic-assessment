@@ -13,7 +13,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p1/room-rug.webp",
           "audio": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/new-p1-1796651699258-n7vwzs.mp3",
           "parent": "",
-          "fit": false
+          "fit": false,
+          "enabled": true
         },
         {
           "id": "wall-pictures",
@@ -21,7 +22,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p1/wall-pictures.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/pictures.mp3",
           "parent": "",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "chalkboard",
@@ -29,7 +31,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p1/chalkboard.webp",
           "audio": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1792394923289-sce8kl.mp3",
           "parent": "",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "window",
@@ -37,7 +40,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p1/window.webp",
           "audio": "/story-vocabulary/naafidhatun.mp3",
           "parent": "",
-          "fit": false
+          "fit": false,
+          "enabled": true
         },
         {
           "id": "curtains",
@@ -45,7 +49,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p1/curtains.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/curtain.mp3",
           "parent": "window",
-          "fit": false
+          "fit": false,
+          "enabled": true
         },
         {
           "id": "bookshelf-body",
@@ -53,7 +58,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p1/bookshelf-body.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/shelves.mp3",
           "parent": "",
-          "fit": false
+          "fit": false,
+          "enabled": true
         },
         {
           "id": "books",
@@ -61,7 +67,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p1/books.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/books.mp3",
           "parent": "bookshelf-body",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "shelf-stationery-cup",
@@ -69,7 +76,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p1/shelf-stationery-cup.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/cup.mp3",
           "parent": "bookshelf-body",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "shelf-stationery-crayons",
@@ -77,7 +85,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p1/shelf-stationery-crayons.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/pencils.mp3",
           "parent": "shelf-stationery-cup",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "toys",
@@ -85,7 +94,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p1/toys.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/toys.mp3",
           "parent": "bookshelf-body",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "shelf-basket",
@@ -93,7 +103,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p1/shelf-basket.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/basket.mp3",
           "parent": "bookshelf-body",
-          "fit": false
+          "fit": false,
+          "enabled": true
         },
         {
           "id": "bed-frame",
@@ -101,7 +112,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p1/bed-frame.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/bed.mp3",
           "parent": "",
-          "fit": false
+          "fit": false,
+          "enabled": true
         },
         {
           "id": "patchwork-blanket",
@@ -109,7 +121,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p1/patchwork-blanket.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/blanket.mp3",
           "parent": "bed-frame",
-          "fit": false
+          "fit": false,
+          "enabled": true
         },
         {
           "id": "pillow",
@@ -117,7 +130,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p1/pillow.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/pillow.mp3",
           "parent": "bed-frame",
-          "fit": false
+          "fit": false,
+          "enabled": true
         },
         {
           "id": "chair",
@@ -125,7 +139,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p1/chair.webp",
           "audio": "/story-vocabulary/kursiyyun.mp3",
           "parent": "",
-          "fit": false
+          "fit": false,
+          "enabled": true
         },
         {
           "id": "wooden-table",
@@ -133,7 +148,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p1/wooden-table.webp",
           "audio": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/new-p1-1796651697456-sa0wke.mp3",
           "parent": "",
-          "fit": false
+          "fit": false,
+          "enabled": true
         },
         {
           "id": "blank-paper",
@@ -141,7 +157,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p1/blank-paper.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/paper.mp3",
           "parent": "wooden-table",
-          "fit": false
+          "fit": false,
+          "enabled": true
         },
         {
           "id": "drawn-flowers",
@@ -149,7 +166,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p1/drawn-flowers.webp",
           "audio": "/story-vocabulary/zaqzouq-20261210/flowers-hamid.mp3",
           "parent": "blank-paper",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "drawn-trees",
@@ -157,7 +175,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p1/drawn-trees.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/trees.mp3",
           "parent": "blank-paper",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "drawn-sun",
@@ -165,7 +184,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p1/drawn-sun.webp",
           "audio": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1795101600895-6aj1vv.mp3",
           "parent": "blank-paper",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "drawn-cloud",
@@ -173,7 +193,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p1/drawn-cloud.webp",
           "audio": "/games/letter-catcher/nature-20261208/audio/cloud.mp3",
           "parent": "blank-paper",
-          "fit": false
+          "fit": false,
+          "enabled": true
         },
         {
           "id": "maryam",
@@ -181,7 +202,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p1/maryam.webp",
           "audio": "/story-audio/maryam-hat/girl.mp3",
           "parent": "",
-          "fit": false
+          "fit": false,
+          "enabled": true
         },
         {
           "id": "loose-crayons",
@@ -189,7 +211,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p1/loose-crayons.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/pencils.mp3",
           "parent": "wooden-table",
-          "fit": false
+          "fit": false,
+          "enabled": true
         },
         {
           "id": "held-green-crayon",
@@ -197,7 +220,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p1/held-green-crayon.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/pencil.mp3",
           "parent": "maryam",
-          "fit": false
+          "fit": false,
+          "enabled": true
         },
         {
           "id": "pen-holder",
@@ -205,7 +229,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p1/pen-holder.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/cup.mp3",
           "parent": "wooden-table",
-          "fit": false
+          "fit": false,
+          "enabled": true
         },
         {
           "id": "holder-crayons",
@@ -213,9 +238,11 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p1/holder-crayons.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/pencils.mp3",
           "parent": "pen-holder",
-          "fit": false
+          "fit": false,
+          "enabled": true
         }
-      ]
+      ],
+      "layerCount": 26
     },
     {
       "pageNumber": 2,
@@ -228,7 +255,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p2/trees.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/trees.mp3",
           "parent": "",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "fence",
@@ -236,7 +264,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p2/fence.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/fence.mp3",
           "parent": "",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "grass",
@@ -244,7 +273,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p2/grass.webp",
           "audio": "/games/letter-catcher/nature-20261208/audio/grass.mp3",
           "parent": "",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "left_background_pots",
@@ -252,7 +282,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p2/left_background_pots.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/pots.mp3",
           "parent": "",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "left_flowering_plants",
@@ -260,7 +291,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p2/left_flowering_plants.webp",
           "audio": "/story-vocabulary/zaqzouq-20261210/flowers-hamid.mp3",
           "parent": "left_background_pots",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "background_watering_can",
@@ -268,7 +300,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p2/background_watering_can.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/watering-can.mp3",
           "parent": "",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "table",
@@ -276,7 +309,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p2/table.webp",
           "audio": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/new-p1-1796651697456-sa0wke.mp3",
           "parent": "",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "spilled_soil",
@@ -284,7 +318,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p2/spilled_soil.webp",
           "audio": "/games/letter-catcher/nature-20261208/audio/soil.mp3",
           "parent": "table",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "trowel",
@@ -292,7 +327,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p2/trowel.webp",
           "audio": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1795102615051-w0a6jv.mp3",
           "parent": "table",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "girl",
@@ -300,7 +336,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p2/girl.webp",
           "audio": "/story-audio/maryam-hat/girl.mp3",
           "parent": "",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "pot",
@@ -308,7 +345,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p2/pot.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/pot.mp3",
           "parent": "table",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "soil",
@@ -316,7 +354,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p2/soil.webp",
           "audio": "/games/letter-catcher/nature-20261208/audio/soil.mp3",
           "parent": "pot",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "seed",
@@ -324,7 +363,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p2/seed.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/seed.mp3",
           "parent": "girl",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "left_plant_pot",
@@ -332,7 +372,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p2/left_plant_pot.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/pot.mp3",
           "parent": "",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "right_pots",
@@ -340,7 +381,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p2/right_pots.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/pots.mp3",
           "parent": "",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "left_green_plant",
@@ -348,7 +390,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p2/left_green_plant.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/plant.mp3",
           "parent": "left_plant_pot",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "right_flowering_plants",
@@ -356,7 +399,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p2/right_flowering_plants.webp",
           "audio": "/story-vocabulary/zaqzouq-20261210/flowers-hamid.mp3",
           "parent": "right_pots",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "foreground_watering_can",
@@ -364,9 +408,11 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p2/foreground_watering_can.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/watering-can.mp3",
           "parent": "table",
-          "fit": true
+          "fit": true,
+          "enabled": true
         }
-      ]
+      ],
+      "layerCount": 18
     },
     {
       "pageNumber": 3,
@@ -379,7 +425,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p3/background_trees.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/trees.mp3",
           "parent": "",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "fence",
@@ -387,7 +434,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p3/fence.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/fence.mp3",
           "parent": "",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "grass",
@@ -395,7 +443,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p3/grass.webp",
           "audio": "/games/letter-catcher/nature-20261208/audio/grass.mp3",
           "parent": "",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "left_background_pots",
@@ -403,7 +452,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p3/left_background_pots.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/pots.mp3",
           "parent": "",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "left_flowering_plants",
@@ -411,7 +461,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p3/left_flowering_plants.webp",
           "audio": "/story-vocabulary/zaqzouq-20261210/flowers-hamid.mp3",
           "parent": "left_background_pots",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "background_watering_can",
@@ -419,7 +470,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p3/background_watering_can.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/watering-can.mp3",
           "parent": "",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "wooden_table",
@@ -427,7 +479,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p3/wooden_table.webp",
           "audio": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/new-p1-1796651697456-sa0wke.mp3",
           "parent": "",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "spilled_soil",
@@ -435,7 +488,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p3/spilled_soil.webp",
           "audio": "/games/letter-catcher/nature-20261208/audio/soil.mp3",
           "parent": "wooden_table",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "girl",
@@ -443,7 +497,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p3/girl.webp",
           "audio": "/story-audio/maryam-hat/girl.mp3",
           "parent": "",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "central_pot",
@@ -451,7 +506,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p3/central_pot.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/pot.mp3",
           "parent": "wooden_table",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "soil_surface",
@@ -459,7 +515,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p3/soil_surface.webp",
           "audio": "/games/letter-catcher/nature-20261208/audio/soil.mp3",
           "parent": "central_pot",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "held_watering_can",
@@ -467,7 +524,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p3/held_watering_can.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/watering-can.mp3",
           "parent": "girl",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "water_stream",
@@ -475,7 +533,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p3/water_stream.webp",
           "audio": "/story-vocabulary/maaun.mp3",
           "parent": "held_watering_can",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "left_front_pot",
@@ -483,7 +542,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p3/left_front_pot.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/pot.mp3",
           "parent": "",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "right_foreground_pots",
@@ -491,7 +551,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p3/right_foreground_pots.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/pots.mp3",
           "parent": "",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "foreground_can_spout",
@@ -499,7 +560,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p3/foreground_can_spout.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/watering-can.mp3",
           "parent": "",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "left_foreground_plant",
@@ -507,7 +569,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p3/left_foreground_plant.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/plant.mp3",
           "parent": "left_front_pot",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "right_flowering_plants",
@@ -515,9 +578,11 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p3/right_flowering_plants.webp",
           "audio": "/story-vocabulary/zaqzouq-20261210/flowers-hamid.mp3",
           "parent": "right_foreground_pots",
-          "fit": true
+          "fit": true,
+          "enabled": true
         }
-      ]
+      ],
+      "layerCount": 18
     },
     {
       "pageNumber": 4,
@@ -530,7 +595,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p4/background-trees.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/trees.mp3",
           "parent": "",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "wooden-fence",
@@ -538,7 +604,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p4/wooden-fence.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/fence.mp3",
           "parent": "",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "grass",
@@ -546,7 +613,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p4/grass.webp",
           "audio": "/games/letter-catcher/nature-20261208/audio/grass.mp3",
           "parent": "",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "left-background-pots",
@@ -554,7 +622,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p4/left-background-pots.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/pots.mp3",
           "parent": "",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "left-flowering-plants",
@@ -562,7 +631,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p4/left-flowering-plants.webp",
           "audio": "/story-vocabulary/zaqzouq-20261210/flowers-hamid.mp3",
           "parent": "left-background-pots",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "rear-watering-can",
@@ -570,7 +640,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p4/rear-watering-can.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/watering-can.mp3",
           "parent": "",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "wooden-table",
@@ -578,7 +649,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p4/wooden-table.webp",
           "audio": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/new-p1-1796651697456-sa0wke.mp3",
           "parent": "",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "spilled-soil",
@@ -586,7 +658,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p4/spilled-soil.webp",
           "audio": "/games/letter-catcher/nature-20261208/audio/soil.mp3",
           "parent": "wooden-table",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "sad-maryam",
@@ -594,7 +667,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p4/sad-maryam.webp",
           "audio": "/story-audio/maryam-hat/girl.mp3",
           "parent": "",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "central-pot-empty",
@@ -602,7 +676,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p4/central-pot-empty.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/pot.mp3",
           "parent": "wooden-table",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "pot-soil",
@@ -610,7 +685,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p4/pot-soil.webp",
           "audio": "/games/letter-catcher/nature-20261208/audio/soil.mp3",
           "parent": "central-pot-empty",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "left-foreground-pot",
@@ -618,7 +694,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p4/left-foreground-pot.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/pot.mp3",
           "parent": "",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "right-pots",
@@ -626,7 +703,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p4/right-pots.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/pots.mp3",
           "parent": "",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "left-foreground-green-plant",
@@ -634,7 +712,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p4/left-foreground-green-plant.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/plant.mp3",
           "parent": "left-foreground-pot",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "right-flowering-plants",
@@ -642,7 +721,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p4/right-flowering-plants.webp",
           "audio": "/story-vocabulary/zaqzouq-20261210/flowers-hamid.mp3",
           "parent": "right-pots",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "foreground-watering-spout",
@@ -650,9 +730,11 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p4/foreground-watering-spout.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/watering-can.mp3",
           "parent": "",
-          "fit": true
+          "fit": true,
+          "enabled": true
         }
-      ]
+      ],
+      "layerCount": 16
     },
     {
       "pageNumber": 5,
@@ -665,7 +747,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p5/left-flower-cluster.webp",
           "audio": "/story-vocabulary/zaqzouq-20261210/flowers-hamid.mp3",
           "parent": "",
-          "fit": false
+          "fit": false,
+          "enabled": true
         },
         {
           "id": "right-flower-cluster",
@@ -673,7 +756,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p5/right-flower-cluster.webp",
           "audio": "/story-vocabulary/zaqzouq-20261210/flowers-hamid.mp3",
           "parent": "",
-          "fit": false
+          "fit": false,
+          "enabled": true
         },
         {
           "id": "soil-surface",
@@ -681,7 +765,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p5/soil-surface.webp",
           "audio": "/games/letter-catcher/nature-20261208/audio/soil.mp3",
           "parent": "pot",
-          "fit": false
+          "fit": false,
+          "enabled": true
         },
         {
           "id": "pot",
@@ -689,7 +774,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p5/pot.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/pot.mp3",
           "parent": "",
-          "fit": false
+          "fit": false,
+          "enabled": true
         },
         {
           "id": "pebbles",
@@ -697,7 +783,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p5/pebbles.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/stones.mp3",
           "parent": "soil-surface",
-          "fit": false
+          "fit": false,
+          "enabled": true
         },
         {
           "id": "sprout",
@@ -705,14 +792,16 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p5/sprout.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/plant.mp3",
           "parent": "soil-surface",
-          "fit": false
+          "fit": false,
+          "enabled": true
         }
-      ]
+      ],
+      "layerCount": 6
     },
     {
       "pageNumber": 6,
       "sourceImage": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/1792483386278-8lkb14bq2fx.jpg",
-      "objectCount": 22,
+      "objectCount": 21,
       "items": [
         {
           "id": "background-trees",
@@ -720,7 +809,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p6/background-trees.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/trees.mp3",
           "parent": "",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "fence",
@@ -728,7 +818,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p6/fence.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/fence.mp3",
           "parent": "",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "grass",
@@ -736,7 +827,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p6/grass.webp",
           "audio": "/games/letter-catcher/nature-20261208/audio/grass.mp3",
           "parent": "",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "left-background-pots",
@@ -744,7 +836,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p6/left-background-pots.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/pots.mp3",
           "parent": "",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "left-flowering-plants",
@@ -752,7 +845,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p6/left-flowering-plants.webp",
           "audio": "/story-vocabulary/zaqzouq-20261210/flowers-hamid.mp3",
           "parent": "left-background-pots",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "wooden-table",
@@ -760,7 +854,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p6/wooden-table.webp",
           "audio": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/new-p1-1796651697456-sa0wke.mp3",
           "parent": "",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "left-foreground-pot",
@@ -768,7 +863,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p6/left-foreground-pot.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/pot.mp3",
           "parent": "",
-          "fit": true
+          "fit": true,
+          "enabled": false
         },
         {
           "id": "left-foreground-plant",
@@ -776,7 +872,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p6/left-foreground-plant.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/plant.mp3",
           "parent": "left-foreground-pot",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "maryam",
@@ -784,7 +881,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p6/maryam.webp",
           "audio": "/story-audio/maryam-hat/girl.mp3",
           "parent": "",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "central-pot",
@@ -792,7 +890,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p6/central-pot.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/pot.mp3",
           "parent": "wooden-table",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "soil",
@@ -800,7 +899,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p6/soil.webp",
           "audio": "/games/letter-catcher/nature-20261208/audio/soil.mp3",
           "parent": "central-pot",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "spilled-soil",
@@ -808,7 +908,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p6/spilled-soil.webp",
           "audio": "/games/letter-catcher/nature-20261208/audio/soil.mp3",
           "parent": "wooden-table",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "main-stem-leaves",
@@ -816,7 +917,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p6/main-stem-leaves.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/plant.mp3",
           "parent": "central-pot",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "main-bloom",
@@ -824,7 +926,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p6/main-bloom.webp",
           "audio": "/games/letter-catcher/nature-20261208/audio/flower.mp3",
           "parent": "main-stem-leaves",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "watering-can",
@@ -832,7 +935,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p6/watering-can.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/watering-can.mp3",
           "parent": "",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "right-foreground-pots",
@@ -840,7 +944,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p6/right-foreground-pots.webp",
           "audio": "/story-vocabulary/maryam-flower-20261211/audio/pots.mp3",
           "parent": "",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "right-flowering-plants",
@@ -848,7 +953,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p6/right-flowering-plants.webp",
           "audio": "/story-vocabulary/zaqzouq-20261210/flowers-hamid.mp3",
           "parent": "right-foreground-pots",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "watch-complete",
@@ -856,7 +962,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p6/watch-complete.webp",
           "audio": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1795103195444-4ttif1.mp3",
           "parent": "watering-can",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "butterfly-turquoise",
@@ -864,7 +971,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p6/butterfly-turquoise.webp",
           "audio": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1796632406581-0ccvwz.mp3",
           "parent": "",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "butterfly-purple",
@@ -872,7 +980,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p6/butterfly-purple.webp",
           "audio": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1796632406581-0ccvwz.mp3",
           "parent": "",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "butterfly-orange",
@@ -880,7 +989,8 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p6/butterfly-orange.webp",
           "audio": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1796632406581-0ccvwz.mp3",
           "parent": "",
-          "fit": true
+          "fit": true,
+          "enabled": true
         },
         {
           "id": "butterfly-pink",
@@ -888,12 +998,14 @@
           "sprite": "/story-vocabulary/maryam-flower-20261211/p6/butterfly-pink.webp",
           "audio": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1796632406581-0ccvwz.mp3",
           "parent": "",
-          "fit": true
+          "fit": true,
+          "enabled": true
         }
-      ]
+      ],
+      "layerCount": 22
     }
   ],
-  "objectCount": 106,
+  "objectCount": 105,
   "vocabulary": [
     {
       "noun": "سجادة",
@@ -1118,7 +1230,7 @@
       "generated": false
     }
   ],
-  "audioNote": "21 new Hamid Eleven v4 recordings; batch split using verified silence boundaries, not a phonetic/listening audit. Existing approved recordings retained. Six original narrative tracks unchanged.",
+  "audioNote": "21 new Hamid Eleven v4 recordings; batch split using verified silence boundaries, not a phonetic/listening audit. Existing approved recordings retained. Six original narrative tracks unchanged. Separate ElevenLabs Scribe result confirms singular pot noun identity: أصيص. This is not a tanween check.",
   "assets": [
     {
       "page": 1,
@@ -4032,5 +4144,11 @@
       "parent": null,
       "sha256": "3a841503260ccec97009f1a0039a84c48addbea31749b750c02bb3b44bcd147b"
     }
-  ]
+  ],
+  "layerCount": 106,
+  "nonInteractiveCarrier": {
+    "page": 6,
+    "id": "left-foreground-pot",
+    "reason": "Completely hidden behind its plant (one mask pixel); retained as a rendered carrier with editable word/audio, without a misleading tap target."
+  }
 }

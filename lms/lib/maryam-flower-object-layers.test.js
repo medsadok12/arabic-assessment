@@ -22,7 +22,8 @@ describe('all six Maryam flower object pages', () => {
       const ids = new Set(config.items.map(item => item.id));
       expect(ids.size).toBe(config.items.length);
       for (const item of config.items) {
-        expect(item).toMatchObject({enabled:true,audioEnabled:true,recognitionOnly:false,liftOutlineEnabled:false});
+        const hiddenCarrier = page.pageNumber === 6 && item.id === 'left-foreground-pot';
+        expect(item).toMatchObject({enabled:!hiddenCarrier,audioEnabled:true,recognitionOnly:false,liftOutlineEnabled:false});
         expect(item.word.trim()).toBeTruthy();
         expect(item.audioUrl).toMatch(/^(\/|https:\/\/)/);
         expect(item.liftImageUrl).toMatch(/\.webp$/);
@@ -30,6 +31,9 @@ describe('all six Maryam flower object pages', () => {
       }
       expect(config.items.map(item => item.liftImageUrl).length).toBe(new Set(config.items.map(item => item.liftImageUrl)).size);
     }
+    expect(pages.reduce((total,page) => total + page.imageVocabulary.items.filter(item => item.enabled).length,0)).toBe(105);
+    expect(pages[0].imageVocabulary.items.find(item => item.id === 'drawn-trees').forms).toContain('والأشجار');
+    expect(pages[5].imageVocabulary.items.find(item => item.id === 'main-stem-leaves').forms).toContain('بالنبتة');
   });
   it('refuses a changed page count, image or teacher object configuration', () => {
     expect(() => applyMaryamFlowerImageObjects(source.content, pages.slice(1))).toThrow();
