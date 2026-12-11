@@ -1,0 +1,939 @@
+[
+  {
+    "group": "p1a",
+    "record": [
+      {
+        "id": "maryam",
+        "prompt": "Isolate ONLY Maryam, the entire girl and both hands and braid/hair/clothes, in exactly her original seated pose, placement, scale, and visible silhouette. Remove the green crayon held in her right hand only, leaving natural continuous fingers. No chair, no table, no paper, no background. Retain all originally visible parts; do not invent legs below the desk.",
+        "tool": "builtin image_gen.imagegen",
+        "input": "/workspace/shared/maryam-flower-interactive-20261211/originals/page-1.jpg",
+        "transparent_background": true
+      },
+      {
+        "id": "held-green-crayon",
+        "prompt": "Isolate ONLY the green crayon Maryam holds in her right hand, the diagonal green crayon from around pixel (653,493) to (734,606). Keep its exact position, angle, scale, green color and texture. Complete the tiny portions hidden by fingers into one plausible intact green crayon, but no hand or girl. Everything else truly transparent.",
+        "tool": "builtin image_gen.imagegen",
+        "input": "/workspace/shared/maryam-flower-interactive-20261211/originals/page-1.jpg",
+        "transparent_background": true
+      },
+      {
+        "id": "chair",
+        "prompt": "Isolate ONLY the teal wooden chair behind Maryam, at its exact original scene position and scale. Preserve original visible teal chair back edges, slats, texture and lighting; complete the chair portions hidden by the girl consistently so the chair is one whole cutout. No girl, no table, no bed, no paper, no background.",
+        "tool": "builtin image_gen.imagegen",
+        "input": "/workspace/shared/maryam-flower-interactive-20261211/originals/page-1.jpg",
+        "transparent_background": true
+      },
+      {
+        "id": "wooden-table",
+        "prompt": "Isolate ONLY the foreground wooden table, its exact original tabletop occupying bottom of frame. Preserve exact table perspective, shape, edges, woodgrain and lighting. Remove Maryam, hands, chair, paper and every crayon and cup and their cast shadows from the table; reconstruct uninterrupted matching original wood underneath those objects. No room or other objects. Table continues naturally beyond left right and bottom canvas edges as originally cropped.",
+        "tool": "builtin image_gen.imagegen",
+        "input": "/workspace/shared/maryam-flower-interactive-20261211/originals/page-1.jpg",
+        "transparent_background": true
+      },
+      {
+        "id": "blank-paper",
+        "prompt": "Isolate ONLY the cream drawing sheet on the wooden table, in precisely the same quadrilateral perspective and exact canvas position, corners approximately (454,596), (1000,566), (1204,681), (479,745). Keep its paper texture and subtle edge shadow. Remove ALL drawn marks: all flowers, trees, grass, sun, cloud and scribbles, leaving blank cream paper. Remove hands, crayons, table, girl and everything else. Do not change camera perspective or paper corners.",
+        "tool": "builtin image_gen.imagegen",
+        "input": "/workspace/shared/maryam-flower-interactive-20261211/originals/page-1.jpg",
+        "transparent_background": true
+      },
+      {
+        "id": "drawn-flowers",
+        "prompt": "Extract ONLY the three crayon-drawn flowers on the paper: the small blue flower at paper left (around x552,y635), the medium red flower (around x667,y642), and the large yellow flower (around x789,y674), including their own green stems/leaves. Keep all 3 together in exact source positions, original perspective, stroke texture, colors and sizes. Remove the actual paper and all other drawings: trees, grass, sun, cloud, scribbles. All gaps between crayon strokes and flowers must be truly transparent. Do not move them onto a new layout.",
+        "tool": "builtin image_gen.imagegen",
+        "input": "/workspace/shared/maryam-flower-interactive-20261211/originals/page-1.jpg",
+        "transparent_background": true
+      },
+      {
+        "id": "drawn-trees",
+        "prompt": "Extract ONLY all the crayon-drawn trees on the paper, as one grouped cutout in exact source positions: bottom-left rounded green tree with brown trunk near (597,689), central dark green triangular tree with brown trunk near (883,629), upper-right rounded green tree/brown trunk near (998,620). Include their entire original crayon marks and associated green strokes, preserve paper perspective, exact scale, colors and texture. Remove actual paper, all flowers/stems, sun, cloud, loose crayons and hand. All space between tree marks truly transparent; no paper backing.",
+        "tool": "builtin image_gen.imagegen",
+        "input": "/workspace/shared/maryam-flower-interactive-20261211/originals/page-1.jpg",
+        "transparent_background": true
+      },
+      {
+        "id": "drawn-sun",
+        "prompt": "Extract ONLY the yellow crayon sun drawing on the paper near the lower right (center approximately 1084,666), including its yellow round center and every original short sun-ray stroke. Preserve exact source position, source tiny scale, perspective, all original yellow stroke texture. Remove actual paper and every other drawing and object. Between rays transparent. Do not create a different sun or enlarge it.",
+        "tool": "builtin image_gen.imagegen",
+        "input": "/workspace/shared/maryam-flower-interactive-20261211/originals/page-1.jpg",
+        "transparent_background": true
+      },
+      {
+        "id": "drawn-cloud",
+        "prompt": "Extract ONLY the small blue outlined crayon cloud drawing on the paper near the lower right (center approximately 950,684). Preserve exact source position, tiny source size, perspective and original thin imperfect blue outline. Remove actual paper, fill/background, sun, flowers, trees, other drawings and objects. Interior of the cloud and outside its line both truly transparent. Do not enlarge/recenter or make a different cloud.",
+        "tool": "builtin image_gen.imagegen",
+        "input": "/workspace/shared/maryam-flower-interactive-20261211/originals/page-1.jpg",
+        "transparent_background": true
+      },
+      {
+        "id": "loose-crayons",
+        "prompt": "Extract ONLY the FOUR loose crayons lying on the table, keeping all four together in exact source positions, each original scale and orientation: yellow at x338..432,y610..677; red at x1062..1158,y570..613; green at x1160..1217,y585..642; blue at x1127..1281,y682..735. Keep crayon body/wrapper details, original lighting and subtle own contact shadow. Everything else alpha zero, including table, paper and all other objects. Canvas will be mostly empty except these four thin tiny crayons along its bottom. Do NOT enlarge or recenter the group.",
+        "tool": "builtin image_gen.imagegen",
+        "input": "/workspace/shared/maryam-flower-interactive-20261211/originals/page-1.jpg",
+        "transparent_background": true
+      },
+      {
+        "id": "pen-holder",
+        "prompt": "Extract ONLY the golden yellow pen-holder cup body at the extreme right canvas edge, approx x1325..1408,y497..723. Keep its original right-edge clipping, original source scale, exact placement and cylindrical shading. Remove ALL crayons protruding from it, make the rim/opening naturally empty. No crayon sticks remain. No table or curtain or other background. Whole canvas mostly empty except cup along extreme right edge. No recentering or zoom.",
+        "tool": "builtin image_gen.imagegen",
+        "input": "/workspace/shared/maryam-flower-interactive-20261211/originals/page-1.jpg",
+        "transparent_background": true
+      },
+      {
+        "id": "holder-crayons",
+        "prompt": "Use case: background-extraction. EDIT original source illustration. Isolate ONLY the colored crayons protruding upright from the yellow pen cup at extreme right of source scene: green, yellow, red, blue (and partly clipped rightmost green), as ONE grouped cutout. Keep exact original right-edge clipping, positions, angles, colors, lighting and scale. Include only the originally visible protruding portions above cup rim approximately x1322..1408,y374..519. No yellow cup body/rim, no room, no table, no background. Output REAL TRANSPARENT alpha PNG, full scene canvas1408x768, mostly empty. Do NOT recenter/enlarge.",
+        "tool": "builtin image_gen.imagegen",
+        "input": "/workspace/shared/maryam-flower-interactive-20261211/originals/page-1.jpg",
+        "transparent_background": true
+      },
+      {
+        "id": "clean-background",
+        "prompt": "Use case: precise-object-edit. EDIT the supplied original children's bedroom illustration. Make a clean reusable EMPTY ROOM background with ONLY original warm golden plaster walls, wooden floor and ambient sunlight. Remove ALL separable objects completely: Maryam/girl/hands, teal chair, entire foreground wooden table, paper/all drawings/all crayons/cup, bed/pillows/blanket, window/frame/glass/window opening and both curtains, chalkboard/writing, all wall posters/pictures, complete bookshelf/books/toys/teddies/basket, rug. Reconstruct continuous matching wall where window and wall objects were; reconstruct continuous natural wooden floor where furniture was. Preserve original room perspective, golden palette, original soft light and camera framing 1408x768. No new objects, no remaining ghost silhouettes, no text. Opaque full canvas.",
+        "tool": "builtin image_gen.imagegen",
+        "input": "/workspace/shared/maryam-flower-interactive-20261211/originals/page-1.jpg",
+        "transparent_background": false
+      },
+      {
+        "id": "drawn-sun",
+        "prompt": "Use case: background-extraction. EDIT source original: extract ONLY the thin yellow crayon lines of the sun from bottom-right of paper. Actual cutout MUST include yellow pigment ONLY: small scribbled circular yellow center and eight short separated yellow ray strokes. Erase all cream/off-white/gray paper between rays, inside circle gaps and surrounding sun, every non-yellow pixel alpha zero. NO halo, NO oval paper patch, NO background, NO blur, NO drop shadow, NO glow. Keep source original crayon style, tiny width around 105 pixels and height52 on full source 1408x768 canvas; original center x1080,y667. Do not redraw as icon. Transparent alpha PNG, mostly completely empty. Preserve exact source perspective and camera. It will overlay a blank paper layer independently, so the paper must be fully absent."
+      },
+      {
+        "id": "held-green-crayon-v2",
+        "tool": "builtin image_gen.imagegen",
+        "input": [
+          "/workspace/shared/maryam-flower-interactive-20261211/originals/page-1.jpg",
+          "/workspace/shared/maryam-flower-interactive-20261211/p1a/maryam.png"
+        ],
+        "transparent_background": true,
+        "prompt": "Use case: background-extraction. REPAIR held-green-crayon interactive layer from image1 ORIGINAL scene, with image2 current transparent Maryam layer as registration/hand silhouette reference. Extract ONLY the TWO EXPOSED visible sections of Mary's held diagonal green crayon. The crayon is partly hidden behind her fingers: upper exposed green section approx x650..696,y492..542; lower exposed stripedgreen tip approx x705..738,y566..611. Where fingers cover the middle (approximately x688..715,y539..574), leave TRUE ALPHA ZERO in the exact silhouette of those fingers. Do NOT reconstruct the hidden crayon middle. Do NOT include any hand/skin pixels. The result is one grouped layer with two disconnected green crayon fragments separated by a hand-shaped transparent gap so it can be stacked ABOVE the current Maryam layer without painting over her fingers. Keep exact original positions, green color, angle, light and texture; do not recenter, enlarge, zoom, redesign or change girl. Entire canvas1408x768 mostlyempty and true transparency. No girl, no paper, no chair, no table, no room. Alpha zero for EVERYTHING except exposedgreencrayonpixels.\n"
+      },
+      {
+        "id": "shelf-stationery-cup",
+        "prompt": "Use case: background-extraction. EDIT supplied original children's bedroom illustration. Extract ONLY the small patterned translucent pencil cup on the THIRD BOOKSHELF ROW at far left, approx x110..159,y258..301. This is the SMALL cup between books on left and teddy on right, NOT the big yellow cup at far right. Preserve its exact original source position, source tiny size, glass/tinted patterned cup body, color, texture and original lighting. Remove ALL colored pencils/crayons protruding from this small cup, leaving cup body and naturally empty cup rim/mouth only. No shelf, books, teddy or background. Full original canvas1408x768, mostly alpha-zero, just this tinycup in upper-left quadrant. No enlargement, recentering, zoom, restyling, redesign, outline or opaque background patch. True alpha transparency."
+      },
+      {
+        "id": "shelf-stationery-crayons",
+        "prompt": "Use case: background-extraction. EDIT supplied original children's bedroom illustration. Extract ONLY the group of thin colored pencils/crayons protruding from the SMALL patterned cup on THIRD BOOKSHELF ROW at far left, approx x106..161,y227..266. This is the tiny pencil group between books and teddy, NOT the main yellow cup on far right. Preserve exact original source position, size, pencil angles, varied pink/red/blue/green colors, original source texture and lighting. Include exposed pencil shafts/tips only ABOVE tinycup rim; remove cup body entirely, shelf, books, teddy and room. Full canvas1408x768 mostly alpha-zero. No enlargement, recentering, zoom, redesign or restyling. True transparentalpha; all gaps between pencils transparent."
+      }
+    ]
+  },
+  {
+    "group": "p1b",
+    "record": [
+      {
+        "id": "bookshelf-body",
+        "source": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-f6229be3-0f7d-49ba-b081-76614e299402.png",
+        "prompt": "Use case: background-extraction. Input image 1 is the edit target, an illustrated children's room. Produce one production transparent PNG layer for an interactive book. The canvas must be exactly the same wide 1408x768 frame, camera and registration as the source; never center, enlarge, crop, or recompose the retained object. Preserve the exact source 3D storybook illustration style, colors, lighting, perspective, textures and positions. Keep ONLY the specified object(s) at their original absolute canvas coordinates; every other pixel must be truly transparent alpha, including all formerly occluding scene objects. Reconstruct only the small hidden portions of the specified object consistently so it can move independently. No checkerboard painted into the image, no white backdrop, no circles, no rectangle containing scene background, no duplicated room. Extract the tall wooden bookshelf structure at the far left, including vertical sides, shelves and base, at x0-282 y0-562. It must be EMPTY: remove every book, teddy bear, stacking rings toy, basket, pencil cup and all contents from every shelf. Preserve shelf structure, depth and warm wood finish; transparency around and outside the furniture."
+      },
+      {
+        "id": "books",
+        "source": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-4f81f80f-4a92-4940-a147-3cce08670f34.png",
+        "prompt": "Use case: background-extraction. Input image 1 is the edit target, an illustrated children's room. Produce one production transparent PNG layer for an interactive book. The canvas must be exactly the same wide 1408x768 frame, camera and registration as the source; never center, enlarge, crop, or recompose the retained object. Preserve the exact source 3D storybook illustration style, colors, lighting, perspective, textures and positions. Keep ONLY the specified object(s) at their original absolute canvas coordinates; every other pixel must be truly transparent alpha, including all formerly occluding scene objects. Reconstruct only the small hidden portions of the specified object consistently so it can move independently. No checkerboard painted into the image, no white backdrop, no circles, no rectangle containing scene background, no duplicated room. Extract ALL books visible inside the left bookshelf as one registered group: the little horizontal stacks and tilted upright volumes on the very top shelf; books beside the stacking rings on next shelf; books on third shelf; books on fourth shelf; books next to bottom basket. Preserve all original book positions and colors. Exclude all shelf wood, bears, toys, basket, cup, room and furniture. Transparent gaps between separate books groups; only the books remain."
+      },
+      {
+        "id": "toys",
+        "source": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-6600e774-aa9f-4368-b959-198784353c22.png",
+        "prompt": "Use case: background-extraction. Input image 1 is the edit target, an illustrated children's room. Produce one production transparent PNG layer for an interactive book. The canvas must be exactly the same wide 1408x768 frame, camera and registration as the source; never center, enlarge, crop, or recompose the retained object. Preserve the exact source 3D storybook illustration style, colors, lighting, perspective, textures and positions. Keep ONLY the specified object(s) at their original absolute canvas coordinates; every other pixel must be truly transparent alpha, including all formerly occluding scene objects. Reconstruct only the small hidden portions of the specified object consistently so it can move independently. No checkerboard painted into the image, no white backdrop, no circles, no rectangle containing scene background, no duplicated room. Extract the teddy bears and the multicolor stacking-rings toy from the left bookshelf as ONE registered group. Retain the tiny bear at top, large bear and stacking rings on shelf below, small bear on next shelf, little bear on next shelf and larger bear sitting by the bottom right of shelf. Preserve original identities, sizes and absolute positions. Exclude ALL books, shelf wood, basket, pencil cup, floor, bed and room. Only those teddy bears and stacking toy remain, with transparent gaps."
+      },
+      {
+        "id": "shelf-basket",
+        "source": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-82bf47a0-63e0-49ce-9afe-1eda02ec9953.png",
+        "prompt": "Use case: background-extraction. Input image 1 is the edit target, an illustrated children's room. Produce one production transparent PNG layer for an interactive book. The canvas must be exactly the same wide 1408x768 frame, camera and registration as the source; never center, enlarge, crop, or recompose the retained object. Preserve the exact source 3D storybook illustration style, colors, lighting, perspective, textures and positions. Keep ONLY the specified object(s) at their original absolute canvas coordinates; every other pixel must be truly transparent alpha, including all formerly occluding scene objects. Reconstruct only the small hidden portions of the specified object consistently so it can move independently. No checkerboard painted into the image, no white backdrop, no circles, no rectangle containing scene background, no duplicated room. Extract ONLY the rectangular woven basket in the bottom LEFT compartment of the left bookshelf, approximately x4-118 y445-522. Retain its warm woven texture and small front handle exactly as source. Reconstruct its top rim where needed. Remove shelf, books, teddy bear and room. Keep it the same size and position on full canvas with transparent alpha everywhere else."
+      },
+      {
+        "id": "bed-frame",
+        "source": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-85119ac7-8cb6-431c-81ce-e15ae47ba801.png",
+        "prompt": "Use case: background-extraction. Input image 1 is the edit target, an illustrated children's room. Produce one production transparent PNG layer for an interactive book. Preserve the original wide 1408x768 canvas framing and registration: never center, enlarge, crop, zoom, or recompose the retained object. Keep exact source illustration style, colors, lighting, perspective, textures and absolute positions. Keep ONLY specified object(s); make EVERY other pixel truly transparent alpha, including formerly occluding characters and other scene objects. Reconstruct hidden portions of the specified object consistently so it can move independently. No opaque backdrop, no rectangles of background, no circles, no room duplication. Extract ONLY the wooden bed frame behind the girl, extending roughly x247-1008 and y245-588: left footboard posts and front side rail, matching right headboard, bed legs and visible white mattress. Reconstruct the portion hidden by the girl and chair as a plausible continuous bed in the same perspective. REMOVE all patchwork quilt/blanket and all pillows. Remove girl, chair, table, room, bookshelf and curtains. Retain original bed scale and full canvas registration, with transparent alpha outside the wooden bed and white mattress."
+      },
+      {
+        "id": "patchwork-blanket",
+        "source": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-9ff95cea-26b7-4e7d-8787-5e8a12043ddd.png",
+        "prompt": "Use case: background-extraction. Input image 1 is the edit target, an illustrated children's room. Produce one production transparent PNG layer for an interactive book. Preserve the original wide 1408x768 canvas framing and registration: never center, enlarge, crop, zoom, or recompose the retained object. Keep exact source illustration style, colors, lighting, perspective, textures and absolute positions. Keep ONLY specified object(s); make EVERY other pixel truly transparent alpha, including formerly occluding characters and other scene objects. Reconstruct hidden portions of the specified object consistently so it can move independently. No opaque backdrop, no rectangles of background, no circles, no room duplication. Extract ONLY the colorful patchwork quilt draped on the bed, originally x278-646 y368-564 with the upper right part partly hidden by the girl and chair. Preserve original squares, stitching, pink edge, fabric folds and warm shading. Reconstruct a coherent quilt surface across the part hidden by the girl and chair, staying on the original bed footprint and perspective, not extending into unrelated room. Remove bed frame, mattress, pillow, girl, chair, table, bookshelf and room entirely. Keep quilt in its original absolute location on the wide canvas; transparent alpha around the quilt."
+      },
+      {
+        "id": "pillow",
+        "source": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-c3b911a9-6fe0-4220-9e7d-a3fa2affbcb3.png",
+        "prompt": "Use case: background-extraction. Input image 1 is the edit target, an illustrated children's room. Produce one production transparent PNG layer for an interactive book. Preserve original wide 1408x768 canvas framing and registration: never center, enlarge, crop, zoom, or recompose the retained object. Preserve exact source storybook illustration style, colors, lighting, perspective, texture and absolute position. Keep ONLY specified object; every other pixel truly transparent alpha. No opaque backdrop, no rectangles of room background, no circles, no room duplication. Extract ONLY the cream pillow with soft little pink/yellow motifs lying at the right head end of the bed, originally near x859-971 y332-399. Preserve the pillow's angled shape, fabric creases, warm light and position. Reconstruct its small left edge where the girl's head occludes it, so it is a complete pillow. Exclude girl, bed frame, pink blanket behind, white mattress, wall, window and curtain. All other canvas pixels must be transparent."
+      },
+      {
+        "id": "chalkboard",
+        "source": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-9962ab3a-6a78-4c2c-b4f8-ec6e4bd5c944.png",
+        "prompt": "Use case: background-extraction. Input image 1 is the edit target, an illustrated children's room. Produce one production transparent PNG layer for an interactive book. Preserve original wide 1408x768 canvas framing and registration: never center, enlarge, crop, zoom, or recompose the retained object. Preserve exact source storybook illustration style, colors, lighting, perspective, texture and absolute position. Keep ONLY specified object; every other pixel truly transparent alpha. No opaque backdrop, no rectangles of room background, no circles, no room duplication. Extract ONLY the entire dark green chalkboard with its warm brown wooden frame and bottom chalk ledge, originally x325-627 y26-249, with the original Arabic chalk writing preserved exactly as closely as possible: أحب لغتي . Preserve the visible white chalk and writing shape/spacing. Reconstruct tiny right edge hidden by girl's hair if required; no wall. Remove girl, other posters and all room objects. Keep board at exact source scale/position and transparent alpha everywhere outside its outer wooden frame."
+      },
+      {
+        "id": "window",
+        "source": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-710fed56-2ead-41d0-b7d1-346257262d60.png",
+        "prompt": "Use case: background-extraction. Input image 1 is the edit target, an illustrated children's room. Produce one production transparent PNG layer for an interactive book. Preserve original wide 1408x768 canvas framing, camera and registration. Do not center, enlarge, crop, zoom or recompose any retained part. Preserve exact source illustration style, colors, lighting, perspective and textures. Keep ONLY the specified object(s); every other pixel truly transparent alpha. Preserve original absolute object coordinates, proportions and size. No opaque background, no rectangles of room background, no circles, no duplicated scene. Extract ONLY the window on the right, its white wooden frame, glass, mullions, bottom sill and the soft outside view seen THROUGH the glass. Preserve the original view, warm sunlight, frame perspective, and original position: the window fills the upper right region near x1066-1408 y0-470, clipped at the top/right edges of the canvas. Remove BOTH curtain panels, all room wall, crayons/cup and girl. Reconstruct the narrow portions of frame and glass that curtains occlude, but keep all external space around frame/sill truly transparent. Do not expand window into more wall or include any curtain."
+      },
+      {
+        "id": "curtains",
+        "source": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-8e5c6673-4ddd-4c62-bd02-af38d672c0f9.png",
+        "prompt": "Use case: background-extraction. Input image 1 is the edit target, an illustrated children's room. Produce one production transparent PNG layer for an interactive book. Preserve original wide 1408x768 canvas framing, camera and registration. Do not center, enlarge, crop, zoom or recompose any retained part. Preserve exact source illustration style, colors, lighting, perspective and textures. Keep ONLY the specified object(s); every other pixel truly transparent alpha. Preserve original absolute object coordinates, proportions and size. No opaque background, no rectangles of room background, no circles, no duplicated scene. Extract ONLY the TWO warm patterned curtains flanking the right window as ONE registered group. Left panel at roughly x989-1071 y0-433; right panel at x1319-1408 y0-502, clipped at the image edge. Preserve exact original red/pink/yellow fabric pattern, folds, warm transmitted sunlight, sizes and original positions. Reconstruct right panel lower edge behind the crayon cup if needed. Remove ALL window frame, glass, view outside, wall, crayons/cup and everything else. The large gap BETWEEN the two curtain panels must be truly transparent alpha."
+      },
+      {
+        "id": "room-rug",
+        "source": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-e6c42e81-c27a-412c-96b7-d77f7d07911f.png",
+        "prompt": "Use case: background-extraction. Input image 1 is the edit target, an illustrated children's room. Produce one production transparent PNG layer for an interactive book. Preserve original wide 1408x768 canvas framing and registration. Do not center, enlarge, crop, zoom or recompose retained part. Preserve exact source illustration style, colors, lighting, perspective, texture and absolute position. Keep ONLY specified objects; every other pixel truly transparent alpha. No opaque backdrop, no rectangular room tiles, no circles, no duplicated scene. Extract ONLY the partial woven rug visible at the BOTTOM LEFT corner, originally the triangular curved portion x0-125 y600-753. Preserve the source pink and cream bands, weave texture, diagonal right edge and clipping at the left/bottom canvas boundary. Do NOT invent a whole rug or enlarge/reposition it. Remove wooden floor, table, bookshelf and everything else. Keep exactly the visible rug fragment in original canvas location, with transparency outside."
+      },
+      {
+        "id": "wall-pictures",
+        "source": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-bf80f580-169c-4b6f-aaf9-32842c63c4e7.png",
+        "prompt": "Use case: background-extraction. Input image 1 is the edit target, an illustrated children's room. Produce one production transparent PNG layer for an interactive book. Preserve original wide 1408x768 canvas framing and registration. Do not center, enlarge, crop, zoom or recompose retained part. Preserve exact source illustration style, colors, lighting, perspective, texture and absolute position. Keep ONLY specified objects; every other pixel truly transparent alpha. No opaque backdrop, no rectangular room tiles, no circles, no duplicated scene. Extract ALL paper pictures/posters pinned to the back wall as ONE registered group: the two small colorful children's drawings above/behind the girl's head near x660-790 y40-111, and the tall light paper poster near x929-988 y0-207 by the curtain. Preserve source muted colors and paper shape, original positions and sizes. Reconstruct the small portion of drawings hidden behind the girl's hair as natural paper continuation. Exclude chalkboard, window, curtains, wall, girl and all room. Keep paper artworks only with transparent gaps between the three papers, no large enclosing background rectangle."
+      }
+    ]
+  },
+  {
+    "group": "p2",
+    "record": [
+      {
+        "id": "girl",
+        "source": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-dfad2317-0a28-46d1-b5c7-8606f20d9b29.png",
+        "prompt": "Use case: background-extraction. Edit target: the attached story illustration. Deliver a genuine transparent PNG sprite on the SAME full 1407 by 768 canvas, aspect ratio 1.83203125, in exactly the ORIGINAL screen positions and original scale. Do not crop, recenter, enlarge, shrink, rotate, redesign, or add a panel, circle, shadow patch, or backdrop. The original warm detailed 3D children's story illustration style, exact identity, lighting, camera perspective, materials, and object outlines must match. Keep ONLY the named subject pixels with alpha transparency everywhere else. If the subject is partly occluded, preserve its original visible silhouette and original position; do not reveal or invent hidden parts unless explicitly stated. Fully remove every other subject and every scenery/background pixel. No text, no labels, no border. Subject: ONLY Maryam, the girl centered slightly right, from her dark braided hair at the top edge through her face, cream shirt and both bare arms and hands down to the tabletop. Keep exactly her happy face, freckles, eye direction, hair braids, skin and clothing. Remove the small brown seed held between her left-side thumb and forefinger, leaving transparent space where the seed was. Remove the large terracotta pot and soil that hide her lower body; keep only her originally visible body and hand pixels. Every plant, table, tool, fence, tree, grass, watering can and background must be transparent. The girl's original visible bounding box is approximately x=528..1040 y=0..668, but keep her original canvas location, not a crop."
+      },
+      {
+        "id": "seed",
+        "source": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-82a1305e-4d59-4725-b222-7645a9a834c7.png",
+        "prompt": "Use case: background-extraction. Edit target: the attached story illustration. Deliver a genuine transparent PNG sprite on the SAME full 1407 by 768 canvas, aspect ratio 1.83203125, in exactly the ORIGINAL screen positions and original scale. Do not crop, recenter, enlarge, shrink, rotate, redesign, or add a panel, circle, shadow patch, or backdrop. The original warm detailed 3D children's story illustration style, exact identity, lighting, camera perspective, materials, and object outlines must match. Keep ONLY the named subject pixels with alpha transparency everywhere else. If the subject is partly occluded, preserve its original visible silhouette and original position; do not reveal or invent hidden parts unless explicitly stated. Fully remove every other subject and every scenery/background pixel. No text, no labels, no border. Subject: ONLY the single tiny brown oval seed between the girl's left-side thumb and forefinger, at its exact native position around x=712 y=454. This is just the visible seed, approximately 26 pixels wide and 32 pixels high on the original 1407x768 canvas. Preserve its original brown textured surface and diagonal tilt. No hand or fingers, girl, pot, soil or any other pixels; the rest of the large canvas is truly transparent. Do not enlarge the seed for visibility."
+      },
+      {
+        "id": "pot",
+        "source": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-18ff44d2-08ec-4bd8-a994-f62780772d08.png",
+        "prompt": "Use case: background-extraction. Edit target: the attached story illustration. Deliver a genuine transparent PNG sprite on the SAME full 1407 by 768 canvas, aspect ratio 1.83203125, in exactly the ORIGINAL screen positions and original scale. Do not crop, recenter, enlarge, shrink, rotate, redesign, or add a panel, circle, shadow patch, or backdrop. The original warm detailed 3D children's story illustration style, exact identity, lighting, camera perspective, materials, and object outlines must match. Keep ONLY the named subject pixels with alpha transparency everywhere else. If the subject is partly occluded, preserve its original visible silhouette and original position; do not reveal or invent hidden parts unless explicitly stated. Fully remove every other subject and every scenery/background pixel. No text, no labels, no border. Subject: ONLY the central large orange terracotta flower pot BODY, centered about x=715 y=617, with the ornate embossed floral patterns and thick oval top rim. Keep the exact pot position, width, height, shape, perspective, decoration, material, and warm lighting. Make its open interior EMPTY: remove the soil surface, with transparency in that inner oval opening, so a separate soil sprite can layer there. No girl, hands, seed, soil, wooden table or any other pixels. The original pot body is approximately x=525..909 y=460..767. Do not enlarge or recenter it."
+      },
+      {
+        "id": "soil",
+        "source": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-ed5a3e5b-c080-4d30-98d6-c65395958fb9.png",
+        "prompt": "Use case: background-extraction. Edit target: the attached story illustration. Deliver a genuine transparent PNG sprite on the SAME full 1407 by 768 canvas, aspect ratio 1.83203125, in exactly the ORIGINAL screen positions and original scale. Do not crop, recenter, enlarge, shrink, rotate, redesign, or add a panel, circle, shadow patch, or backdrop. The original warm detailed 3D children's story illustration style, exact identity, lighting, camera perspective, materials, and object outlines must match. Keep ONLY the named subject pixels with alpha transparency everywhere else. If the subject is partly occluded, preserve its original visible silhouette and original position; do not reveal or invent hidden parts unless explicitly stated. Fully remove every other subject and every scenery/background pixel. No text, no labels, no border. Subject: ONLY the dark rich brown soil surface filling the open oval of the central terracotta pot, at original x approximately 552..880 and y=478..522. Preserve all original soil clumps/granular texture and the perspective of this narrow ellipse. No pot rim, pot body, girl, hand, seed, spilled dirt on table, or any other pixels. Keep this small flattened soil sprite in its original canvas position with transparency everywhere else."
+      },
+      {
+        "id": "table",
+        "source": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-c0411264-7809-45be-919c-f7593d52ec41.png",
+        "prompt": "Use case: background-extraction. Edit target: the attached story illustration. Deliver a genuine transparent PNG sprite on the SAME full 1407 by 768 canvas, aspect ratio 1.83203125, in exactly the ORIGINAL screen positions and original scale. Do not crop, recenter, enlarge, shrink, rotate, redesign, or add a panel, circle, shadow patch, or backdrop. The original warm detailed 3D children's story illustration style, exact identity, lighting, camera perspective, materials, and object outlines must match. Keep ONLY the named subject pixels with alpha transparency everywhere else. If the subject is partly occluded, preserve its original visible silhouette and original position; do not reveal or invent hidden parts unless explicitly stated. Fully remove every other subject and every scenery/background pixel. No text, no labels, no border. Subject: ONLY the wooden potting tabletop extending across the entire lower part of the illustration, original y approximately 644..768, with its exact plank grain, warm brown material, top perspective and original horizontal upper edge. Remove all pots, plants, Maryam, spilled soil, gardening trowel, watering cans and every other object, reconstructing clean uninterrupted matching wooden tabletop behind them. Do not include any ground or garden. Keep the full original frame width and original table location; all pixels above the tabletop must be transparent."
+      },
+      {
+        "id": "spilled_soil",
+        "source": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-d2ddd1e5-a69d-45c3-950b-aeccc21f4817.png",
+        "prompt": "Use case: background-extraction. Edit target: the attached story illustration. Deliver a genuine transparent PNG sprite on the SAME full 1407 by 768 canvas, aspect ratio 1.83203125, in exactly the ORIGINAL screen positions and original scale. Do not crop, recenter, enlarge, shrink, rotate, redesign, or add a panel, circle, shadow patch, or backdrop. The original warm detailed 3D children's story illustration style, exact identity, lighting, camera perspective, materials, and object outlines must match. Keep ONLY the named subject pixels with alpha transparency everywhere else. If the subject is partly occluded, preserve its original visible silhouette and original position; do not reveal or invent hidden parts unless explicitly stated. Fully remove every other subject and every scenery/background pixel. No text, no labels, no border. Subject: ONLY the group of scattered dark brown soil clumps and grains spilled on the wooden tabletop, including the small pile around x=493 y=731 near the trowel and scattered grains across x=891..1090 y=700..767 to the right of the central pot. Keep the original native size and screen positions of these separate patches together on one full transparent canvas. Do not include soil inside the central pot. No table wood, trowel, pot, girl, plants or other pixels. Every gap between grains must be truly transparent."
+      },
+      {
+        "id": "trowel",
+        "source": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-ca935cbe-0f86-401c-8326-d3015a8b1120.png",
+        "prompt": "Use case: background-extraction. Edit target: the attached story illustration. Deliver a genuine transparent PNG sprite on the SAME full 1407 by 768 canvas, aspect ratio 1.83203125, in exactly the ORIGINAL screen positions and original scale. Do not crop, recenter, enlarge, shrink, rotate, redesign, or add a panel, circle, shadow patch, or backdrop. The original warm detailed 3D children's story illustration style, exact identity, lighting, camera perspective, materials, and object outlines must match. Keep ONLY the named subject pixels with alpha transparency everywhere else. If the subject is partly occluded, preserve its original visible silhouette and original position; do not reveal or invent hidden parts unless explicitly stated. Fully remove every other subject and every scenery/background pixel. No text, no labels, no border. Subject: ONLY the single gardening trowel resting diagonally on the lower left wooden tabletop, from its pale wooden handle at x~402 y~634 down to the silver metal scoop at x~437 y~750. Keep exact original shape, perspective, native scale, wood/metal colors, light and placement. Remove any loose brown soil in the scoop if separable; do not include the surrounding scattered soil or table. No other object, no large shadow patch. Original whole trowel bbox approximately x=382..478 y=630..756, on the unchanged full canvas."
+      },
+      {
+        "id": "left_green_plant",
+        "source": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-8dbbaaa3-05a3-4303-a8dd-2ff06c046c03.png",
+        "prompt": "Use case: background-extraction. Edit target: the attached story illustration. Deliver a genuine transparent PNG sprite on the SAME full 1407 by 768 canvas, aspect ratio 1.83203125, in exactly the ORIGINAL screen positions and original scale. Do not crop, recenter, enlarge, shrink, rotate, redesign, or add a panel, circle, shadow patch, or backdrop. The original warm detailed 3D children's story illustration style, exact identity, lighting, camera perspective, materials, and object outlines must match. Keep ONLY the named subject pixels with alpha transparency everywhere else. If the subject is partly occluded, preserve its original visible silhouette and original position; do not reveal or invent hidden parts unless explicitly stated. Fully remove every other subject and every scenery/background pixel. No text, no labels, no border. Subject: ONLY the large green leafy foreground plant at the lower LEFT edge. Keep its original visible green leaves and stems, the exact soft foreground focus, warm light, original positions and edge cropping: it occupies approximately x=0..312 y=475..768. Remove the dark terracotta pot underneath this foreground plant, leaving just its foliage and stems. Exclude all blue/purple/cream flower clusters and their background leaves and pots behind it. No other pixels, garden, table, pot, ground or background; everything else is truly transparent."
+      },
+      {
+        "id": "left_plant_pot",
+        "source": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-dce13fae-0585-4665-a706-75a851807cf2.png",
+        "prompt": "Use case: background-extraction. Edit target: the attached story illustration. Deliver a genuine transparent PNG sprite on the SAME full 1407 by 768 canvas, aspect ratio 1.83203125, in exactly the ORIGINAL screen positions and original scale. Do not crop, recenter, enlarge, shrink, rotate, redesign, or add a panel, circle, shadow patch, or backdrop. The original warm detailed 3D children's story illustration style, exact identity, lighting, camera perspective, materials, and object outlines must match. Keep ONLY the named subject pixels with alpha transparency everywhere else. If the subject is partly occluded, preserve its original visible silhouette and original position; do not reveal or invent hidden parts unless explicitly stated. Fully remove every other subject and every scenery/background pixel. No text, no labels, no border. Subject: ONLY the partial dark brown terracotta pot beneath the large green leafy foreground plant at the extreme lower LEFT. Preserve ONLY its original visible portions and original native screen position at approximately x=0..188 y=669..768. Remove its green plant foliage and stems, table and all background. Do not expand the pot, do not reveal hidden parts, do not include the large flowering plants' other pots higher behind it. This is a partly frame-cropped foreground pot body on a full transparent 1407x768 canvas."
+      },
+      {
+        "id": "left_flowering_plants",
+        "source": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-205dd84e-4a1a-46ed-bbfa-48b4e735b098.png",
+        "prompt": "Use case: background-extraction. Edit target: the attached story illustration. Deliver a genuine transparent PNG sprite on the SAME full 1407 by 768 canvas, aspect ratio 1.83203125, in exactly the ORIGINAL screen positions and original scale. Do not crop, recenter, enlarge, shrink, rotate, redesign, or add a panel, circle, shadow patch, or backdrop. The original warm detailed 3D children's story illustration style, exact identity, lighting, camera perspective, materials, and object outlines must match. Keep ONLY the named subject pixels with alpha transparency everywhere else. If the subject is partly occluded, preserve its original visible silhouette and original position; do not reveal or invent hidden parts unless explicitly stated. Fully remove every other subject and every scenery/background pixel. No text, no labels, no border. Subject: ONLY the left garden group of flowering plant BLOOMS, LEAVES and STEMS in their original positions, excluding all pots. This includes the blue/purple/cream/pale pink hydrangea-like clusters on the far left x=0..283 y=242..525, and the visible smaller peach/pink/yellow flowering plant foliage extending x~241..494 y~368..579. Preserve original focus levels, flower colors, petal shapes, leaves and native scale. Exclude the nearer large green leafy foreground plant at x=0..312 y=475..768; exclude any terracotta pots, fence, tree, grass, table, Maryam or other pixels. This is the plural left-side flowering plants group, with genuine transparent gaps between foliage."
+      },
+      {
+        "id": "left_background_pots",
+        "source": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-cd2126e1-f4c1-4f09-bc98-b4b6eb1ae4f2.png",
+        "prompt": "Use case: background-extraction. Edit target: the attached story illustration. Deliver a genuine transparent PNG sprite on the SAME full 1407 by 768 canvas, aspect ratio 1.83203125, in exactly the ORIGINAL screen positions and original scale. Do not crop, recenter, enlarge, shrink, rotate, redesign, or add a panel, circle, shadow patch, or backdrop. The original warm detailed 3D children's story illustration style, exact identity, lighting, camera perspective, materials, and object outlines must match. Keep ONLY the named subject pixels with alpha transparency everywhere else. If the subject is partly occluded, preserve its original visible silhouette and original position; do not reveal or invent hidden parts unless explicitly stated. Fully remove every other subject and every scenery/background pixel. No text, no labels, no border. Subject: ONLY the plural group of terracotta flower POT BODIES in the LEFT midground behind the large foreground green plant, at original x approximately 59..448 y=492..636. Include the wide reddish brown pot beneath the hydrangea flowers at x~63..263 y~493..606, the smaller pot around x~248..348 y~538..637, and the pot around x~363..445 y~519..607. Preserve their originally visible forms, perspective, warm light and partial occlusions. Remove all flowers, leaves and stems, the foreground plant and pot, table, girl, ground and garden. Do not include the central ornate pot or any right-side pot. Keep pot bodies only, with transparency elsewhere and their original full-canvas locations."
+      },
+      {
+        "id": "right_flowering_plants",
+        "source": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-2f10ed83-d42a-43a2-a614-50fc9626365e.png",
+        "prompt": "Use case: background-extraction. Edit target: the attached story illustration. Deliver a genuine transparent PNG sprite on the SAME full 1407 by 768 canvas, aspect ratio 1.83203125, in exactly the ORIGINAL screen positions and original scale. Do not crop, recenter, enlarge, shrink, rotate, redesign, or add a panel, circle, shadow patch, or backdrop. The original warm detailed 3D children's story illustration style, exact identity, lighting, camera perspective, materials, and object outlines must match. Keep ONLY the named subject pixels with alpha transparency everywhere else. If the subject is partly occluded, preserve its original visible silhouette and original position; do not reveal or invent hidden parts unless explicitly stated. Fully remove every other subject and every scenery/background pixel. No text, no labels, no border. Subject: ONLY the plural group of flower BLOOMS, GREEN LEAVES and STEMS on the RIGHT side of the original illustration, without any pots. Include the coral pink geranium-like tall flowers and scalloped green leaves at the far right x=1214..1407 y=245..568, the small green foreground plant at x~1276..1407 y~543..705, and the softer peach/pink flowering plant in the midground x~1045..1232 y~371..528. Preserve exact original positions, scale, colors, petal shapes, original soft focus, and edge cropping. Exclude all terracotta pots, watering cans, trees, fence, grass, table, central pot and Maryam. True alpha gaps between leaves, no background patch."
+      },
+      {
+        "id": "right_pots",
+        "source": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-f605eb3f-69b6-48d0-b504-bfe2bace6168.png",
+        "prompt": "Use case: background-extraction. Edit target: the attached story illustration. Deliver a genuine transparent PNG sprite on the SAME full 1407 by 768 canvas, aspect ratio 1.83203125, in exactly the ORIGINAL screen positions and original scale. Do not crop, recenter, enlarge, shrink, rotate, redesign, or add a panel, circle, shadow patch, or backdrop. The original warm detailed 3D children's story illustration style, exact identity, lighting, camera perspective, materials, and object outlines must match. Keep ONLY the named subject pixels with alpha transparency everywhere else. If the subject is partly occluded, preserve its original visible silhouette and original position; do not reveal or invent hidden parts unless explicitly stated. Fully remove every other subject and every scenery/background pixel. No text, no labels, no border. Subject: ONLY the plural group of terracotta flower POT BODIES on the RIGHT side: the tall foreground pot at x~1240..1407 y~512..675 under the coral geraniums; the lower foreground pot at x~1228..1407 y~631..768 under the small green plant; and the small more blurred midground pot at x~1060..1215 y~499..585 under the peach/pink flowers. Preserve all three pots' exact original native positions, scale, reddish terracotta colors, perspective, original soft focus and right/bottom frame cropping. Remove all plants, flowers, leaves and stems; remove watering cans, table, ground, girl, central ornate pot and background. Keep only the pots' originally visible bodies, with transparency everywhere else."
+      },
+      {
+        "id": "background_watering_can",
+        "source": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-6269804b-4d8b-404e-96cc-da2c8dc2a265.png",
+        "prompt": "Use case: background-extraction. Edit target: the attached story illustration. Deliver a genuine transparent PNG sprite on the SAME full 1407 by 768 canvas, aspect ratio 1.83203125, in exactly the ORIGINAL screen positions and original scale. Do not crop, recenter, enlarge, shrink, rotate, redesign, or add a panel, circle, shadow patch, or backdrop. The original warm detailed 3D children's story illustration style, exact identity, lighting, camera perspective, materials, and object outlines must match. Keep ONLY the named subject pixels with alpha transparency everywhere else. If the subject is partly occluded, preserve its original visible silhouette and original position; do not reveal or invent hidden parts unless explicitly stated. Fully remove every other subject and every scenery/background pixel. No text, no labels, no border. Subject: ONLY the small muted teal blue-green watering can in the right midground, original bbox approximately x=1056..1238 y=548..658. Preserve its exact original small scale, blurred garden focus, rounded metal body, top/handle, left rising spout with pale sprinkler head, right loop handle, lighting and original location. Exclude the DIFFERENT partial foreground watering can at the bottom edge x~1120..1230 y~687..768. No plants, pot, grass, table, girl, fence or background; all other pixels transparent."
+      },
+      {
+        "id": "foreground_watering_can",
+        "source": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-b1f1828d-cc38-40aa-9255-acdde71f031e.png",
+        "prompt": "Use case: background-extraction. Edit target: the attached story illustration. Deliver a genuine transparent PNG sprite on the SAME full 1407 by 768 canvas, aspect ratio 1.83203125, in exactly the ORIGINAL screen positions and original scale. Do not crop, recenter, enlarge, shrink, rotate, redesign, or add a panel, circle, shadow patch, or backdrop. The original warm detailed 3D children's story illustration style, exact identity, lighting, camera perspective, materials, and object outlines must match. Keep ONLY the named subject pixels with alpha transparency everywhere else. If the subject is partly occluded, preserve its original visible silhouette and original position; do not reveal or invent hidden parts unless explicitly stated. Fully remove every other subject and every scenery/background pixel. No text, no labels, no border. Subject: ONLY the partial muted teal watering can spout and sprinkler rose entering from the BOTTOM RIGHT foreground of the source, original x~1125..1231 y~687..768, with its original bottom-edge crop. Keep the small pale circular/oval sprinkler head angled up-left near x~1150 y~714 and the visible teal spout that extends diagonally down-right to the bottom edge. This is NOT the separate complete small watering can in the garden at x~1138 y~607. No full invented watering-can body, no table, soil, pots, plants, girl or background. Preserve the visible fragment exactly at native size and its original bottom-edge position on the full transparent canvas."
+      },
+      {
+        "id": "fence",
+        "source": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-93d610bf-995d-4833-aedc-1dd238231da0.png",
+        "prompt": "Use case: background-extraction. Edit target: the attached story illustration. Deliver a genuine transparent PNG sprite on the SAME full 1407 by 768 canvas, aspect ratio 1.83203125, in exactly the ORIGINAL screen positions and original scale. Do not crop, recenter, enlarge, shrink, rotate, redesign, or add a panel, circle, shadow patch, or backdrop. The original warm detailed 3D children's story illustration style, exact identity, lighting, camera perspective, materials, and object outlines must match. Keep ONLY the named subject pixels with alpha transparency everywhere else. If the subject is partly occluded, preserve its original visible silhouette and original position; do not reveal or invent hidden parts unless explicitly stated. Fully remove every other subject and every scenery/background pixel. No text, no labels, no border. Subject: ONLY the softly focused wooden garden FENCE, all visible horizontal rails and vertical boards across the background, at original y approximately 78..443, including left and right segments and the center segments glimpsed behind Maryam. Preserve exact original pale weathered wood hue, original soft focus and perspective and placement. Remove ALL trees and vegetation, flower plants and pots, Maryam, tools, table, cans, grass and sky. Keep only originally visible fence sections with transparent gaps where objects occlude it, plus transparency outside its silhouette. Do not invent or sharpen a new fence, do not include any tree leaves or background colored patch."
+      },
+      {
+        "id": "trees",
+        "source": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-7ea65399-1886-4080-a9f1-8697ccc78166.png",
+        "prompt": "Use case: background-extraction. Edit target: the attached story illustration. Deliver a genuine transparent PNG sprite on the SAME full 1407 by 768 canvas, aspect ratio 1.83203125, in exactly the ORIGINAL screen positions and original scale. Do not crop, recenter, enlarge, shrink, rotate, redesign, or add a panel, circle, shadow patch, or backdrop. The original warm detailed 3D children's story illustration style, exact identity, lighting, camera perspective, materials, and object outlines must match. Keep ONLY the named subject pixels with alpha transparency everywhere else. If the subject is partly occluded, preserve its original visible silhouette and original position; do not reveal or invent hidden parts unless explicitly stated. Fully remove every other subject and every scenery/background pixel. No text, no labels, no border. Subject: ONLY the plural background TREES group: the visible dark green leafy canopy along the top edge and upper left/center, and the leafy tree with its brown trunk and branches at the upper/right edge. Preserve their exact original naturally blurred focus, greens, sunlit leaves, warm highlights and native full-canvas screen positions and top/side cropping. Remove ALL garden fence, flower plants, pots, girl, table, watering cans, soil, grass and sky. The blue/cream/pink flower garden must not be part of this tree sprite. Keep the tree canopy, branches and trunks only; true alpha transparency between leaves and everywhere else. Avoid sharp invented leaves, avoid background color patches."
+      },
+      {
+        "id": "grass",
+        "source": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-aadc495d-9306-47c3-a96c-578df05f1fbd.png",
+        "prompt": "Use case: background-extraction. Edit target: the attached story illustration. Deliver a genuine transparent PNG sprite on the SAME full 1407 by 768 canvas, aspect ratio 1.83203125, in exactly the ORIGINAL screen positions and original scale. Do not crop, recenter, enlarge, shrink, rotate, redesign, or add a panel, circle, shadow patch, or backdrop. The original warm detailed 3D children's story illustration style, exact identity, lighting, camera perspective, materials, and object outlines must match. Keep ONLY the named subject pixels with alpha transparency everywhere else. If the subject is partly occluded, preserve its original visible silhouette and original position; do not reveal or invent hidden parts unless explicitly stated. Fully remove every other subject and every scenery/background pixel. No text, no labels, no border. Subject: ONLY the sunlit green grass/lower garden ground strip visible behind the table and around the pots, at original y approximately 541..669. Preserve its original very softly focused grass texture, warm sun patches and native screen positions. Remove every pot and flowering/leafy plant, tree, fence, watering can, Maryam, table, tools and soil. Reconstruct a clean matching grass strip where those removed objects hid small sections; keep transparency outside this lower ground silhouette. No table, no upper garden, no colored sky or background patch."
+      },
+      {
+        "id": "background",
+        "source": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-2889b3fd-4b51-483f-938d-e4220ced2295.png",
+        "prompt": "Use case: precise-object-edit. Edit target: the attached 1407 by 768 warm 3D children's story garden illustration. Make a CLEAN EMPTY BACKGROUND PLATE at exactly the same full landscape canvas and same camera. Remove Maryam entirely, the held seed, central terracotta pot and soil, entire wooden table and trowel/spilled soil, ALL plants/flowers/leaves/stems and ALL pots on both sides, BOTH watering cans, ALL fence boards/rails, ALL trees/trunks/canopies, and ALL grass/ground blades. Reconstruct only a soft ambient sky and diffuse warm garden light blur behind all those removed objects. Keep the original overall warm golden sunlight from the upper left, pale softly luminous cream to light blue/green atmospheric hues, subtle non-identifiable smooth haze. There must be no recognizable object, person, foliage, canopy, trunk, stem, pot, table, fence, tool, lawn, horizon object, silhouette, seam, blank hole, or sharp edge remaining anywhere. This is only unobtrusive soft atmospheric color and lighting filling the entire original frame for separately composited object sprites. Preserve the original gentle illustration lighting and palette. No text, no border, no new items."
+      }
+    ]
+  },
+  {
+    "group": "p3",
+    "record": [
+      {
+        "id": "clean_background",
+        "prompt": "Use case: precise-object-edit. Edit the original story illustration as one full 1408x768 canvas. Only soft ambient sky and abstract pale green/gold garden bokeh after removing every distinct object; original warm upper-left sunlight and camera. Preserve original exact camera, object identity, style, lighting, textures, proportions, orientation and placement. Do not center, move, resize, reframe or crop. No text, borders, unrelated pixels, ghost duplicates or opaque background.",
+        "raw": "raw/clean_background.png"
+      },
+      {
+        "id": "background_trees",
+        "prompt": "Use case: background-extraction. Edit the original story illustration as one full 1408x768 canvas. Only original background trees, trunks, branches and leafy crowns; all sky holes transparent; remove every other scene object. Preserve original exact camera, object identity, style, lighting, textures, proportions, orientation and placement. Do not center, move, resize, reframe or crop. No text, borders, unrelated pixels, ghost duplicates or opaque background.",
+        "raw": "raw/background_trees.png"
+      },
+      {
+        "id": "fence",
+        "prompt": "Use case: background-extraction. Edit the original story illustration as one full 1408x768 canvas. Only wooden garden fence; reconstruct naturally hidden continuous surfaces, retain original perspective, height, warm light and depth blur. Preserve original exact camera, object identity, style, lighting, textures, proportions, orientation and placement. Do not center, move, resize, reframe or crop. No text, borders, unrelated pixels, ghost duplicates or opaque background.",
+        "raw": "raw/fence.png"
+      },
+      {
+        "id": "grass",
+        "prompt": "Use case: background-extraction. Edit the original story illustration as one full 1408x768 canvas. Only green lawn surface. Final edit removed all white/gray fog band to alpha, keeping a clean grassy horizon edge and unchanged lower grass. Preserve original exact camera, object identity, style, lighting, textures, proportions, orientation and placement. Do not center, move, resize, reframe or crop. No text, borders, unrelated pixels, ghost duplicates or opaque background.",
+        "raw": "raw/grass.png"
+      },
+      {
+        "id": "left_background_pots",
+        "prompt": "Use case: background-extraction. Edit the original story illustration as one full 1408x768 canvas. Only left terracotta plant pot group, no flowers or foliage; original differing sizes, spacing, depth and ground placement. Preserve original exact camera, object identity, style, lighting, textures, proportions, orientation and placement. Do not center, move, resize, reframe or crop. No text, borders, unrelated pixels, ghost duplicates or opaque background.",
+        "raw": "raw/left_background_pots.png"
+      },
+      {
+        "id": "left_flowering_plants",
+        "prompt": "Use case: background-extraction. Edit the original story illustration as one full 1408x768 canvas. Only left flowering plant group without pots. Final precise cleanup deleted all gray/red/pink cloudy matte; tight individual petal/leaf silhouettes and alpha gaps. Preserve original exact camera, object identity, style, lighting, textures, proportions, orientation and placement. Do not center, move, resize, reframe or crop. No text, borders, unrelated pixels, ghost duplicates or opaque background.",
+        "raw": "raw/left_flowering_plants.png"
+      },
+      {
+        "id": "background_watering_can",
+        "prompt": "Use case: background-extraction. Edit the original story illustration as one full 1408x768 canvas. Only small teal blue-green can in right midground behind girl, including handle and long up-left spout. Preserve distant soft focus, size, placement. Preserve original exact camera, object identity, style, lighting, textures, proportions, orientation and placement. Do not center, move, resize, reframe or crop. No text, borders, unrelated pixels, ghost duplicates or opaque background.",
+        "raw": "raw/background_watering_can.png"
+      },
+      {
+        "id": "wooden_table",
+        "prompt": "Use case: background-extraction. Edit the original story illustration as one full 1408x768 canvas. Only wooden table, with clean continuous planks reconstructed behind removed pot, girl, can and soil; all above table silhouette alpha. Preserve original exact camera, object identity, style, lighting, textures, proportions, orientation and placement. Do not center, move, resize, reframe or crop. No text, borders, unrelated pixels, ghost duplicates or opaque background.",
+        "raw": "raw/wooden_table.png"
+      },
+      {
+        "id": "spilled_soil",
+        "prompt": "Use case: background-extraction. Edit the original story illustration as one full 1408x768 canvas. Only individual loose soil grains and clumps spilled on table, preserving original left/right scatter; no wood or table pixels. Preserve original exact camera, object identity, style, lighting, textures, proportions, orientation and placement. Do not center, move, resize, reframe or crop. No text, borders, unrelated pixels, ghost duplicates or opaque background.",
+        "raw": "raw/spilled_soil.png"
+      },
+      {
+        "id": "girl",
+        "prompt": "Use case: background-extraction. Edit the original story illustration as one full 1408x768 canvas. Only girl body, hair, face, clothing, both hands and arms. Remove held can and water, keep exact identity, expression, pose and top-cropped head; reconstruct small hidden body portions. Preserve original exact camera, object identity, style, lighting, textures, proportions, orientation and placement. Do not center, move, resize, reframe or crop. No text, borders, unrelated pixels, ghost duplicates or opaque background.",
+        "raw": "raw/girl.png"
+      },
+      {
+        "id": "central_pot",
+        "prompt": "Use case: background-extraction. Edit the original story illustration as one full 1408x768 canvas. Only decorated central terracotta pot with rim and empty dark hollow interior; remove soil/water/hand/table, preserve carved flowers and vine details. Preserve original exact camera, object identity, style, lighting, textures, proportions, orientation and placement. Do not center, move, resize, reframe or crop. No text, borders, unrelated pixels, ghost duplicates or opaque background.",
+        "raw": "raw/central_pot.png"
+      },
+      {
+        "id": "soil_surface",
+        "prompt": "Use case: background-extraction. Edit the original story illustration as one full 1408x768 canvas. Only shallow horizontal oval dark textured soil surface from central pot, no pot, water, hand or surrounding scene. Preserve original exact camera, object identity, style, lighting, textures, proportions, orientation and placement. Do not center, move, resize, reframe or crop. No text, borders, unrelated pixels, ghost duplicates or opaque background.",
+        "raw": "raw/soil_surface.png"
+      },
+      {
+        "id": "held_watering_can",
+        "prompt": "Use case: background-extraction. Edit the original story illustration as one full 1408x768 canvas. Only held small pastel striped metal can, rim, handle, neck and round rose; no hand or water; restore tiny portions hidden by fingers. Preserve original exact camera, object identity, style, lighting, textures, proportions, orientation and placement. Do not center, move, resize, reframe or crop. No text, borders, unrelated pixels, ghost duplicates or opaque background.",
+        "raw": "raw/held_watering_can.png"
+      },
+      {
+        "id": "water_stream",
+        "prompt": "Use case: background-extraction. Edit the original story illustration as one full 1408x768 canvas. Only thin flowing clear water and small droplets from held can nozzle to pot soil; semi-transparent water pixels and no other objects. Preserve original exact camera, object identity, style, lighting, textures, proportions, orientation and placement. Do not center, move, resize, reframe or crop. No text, borders, unrelated pixels, ghost duplicates or opaque background.",
+        "raw": "raw/water_stream.png"
+      },
+      {
+        "id": "left_front_pot",
+        "prompt": "Use case: background-extraction. Edit the original story illustration as one full 1408x768 canvas. Only pot under extreme bottom-left green plant, clipped by left/bottom canvas. Remove plant, table and all other elements; infer hidden terracotta vessel consistently. Preserve original exact camera, object identity, style, lighting, textures, proportions, orientation and placement. Do not center, move, resize, reframe or crop. No text, borders, unrelated pixels, ghost duplicates or opaque background.",
+        "raw": "raw/left_front_pot.png"
+      },
+      {
+        "id": "right_foreground_pots",
+        "prompt": "Use case: background-extraction. Edit the original story illustration as one full 1408x768 canvas. Only three right terracotta pots at original relative depths, scale and canvas clipping; no plants, stems, soil, can or table. Preserve original exact camera, object identity, style, lighting, textures, proportions, orientation and placement. Do not center, move, resize, reframe or crop. No text, borders, unrelated pixels, ghost duplicates or opaque background.",
+        "raw": "raw/right_foreground_pots.png"
+      },
+      {
+        "id": "foreground_can_spout",
+        "prompt": "Use case: background-extraction. Edit the original story illustration as one full 1408x768 canvas. Only visible fragment of second gray-blue watering can at bottom right: round rose and curved neck, clipped by bottom. Do not reconstruct full can. Preserve original exact camera, object identity, style, lighting, textures, proportions, orientation and placement. Do not center, move, resize, reframe or crop. No text, borders, unrelated pixels, ghost duplicates or opaque background.",
+        "raw": "raw/foreground_can_spout.png"
+      },
+      {
+        "id": "left_foreground_plant",
+        "prompt": "Use case: background-extraction. Edit the original story illustration as one full 1408x768 canvas. Only leafy foreground plant at bottom left without pot, preserving original fleshy green leaves/stems, foreground softness and edge cropping. Preserve original exact camera, object identity, style, lighting, textures, proportions, orientation and placement. Do not center, move, resize, reframe or crop. No text, borders, unrelated pixels, ghost duplicates or opaque background.",
+        "raw": "raw/left_foreground_plant.png"
+      },
+      {
+        "id": "right_flowering_plants",
+        "prompt": "Use case: background-extraction. Edit the original story illustration as one full 1408x768 canvas. Only right flowering and leafy plant groups without pots. Final edit removed all cloudy backing between petals/leaves/stems to true alpha with unchanged placement. Preserve original exact camera, object identity, style, lighting, textures, proportions, orientation and placement. Do not center, move, resize, reframe or crop. No text, borders, unrelated pixels, ghost duplicates or opaque background.",
+        "raw": "raw/right_flowering_plants.png"
+      }
+    ]
+  },
+  {
+    "group": "p4",
+    "record": [
+      {
+        "assetId": "sad-maryam",
+        "prompt": "Use case: background-extraction. Input image is the edit target, page 4 of Maryam's flower story. Create ONE independently usable sprite asset. Preserve the original 1408x768 whole-scene canvas and exact original object positions, scale, camera perspective, original detailed 3D animated illustration style, subdued overcast/gloomy garden light, color and shadow. Do not crop, recenter, enlarge or redesign. Remove EVERY other scene object entirely and make all pixels outside the requested object genuinely transparent (alpha=0). Preserve only the requested object; no checkerboard painted into pixels, no text. Complete hidden portions of this requested object naturally for independent compositing while keeping visible boundaries exactly placed. Extract only sad Maryam: the same dark-haired young girl with two braids, freckles, large brown eyes looking sadly downward, worried eyebrows and downturned mouth, pale cream shirt, entire body and both hands. Preserve her identity, her exact sad expression, pose and placement: head at x646-1041 y0-426, torso x665-1022 y376-668, hands at x489-577 y630-686 and x864-977 y630-701. Remove central flowerpot and soil and reconstruct the shirt/body they occluded. Do not include any table, pots, flowers, soil or garden. Absolutely no happy expression or sunny lighting."
+      },
+      {
+        "assetId": "central-pot-empty",
+        "prompt": "Use case: background-extraction. Input image is the edit target, page 4 of Maryam's flower story. Create ONE independently usable sprite asset. Preserve the original 1408x768 whole-scene canvas and exact original object positions, scale, camera perspective, original detailed 3D animated illustration style, subdued overcast/gloomy garden light, color and shadow. Do not crop, recenter, enlarge or redesign. Remove EVERY other scene object entirely and make all pixels outside the requested object genuinely transparent (alpha=0). Preserve only the requested object; no checkerboard painted into pixels, no text. Complete hidden portions of this requested object naturally for independent compositing while keeping visible boundaries exactly placed. Extract only the large central terracotta flowerpot BODY: ornate floral embossed terracotta pot at x526-910 y459-767. Include the wide elliptical rim, outside cylindrical tapered body and dark EMPTY interior visible within the rim. Remove ALL soil from inside; create the physically natural empty inner pot bowl instead. No girl or hands, no tabletop, no ground, no spilled soil, no plants. Keep the pot's exact original placement, ornate motifs, warm brown-orange material and subdued source illumination."
+      },
+      {
+        "assetId": "pot-soil",
+        "prompt": "Use case: background-extraction. Input image is the edit target, page 4 of Maryam's flower story. Create ONE independently usable sprite asset. Preserve the original 1408x768 whole-scene canvas and exact original object positions, scale, camera perspective, original detailed 3D animated illustration style, subdued overcast/gloomy garden light, color and shadow. Do not crop, recenter, enlarge or redesign. Remove EVERY other scene object entirely and make all pixels outside the requested object genuinely transparent (alpha=0). Preserve only the requested object; no checkerboard painted into pixels, no text. Complete hidden portions of this requested object naturally for independent compositing while keeping visible boundaries exactly placed. Extract only the dark moist SOIL SURFACE inside the large central flowerpot. Keep the original elliptical soil patch precisely at x565-869 y477-517, matching original top-plane perspective, texture and low rounded earth surface. Exclude absolutely every terracotta part, girl, hands, spilled table dirt, table, plants and background. The soil patch is a standalone floating earth ellipse on an otherwise fully transparent whole-scene canvas."
+      },
+      {
+        "assetId": "wooden-table",
+        "prompt": "Use case: background-extraction. Input image is the edit target, page 4 of Maryam's flower story. Create ONE independently usable sprite asset. Preserve the original 1408x768 whole-scene canvas and exact original object positions, scale, camera perspective, original detailed 3D animated illustration style, subdued overcast/gloomy garden light, color and shadow. Do not crop, recenter, enlarge or redesign. Remove EVERY other scene object entirely and make all pixels outside the requested object genuinely transparent (alpha=0). Preserve only the requested object; no checkerboard painted into pixels, no text. Complete hidden portions of this requested object naturally for independent compositing while keeping visible boundaries exactly placed. Extract only the WOODEN TABLE: broad weathered tabletop plank surface spanning x222-1408 across bottom y644-768. Preserve exact perspective, straight back edge, wood grain, plank seams and source shading. Remove all girl/hands, large central pot, spilled dirt, nearby plants/pots, watering can/spout. Reconstruct clean wooden boards under removed objects. No soil anywhere on tabletop. Outside only the table is fully transparent."
+      },
+      {
+        "assetId": "spilled-soil",
+        "prompt": "Use case: background-extraction. Input image is the edit target, page 4 of Maryam's flower story. Create ONE independently usable sprite asset. Preserve original 1408x768 whole-scene canvas and exact original object positions, scale, camera perspective, detailed 3D animated illustration style, subdued gloomy garden light, color and shadow. Do not crop, recenter, enlarge or redesign. Remove EVERY other scene object entirely and make all pixels outside the requested object genuinely transparent (alpha=0). No checkerboard painted into pixels, no text. Complete hidden parts of this object naturally for compositing, keep visible placement exact. Extract only the two groups of scattered dark soil crumbs on the wooden TABLE: left spill at approximately x340-543 y696-768, and right spill at x888-1061 y704-768, including tiny detached crumbs. Preserve natural irregular scattered speck texture. No central soil ellipse, no terracotta pot, no table wood or its shadows, no girl or hands, plants or background. All gaps between crumbs must be truly transparent. This is only the spilled soil."
+      },
+      {
+        "assetId": "left-foreground-green-plant",
+        "prompt": "Use case: background-extraction. Input image is the edit target, page 4 of Maryam's flower story. Create ONE independently usable sprite asset. Preserve original 1408x768 whole-scene canvas and exact original object positions, scale, camera perspective, detailed 3D animated illustration style, subdued gloomy garden light, color and shadow. Do not crop, recenter, enlarge or redesign. Remove EVERY other scene object entirely and make all pixels outside the requested object genuinely transparent (alpha=0). No checkerboard painted into pixels, no text. Complete hidden parts of this object naturally for compositing, keep visible placement exact. Extract only the large closest GREEN LEAFY PLANT filling the lower-left foreground, at x0-310 y473-768: its thick oval fleshy green leaves and stems, including the rightward cluster toward x310 y670, exact source clipping at left and bottom edges. Remove every pot, all flowering plants behind it, soil, table, girl and background. No terracotta material. Preserve source slight foreground softness and green tonal shading. Transparent between leaves."
+      },
+      {
+        "assetId": "left-foreground-pot",
+        "prompt": "Use case: background-extraction. Input is edit target page 4. Create ONE transparent sprite on original 1408x768 whole-scene canvas. CRITICAL: this is tracing an object where it currently is, not a product portrait. Preserve EXACT location and scale relative to every canvas edge. Keep original detailed 3D animated illustration style, subdued gloomy garden light and original depth softness. Do not crop/recenter/enlarge/redesign. All pixels outside the named object must be genuinely transparent alpha=0, including gaps. Remove every other object, no text or checkerboard. Complete any hidden portions needed for independent compositing without enlarging visible parts. Extract only the closest pot at the bottom-left edge supporting the large fleshy-leaf green plant. It is a very dark brown/terracotta garden pot, partly clipped at the left/bottom canvas and largely hidden by the leaves. Its correct scene footprint is approximately x0-190, y648-768. Reconstruct the pot's simple matching rim/body behind removed leaves, but keep it within this lower-left footprint and clipped at the original canvas edges. Remove all leaves, flowers, soil, background pots, table, girl and background. Only this closest empty plant pot, no plant."
+      },
+      {
+        "assetId": "left-flowering-plants",
+        "prompt": "Use case: background-extraction. Input is edit target page 4. Create ONE transparent sprite on original 1408x768 whole-scene canvas. CRITICAL: this is tracing an object where it currently is, not a product portrait. Preserve EXACT location and scale relative to every canvas edge. Keep original detailed 3D animated illustration style, subdued gloomy garden light and original depth softness. Do not crop/recenter/enlarge/redesign. All pixels outside the named object must be genuinely transparent alpha=0, including gaps. Remove every other object, no text or checkerboard. Complete any hidden portions needed for independent compositing without enlarging visible parts. Extract only the left-side flowering plants and their attached green leaves/stems: pale blue/lavender hydrangea clusters at x0-220 y260-487, pale cream/yellow/orange clustered blossoms around x78-287 y248-460, tall lavender flower spikes farther behind around x150-285 y180-350, and smaller mid-left flowering leafy stems around x270-445 y330-534. Keep all precisely in their SOURCE scene positions; overall left group stays x0-450 y180-565. Exclude all terracotta pots, exclude the closest fleshy-leaf green plant in lower-left foreground, exclude soil/table/girl/trees/fence/grass/background. Plant material only, no pots."
+      },
+      {
+        "assetId": "left-background-pots",
+        "prompt": "Use case: background-extraction. Input is edit target page 4. Create ONE transparent sprite on original 1408x768 whole-scene canvas. CRITICAL: trace object where it currently is; preserve source location, scale relative to canvas edges, camera, detailed 3D animated illustration style, subdued gloomy garden light, original depth softness. Do not crop/recenter/enlarge/redesign. All pixels outside requested object genuinely transparent alpha=0, including gaps. Remove every other object, no text/checkerboard. Complete hidden portions for independent compositing but keep visible placement exact. Extract only the terracotta plant POTS on the left behind the closest foreground plant. Include the large round left planter behind hydrangea group at about x49-277 y485-611, the medium planter to its right at x206-359 y543-651, and the small more distant planter at x333-450 y515-599; retain exact relative placements as a group. Reconstruct their matching rims, hollow dark interiors and bodies where flowers/leaves occluded them. Remove ALL plant material/flowers/leaves/stems and all soil. Exclude nearest lower-left foreground plant pot, central ornate flowerpot, table, girl, fence, trees, grass/background. Only these 3 plant pots."
+      },
+      {
+        "assetId": "right-flowering-plants",
+        "prompt": "Use case: background-extraction. Input is edit target page 4. Create ONE transparent sprite on original 1408x768 whole-scene canvas. CRITICAL: trace object where it currently is; preserve source location, scale relative to canvas edges, camera, detailed 3D animated illustration style, subdued gloomy garden light, original depth softness. Do not crop/recenter/enlarge/redesign. All pixels outside requested object genuinely transparent alpha=0, including gaps. Remove every other object, no text/checkerboard. Complete hidden portions for independent compositing but keep visible placement exact. Extract only the right-side FLOWERING PLANTS with attached leaves/stems, but NO POTS: large coral orange geranium flower clusters and broad green scalloped leaves along right edge x1235-1408 y245-618; the smaller middle-distance red/pink flower shrub at x1042-1228 y375-534; and the small green stems in the lowest rightmost pot at x1290-1408 y545-700. Preserve source clipping at right edge and each cluster's precise source location. Remove every terracotta part/pot, soil, watering cans/spout, table, girl, fence, tree trunks, background and grass. Only flowers, foliage, stems; transparent gaps."
+      },
+      {
+        "assetId": "right-pots",
+        "prompt": "Use case: background-extraction. Input is page 4 edit target. Create ONE transparent independent sprite on original 1408x768 whole-scene canvas. Preserve exact source object placement/scale relative to canvas edges, camera/perspective, detailed 3D animated illustration, subdued gloomy garden light/color and depth softness. Do not crop/recenter/enlarge/redesign. Every pixel outside named object is real transparent alpha=0 including gaps. No text/checkerboard. Remove all other objects; complete hidden portions naturally for independent compositing. Extract only the terracotta pots on the right: the large closest right-edge pot at x1242-1408 y515-694, the smaller lowest right-edge pot at x1234-1408 y633-768, and the middle-distance planter at x1060-1207 y503-580. Keep their exact relative scene placement and source clipping at right/bottom. Show simple matching empty dark interiors where plants were removed and recover hidden pot parts. No plants, green leaves, flowers, stems, soil, watering cans or spout, table, girl, central ornate pot, grass/fence/background. Only these 3 empty pots."
+      },
+      {
+        "assetId": "rear-watering-can",
+        "prompt": "Use case: background-extraction. Input is page 4 edit target. Create ONE transparent independent sprite on original 1408x768 whole-scene canvas. Preserve exact source object placement/scale relative to canvas edges, camera/perspective, detailed 3D animated illustration, subdued gloomy garden light/color and depth softness. Do not crop/recenter/enlarge/redesign. Every pixel outside named object is real transparent alpha=0 including gaps. No text/checkerboard. Remove all other objects; complete hidden portions naturally for independent compositing. Extract only the small muted pale teal/gray metal WATERING CAN in the right middle distance behind the table, at x1072-1240 y547-666. Include its rounded cylindrical body, curved top handle, pouring spout angled up-left and round pale sprinkler rose near x1080 y566. Keep exact source size/position and original background depth softness. Remove the OTHER clipped watering-can spout at the very bottom (x1120-1210 y685-768). Remove every plant, pot, grass, table, girl, fence and background. Only this one complete small can."
+      },
+      {
+        "assetId": "foreground-watering-spout",
+        "prompt": "Use case: background-extraction. Input is page 4 edit target. Create ONE transparent independent sprite on original 1408x768 whole-scene canvas. Preserve exact source object placement/scale relative to canvas edges, camera/perspective, detailed 3D animated illustration, subdued gloomy garden light/color and original depth softness. Do not crop/recenter/enlarge/redesign. Every pixel outside named object must be real transparent alpha=0 including gaps. No text/checkerboard. Remove all other objects; complete hidden portions naturally but preserve visible placement. Extract only the PARTIAL nearest watering-can spout clipped by the bottom edge: the green-gray metal tube angled diagonally up-left with the oval pale sprinkler rose near x1165 y716, visible overall at approximately x1125-1222 y686-768. Preserve this partial clipped spout exactly, do NOT invent a complete can body or a handle. Do NOT include the small rear watering can at x1072-1240 y547-666. No wood, soil, plants, pots, girl, or background. Only this bottom-right partial spout on transparency."
+      },
+      {
+        "assetId": "wooden-fence",
+        "prompt": "Use case: background-extraction. Input is page 4 edit target. Create ONE transparent independent sprite on original 1408x768 whole-scene canvas. Preserve exact source object placement/scale relative to canvas edges, camera/perspective, detailed 3D animated illustration, subdued gloomy garden light/color and original depth softness. Do not crop/recenter/enlarge/redesign. Every pixel outside named object must be real transparent alpha=0 including gaps. No text/checkerboard. Remove all other objects; complete hidden portions naturally but preserve visible placement. Extract only the weathered vertical WOODEN GARDEN FENCE across the background, gray/brown boards and horizontal support rails. Source top fence edge begins around x0 y74, recedes toward center around y182, and back-right around y190; lower edge stays around y425. Reconstruct the continuous fence across the whole width behind the removed girl's body, plants and trees. Keep the same perspective, board shapes and background shallow depth of field. Remove trees/trunks/canopy, all flowers/greenery, grass, pots, girl, table, watering cans, sky. Fence boards only with fully transparent sky above and ground below."
+      },
+      {
+        "assetId": "background-trees",
+        "prompt": "Use case: background-extraction. Input is page 4 edit target. Create ONE transparent independent sprite on original 1408x768 whole-scene canvas. Preserve exact source placement/scale relative to canvas edges, camera/perspective, detailed 3D animated illustration, subdued gloomy garden light/color and original background depth softness. Do not crop/recenter/enlarge/redesign. Every pixel outside named object must be real transparent alpha=0 including gaps. No text/checkerboard. Remove all other objects, complete hidden portions where needed. Extract only the TWO BACKGROUND TREES group: left tree with trunk around x372-410 y0-280 and canopy spreading x242-623 along top; right tree trunk around x1252-1330 y0-315 and canopy spreading x1040-1408 across top and down right edge. Preserve original canopy silhouettes, soft out-of-focus green leaves, trunk bark and subtle source shadows, source clipping at top/right. Reconstruct hidden lower trunk parts naturally. Remove ALL wooden fence, flowers, pots, foreground plants, grass/ground, girl/table/cans and sky. Only these trees and attached foliage, not shrubs or garden flowerbeds. Transparent gaps between leaves."
+      },
+      {
+        "assetId": "grass",
+        "prompt": "Use case: background-extraction. Input is page 4 edit target. Create ONE transparent independent sprite on original 1408x768 whole-scene canvas. Preserve exact source placement/scale relative to canvas edges, camera/perspective, detailed 3D animated illustration, subdued gloomy garden light/color and original background depth softness. Do not crop/recenter/enlarge/redesign. Every pixel outside named object must be real transparent alpha=0 including gaps. No text/checkerboard. Remove all other objects, complete hidden portions where needed. Extract only the GROUND GRASS strip and tiny ground daisies in this garden. Source ground visible mainly across x200-1408 y515-674, extending behind plants/table/girl; reconstruct continuous ground where those removed objects occluded it, but keep the grass lawn flat in the source ground plane with distant edge near y495 and near edge at bottom y768. Include natural short green grass texture, tiny white/yellow ground daisies and original shaded patches, same subdued light. Remove all pots and their contents, all tall flowering plants/shrubs, trees/trunks, fence, girl, table, dirt spills, watering cans/spout, sky/background. Upper area above grass is fully transparent, no large plants, no objects."
+      },
+      {
+        "assetId": "clean-background",
+        "prompt": "Use case: precise-object-edit. Input image is the original page 4 illustration, edit target. Produce an opaque CLEAN BACKGROUND PLATE for compositing, whole-scene canvas 1408x768, same camera, original detailed 3D animated story illustration style and original subdued gloomy soft overcast garden atmosphere. Remove EVERY identifiable scene object: Maryam girl and hands, all terracotta pots, all flowers/leaves/stems/foreground plants, both trees including trunks/canopies, wooden fence, grass lawn/ground flowers, wooden table, soil/spilled soil, rear watering can and foreground spout. The finished background contains ONLY distant ambient gray blue sky and extremely soft indistinct gray-green out-of-focus garden atmosphere. No identifiable tree, fence, object, flower, plant, person, tabletop or ground grass remains. Seamlessly fill the entire image behind removed objects with that ambient soft atmospheric haze, preserving original darker muted bottom and pale gray sky top. No new objects, no sunshine, no sunbeams, no warmer/happier lighting, no gradient banding, no text. Full-bleed opaque background with no transparency."
+      }
+    ]
+  },
+  {
+    "group": "p5",
+    "record": [
+      {
+        "id": "soil-surface",
+        "prompt": "Use case: background-extraction. EDIT supplied 1408x768 source garden scene. Isolate ONLY the dark brown soil surface inside the terracotta pot. Keep exact original flattened elliptical perspective, position, size, mound contours, gritty soil texture, moist sparkles and sunlight. Shape bounds approx x203..1203,y422..542. Remove all pale stones/pebbles/gravel and remove the green seedling/sprout completely, reconstruct natural dark soil beneath them. No pot rim/body, no flowers, no background. Full canvas1408x768 mostlyempty, TRUE transparent alpha outside soil. Do not recenter, enlarge, redesign, or change colors.",
+        "tool": "builtin image_gen.imagegen",
+        "input": "/workspace/shared/maryam-flower-interactive-20261211/originals/page-5.jpg",
+        "transparent_background": true
+      },
+      {
+        "id": "pebbles",
+        "prompt": "Use case: background-extraction. EDIT supplied 1408x768 garden scene. Extract ONLY all visible small pale stones/pebbles/gravel scattered across the pot's soil surface, as one group in their exact source positions and sizes. Include distinct pale gray/beige pebbles near x480,y485; x535,y523; x794,y504 and all tiny pale gravel across soil from x272..1150,y440..541. Keep source perspective, original light, contours and grain. Remove ALL darkbrown soil, sprout, pot and background. Every space between stones alpha zero, absolutely NO soil backing or rectangle. Full1408x768canvas, mostly transparent. No recentering/enlarging.",
+        "tool": "builtin image_gen.imagegen",
+        "input": "/workspace/shared/maryam-flower-interactive-20261211/originals/page-5.jpg",
+        "transparent_background": true
+      },
+      {
+        "id": "left-flower-cluster",
+        "prompt": "Use case: background-extraction. EDIT supplied 1408x768 source garden image. Isolate ONLY all softly blurred BLUE hydrangea flower clusters along the LEFT side of the original image, including their soft blue petal silhouettes and a few directly attached dark green leaves/stems. Keep original out-of-focus blur, exact colors, original positions/cropping and sizes: left cluster spans x0..408,y144..493 behind pot. Remove pot, soil, seedling, right red flowers and all general bokeh background. Use smoothly feathered genuine transparent alpha around blurry shapes, no green rectangular background patches, no halo. Fullcanvas1408x768 mostlytransparent. Do not make them sharp or invent flowers, no zoom.",
+        "tool": "builtin image_gen.imagegen",
+        "input": "/workspace/shared/maryam-flower-interactive-20261211/originals/page-5.jpg",
+        "transparent_background": true
+      },
+      {
+        "id": "right-flower-cluster",
+        "prompt": "Use case: background-extraction. EDIT supplied 1408x768 source garden scene. Isolate ONLY all softly blurred coral-red/pink flowers at RIGHT edge behind pot: main red cluster around x1219,y333, right clipped flowers around x1380,y279 and x1390,y415, and low cluster around x1094,y408. Include only their own attached subtle stems/leaves. Preserve exact original blur, warm light, color, size, positions and right-edge cropping. No pot, soil, sprout, leftblueflowers or generalgreenbokeh. Real feathered transparent alpha, no opaque background patches. Fullcanvas1408x768mostlytransparent; no sharpening, zoom, recentering or redesign.",
+        "tool": "builtin image_gen.imagegen",
+        "input": "/workspace/shared/maryam-flower-interactive-20261211/originals/page-5.jpg",
+        "transparent_background": true
+      },
+      {
+        "id": "clean-background",
+        "prompt": "Use case: precise-object-edit. EDIT supplied original garden scene into a clean reusable empty ambient backdrop. Remove entire terracotta pot, all soil, seedling, all pebbles and ALL blue flowers on left and red/pink flowers on right. Reconstruct only a continuous matching softly blurred green and golden garden bokeh field behind them. Preserve original bright warm sunlight streaming diagonally from upper center-left and golden circular bokeh light spots, original perspective, cinematic depth of field, palette and canvas1408x768. No distinct foreground objects, no flower clusters, no pot or soil ghost, no new objects or text. Opaque full image.",
+        "tool": "builtin image_gen.imagegen",
+        "input": "/workspace/shared/maryam-flower-interactive-20261211/originals/page-5.jpg",
+        "transparent_background": false
+      }
+    ]
+  },
+  {
+    "group": "p6",
+    "record": {
+      "method": "built-in image_gen",
+      "assetCount": 23,
+      "normalizedCanvas": [
+        1407,
+        768
+      ],
+      "normalization": "ffmpeg size and format conversion only; PNG RGBA, WebP quality 85",
+      "alphaBBoxMeasurement": "alpha > 32, with one-pixel black measurement border offset removed",
+      "records": [
+        {
+          "assetid": "ambient-background",
+          "editTarget": "/workspace/shared/maryam-flower-interactive-20261211/originals/page-6.jpg",
+          "selectedOutput": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-039903bb-d465-4fb5-a46d-9ad4ec0e254f.png",
+          "transparentBackground": false,
+          "prompt": {
+            "useCase": "precise-object-edit",
+            "primaryRequest": "Remove every named foreground, midground, and background object; retain only clean blurred green-and-gold garden atmosphere and diagonal sunlight.",
+            "sourceTargetBBox": {
+              "x": 0,
+              "y": 0,
+              "w": 1407,
+              "h": 768
+            },
+            "constraints": "Preserve original character identity, soft 3D storybook style, camera, lighting, colors and material. Full original 1407×768 aspect canvas, no cropping, recentering or zoom. Transparent holes and antialiased edges. No target circles, halos, labels or added objects."
+          }
+        },
+        {
+          "assetid": "background-trees",
+          "editTarget": "/workspace/shared/maryam-flower-interactive-20261211/originals/page-6.jpg",
+          "selectedOutput": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-a9d78829-e6da-405e-9d7d-b777bb1376a4.png",
+          "transparentBackground": true,
+          "prompt": {
+            "useCase": "background-extraction",
+            "primaryRequest": "Extract only background trees, at original source coordinates, size and orientation. Remove every other object and make all surrounding pixels transparent.",
+            "sourceTargetBBox": {
+              "x": 0,
+              "y": 0,
+              "w": 1407,
+              "h": 555
+            },
+            "constraints": "Preserve original character identity, soft 3D storybook style, camera, lighting, colors and material. Full original 1407×768 aspect canvas, no cropping, recentering or zoom. Transparent holes and antialiased edges. No target circles, halos, labels or added objects."
+          }
+        },
+        {
+          "assetid": "fence",
+          "editTarget": "/workspace/shared/maryam-flower-interactive-20261211/originals/page-6.jpg",
+          "selectedOutput": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-cbece946-bdc4-432d-a051-04675c062e99.png",
+          "transparentBackground": true,
+          "prompt": {
+            "useCase": "background-extraction",
+            "primaryRequest": "Extract only fence, at original source coordinates, size and orientation. Remove every other object and make all surrounding pixels transparent.",
+            "sourceTargetBBox": {
+              "x": 0,
+              "y": 100,
+              "w": 1407,
+              "h": 415
+            },
+            "constraints": "Preserve original character identity, soft 3D storybook style, camera, lighting, colors and material. Full original 1407×768 aspect canvas, no cropping, recentering or zoom. Transparent holes and antialiased edges. No target circles, halos, labels or added objects."
+          }
+        },
+        {
+          "assetid": "grass",
+          "editTarget": "/workspace/shared/maryam-flower-interactive-20261211/originals/page-6.jpg",
+          "selectedOutput": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-51b54423-f969-4781-87e6-3c0a92dd66c5.png",
+          "transparentBackground": true,
+          "prompt": {
+            "useCase": "background-extraction",
+            "primaryRequest": "Extract only grass, at original source coordinates, size and orientation. Remove every other object and make all surrounding pixels transparent.",
+            "sourceTargetBBox": {
+              "x": 0,
+              "y": 500,
+              "w": 1407,
+              "h": 176
+            },
+            "constraints": "Preserve original character identity, soft 3D storybook style, camera, lighting, colors and material. Full original 1407×768 aspect canvas, no cropping, recentering or zoom. Transparent holes and antialiased edges. No target circles, halos, labels or added objects."
+          }
+        },
+        {
+          "assetid": "left-background-pots",
+          "editTarget": "/workspace/shared/maryam-flower-interactive-20261211/originals/page-6.jpg",
+          "selectedOutput": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-c16d8dfc-6f98-491e-8ee0-74d64005136e.png",
+          "transparentBackground": true,
+          "prompt": {
+            "useCase": "background-extraction",
+            "primaryRequest": "Extract only left background pots, at original source coordinates, size and orientation. Remove every other object and make all surrounding pixels transparent.",
+            "sourceTargetBBox": {
+              "x": 42,
+              "y": 475,
+              "w": 413,
+              "h": 165
+            },
+            "constraints": "Preserve original character identity, soft 3D storybook style, camera, lighting, colors and material. Full original 1407×768 aspect canvas, no cropping, recentering or zoom. Transparent holes and antialiased edges. No target circles, halos, labels or added objects."
+          }
+        },
+        {
+          "assetid": "left-flowering-plants",
+          "editTarget": "/workspace/shared/maryam-flower-interactive-20261211/originals/page-6.jpg",
+          "selectedOutput": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-66f355d8-41a0-4333-ac4f-2ab8c717c0f4.png",
+          "transparentBackground": true,
+          "prompt": {
+            "useCase": "background-extraction",
+            "primaryRequest": "Extract only left flowering plants, at original source coordinates, size and orientation. Remove every other object and make all surrounding pixels transparent.",
+            "sourceTargetBBox": {
+              "x": 0,
+              "y": 197,
+              "w": 463,
+              "h": 367
+            },
+            "constraints": "Preserve original character identity, soft 3D storybook style, camera, lighting, colors and material. Full original 1407×768 aspect canvas, no cropping, recentering or zoom. Transparent holes and antialiased edges. No target circles, halos, labels or added objects."
+          }
+        },
+        {
+          "assetid": "left-foreground-pot",
+          "editTarget": "/workspace/shared/maryam-flower-interactive-20261211/originals/page-6.jpg",
+          "selectedOutput": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-47e7de43-dd00-4b0b-a6e4-01221bdd99c2.png",
+          "transparentBackground": true,
+          "prompt": {
+            "useCase": "background-extraction",
+            "primaryRequest": "Extract only left foreground pot, at original source coordinates, size and orientation. Remove every other object and make all surrounding pixels transparent.",
+            "sourceTargetBBox": {
+              "x": 0,
+              "y": 656,
+              "w": 211,
+              "h": 112
+            },
+            "constraints": "Preserve original character identity, soft 3D storybook style, camera, lighting, colors and material. Full original 1407×768 aspect canvas, no cropping, recentering or zoom. Transparent holes and antialiased edges. No target circles, halos, labels or added objects."
+          }
+        },
+        {
+          "assetid": "left-foreground-plant",
+          "editTarget": "/workspace/shared/maryam-flower-interactive-20261211/originals/page-6.jpg",
+          "selectedOutput": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-ce91bc90-7dab-49b3-883c-4d9e9142162c.png",
+          "transparentBackground": true,
+          "prompt": {
+            "useCase": "background-extraction",
+            "primaryRequest": "Extract only left foreground plant, at original source coordinates, size and orientation. Remove every other object and make all surrounding pixels transparent.",
+            "sourceTargetBBox": {
+              "x": 0,
+              "y": 478,
+              "w": 315,
+              "h": 290
+            },
+            "constraints": "Preserve original character identity, soft 3D storybook style, camera, lighting, colors and material. Full original 1407×768 aspect canvas, no cropping, recentering or zoom. Transparent holes and antialiased edges. No target circles, halos, labels or added objects."
+          }
+        },
+        {
+          "assetid": "wooden-table",
+          "editTarget": "/workspace/shared/maryam-flower-interactive-20261211/originals/page-6.jpg",
+          "selectedOutput": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-58c1081b-a659-457f-b9c8-d54fdd2774c2.png",
+          "transparentBackground": true,
+          "prompt": {
+            "useCase": "background-extraction",
+            "primaryRequest": "Extract only wooden table, at original source coordinates, size and orientation. Remove every other object and make all surrounding pixels transparent.",
+            "sourceTargetBBox": {
+              "x": 229,
+              "y": 646,
+              "w": 1178,
+              "h": 122
+            },
+            "constraints": "Preserve original character identity, soft 3D storybook style, camera, lighting, colors and material. Full original 1407×768 aspect canvas, no cropping, recentering or zoom. Transparent holes and antialiased edges. No target circles, halos, labels or added objects."
+          }
+        },
+        {
+          "assetid": "maryam",
+          "editTarget": "/workspace/shared/maryam-flower-interactive-20261211/originals/page-6.jpg",
+          "selectedOutput": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-17cf10f6-4da4-4e95-92c6-369d29316035.png",
+          "transparentBackground": true,
+          "prompt": {
+            "useCase": "background-extraction",
+            "primaryRequest": "Extract only maryam, at original source coordinates, size and orientation. Remove every other object and make all surrounding pixels transparent.",
+            "sourceTargetBBox": {
+              "x": 681,
+              "y": 0,
+              "w": 347,
+              "h": 694
+            },
+            "constraints": "Preserve original character identity, soft 3D storybook style, camera, lighting, colors and material. Full original 1407×768 aspect canvas, no cropping, recentering or zoom. Transparent holes and antialiased edges. No target circles, halos, labels or added objects."
+          }
+        },
+        {
+          "assetid": "central-pot",
+          "editTarget": "/workspace/shared/maryam-flower-interactive-20261211/originals/page-6.jpg",
+          "selectedOutput": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-fbcf2993-3b43-4420-a339-1291083732db.png",
+          "transparentBackground": true,
+          "prompt": {
+            "useCase": "background-extraction",
+            "primaryRequest": "Extract only central pot, at original source coordinates, size and orientation. Remove every other object and make all surrounding pixels transparent.",
+            "sourceTargetBBox": {
+              "x": 525,
+              "y": 466,
+              "w": 384,
+              "h": 302
+            },
+            "constraints": "Preserve original character identity, soft 3D storybook style, camera, lighting, colors and material. Full original 1407×768 aspect canvas, no cropping, recentering or zoom. Transparent holes and antialiased edges. No target circles, halos, labels or added objects."
+          }
+        },
+        {
+          "assetid": "soil",
+          "editTarget": "/workspace/shared/maryam-flower-interactive-20261211/originals/page-6.jpg",
+          "selectedOutput": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-4c65f2a2-8378-4155-ba92-37ac6a226b63.png",
+          "transparentBackground": true,
+          "prompt": {
+            "useCase": "background-extraction",
+            "primaryRequest": "Extract only soil, at original source coordinates, size and orientation. Remove every other object and make all surrounding pixels transparent.",
+            "sourceTargetBBox": {
+              "x": 552,
+              "y": 478,
+              "w": 328,
+              "h": 42
+            },
+            "constraints": "Preserve original character identity, soft 3D storybook style, camera, lighting, colors and material. Full original 1407×768 aspect canvas, no cropping, recentering or zoom. Transparent holes and antialiased edges. No target circles, halos, labels or added objects."
+          }
+        },
+        {
+          "assetid": "main-stem-leaves",
+          "editTarget": "/workspace/shared/maryam-flower-interactive-20261211/originals/page-6.jpg",
+          "selectedOutput": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-eb5c0599-461f-498e-bffe-10edc51a46aa.png",
+          "transparentBackground": true,
+          "prompt": {
+            "useCase": "background-extraction",
+            "primaryRequest": "Extract only main stem leaves, at original source coordinates, size and orientation. Remove every other object and make all surrounding pixels transparent.",
+            "sourceTargetBBox": {
+              "x": 584,
+              "y": 411,
+              "w": 173,
+              "h": 91
+            },
+            "constraints": "Preserve original character identity, soft 3D storybook style, camera, lighting, colors and material. Full original 1407×768 aspect canvas, no cropping, recentering or zoom. Transparent holes and antialiased edges. No target circles, halos, labels or added objects."
+          }
+        },
+        {
+          "assetid": "main-bloom",
+          "editTarget": "/workspace/shared/maryam-flower-interactive-20261211/originals/page-6.jpg",
+          "selectedOutput": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-271b9020-6422-4ff3-9083-42deadcf2bcd.png",
+          "transparentBackground": true,
+          "prompt": {
+            "useCase": "background-extraction",
+            "primaryRequest": "Extract only main bloom, at original source coordinates, size and orientation. Remove every other object and make all surrounding pixels transparent.",
+            "sourceTargetBBox": {
+              "x": 537,
+              "y": 261,
+              "w": 203,
+              "h": 179
+            },
+            "constraints": "Preserve original character identity, soft 3D storybook style, camera, lighting, colors and material. Full original 1407×768 aspect canvas, no cropping, recentering or zoom. Transparent holes and antialiased edges. No target circles, halos, labels or added objects."
+          }
+        },
+        {
+          "assetid": "spilled-soil",
+          "editTarget": "/workspace/shared/maryam-flower-interactive-20261211/originals/page-6.jpg",
+          "selectedOutput": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-69e0b76a-dd47-45c2-b04a-42ab68e6bd10.png",
+          "transparentBackground": true,
+          "prompt": {
+            "useCase": "background-extraction",
+            "primaryRequest": "Extract only spilled soil, at original source coordinates, size and orientation. Remove every other object and make all surrounding pixels transparent.",
+            "sourceTargetBBox": {
+              "x": 330,
+              "y": 694,
+              "w": 713,
+              "h": 74
+            },
+            "constraints": "Preserve original character identity, soft 3D storybook style, camera, lighting, colors and material. Full original 1407×768 aspect canvas, no cropping, recentering or zoom. Transparent holes and antialiased edges. No target circles, halos, labels or added objects."
+          }
+        },
+        {
+          "assetid": "watering-can",
+          "editTarget": "/workspace/shared/maryam-flower-interactive-20261211/originals/page-6.jpg",
+          "selectedOutput": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-5c3b26c6-d945-4fb8-905c-c551458e6d2c.png",
+          "transparentBackground": true,
+          "prompt": {
+            "useCase": "background-extraction",
+            "primaryRequest": "Extract only watering can, at original source coordinates, size and orientation. Remove every other object and make all surrounding pixels transparent.",
+            "sourceTargetBBox": {
+              "x": 1022,
+              "y": 549,
+              "w": 221,
+              "h": 178
+            },
+            "constraints": "Preserve original character identity, soft 3D storybook style, camera, lighting, colors and material. Full original 1407×768 aspect canvas, no cropping, recentering or zoom. Transparent holes and antialiased edges. No target circles, halos, labels or added objects."
+          }
+        },
+        {
+          "assetid": "right-foreground-pots",
+          "editTarget": "/workspace/shared/maryam-flower-interactive-20261211/originals/page-6.jpg",
+          "selectedOutput": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-eebec10d-e294-40c1-a5e2-a3996cbc1367.png",
+          "transparentBackground": true,
+          "prompt": {
+            "useCase": "background-extraction",
+            "primaryRequest": "Extract only right foreground pots, at original source coordinates, size and orientation. Remove every other object and make all surrounding pixels transparent.",
+            "sourceTargetBBox": {
+              "x": 1062,
+              "y": 489,
+              "w": 345,
+              "h": 279
+            },
+            "constraints": "Preserve original character identity, soft 3D storybook style, camera, lighting, colors and material. Full original 1407×768 aspect canvas, no cropping, recentering or zoom. Transparent holes and antialiased edges. No target circles, halos, labels or added objects."
+          }
+        },
+        {
+          "assetid": "right-flowering-plants",
+          "editTarget": "/workspace/shared/maryam-flower-interactive-20261211/originals/page-6.jpg",
+          "selectedOutput": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-3182bd81-81d8-4afd-b21b-37da1d67d5aa.png",
+          "transparentBackground": true,
+          "prompt": {
+            "useCase": "background-extraction",
+            "primaryRequest": "Extract only right flowering plants, at original source coordinates, size and orientation. Remove every other object and make all surrounding pixels transparent.",
+            "sourceTargetBBox": {
+              "x": 1050,
+              "y": 244,
+              "w": 357,
+              "h": 429
+            },
+            "constraints": "Preserve original character identity, soft 3D storybook style, camera, lighting, colors and material. Full original 1407×768 aspect canvas, no cropping, recentering or zoom. Transparent holes and antialiased edges. No target circles, halos, labels or added objects."
+          }
+        },
+        {
+          "assetid": "butterfly-turquoise",
+          "editTarget": "/workspace/shared/maryam-flower-interactive-20261211/originals/page-6.jpg",
+          "selectedOutput": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-1c9c5816-3f7b-4849-b9d0-8899b3b87246.png",
+          "transparentBackground": true,
+          "prompt": {
+            "useCase": "background-extraction",
+            "primaryRequest": "Extract only butterfly turquoise, at original source coordinates, size and orientation. Remove every other object and make all surrounding pixels transparent.",
+            "sourceTargetBBox": {
+              "x": 510,
+              "y": 223,
+              "w": 43,
+              "h": 42
+            },
+            "constraints": "Preserve original character identity, soft 3D storybook style, camera, lighting, colors and material. Full original 1407×768 aspect canvas, no cropping, recentering or zoom. Transparent holes and antialiased edges. No target circles, halos, labels or added objects."
+          }
+        },
+        {
+          "assetid": "butterfly-purple",
+          "editTarget": "/workspace/shared/maryam-flower-interactive-20261211/originals/page-6.jpg",
+          "selectedOutput": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-46c1c2be-5358-4311-b554-7116bf75fcbf.png",
+          "transparentBackground": true,
+          "prompt": {
+            "useCase": "background-extraction",
+            "primaryRequest": "Extract only butterfly purple, at original source coordinates, size and orientation. Remove every other object and make all surrounding pixels transparent.",
+            "sourceTargetBBox": {
+              "x": 640,
+              "y": 209,
+              "w": 36,
+              "h": 35
+            },
+            "constraints": "Preserve original character identity, soft 3D storybook style, camera, lighting, colors and material. Full original 1407×768 aspect canvas, no cropping, recentering or zoom. Transparent holes and antialiased edges. No target circles, halos, labels or added objects."
+          }
+        },
+        {
+          "assetid": "butterfly-orange",
+          "editTarget": "/workspace/shared/maryam-flower-interactive-20261211/originals/page-6.jpg",
+          "selectedOutput": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-31e16a42-0c0a-4ae7-93dd-46d41bf7318a.png",
+          "transparentBackground": true,
+          "prompt": {
+            "useCase": "background-extraction",
+            "primaryRequest": "Extract only butterfly orange, at original source coordinates, size and orientation. Remove every other object and make all surrounding pixels transparent.",
+            "sourceTargetBBox": {
+              "x": 471,
+              "y": 321,
+              "w": 34,
+              "h": 33
+            },
+            "constraints": "Preserve original character identity, soft 3D storybook style, camera, lighting, colors and material. Full original 1407×768 aspect canvas, no cropping, recentering or zoom. Transparent holes and antialiased edges. No target circles, halos, labels or added objects."
+          }
+        },
+        {
+          "assetid": "butterfly-pink",
+          "editTarget": "/workspace/shared/maryam-flower-interactive-20261211/originals/page-6.jpg",
+          "selectedOutput": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-0f9fcc84-33d8-4743-980e-8a6ae0ee05e7.png",
+          "transparentBackground": true,
+          "prompt": {
+            "useCase": "background-extraction",
+            "primaryRequest": "Extract only butterfly pink, at original source coordinates, size and orientation. Remove every other object and make all surrounding pixels transparent.",
+            "sourceTargetBBox": {
+              "x": 503,
+              "y": 408,
+              "w": 35,
+              "h": 36
+            },
+            "constraints": "Preserve original character identity, soft 3D storybook style, camera, lighting, colors and material. Full original 1407×768 aspect canvas, no cropping, recentering or zoom. Transparent holes and antialiased edges. No target circles, halos, labels or added objects."
+          }
+        },
+        {
+          "assetid": "watch-complete",
+          "editTarget": "/workspace/shared/maryam-flower-interactive-20261211/originals/page-6.jpg",
+          "selectedOutput": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-c2cb485d-d42d-441f-83c6-5538597f39d1.png",
+          "transparentBackground": true,
+          "prompt": {
+            "useCase": "background-extraction",
+            "primaryRequest": "Isolate the complete hanging pocket watch INCLUDING its complete delicate dangling chain as ONE connected visual object. Keep exact original source coordinates, total size, chain curvature, tilted cream face, numerals, red hands and aged brass. Remove can and every other object; transparent full 1407×768 aspect canvas.",
+            "sourceTargetBBox": {
+              "x": 1159,
+              "y": 578,
+              "w": 55,
+              "h": 121
+            }
+          }
+        }
+      ],
+      "archivedRecords": [
+        {
+          "assetid": "watch-chain",
+          "editTarget": "/workspace/shared/maryam-flower-interactive-20261211/originals/page-6.jpg",
+          "selectedOutput": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-48fa44bd-4bf1-42bb-9b37-3ffdb3fdbfae.png",
+          "transparentBackground": true,
+          "prompt": {
+            "useCase": "background-extraction",
+            "primaryRequest": "Extract only watch chain, at original source coordinates, size and orientation. Remove every other object and make all surrounding pixels transparent.",
+            "sourceTargetBBox": {
+              "x": 1176,
+              "y": 578,
+              "w": 20,
+              "h": 66
+            },
+            "constraints": "Preserve original character identity, soft 3D storybook style, camera, lighting, colors and material. Full original 1407×768 aspect canvas, no cropping, recentering or zoom. Transparent holes and antialiased edges. No target circles, halos, labels or added objects."
+          }
+        },
+        {
+          "assetid": "watch-face",
+          "editTarget": "/workspace/shared/maryam-flower-interactive-20261211/originals/page-6.jpg",
+          "selectedOutput": "/workspace/scratch/f35e4d2c75e2/generated_images/exec-1dbc6f60-4e01-4ac5-a484-262abbb2174d.png",
+          "transparentBackground": true,
+          "prompt": {
+            "useCase": "background-extraction",
+            "primaryRequest": "Extract only watch face, at original source coordinates, size and orientation. Remove every other object and make all surrounding pixels transparent.",
+            "sourceTargetBBox": {
+              "x": 1159,
+              "y": 630,
+              "w": 55,
+              "h": 69
+            },
+            "constraints": "Preserve original character identity, soft 3D storybook style, camera, lighting, colors and material. Full original 1407×768 aspect canvas, no cropping, recentering or zoom. Transparent holes and antialiased edges. No target circles, halos, labels or added objects."
+          }
+        }
+      ]
+    }
+  }
+]

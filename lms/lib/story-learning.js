@@ -3,6 +3,7 @@
 import { normalizeStoryScene } from './story-scene.js';
 import { normalizeStoryHitRegions } from './story-lift-hit.js';
 export const STORY_LEARNING_ATTR = 'data-sp-learning';
+export const MAX_STORY_IMAGE_VOCABULARY_ITEMS = 40;
 
 function mediaUrl(value) {
   const url = typeof value === 'string' ? value.trim().slice(0, 2048) : '';
@@ -30,7 +31,7 @@ function outlineColor(value) {
 export function normalizeStoryImageVocabulary(value) {
   const source = value && typeof value === 'object' && !Array.isArray(value) ? value : {};
   const ids = new Set();
-  const items = (Array.isArray(source.items) ? source.items : []).slice(0, 20).map((entry, index) => {
+  const items = (Array.isArray(source.items) ? source.items : []).slice(0, MAX_STORY_IMAGE_VOCABULARY_ITEMS).map((entry, index) => {
     const item = entry && typeof entry === 'object' && !Array.isArray(entry) ? entry : {};
     const proposed = typeof item.id === 'string' ? item.id.replace(/[^a-z0-9_-]/gi, '').slice(0, 80) : '';
     let id = proposed || `image-word-${index + 1}`;

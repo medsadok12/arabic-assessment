@@ -1,0 +1,4036 @@
+{
+  "date": "2026-12-11",
+  "storyId": "eb848761-77a7-47ed-adc3-0f71dabad33c",
+  "pages": [
+    {
+      "pageNumber": 1,
+      "sourceImage": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/1792482839244-muquxqz9j7k.jpg",
+      "objectCount": 26,
+      "items": [
+        {
+          "id": "room-rug",
+          "word": "سَجَّادَةٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p1/room-rug.webp",
+          "audio": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/new-p1-1796651699258-n7vwzs.mp3",
+          "parent": "",
+          "fit": false
+        },
+        {
+          "id": "wall-pictures",
+          "word": "صُوَرٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p1/wall-pictures.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pictures.mp3",
+          "parent": "",
+          "fit": true
+        },
+        {
+          "id": "chalkboard",
+          "word": "سَبُّورَةٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p1/chalkboard.webp",
+          "audio": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1792394923289-sce8kl.mp3",
+          "parent": "",
+          "fit": true
+        },
+        {
+          "id": "window",
+          "word": "نَافِذَةٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p1/window.webp",
+          "audio": "/story-vocabulary/naafidhatun.mp3",
+          "parent": "",
+          "fit": false
+        },
+        {
+          "id": "curtains",
+          "word": "سِتَارَةٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p1/curtains.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/curtain.mp3",
+          "parent": "window",
+          "fit": false
+        },
+        {
+          "id": "bookshelf-body",
+          "word": "رُفُوفٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p1/bookshelf-body.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/shelves.mp3",
+          "parent": "",
+          "fit": false
+        },
+        {
+          "id": "books",
+          "word": "كُتُبٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p1/books.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/books.mp3",
+          "parent": "bookshelf-body",
+          "fit": true
+        },
+        {
+          "id": "shelf-stationery-cup",
+          "word": "كُوبٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p1/shelf-stationery-cup.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/cup.mp3",
+          "parent": "bookshelf-body",
+          "fit": true
+        },
+        {
+          "id": "shelf-stationery-crayons",
+          "word": "أَقْلَامٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p1/shelf-stationery-crayons.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pencils.mp3",
+          "parent": "shelf-stationery-cup",
+          "fit": true
+        },
+        {
+          "id": "toys",
+          "word": "أَلْعَابٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p1/toys.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/toys.mp3",
+          "parent": "bookshelf-body",
+          "fit": true
+        },
+        {
+          "id": "shelf-basket",
+          "word": "سَلَّةٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p1/shelf-basket.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/basket.mp3",
+          "parent": "bookshelf-body",
+          "fit": false
+        },
+        {
+          "id": "bed-frame",
+          "word": "سَرِيرٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p1/bed-frame.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/bed.mp3",
+          "parent": "",
+          "fit": false
+        },
+        {
+          "id": "patchwork-blanket",
+          "word": "بَطَّانِيَّةٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p1/patchwork-blanket.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/blanket.mp3",
+          "parent": "bed-frame",
+          "fit": false
+        },
+        {
+          "id": "pillow",
+          "word": "وِسَادَةٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p1/pillow.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pillow.mp3",
+          "parent": "bed-frame",
+          "fit": false
+        },
+        {
+          "id": "chair",
+          "word": "كُرْسِيٌّ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p1/chair.webp",
+          "audio": "/story-vocabulary/kursiyyun.mp3",
+          "parent": "",
+          "fit": false
+        },
+        {
+          "id": "wooden-table",
+          "word": "طَاوِلَةٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p1/wooden-table.webp",
+          "audio": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/new-p1-1796651697456-sa0wke.mp3",
+          "parent": "",
+          "fit": false
+        },
+        {
+          "id": "blank-paper",
+          "word": "وَرَقَةٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p1/blank-paper.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/paper.mp3",
+          "parent": "wooden-table",
+          "fit": false
+        },
+        {
+          "id": "drawn-flowers",
+          "word": "أَزْهَارٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p1/drawn-flowers.webp",
+          "audio": "/story-vocabulary/zaqzouq-20261210/flowers-hamid.mp3",
+          "parent": "blank-paper",
+          "fit": true
+        },
+        {
+          "id": "drawn-trees",
+          "word": "أَشْجَارٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p1/drawn-trees.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/trees.mp3",
+          "parent": "blank-paper",
+          "fit": true
+        },
+        {
+          "id": "drawn-sun",
+          "word": "شَمْسٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p1/drawn-sun.webp",
+          "audio": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1795101600895-6aj1vv.mp3",
+          "parent": "blank-paper",
+          "fit": true
+        },
+        {
+          "id": "drawn-cloud",
+          "word": "سَحَابَةٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p1/drawn-cloud.webp",
+          "audio": "/games/letter-catcher/nature-20261208/audio/cloud.mp3",
+          "parent": "blank-paper",
+          "fit": false
+        },
+        {
+          "id": "maryam",
+          "word": "بِنْتٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p1/maryam.webp",
+          "audio": "/story-audio/maryam-hat/girl.mp3",
+          "parent": "",
+          "fit": false
+        },
+        {
+          "id": "loose-crayons",
+          "word": "أَقْلَامٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p1/loose-crayons.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pencils.mp3",
+          "parent": "wooden-table",
+          "fit": false
+        },
+        {
+          "id": "held-green-crayon",
+          "word": "قَلَمٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p1/held-green-crayon.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pencil.mp3",
+          "parent": "maryam",
+          "fit": false
+        },
+        {
+          "id": "pen-holder",
+          "word": "كُوبٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p1/pen-holder.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/cup.mp3",
+          "parent": "wooden-table",
+          "fit": false
+        },
+        {
+          "id": "holder-crayons",
+          "word": "أَقْلَامٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p1/holder-crayons.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pencils.mp3",
+          "parent": "pen-holder",
+          "fit": false
+        }
+      ]
+    },
+    {
+      "pageNumber": 2,
+      "sourceImage": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/1792483057745-7d3qfy9iehx.jpg",
+      "objectCount": 18,
+      "items": [
+        {
+          "id": "trees",
+          "word": "أَشْجَارٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p2/trees.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/trees.mp3",
+          "parent": "",
+          "fit": true
+        },
+        {
+          "id": "fence",
+          "word": "سِيَاجٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p2/fence.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/fence.mp3",
+          "parent": "",
+          "fit": true
+        },
+        {
+          "id": "grass",
+          "word": "عُشْبٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p2/grass.webp",
+          "audio": "/games/letter-catcher/nature-20261208/audio/grass.mp3",
+          "parent": "",
+          "fit": true
+        },
+        {
+          "id": "left_background_pots",
+          "word": "أُصُصٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p2/left_background_pots.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pots.mp3",
+          "parent": "",
+          "fit": true
+        },
+        {
+          "id": "left_flowering_plants",
+          "word": "أَزْهَارٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p2/left_flowering_plants.webp",
+          "audio": "/story-vocabulary/zaqzouq-20261210/flowers-hamid.mp3",
+          "parent": "left_background_pots",
+          "fit": true
+        },
+        {
+          "id": "background_watering_can",
+          "word": "مِرَشَّةٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p2/background_watering_can.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/watering-can.mp3",
+          "parent": "",
+          "fit": true
+        },
+        {
+          "id": "table",
+          "word": "طَاوِلَةٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p2/table.webp",
+          "audio": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/new-p1-1796651697456-sa0wke.mp3",
+          "parent": "",
+          "fit": true
+        },
+        {
+          "id": "spilled_soil",
+          "word": "تُرَابٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p2/spilled_soil.webp",
+          "audio": "/games/letter-catcher/nature-20261208/audio/soil.mp3",
+          "parent": "table",
+          "fit": true
+        },
+        {
+          "id": "trowel",
+          "word": "مِجْرَفَةٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p2/trowel.webp",
+          "audio": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1795102615051-w0a6jv.mp3",
+          "parent": "table",
+          "fit": true
+        },
+        {
+          "id": "girl",
+          "word": "بِنْتٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p2/girl.webp",
+          "audio": "/story-audio/maryam-hat/girl.mp3",
+          "parent": "",
+          "fit": true
+        },
+        {
+          "id": "pot",
+          "word": "أَصِيصٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p2/pot.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pot.mp3",
+          "parent": "table",
+          "fit": true
+        },
+        {
+          "id": "soil",
+          "word": "تُرَابٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p2/soil.webp",
+          "audio": "/games/letter-catcher/nature-20261208/audio/soil.mp3",
+          "parent": "pot",
+          "fit": true
+        },
+        {
+          "id": "seed",
+          "word": "بَذْرَةٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p2/seed.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/seed.mp3",
+          "parent": "girl",
+          "fit": true
+        },
+        {
+          "id": "left_plant_pot",
+          "word": "أَصِيصٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p2/left_plant_pot.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pot.mp3",
+          "parent": "",
+          "fit": true
+        },
+        {
+          "id": "right_pots",
+          "word": "أُصُصٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p2/right_pots.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pots.mp3",
+          "parent": "",
+          "fit": true
+        },
+        {
+          "id": "left_green_plant",
+          "word": "نَبْتَةٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p2/left_green_plant.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/plant.mp3",
+          "parent": "left_plant_pot",
+          "fit": true
+        },
+        {
+          "id": "right_flowering_plants",
+          "word": "أَزْهَارٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p2/right_flowering_plants.webp",
+          "audio": "/story-vocabulary/zaqzouq-20261210/flowers-hamid.mp3",
+          "parent": "right_pots",
+          "fit": true
+        },
+        {
+          "id": "foreground_watering_can",
+          "word": "مِرَشَّةٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p2/foreground_watering_can.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/watering-can.mp3",
+          "parent": "table",
+          "fit": true
+        }
+      ]
+    },
+    {
+      "pageNumber": 3,
+      "sourceImage": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/1792483235500-3f468y0ekfb.jpg",
+      "objectCount": 18,
+      "items": [
+        {
+          "id": "background_trees",
+          "word": "أَشْجَارٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p3/background_trees.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/trees.mp3",
+          "parent": "",
+          "fit": true
+        },
+        {
+          "id": "fence",
+          "word": "سِيَاجٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p3/fence.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/fence.mp3",
+          "parent": "",
+          "fit": true
+        },
+        {
+          "id": "grass",
+          "word": "عُشْبٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p3/grass.webp",
+          "audio": "/games/letter-catcher/nature-20261208/audio/grass.mp3",
+          "parent": "",
+          "fit": true
+        },
+        {
+          "id": "left_background_pots",
+          "word": "أُصُصٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p3/left_background_pots.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pots.mp3",
+          "parent": "",
+          "fit": true
+        },
+        {
+          "id": "left_flowering_plants",
+          "word": "أَزْهَارٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p3/left_flowering_plants.webp",
+          "audio": "/story-vocabulary/zaqzouq-20261210/flowers-hamid.mp3",
+          "parent": "left_background_pots",
+          "fit": true
+        },
+        {
+          "id": "background_watering_can",
+          "word": "مِرَشَّةٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p3/background_watering_can.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/watering-can.mp3",
+          "parent": "",
+          "fit": true
+        },
+        {
+          "id": "wooden_table",
+          "word": "طَاوِلَةٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p3/wooden_table.webp",
+          "audio": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/new-p1-1796651697456-sa0wke.mp3",
+          "parent": "",
+          "fit": true
+        },
+        {
+          "id": "spilled_soil",
+          "word": "تُرَابٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p3/spilled_soil.webp",
+          "audio": "/games/letter-catcher/nature-20261208/audio/soil.mp3",
+          "parent": "wooden_table",
+          "fit": true
+        },
+        {
+          "id": "girl",
+          "word": "بِنْتٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p3/girl.webp",
+          "audio": "/story-audio/maryam-hat/girl.mp3",
+          "parent": "",
+          "fit": true
+        },
+        {
+          "id": "central_pot",
+          "word": "أَصِيصٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p3/central_pot.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pot.mp3",
+          "parent": "wooden_table",
+          "fit": true
+        },
+        {
+          "id": "soil_surface",
+          "word": "تُرَابٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p3/soil_surface.webp",
+          "audio": "/games/letter-catcher/nature-20261208/audio/soil.mp3",
+          "parent": "central_pot",
+          "fit": true
+        },
+        {
+          "id": "held_watering_can",
+          "word": "مِرَشَّةٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p3/held_watering_can.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/watering-can.mp3",
+          "parent": "girl",
+          "fit": true
+        },
+        {
+          "id": "water_stream",
+          "word": "مَاءٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p3/water_stream.webp",
+          "audio": "/story-vocabulary/maaun.mp3",
+          "parent": "held_watering_can",
+          "fit": true
+        },
+        {
+          "id": "left_front_pot",
+          "word": "أَصِيصٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p3/left_front_pot.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pot.mp3",
+          "parent": "",
+          "fit": true
+        },
+        {
+          "id": "right_foreground_pots",
+          "word": "أُصُصٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p3/right_foreground_pots.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pots.mp3",
+          "parent": "",
+          "fit": true
+        },
+        {
+          "id": "foreground_can_spout",
+          "word": "مِرَشَّةٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p3/foreground_can_spout.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/watering-can.mp3",
+          "parent": "",
+          "fit": true
+        },
+        {
+          "id": "left_foreground_plant",
+          "word": "نَبْتَةٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p3/left_foreground_plant.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/plant.mp3",
+          "parent": "left_front_pot",
+          "fit": true
+        },
+        {
+          "id": "right_flowering_plants",
+          "word": "أَزْهَارٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p3/right_flowering_plants.webp",
+          "audio": "/story-vocabulary/zaqzouq-20261210/flowers-hamid.mp3",
+          "parent": "right_foreground_pots",
+          "fit": true
+        }
+      ]
+    },
+    {
+      "pageNumber": 4,
+      "sourceImage": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/1792483285063-1kbxgdeb00v.jpg",
+      "objectCount": 16,
+      "items": [
+        {
+          "id": "background-trees",
+          "word": "أَشْجَارٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p4/background-trees.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/trees.mp3",
+          "parent": "",
+          "fit": true
+        },
+        {
+          "id": "wooden-fence",
+          "word": "سِيَاجٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p4/wooden-fence.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/fence.mp3",
+          "parent": "",
+          "fit": true
+        },
+        {
+          "id": "grass",
+          "word": "عُشْبٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p4/grass.webp",
+          "audio": "/games/letter-catcher/nature-20261208/audio/grass.mp3",
+          "parent": "",
+          "fit": true
+        },
+        {
+          "id": "left-background-pots",
+          "word": "أُصُصٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p4/left-background-pots.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pots.mp3",
+          "parent": "",
+          "fit": true
+        },
+        {
+          "id": "left-flowering-plants",
+          "word": "أَزْهَارٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p4/left-flowering-plants.webp",
+          "audio": "/story-vocabulary/zaqzouq-20261210/flowers-hamid.mp3",
+          "parent": "left-background-pots",
+          "fit": true
+        },
+        {
+          "id": "rear-watering-can",
+          "word": "مِرَشَّةٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p4/rear-watering-can.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/watering-can.mp3",
+          "parent": "",
+          "fit": true
+        },
+        {
+          "id": "wooden-table",
+          "word": "طَاوِلَةٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p4/wooden-table.webp",
+          "audio": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/new-p1-1796651697456-sa0wke.mp3",
+          "parent": "",
+          "fit": true
+        },
+        {
+          "id": "spilled-soil",
+          "word": "تُرَابٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p4/spilled-soil.webp",
+          "audio": "/games/letter-catcher/nature-20261208/audio/soil.mp3",
+          "parent": "wooden-table",
+          "fit": true
+        },
+        {
+          "id": "sad-maryam",
+          "word": "بِنْتٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p4/sad-maryam.webp",
+          "audio": "/story-audio/maryam-hat/girl.mp3",
+          "parent": "",
+          "fit": true
+        },
+        {
+          "id": "central-pot-empty",
+          "word": "أَصِيصٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p4/central-pot-empty.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pot.mp3",
+          "parent": "wooden-table",
+          "fit": true
+        },
+        {
+          "id": "pot-soil",
+          "word": "تُرَابٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p4/pot-soil.webp",
+          "audio": "/games/letter-catcher/nature-20261208/audio/soil.mp3",
+          "parent": "central-pot-empty",
+          "fit": true
+        },
+        {
+          "id": "left-foreground-pot",
+          "word": "أَصِيصٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p4/left-foreground-pot.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pot.mp3",
+          "parent": "",
+          "fit": true
+        },
+        {
+          "id": "right-pots",
+          "word": "أُصُصٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p4/right-pots.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pots.mp3",
+          "parent": "",
+          "fit": true
+        },
+        {
+          "id": "left-foreground-green-plant",
+          "word": "نَبْتَةٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p4/left-foreground-green-plant.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/plant.mp3",
+          "parent": "left-foreground-pot",
+          "fit": true
+        },
+        {
+          "id": "right-flowering-plants",
+          "word": "أَزْهَارٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p4/right-flowering-plants.webp",
+          "audio": "/story-vocabulary/zaqzouq-20261210/flowers-hamid.mp3",
+          "parent": "right-pots",
+          "fit": true
+        },
+        {
+          "id": "foreground-watering-spout",
+          "word": "مِرَشَّةٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p4/foreground-watering-spout.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/watering-can.mp3",
+          "parent": "",
+          "fit": true
+        }
+      ]
+    },
+    {
+      "pageNumber": 5,
+      "sourceImage": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/1792483333662-mg6m1zd4kp.jpg",
+      "objectCount": 6,
+      "items": [
+        {
+          "id": "left-flower-cluster",
+          "word": "أَزْهَارٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p5/left-flower-cluster.webp",
+          "audio": "/story-vocabulary/zaqzouq-20261210/flowers-hamid.mp3",
+          "parent": "",
+          "fit": false
+        },
+        {
+          "id": "right-flower-cluster",
+          "word": "أَزْهَارٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p5/right-flower-cluster.webp",
+          "audio": "/story-vocabulary/zaqzouq-20261210/flowers-hamid.mp3",
+          "parent": "",
+          "fit": false
+        },
+        {
+          "id": "soil-surface",
+          "word": "تُرَابٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p5/soil-surface.webp",
+          "audio": "/games/letter-catcher/nature-20261208/audio/soil.mp3",
+          "parent": "pot",
+          "fit": false
+        },
+        {
+          "id": "pot",
+          "word": "أَصِيصٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p5/pot.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pot.mp3",
+          "parent": "",
+          "fit": false
+        },
+        {
+          "id": "pebbles",
+          "word": "حِجَارَةٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p5/pebbles.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/stones.mp3",
+          "parent": "soil-surface",
+          "fit": false
+        },
+        {
+          "id": "sprout",
+          "word": "نَبْتَةٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p5/sprout.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/plant.mp3",
+          "parent": "soil-surface",
+          "fit": false
+        }
+      ]
+    },
+    {
+      "pageNumber": 6,
+      "sourceImage": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/stories/pages/1792483386278-8lkb14bq2fx.jpg",
+      "objectCount": 22,
+      "items": [
+        {
+          "id": "background-trees",
+          "word": "أَشْجَارٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p6/background-trees.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/trees.mp3",
+          "parent": "",
+          "fit": true
+        },
+        {
+          "id": "fence",
+          "word": "سِيَاجٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p6/fence.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/fence.mp3",
+          "parent": "",
+          "fit": true
+        },
+        {
+          "id": "grass",
+          "word": "عُشْبٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p6/grass.webp",
+          "audio": "/games/letter-catcher/nature-20261208/audio/grass.mp3",
+          "parent": "",
+          "fit": true
+        },
+        {
+          "id": "left-background-pots",
+          "word": "أُصُصٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p6/left-background-pots.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pots.mp3",
+          "parent": "",
+          "fit": true
+        },
+        {
+          "id": "left-flowering-plants",
+          "word": "أَزْهَارٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p6/left-flowering-plants.webp",
+          "audio": "/story-vocabulary/zaqzouq-20261210/flowers-hamid.mp3",
+          "parent": "left-background-pots",
+          "fit": true
+        },
+        {
+          "id": "wooden-table",
+          "word": "طَاوِلَةٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p6/wooden-table.webp",
+          "audio": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/new-p1-1796651697456-sa0wke.mp3",
+          "parent": "",
+          "fit": true
+        },
+        {
+          "id": "left-foreground-pot",
+          "word": "أَصِيصٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p6/left-foreground-pot.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pot.mp3",
+          "parent": "",
+          "fit": true
+        },
+        {
+          "id": "left-foreground-plant",
+          "word": "نَبْتَةٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p6/left-foreground-plant.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/plant.mp3",
+          "parent": "left-foreground-pot",
+          "fit": true
+        },
+        {
+          "id": "maryam",
+          "word": "بِنْتٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p6/maryam.webp",
+          "audio": "/story-audio/maryam-hat/girl.mp3",
+          "parent": "",
+          "fit": true
+        },
+        {
+          "id": "central-pot",
+          "word": "أَصِيصٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p6/central-pot.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pot.mp3",
+          "parent": "wooden-table",
+          "fit": true
+        },
+        {
+          "id": "soil",
+          "word": "تُرَابٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p6/soil.webp",
+          "audio": "/games/letter-catcher/nature-20261208/audio/soil.mp3",
+          "parent": "central-pot",
+          "fit": true
+        },
+        {
+          "id": "spilled-soil",
+          "word": "تُرَابٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p6/spilled-soil.webp",
+          "audio": "/games/letter-catcher/nature-20261208/audio/soil.mp3",
+          "parent": "wooden-table",
+          "fit": true
+        },
+        {
+          "id": "main-stem-leaves",
+          "word": "نَبْتَةٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p6/main-stem-leaves.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/plant.mp3",
+          "parent": "central-pot",
+          "fit": true
+        },
+        {
+          "id": "main-bloom",
+          "word": "زَهْرَةٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p6/main-bloom.webp",
+          "audio": "/games/letter-catcher/nature-20261208/audio/flower.mp3",
+          "parent": "main-stem-leaves",
+          "fit": true
+        },
+        {
+          "id": "watering-can",
+          "word": "مِرَشَّةٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p6/watering-can.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/watering-can.mp3",
+          "parent": "",
+          "fit": true
+        },
+        {
+          "id": "right-foreground-pots",
+          "word": "أُصُصٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p6/right-foreground-pots.webp",
+          "audio": "/story-vocabulary/maryam-flower-20261211/audio/pots.mp3",
+          "parent": "",
+          "fit": true
+        },
+        {
+          "id": "right-flowering-plants",
+          "word": "أَزْهَارٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p6/right-flowering-plants.webp",
+          "audio": "/story-vocabulary/zaqzouq-20261210/flowers-hamid.mp3",
+          "parent": "right-foreground-pots",
+          "fit": true
+        },
+        {
+          "id": "watch-complete",
+          "word": "سَاعَةٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p6/watch-complete.webp",
+          "audio": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1795103195444-4ttif1.mp3",
+          "parent": "watering-can",
+          "fit": true
+        },
+        {
+          "id": "butterfly-turquoise",
+          "word": "فَرَاشَةٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p6/butterfly-turquoise.webp",
+          "audio": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1796632406581-0ccvwz.mp3",
+          "parent": "",
+          "fit": true
+        },
+        {
+          "id": "butterfly-purple",
+          "word": "فَرَاشَةٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p6/butterfly-purple.webp",
+          "audio": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1796632406581-0ccvwz.mp3",
+          "parent": "",
+          "fit": true
+        },
+        {
+          "id": "butterfly-orange",
+          "word": "فَرَاشَةٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p6/butterfly-orange.webp",
+          "audio": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1796632406581-0ccvwz.mp3",
+          "parent": "",
+          "fit": true
+        },
+        {
+          "id": "butterfly-pink",
+          "word": "فَرَاشَةٌ",
+          "sprite": "/story-vocabulary/maryam-flower-20261211/p6/butterfly-pink.webp",
+          "audio": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1796632406581-0ccvwz.mp3",
+          "parent": "",
+          "fit": true
+        }
+      ]
+    }
+  ],
+  "objectCount": 106,
+  "vocabulary": [
+    {
+      "noun": "سجادة",
+      "word": "سَجَّادَةٌ",
+      "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/new-p1-1796651699258-n7vwzs.mp3",
+      "generated": false
+    },
+    {
+      "noun": "صور",
+      "word": "صُوَرٌ",
+      "audioUrl": "/story-vocabulary/maryam-flower-20261211/audio/pictures.mp3",
+      "generated": true
+    },
+    {
+      "noun": "سبورة",
+      "word": "سَبُّورَةٌ",
+      "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1792394923289-sce8kl.mp3",
+      "generated": false
+    },
+    {
+      "noun": "نافذة",
+      "word": "نَافِذَةٌ",
+      "audioUrl": "/story-vocabulary/naafidhatun.mp3",
+      "generated": false
+    },
+    {
+      "noun": "ستارة",
+      "word": "سِتَارَةٌ",
+      "audioUrl": "/story-vocabulary/maryam-flower-20261211/audio/curtain.mp3",
+      "generated": true
+    },
+    {
+      "noun": "رفوف",
+      "word": "رُفُوفٌ",
+      "audioUrl": "/story-vocabulary/maryam-flower-20261211/audio/shelves.mp3",
+      "generated": true
+    },
+    {
+      "noun": "كتب",
+      "word": "كُتُبٌ",
+      "audioUrl": "/story-vocabulary/maryam-flower-20261211/audio/books.mp3",
+      "generated": true
+    },
+    {
+      "noun": "كوب",
+      "word": "كُوبٌ",
+      "audioUrl": "/story-vocabulary/maryam-flower-20261211/audio/cup.mp3",
+      "generated": true
+    },
+    {
+      "noun": "أقلام",
+      "word": "أَقْلَامٌ",
+      "audioUrl": "/story-vocabulary/maryam-flower-20261211/audio/pencils.mp3",
+      "generated": true
+    },
+    {
+      "noun": "ألعاب",
+      "word": "أَلْعَابٌ",
+      "audioUrl": "/story-vocabulary/maryam-flower-20261211/audio/toys.mp3",
+      "generated": true
+    },
+    {
+      "noun": "سلة",
+      "word": "سَلَّةٌ",
+      "audioUrl": "/story-vocabulary/maryam-flower-20261211/audio/basket.mp3",
+      "generated": true
+    },
+    {
+      "noun": "سرير",
+      "word": "سَرِيرٌ",
+      "audioUrl": "/story-vocabulary/maryam-flower-20261211/audio/bed.mp3",
+      "generated": true
+    },
+    {
+      "noun": "بطانية",
+      "word": "بَطَّانِيَّةٌ",
+      "audioUrl": "/story-vocabulary/maryam-flower-20261211/audio/blanket.mp3",
+      "generated": true
+    },
+    {
+      "noun": "وسادة",
+      "word": "وِسَادَةٌ",
+      "audioUrl": "/story-vocabulary/maryam-flower-20261211/audio/pillow.mp3",
+      "generated": true
+    },
+    {
+      "noun": "كرسي",
+      "word": "كُرْسِيٌّ",
+      "audioUrl": "/story-vocabulary/kursiyyun.mp3",
+      "generated": false
+    },
+    {
+      "noun": "طاولة",
+      "word": "طَاوِلَةٌ",
+      "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/new-p1-1796651697456-sa0wke.mp3",
+      "generated": false
+    },
+    {
+      "noun": "ورقة",
+      "word": "وَرَقَةٌ",
+      "audioUrl": "/story-vocabulary/maryam-flower-20261211/audio/paper.mp3",
+      "generated": true
+    },
+    {
+      "noun": "أزهار",
+      "word": "أَزْهَارٌ",
+      "audioUrl": "/story-vocabulary/zaqzouq-20261210/flowers-hamid.mp3",
+      "generated": false
+    },
+    {
+      "noun": "أشجار",
+      "word": "أَشْجَارٌ",
+      "audioUrl": "/story-vocabulary/maryam-flower-20261211/audio/trees.mp3",
+      "generated": true
+    },
+    {
+      "noun": "شمس",
+      "word": "شَمْسٌ",
+      "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1795101600895-6aj1vv.mp3",
+      "generated": false
+    },
+    {
+      "noun": "سحابة",
+      "word": "سَحَابَةٌ",
+      "audioUrl": "/games/letter-catcher/nature-20261208/audio/cloud.mp3",
+      "generated": false
+    },
+    {
+      "noun": "بنت",
+      "word": "بِنْتٌ",
+      "audioUrl": "/story-audio/maryam-hat/girl.mp3",
+      "generated": false
+    },
+    {
+      "noun": "قلم",
+      "word": "قَلَمٌ",
+      "audioUrl": "/story-vocabulary/maryam-flower-20261211/audio/pencil.mp3",
+      "generated": true
+    },
+    {
+      "noun": "سياج",
+      "word": "سِيَاجٌ",
+      "audioUrl": "/story-vocabulary/maryam-flower-20261211/audio/fence.mp3",
+      "generated": true
+    },
+    {
+      "noun": "عشب",
+      "word": "عُشْبٌ",
+      "audioUrl": "/games/letter-catcher/nature-20261208/audio/grass.mp3",
+      "generated": false
+    },
+    {
+      "noun": "أصص",
+      "word": "أُصُصٌ",
+      "audioUrl": "/story-vocabulary/maryam-flower-20261211/audio/pots.mp3",
+      "generated": true
+    },
+    {
+      "noun": "مرشة",
+      "word": "مِرَشَّةٌ",
+      "audioUrl": "/story-vocabulary/maryam-flower-20261211/audio/watering-can.mp3",
+      "generated": true
+    },
+    {
+      "noun": "تراب",
+      "word": "تُرَابٌ",
+      "audioUrl": "/games/letter-catcher/nature-20261208/audio/soil.mp3",
+      "generated": false
+    },
+    {
+      "noun": "مجرفة",
+      "word": "مِجْرَفَةٌ",
+      "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1795102615051-w0a6jv.mp3",
+      "generated": false
+    },
+    {
+      "noun": "أصيص",
+      "word": "أَصِيصٌ",
+      "audioUrl": "/story-vocabulary/maryam-flower-20261211/audio/pot.mp3",
+      "generated": true
+    },
+    {
+      "noun": "بذرة",
+      "word": "بَذْرَةٌ",
+      "audioUrl": "/story-vocabulary/maryam-flower-20261211/audio/seed.mp3",
+      "generated": true
+    },
+    {
+      "noun": "نبتة",
+      "word": "نَبْتَةٌ",
+      "audioUrl": "/story-vocabulary/maryam-flower-20261211/audio/plant.mp3",
+      "generated": true
+    },
+    {
+      "noun": "ماء",
+      "word": "مَاءٌ",
+      "audioUrl": "/story-vocabulary/maaun.mp3",
+      "generated": false
+    },
+    {
+      "noun": "حجارة",
+      "word": "حِجَارَةٌ",
+      "audioUrl": "/story-vocabulary/maryam-flower-20261211/audio/stones.mp3",
+      "generated": true
+    },
+    {
+      "noun": "زهرة",
+      "word": "زَهْرَةٌ",
+      "audioUrl": "/games/letter-catcher/nature-20261208/audio/flower.mp3",
+      "generated": false
+    },
+    {
+      "noun": "ساعة",
+      "word": "سَاعَةٌ",
+      "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1795103195444-4ttif1.mp3",
+      "generated": false
+    },
+    {
+      "noun": "فراشة",
+      "word": "فَرَاشَةٌ",
+      "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1796632406581-0ccvwz.mp3",
+      "generated": false
+    }
+  ],
+  "audioNote": "21 new Hamid Eleven v4 recordings; batch split using verified silence boundaries, not a phonetic/listening audit. Existing approved recordings retained. Six original narrative tracks unchanged.",
+  "assets": [
+    {
+      "page": 1,
+      "id": "clean-background",
+      "role": "background",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 0,
+        "y": 0,
+        "width": 1408,
+        "height": 768
+      },
+      "target": {
+        "x": 50,
+        "y": 50,
+        "width": 100,
+        "height": 100,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 0,
+      "parent": null,
+      "sha256": "1861c64129f74b9dc371f9c80d9e96fbb09ff93ac17cffe68b249945274c3c06"
+    },
+    {
+      "page": 1,
+      "id": "room-rug",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 0,
+        "y": 620,
+        "width": 108,
+        "height": 133
+      },
+      "target": {
+        "x": 4.43892,
+        "y": 88.085938,
+        "width": 8.877841,
+        "height": 19.921875,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 2,
+      "parent": null,
+      "sha256": "5291098a5eae36c2b9f945b3ab8f677e1da58e6c4d246352048d54c0d106bbd0"
+    },
+    {
+      "page": 1,
+      "id": "wall-pictures",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 627,
+        "y": 8,
+        "width": 364,
+        "height": 234
+      },
+      "target": {
+        "x": 58.522727,
+        "y": 13.476562,
+        "width": 23.295455,
+        "height": 26.953125,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 3,
+      "parent": null,
+      "sha256": "9c2f497887692b2f500716ef2a77dd75030341b89fa2811e0f4a44fc3f2f5bca"
+    },
+    {
+      "page": 1,
+      "id": "chalkboard",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 279,
+        "y": 48,
+        "width": 340,
+        "height": 247
+      },
+      "target": {
+        "x": 33.771307,
+        "y": 17.96875,
+        "width": 21.377841,
+        "height": 29.166667,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 4,
+      "parent": null,
+      "sha256": "e506cadf48f575599a12715676f526bfc90a0d6798eba4c3b45551fd653a01df"
+    },
+    {
+      "page": 1,
+      "id": "window",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 1072,
+        "y": 0,
+        "width": 336,
+        "height": 475
+      },
+      "target": {
+        "x": 87.855114,
+        "y": 30.924479,
+        "width": 24.289773,
+        "height": 61.848958,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 5,
+      "parent": null,
+      "sha256": "b44a849706add5d0bbb478424c1e83522ea661af5661034d9c82988f4ade1c44"
+    },
+    {
+      "page": 1,
+      "id": "curtains",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 979,
+        "y": 0,
+        "width": 429,
+        "height": 540
+      },
+      "target": {
+        "x": 85.120739,
+        "y": 32.747396,
+        "width": 29.758523,
+        "height": 65.494792,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 6,
+      "parent": "window",
+      "sha256": "a26012124d7f9d896b38d6b5cfdc6b916e014a24c444f5b13816b90f1cd443be"
+    },
+    {
+      "page": 1,
+      "id": "bookshelf-body",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 0,
+        "y": 0,
+        "width": 259,
+        "height": 562
+      },
+      "target": {
+        "x": 9.90767,
+        "y": 36.653646,
+        "width": 19.815341,
+        "height": 73.307292,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 10,
+      "parent": null,
+      "sha256": "e89dad2b91832be75ebd8ac3fe42f745cab20f972effba79c9106d7e45b6b320"
+    },
+    {
+      "page": 1,
+      "id": "books",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 6,
+        "y": 7,
+        "width": 230,
+        "height": 566
+      },
+      "target": {
+        "x": 8.522727,
+        "y": 33.984375,
+        "width": 17.045455,
+        "height": 67.96875,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 12,
+      "parent": "bookshelf-body",
+      "sha256": "41705c8512e3a04cf3aa6a49f961caae74afbb11c48940e0a54691a48a136e71"
+    },
+    {
+      "page": 1,
+      "id": "shelf-stationery-cup",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 105,
+        "y": 264,
+        "width": 58,
+        "height": 58
+      },
+      "target": {
+        "x": 9.552556818181818,
+        "y": 36.458333333333336,
+        "width": 3.4801136363636362,
+        "height": 5.729166666666667,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 13,
+      "parent": "bookshelf-body",
+      "sha256": "c74bc5e4a7ac73d08eb94d9efe20065e104a18af4c1903bc6f7f47106251d7c1"
+    },
+    {
+      "page": 1,
+      "id": "shelf-stationery-crayons",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 105,
+        "y": 226,
+        "width": 61,
+        "height": 53
+      },
+      "target": {
+        "x": 9.481534090909092,
+        "y": 32.161458333333336,
+        "width": 3.90625,
+        "height": 4.947916666666667,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 14,
+      "parent": "shelf-stationery-cup",
+      "sha256": "3b575cf57dc9289aff15ad379a8aceeacbb6294e4fd71956270d8556675a4fd0"
+    },
+    {
+      "page": 1,
+      "id": "toys",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 0,
+        "y": 4,
+        "width": 270,
+        "height": 624
+      },
+      "target": {
+        "x": 9.019886,
+        "y": 37.044271,
+        "width": 18.039773,
+        "height": 73.567708,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 14,
+      "parent": "bookshelf-body",
+      "sha256": "727ad285a04487d650f1f156e1d91224bea404968c95df34e66000d8bccb649c"
+    },
+    {
+      "page": 1,
+      "id": "shelf-basket",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 9,
+        "y": 451,
+        "width": 116,
+        "height": 88
+      },
+      "target": {
+        "x": 4.190341,
+        "y": 62.890625,
+        "width": 8.096591,
+        "height": 10.416667,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 15,
+      "parent": "bookshelf-body",
+      "sha256": "cc9f608b46e0647211e065a0a7cd2c0718e4891dcb3bc5c5243fcceb102410ab"
+    },
+    {
+      "page": 1,
+      "id": "bed-frame",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 242,
+        "y": 239,
+        "width": 739,
+        "height": 354
+      },
+      "target": {
+        "x": 44.566761,
+        "y": 54.296875,
+        "width": 54.190341,
+        "height": 44.791667,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 15,
+      "parent": null,
+      "sha256": "8a497cd33a7bcf9dc9212e6607dd6a154342e4e69f5bfad8c480dd019cd5cc28"
+    },
+    {
+      "page": 1,
+      "id": "patchwork-blanket",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 267,
+        "y": 365,
+        "width": 574,
+        "height": 204
+      },
+      "target": {
+        "x": 40.589489,
+        "y": 60.742188,
+        "width": 41.690341,
+        "height": 26.432292,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 16,
+      "parent": "bed-frame",
+      "sha256": "3e6526bb17e090c170b938f8ab2ce8301f042ff81e2f370704741be1b2f8ebce"
+    },
+    {
+      "page": 1,
+      "id": "pillow",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 804,
+        "y": 339,
+        "width": 165,
+        "height": 79
+      },
+      "target": {
+        "x": 63.600852,
+        "y": 47.526042,
+        "width": 11.150568,
+        "height": 9.375,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 17,
+      "parent": "bed-frame",
+      "sha256": "2c1585401b29a8b70480b5b1d3fff871c6a459936ed139f558ea7af006c0d4b8"
+    },
+    {
+      "page": 1,
+      "id": "chair",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 472,
+        "y": 318,
+        "width": 382,
+        "height": 272
+      },
+      "target": {
+        "x": 47.08806818181818,
+        "y": 58.984375,
+        "width": 26.84659090909091,
+        "height": 33.072916666666664,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 25,
+      "parent": null,
+      "sha256": "1384fb03aaf0a3f27c43426f8f4fa7c15780029abae57f50e5a5139bb7a163d9"
+    },
+    {
+      "page": 1,
+      "id": "wooden-table",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 0,
+        "y": 539,
+        "width": 1408,
+        "height": 229
+      },
+      "target": {
+        "x": 50,
+        "y": 85.09114583333333,
+        "width": 100,
+        "height": 29.817708333333332,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 30,
+      "parent": null,
+      "sha256": "8c67ce1973b19e741c48fb0bccac0259aba182d7b1db61b6610dd0b0046d3e50"
+    },
+    {
+      "page": 1,
+      "id": "blank-paper",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 452,
+        "y": 565,
+        "width": 753,
+        "height": 183
+      },
+      "target": {
+        "x": 58.87784090909091,
+        "y": 85.41666666666667,
+        "width": 53.40909090909091,
+        "height": 23.697916666666668,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 40,
+      "parent": "wooden-table",
+      "sha256": "3e750a6578acdf78073bab3547ee2a4937e21657a35c7ffc0cd9a4af4727e583"
+    },
+    {
+      "page": 1,
+      "id": "drawn-flowers",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 251,
+        "y": 214,
+        "width": 907,
+        "height": 451
+      },
+      "target": {
+        "x": 48.4375,
+        "y": 84.11458333333333,
+        "width": 26.704545454545453,
+        "height": 15.104166666666666,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 45,
+      "parent": "blank-paper",
+      "sha256": "c9d9d14ffd25eb64bad7c9e925a3b481746120f4bcd9f013e58ac093abf061cc"
+    },
+    {
+      "page": 1,
+      "id": "drawn-trees",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 132,
+        "y": 193,
+        "width": 1085,
+        "height": 496
+      },
+      "target": {
+        "x": 56.21448863636363,
+        "y": 84.50520833333333,
+        "width": 38.84943181818182,
+        "height": 19.791666666666668,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 45,
+      "parent": "blank-paper",
+      "sha256": "9583e902549ec79086129851776e53014366ecba8c6641743e5361d95db8e5e2"
+    },
+    {
+      "page": 1,
+      "id": "drawn-sun",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 491,
+        "y": 218,
+        "width": 412,
+        "height": 309
+      },
+      "target": {
+        "x": 76.52698863636364,
+        "y": 87.109375,
+        "width": 9.446022727272727,
+        "height": 6.770833333333333,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 45,
+      "parent": "blank-paper",
+      "sha256": "35a162c92524a93c2031c2b74ed9b4a210440a0ab6d4967b19a1a35ccbdbc3d5"
+    },
+    {
+      "page": 1,
+      "id": "drawn-cloud",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 897,
+        "y": 670,
+        "width": 100,
+        "height": 29
+      },
+      "target": {
+        "x": 67.40056818181819,
+        "y": 89.453125,
+        "width": 6.818181818181818,
+        "height": 3.6458333333333335,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 45,
+      "parent": "blank-paper",
+      "sha256": "f08cef824b9bb60c9d756670a45d1d7f529d15e37151bd92bf90fa14a1842fce"
+    },
+    {
+      "page": 1,
+      "id": "maryam",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 540,
+        "y": 90,
+        "width": 396,
+        "height": 517
+      },
+      "target": {
+        "x": 52.45028409090909,
+        "y": 45.182291666666664,
+        "width": 28.338068181818183,
+        "height": 66.66666666666667,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 50,
+      "parent": null,
+      "sha256": "f329dcb88ac71237353c23a4012dbca6fa999eddf0518cf2e06a3573906d703c"
+    },
+    {
+      "page": 1,
+      "id": "loose-crayons",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 333,
+        "y": 569,
+        "width": 944,
+        "height": 174
+      },
+      "target": {
+        "x": 57.421875,
+        "y": 84.89583333333333,
+        "width": 66.97443181818181,
+        "height": 21.614583333333332,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 50,
+      "parent": "wooden-table",
+      "sha256": "766a33003123def4fe991e58bc87540aaf831e591c1cd207dac34abbdf788a45"
+    },
+    {
+      "page": 1,
+      "id": "held-green-crayon",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 646,
+        "y": 488,
+        "width": 102,
+        "height": 132
+      },
+      "target": {
+        "x": 49.21875,
+        "y": 71.54947916666667,
+        "width": 6.392045454545454,
+        "height": 15.494791666666666,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 55,
+      "parent": "maryam",
+      "sha256": "b3e9cf00fc9d4b666e9dd6157f12164176db01b964aa90dc6833e5c59739e4ce"
+    },
+    {
+      "page": 1,
+      "id": "pen-holder",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 1322,
+        "y": 495,
+        "width": 86,
+        "height": 229
+      },
+      "target": {
+        "x": 96.91051136363636,
+        "y": 79.42708333333333,
+        "width": 6.1789772727272725,
+        "height": 29.947916666666668,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 60,
+      "parent": "wooden-table",
+      "sha256": "8a59972ef9d33ef309a444d01918e4065f973dfc090e50339f3da69cc6642ac7"
+    },
+    {
+      "page": 1,
+      "id": "holder-crayons",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 1322,
+        "y": 376,
+        "width": 86,
+        "height": 131
+      },
+      "target": {
+        "x": 96.91051136363636,
+        "y": 58.268229166666664,
+        "width": 6.1789772727272725,
+        "height": 19.661458333333332,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 61,
+      "parent": "pen-holder",
+      "sha256": "b900bd272ca466737dce7f239bac99eb62c56f1d2179a8a2860da8b5830e0fb4"
+    },
+    {
+      "page": 2,
+      "id": "background",
+      "role": "background",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 0,
+        "y": 0,
+        "width": 1407,
+        "height": 768
+      },
+      "target": {
+        "x": 50,
+        "y": 50,
+        "width": 100,
+        "height": 100,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 0,
+      "parent": null,
+      "sha256": "02fc29fc3484a05059857ada00e4f73eec22643608e2158e8b3148a13f800250"
+    },
+    {
+      "page": 2,
+      "id": "trees",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 8,
+        "y": 0,
+        "width": 1399,
+        "height": 277
+      },
+      "target": {
+        "x": 50,
+        "y": 26.36719,
+        "width": 100,
+        "height": 52.73438,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 1,
+      "parent": null,
+      "sha256": "1210ee278b5c2245d4df477a4800d2796ee897fe7afcefd5955d62a043ef56e0"
+    },
+    {
+      "page": 2,
+      "id": "fence",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 0,
+        "y": 70,
+        "width": 1400,
+        "height": 350
+      },
+      "target": {
+        "x": 50,
+        "y": 34.04948,
+        "width": 100,
+        "height": 47.52604,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 2,
+      "parent": null,
+      "sha256": "85b839a8ed23af67914b4aa62fa99751a8939518bbe091816e8157c0a0bd09d6"
+    },
+    {
+      "page": 2,
+      "id": "grass",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 33,
+        "y": 542,
+        "width": 1342,
+        "height": 151
+      },
+      "target": {
+        "x": 50,
+        "y": 78.77605,
+        "width": 100,
+        "height": 16.66667,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 3,
+      "parent": null,
+      "sha256": "1182ef8bbe3c8651fc9129a889a54c8f675308eaa55cdeeec5795be064c0ce0e"
+    },
+    {
+      "page": 2,
+      "id": "left_background_pots",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 53,
+        "y": 499,
+        "width": 407,
+        "height": 152
+      },
+      "target": {
+        "x": 18.12366,
+        "y": 73.63281,
+        "width": 27.71855,
+        "height": 18.61979,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 5,
+      "parent": null,
+      "sha256": "86b2fa974083d6587ecdf86029b8b0c64129c4c1f1e8486fe5102138e8aafbd7"
+    },
+    {
+      "page": 2,
+      "id": "left_flowering_plants",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 0,
+        "y": 254,
+        "width": 578,
+        "height": 320
+      },
+      "target": {
+        "x": 17.55508,
+        "y": 53.97136,
+        "width": 35.11016,
+        "height": 43.88021,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 6,
+      "parent": "left_background_pots",
+      "sha256": "0a507b2bae759f588713e10990da193b09d27fe6ba73f757e59e3cb669e3c545"
+    },
+    {
+      "page": 2,
+      "id": "background_watering_can",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 1062,
+        "y": 546,
+        "width": 175,
+        "height": 117
+      },
+      "target": {
+        "x": 81.62757,
+        "y": 78.45052,
+        "width": 12.86425,
+        "height": 14.45313,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 7,
+      "parent": null,
+      "sha256": "6bf2e3a5f52f2f16b746dd40fd15175bec138cbc4b376389ddabc0c89ff31cd9"
+    },
+    {
+      "page": 2,
+      "id": "table",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 0,
+        "y": 662,
+        "width": 1407,
+        "height": 106
+      },
+      "target": {
+        "x": 50,
+        "y": 91.92708,
+        "width": 100,
+        "height": 16.14583,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 20,
+      "parent": null,
+      "sha256": "c19a5ad35ff63c3c7732946c7c249bbf6958a55617e9b0b0fdd7e96d6fedb57f"
+    },
+    {
+      "page": 2,
+      "id": "spilled_soil",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 325,
+        "y": 689,
+        "width": 720,
+        "height": 75
+      },
+      "target": {
+        "x": 50.92395,
+        "y": 94.79167,
+        "width": 52.94954,
+        "height": 10.41667,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 21,
+      "parent": "table",
+      "sha256": "3a123a69f60570c8bb9eaeba66c35467dc8074ffbcb6392fa3da0870f6d5c7df"
+    },
+    {
+      "page": 2,
+      "id": "trowel",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 378,
+        "y": 632,
+        "width": 99,
+        "height": 119
+      },
+      "target": {
+        "x": 30.52594,
+        "y": 90.23438,
+        "width": 6.75195,
+        "height": 16.40625,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 24,
+      "parent": "table",
+      "sha256": "22121b8e3d308f845d8e159b7f568829fdd532aa55af276f44fc539f0a9994ac"
+    },
+    {
+      "page": 2,
+      "id": "girl",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 531,
+        "y": 0,
+        "width": 512,
+        "height": 676
+      },
+      "target": {
+        "x": 55.75693,
+        "y": 43.42448,
+        "width": 36.31841,
+        "height": 86.84896,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 25,
+      "parent": null,
+      "sha256": "87ea8561b976f7a7955c415b75c19dc8bd1e799794984cd2065de9d4985e9680"
+    },
+    {
+      "page": 2,
+      "id": "pot",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 520,
+        "y": 455,
+        "width": 391,
+        "height": 313
+      },
+      "target": {
+        "x": 50.95949,
+        "y": 80.01302,
+        "width": 27.29211,
+        "height": 39.97396,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 30,
+      "parent": "table",
+      "sha256": "b15cfde0f9ccffc5d27ad2f00958bb1c37a430db3262160e8196a8c437c49daf"
+    },
+    {
+      "page": 2,
+      "id": "soil",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 557,
+        "y": 474,
+        "width": 295,
+        "height": 46
+      },
+      "target": {
+        "x": 50.88842,
+        "y": 64.97397,
+        "width": 23.45416,
+        "height": 5.72917,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 31,
+      "parent": "pot",
+      "sha256": "c5af8e81f8ce9baba008ed8b861e410e5c0f4dcfb6240ed6143ac3874d2df51a"
+    },
+    {
+      "page": 2,
+      "id": "seed",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 696,
+        "y": 435,
+        "width": 35,
+        "height": 35
+      },
+      "target": {
+        "x": 50.67519,
+        "y": 59.24479,
+        "width": 1.99005,
+        "height": 4.42708,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 45,
+      "parent": "girl",
+      "sha256": "db9a1c4b9c8eb850d966001796c614724eb14be3e0035c515b312178709530e6"
+    },
+    {
+      "page": 2,
+      "id": "left_plant_pot",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 0,
+        "y": 698,
+        "width": 172,
+        "height": 70
+      },
+      "target": {
+        "x": 6.75195,
+        "y": 93.88021,
+        "width": 13.50391,
+        "height": 12.23958,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 50,
+      "parent": null,
+      "sha256": "a44d42b5ac5ce5cffe289a66d7a41d08c92bd379aec516f994d7fcfc384a508a"
+    },
+    {
+      "page": 2,
+      "id": "right_pots",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 1066,
+        "y": 503,
+        "width": 341,
+        "height": 265
+      },
+      "target": {
+        "x": 87.6688,
+        "y": 82.48698,
+        "width": 24.6624,
+        "height": 35.02604,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 50,
+      "parent": null,
+      "sha256": "329549d97fdc44085c60c35dd552c446841fe77c2ad49799c61f9407b3af5515"
+    },
+    {
+      "page": 2,
+      "id": "left_green_plant",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 0,
+        "y": 476,
+        "width": 317,
+        "height": 292
+      },
+      "target": {
+        "x": 11.12295,
+        "y": 80.92448,
+        "width": 22.24591,
+        "height": 38.15104,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 55,
+      "parent": "left_plant_pot",
+      "sha256": "360149370ca00750033cec85ec003348021852cee98a7a30f81d022ce4330d5f"
+    },
+    {
+      "page": 2,
+      "id": "right_flowering_plants",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 1037,
+        "y": 248,
+        "width": 370,
+        "height": 432
+      },
+      "target": {
+        "x": 87.17128,
+        "y": 61.78386,
+        "width": 25.65743,
+        "height": 59.50521,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 55,
+      "parent": "right_pots",
+      "sha256": "29774b4725aaf07e1661233eef0a0c1797ecc0d7eb2d6630014ee2711b3c5454"
+    },
+    {
+      "page": 2,
+      "id": "foreground_watering_can",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 1126,
+        "y": 684,
+        "width": 118,
+        "height": 84
+      },
+      "target": {
+        "x": 83.72424,
+        "y": 94.72657,
+        "width": 7.53376,
+        "height": 10.54688,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 60,
+      "parent": "table",
+      "sha256": "21a80e84944090f5a0d032f56d38265304720d125687284e93a6a7806a644541"
+    },
+    {
+      "page": 3,
+      "id": "clean_background",
+      "role": "background",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 0,
+        "y": 0,
+        "width": 1408,
+        "height": 768
+      },
+      "target": {
+        "x": 50,
+        "y": 50,
+        "width": 100,
+        "height": 100,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 0,
+      "parent": null,
+      "sha256": "fd0d2bcadcd4cdb75fc9c6bd66dc85cbc874058b1e0670e04c83fa3bce9f9344"
+    },
+    {
+      "page": 3,
+      "id": "background_trees",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 0,
+        "y": 0,
+        "width": 1408,
+        "height": 417
+      },
+      "target": {
+        "x": 50,
+        "y": 27.73438,
+        "width": 100,
+        "height": 55.46875,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 1,
+      "parent": null,
+      "sha256": "a6db32239eb907e13f6a7fdf19532d05d28f79a77c5d1f49e42fbdb87d6cc40b"
+    },
+    {
+      "page": 3,
+      "id": "fence",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 0,
+        "y": 80,
+        "width": 1408,
+        "height": 406
+      },
+      "target": {
+        "x": 50,
+        "y": 36.19792,
+        "width": 100,
+        "height": 52.34375,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 2,
+      "parent": null,
+      "sha256": "57285085bb6e9d17ff889909872c44f0b2c3918f2683eada560569f09393f820"
+    },
+    {
+      "page": 3,
+      "id": "grass",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 0,
+        "y": 523,
+        "width": 1408,
+        "height": 245
+      },
+      "target": {
+        "x": 50,
+        "y": 81.83594,
+        "width": 100,
+        "height": 36.32812,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 3,
+      "parent": null,
+      "sha256": "a9f38a386eba8fec5bfb73d4577343fa566be6eacbc342041e89f3a6a51d6064"
+    },
+    {
+      "page": 3,
+      "id": "left_background_pots",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 9,
+        "y": 483,
+        "width": 457,
+        "height": 202
+      },
+      "target": {
+        "x": 17.57812,
+        "y": 73.30729,
+        "width": 29.0483,
+        "height": 21.61458,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 5,
+      "parent": null,
+      "sha256": "f688435a5d919e3f7c83db1429a2753fb159bda1dbdd6c8a2b10e54a4f7877ca"
+    },
+    {
+      "page": 3,
+      "id": "left_flowering_plants",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 0,
+        "y": 189,
+        "width": 540,
+        "height": 397
+      },
+      "target": {
+        "x": 16.97443,
+        "y": 51.5625,
+        "width": 33.94886,
+        "height": 49.73958,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 6,
+      "parent": "left_background_pots",
+      "sha256": "dbdd60b799f2f943c9f8c502b670c161f672208e4393dcaef89c3aa49a5bdc99"
+    },
+    {
+      "page": 3,
+      "id": "background_watering_can",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 1063,
+        "y": 545,
+        "width": 176,
+        "height": 119
+      },
+      "target": {
+        "x": 82.03125,
+        "y": 78.25521,
+        "width": 11.78977,
+        "height": 15.625,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 7,
+      "parent": null,
+      "sha256": "ed8154ce65692fd135d3140ca86c8d9c5703f44a1a2a599f5814fa4ed4d0c4bf"
+    },
+    {
+      "page": 3,
+      "id": "wooden_table",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 173,
+        "y": 647,
+        "width": 1235,
+        "height": 121
+      },
+      "target": {
+        "x": 56.17898,
+        "y": 91.99219,
+        "width": 87.64205,
+        "height": 16.01562,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 20,
+      "parent": null,
+      "sha256": "e03a9058a9d76e6f3d4ec25db7dd48904ed1d4752b1dcd0671f51b70851105e0"
+    },
+    {
+      "page": 3,
+      "id": "spilled_soil",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 325,
+        "y": 690,
+        "width": 721,
+        "height": 78
+      },
+      "target": {
+        "x": 50.74574,
+        "y": 94.79167,
+        "width": 54.75852,
+        "height": 10.41667,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 21,
+      "parent": "wooden_table",
+      "sha256": "d0bb26fe59ffe49a7d87983d7fb3ca6bd5f2ba9355249f6720f66a672f4c181b"
+    },
+    {
+      "page": 3,
+      "id": "girl",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 504,
+        "y": 0,
+        "width": 541,
+        "height": 694
+      },
+      "target": {
+        "x": 55.0071,
+        "y": 43.42448,
+        "width": 37.99716,
+        "height": 86.84896,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 25,
+      "parent": null,
+      "sha256": "9dd6b9224b2b7f68b7c0024653e8d4a993abc57357376e187774916b3d91ee80"
+    },
+    {
+      "page": 3,
+      "id": "central_pot",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 523,
+        "y": 455,
+        "width": 387,
+        "height": 312
+      },
+      "target": {
+        "x": 50.99432,
+        "y": 79.7526,
+        "width": 27.27273,
+        "height": 39.97396,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 30,
+      "parent": "wooden_table",
+      "sha256": "84b8bfe0fc2dea6784e689efab37832e41be6eb86c38af27cac4e5a34638d6c1"
+    },
+    {
+      "page": 3,
+      "id": "soil_surface",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 548,
+        "y": 475,
+        "width": 317,
+        "height": 48
+      },
+      "target": {
+        "x": 51.17188,
+        "y": 64.71354,
+        "width": 23.93466,
+        "height": 5.20833,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 31,
+      "parent": "central_pot",
+      "sha256": "5f9179b98998aed4b3048d08c781576f44c18e508d420916be33e97797496347"
+    },
+    {
+      "page": 3,
+      "id": "held_watering_can",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 488,
+        "y": 287,
+        "width": 192,
+        "height": 197
+      },
+      "target": {
+        "x": 42.57812,
+        "y": 49.34896,
+        "width": 11.8608,
+        "height": 22.65625,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 45,
+      "parent": "girl",
+      "sha256": "7f122c6891c0647992121d7fb245b8b9ddbe1e6234ba9f9f9d4365781a2b8010"
+    },
+    {
+      "page": 3,
+      "id": "water_stream",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 629,
+        "y": 434,
+        "width": 47,
+        "height": 97
+      },
+      "target": {
+        "x": 48.4375,
+        "y": 62.30469,
+        "width": 2.13068,
+        "height": 9.24479,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 46,
+      "parent": "held_watering_can",
+      "sha256": "d1e37920712c88c720663294f77d4d8667ac3c8c08f203d3bbef0aea8b2562de"
+    },
+    {
+      "page": 3,
+      "id": "left_front_pot",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 0,
+        "y": 649,
+        "width": 219,
+        "height": 119
+      },
+      "target": {
+        "x": 8.1321,
+        "y": 91.99219,
+        "width": 16.2642,
+        "height": 16.01562,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 50,
+      "parent": null,
+      "sha256": "640ff49b1f13408ea79891e77168ae2a17be0ff887ca1e33e0651a9d9db68610"
+    },
+    {
+      "page": 3,
+      "id": "right_foreground_pots",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 1064,
+        "y": 498,
+        "width": 344,
+        "height": 270
+      },
+      "target": {
+        "x": 87.71307,
+        "y": 81.83594,
+        "width": 24.57386,
+        "height": 36.32812,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 50,
+      "parent": null,
+      "sha256": "c10fe342cefcf357472aa2ac9f97e7ca8b153b14652af596ea17adffcc2b8fe0"
+    },
+    {
+      "page": 3,
+      "id": "foreground_can_spout",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 1128,
+        "y": 686,
+        "width": 120,
+        "height": 82
+      },
+      "target": {
+        "x": 84.375,
+        "y": 94.59635,
+        "width": 8.52273,
+        "height": 10.80729,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 51,
+      "parent": null,
+      "sha256": "2e89370ebd1fa5d6d2cd2f4c36fc3ff130c1e8d1f58b2bfffc6ecd23ca5568bc"
+    },
+    {
+      "page": 3,
+      "id": "left_foreground_plant",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 0,
+        "y": 479,
+        "width": 320,
+        "height": 289
+      },
+      "target": {
+        "x": 11.2571,
+        "y": 81.05469,
+        "width": 22.5142,
+        "height": 37.89062,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 55,
+      "parent": "left_front_pot",
+      "sha256": "2d2f33cf1745cb80a859d9404f3092a85df52fddfeff4fa8311c419bf4526bef"
+    },
+    {
+      "page": 3,
+      "id": "right_flowering_plants",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 1017,
+        "y": 244,
+        "width": 391,
+        "height": 457
+      },
+      "target": {
+        "x": 86.8608,
+        "y": 61.58854,
+        "width": 26.27841,
+        "height": 59.63542,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 55,
+      "parent": "right_foreground_pots",
+      "sha256": "ca509c8528c61a3b229a1aadf925a524277654ff1bb1f8a60409ae21fc046533"
+    },
+    {
+      "page": 4,
+      "id": "clean-background",
+      "role": "background",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 0,
+        "y": 0,
+        "width": 1408,
+        "height": 768
+      },
+      "target": {
+        "x": 50,
+        "y": 50,
+        "width": 100,
+        "height": 100,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 0,
+      "parent": null,
+      "sha256": "967c2bae003c6bfbdd16d4d7ce9c5ca22cc9c1bd132b76f6f9f77bfd0635b174"
+    },
+    {
+      "page": 4,
+      "id": "background-trees",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 203,
+        "y": 0,
+        "width": 1205,
+        "height": 337
+      },
+      "target": {
+        "x": 58.4872,
+        "y": 21.875,
+        "width": 83.0256,
+        "height": 43.75,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 1,
+      "parent": null,
+      "sha256": "ce4cbd3a12601158e30fc079a4b8f8dddb3a033058260998da5a5fea9350f8ab"
+    },
+    {
+      "page": 4,
+      "id": "wooden-fence",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 0,
+        "y": 83,
+        "width": 1406,
+        "height": 400
+      },
+      "target": {
+        "x": 50,
+        "y": 37.0443,
+        "width": 100,
+        "height": 54.8177,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 2,
+      "parent": null,
+      "sha256": "278882f3ee34d7eed2fce5c09b5fbfbec244b3fa8c6c20d22f9b06b882deb39e"
+    },
+    {
+      "page": 4,
+      "id": "grass",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 0,
+        "y": 540,
+        "width": 1408,
+        "height": 228
+      },
+      "target": {
+        "x": 50,
+        "y": 82.2266,
+        "width": 100,
+        "height": 35.5469,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 3,
+      "parent": null,
+      "sha256": "dddc7fc2d5988bf53b884cc8236b250f87bbbc947e84a604c09ffc33bb9c6271"
+    },
+    {
+      "page": 4,
+      "id": "left-background-pots",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 38,
+        "y": 497,
+        "width": 422,
+        "height": 182
+      },
+      "target": {
+        "x": 17.7202,
+        "y": 73.9583,
+        "width": 28.4801,
+        "height": 21.6146,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 5,
+      "parent": null,
+      "sha256": "777dad2e870ece5a2b45b4cab77dd7ee3b14404278c29604925df4d4a686812a"
+    },
+    {
+      "page": 4,
+      "id": "left-flowering-plants",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 0,
+        "y": 179,
+        "width": 485,
+        "height": 362
+      },
+      "target": {
+        "x": 15.9801,
+        "y": 48.5026,
+        "width": 31.9602,
+        "height": 50.1302,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 6,
+      "parent": "left-background-pots",
+      "sha256": "4e899d8438966783d72b14a1669e4f61f81f98f7be91e1aba07e8507e146d1d2"
+    },
+    {
+      "page": 4,
+      "id": "rear-watering-can",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 1064,
+        "y": 547,
+        "width": 171,
+        "height": 118
+      },
+      "target": {
+        "x": 82.1023,
+        "y": 78.9714,
+        "width": 11.9318,
+        "height": 15.4948,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 10,
+      "parent": null,
+      "sha256": "ef5520a2207dce088c5e5361b8290aec4a1d6e3ce4ded7ddeaf2a5ce6e44ed01"
+    },
+    {
+      "page": 4,
+      "id": "wooden-table",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 196,
+        "y": 656,
+        "width": 1212,
+        "height": 112
+      },
+      "target": {
+        "x": 57.8835,
+        "y": 91.9271,
+        "width": 84.233,
+        "height": 16.1458,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 20,
+      "parent": null,
+      "sha256": "e22bcbf0d84ace5e1362504ba689f247f3892f2b7ebde6fc00197f8ae5eef838"
+    },
+    {
+      "page": 4,
+      "id": "spilled-soil",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 294,
+        "y": 701,
+        "width": 781,
+        "height": 67
+      },
+      "target": {
+        "x": 49.7514,
+        "y": 95.3776,
+        "width": 51.2074,
+        "height": 9.2448,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 21,
+      "parent": "wooden-table",
+      "sha256": "41984cbdb160d1ef7edbae2e24f66cd4f587be4a9128f8b2d61342001c3fafc2"
+    },
+    {
+      "page": 4,
+      "id": "sad-maryam",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 484,
+        "y": 0,
+        "width": 554,
+        "height": 717
+      },
+      "target": {
+        "x": 54.2969,
+        "y": 45.638,
+        "width": 39.1335,
+        "height": 91.276,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 25,
+      "parent": null,
+      "sha256": "92f73d4356b7a6ea623e94779863a9a3c900c1d96994db6c47741aad6d2c5759"
+    },
+    {
+      "page": 4,
+      "id": "central-pot-empty",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 523,
+        "y": 456,
+        "width": 385,
+        "height": 311
+      },
+      "target": {
+        "x": 50.9943,
+        "y": 79.8828,
+        "width": 27.2727,
+        "height": 40.2344,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 30,
+      "parent": "wooden-table",
+      "sha256": "2affa07002976666640ba53a1dfe27b8aba75ec4d743f364454d1e691caf0f63"
+    },
+    {
+      "page": 4,
+      "id": "pot-soil",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 564,
+        "y": 479,
+        "width": 288,
+        "height": 48
+      },
+      "target": {
+        "x": 50.9943,
+        "y": 64.7786,
+        "width": 21.4489,
+        "height": 5.3385,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 31,
+      "parent": "central-pot-empty",
+      "sha256": "83a60b2518c210a3eff4dc60fe5be2ad3f93e93ae44b33331e994d8a68433622"
+    },
+    {
+      "page": 4,
+      "id": "left-foreground-pot",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 0,
+        "y": 647,
+        "width": 185,
+        "height": 121
+      },
+      "target": {
+        "x": 6.7472,
+        "y": 92.1875,
+        "width": 13.4943,
+        "height": 15.625,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 50,
+      "parent": null,
+      "sha256": "5a32d5752caf77886fa53aa9e9b00442b1513609470904f1596b2c0d31792cfd"
+    },
+    {
+      "page": 4,
+      "id": "right-pots",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 1058,
+        "y": 499,
+        "width": 350,
+        "height": 269
+      },
+      "target": {
+        "x": 87.642,
+        "y": 82.7474,
+        "width": 24.7159,
+        "height": 34.5052,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 50,
+      "parent": null,
+      "sha256": "f57c4c0121f4aaadddf43c3a031fee7a5219ca00f42e282f5be3fd8ec1b184db"
+    },
+    {
+      "page": 4,
+      "id": "left-foreground-green-plant",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 0,
+        "y": 353,
+        "width": 480,
+        "height": 415
+      },
+      "target": {
+        "x": 11.0085,
+        "y": 80.8594,
+        "width": 22.017,
+        "height": 38.2813,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 55,
+      "parent": "left-foreground-pot",
+      "sha256": "1c50f72497b16ff5c888e7fb46f6c6b6092f0381462eab4bc911d4aa97a4c4c0"
+    },
+    {
+      "page": 4,
+      "id": "right-flowering-plants",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 854,
+        "y": 120,
+        "width": 554,
+        "height": 648
+      },
+      "target": {
+        "x": 87.0028,
+        "y": 61.5234,
+        "width": 25.9943,
+        "height": 59.2448,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 55,
+      "parent": "right-pots",
+      "sha256": "577ff1e4c417af178cda4dd6976ef98a52478ea5fa752112c90c20fa7d8c5ec2"
+    },
+    {
+      "page": 4,
+      "id": "foreground-watering-spout",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 1053,
+        "y": 646,
+        "width": 154,
+        "height": 122
+      },
+      "target": {
+        "x": 83.3452,
+        "y": 94.6615,
+        "width": 6.8892,
+        "height": 10.6771,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 60,
+      "parent": null,
+      "sha256": "e692c6f2dbca4427e989de2d27fc2cb377e8e0a3f120ab277e8eeb1edcaff562"
+    },
+    {
+      "page": 5,
+      "id": "clean-background",
+      "role": "background",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 0,
+        "y": 0,
+        "width": 1408,
+        "height": 768
+      },
+      "target": {
+        "x": 50,
+        "y": 50,
+        "width": 100,
+        "height": 100,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 0,
+      "parent": null,
+      "sha256": "c987526bb8adcee1ea8b07cf5bbb088dca8559ddc6821f22066e1ca11ba35416"
+    },
+    {
+      "page": 5,
+      "id": "left-flower-cluster",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 0,
+        "y": 137,
+        "width": 426,
+        "height": 550
+      },
+      "target": {
+        "x": 15.411931818181818,
+        "y": 54.557291666666664,
+        "width": 30.823863636363637,
+        "height": 71.61458333333333,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 20,
+      "parent": null,
+      "sha256": "7f3f4e57a467b537c1e9619114a145fe948069400f4491ad36ee21684d51ffdf"
+    },
+    {
+      "page": 5,
+      "id": "right-flower-cluster",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 1002,
+        "y": 244,
+        "width": 406,
+        "height": 253
+      },
+      "target": {
+        "x": 85.97301136363636,
+        "y": 48.697916666666664,
+        "width": 28.053977272727273,
+        "height": 33.854166666666664,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 20,
+      "parent": null,
+      "sha256": "598917da8aaac6cb7ebd0aa84dd3f435dc103199906c3723d6a8819bf4433d75"
+    },
+    {
+      "page": 5,
+      "id": "soil-surface",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 212,
+        "y": 425,
+        "width": 990,
+        "height": 124
+      },
+      "target": {
+        "x": 49.96448863636363,
+        "y": 62.825520833333336,
+        "width": 71.09375,
+        "height": 15.755208333333334,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 29,
+      "parent": "pot",
+      "sha256": "ee617ce0d18db017b1c5c2a926ccd5b3acacaa9d1c043c7623dc84ae906f9c38"
+    },
+    {
+      "page": 5,
+      "id": "pot",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 133,
+        "y": 399,
+        "width": 1142,
+        "height": 369
+      },
+      "target": {
+        "x": 50.03551136363637,
+        "y": 75.78125,
+        "width": 80.89488636363636,
+        "height": 48.4375,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 30,
+      "parent": null,
+      "sha256": "03bd071c85f0e5b3872fe4d1c240834c926952428d003f9f735f3c9d8b727237"
+    },
+    {
+      "page": 5,
+      "id": "pebbles",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 245,
+        "y": 437,
+        "width": 925,
+        "height": 103
+      },
+      "target": {
+        "x": 51.70454545454545,
+        "y": 63.671875,
+        "width": 64.63068181818181,
+        "height": 14.322916666666666,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 31,
+      "parent": "soil-surface",
+      "sha256": "84126779f8161603c3b2657766290648bc3346ba3c6066afb169e31a63104b54"
+    },
+    {
+      "page": 5,
+      "id": "sprout",
+      "role": "sprite",
+      "canvas": {
+        "width": 1408,
+        "height": 768
+      },
+      "bbox": {
+        "x": 645,
+        "y": 351,
+        "width": 124,
+        "height": 127
+      },
+      "target": {
+        "x": 50.17755681818182,
+        "y": 54.1015625,
+        "width": 8.451704545454545,
+        "height": 16.276041666666668,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 40,
+      "parent": "soil-surface",
+      "sha256": "2d19e19eee52a856b04e6dc745f053a51e8589597b7c22c057a5121e28ebf0b0"
+    },
+    {
+      "page": 6,
+      "id": "ambient-background",
+      "role": "background",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 0,
+        "y": 0,
+        "width": 1407,
+        "height": 768
+      },
+      "target": {
+        "x": 50,
+        "y": 50,
+        "width": 100,
+        "height": 100,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 0,
+      "parent": null,
+      "sha256": "efead8b1a42152d63dc21903b46d4c0486d78eaea0c949b41e275243d3cce36b"
+    },
+    {
+      "page": 6,
+      "id": "background-trees",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 0,
+        "y": 0,
+        "width": 1407,
+        "height": 558
+      },
+      "target": {
+        "x": 50,
+        "y": 36.1328125,
+        "width": 100,
+        "height": 72.265625,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 1,
+      "parent": null,
+      "sha256": "339d4f7e0425b99c5244178c750fa1857123dec185633e64db707cac4d14fc90"
+    },
+    {
+      "page": 6,
+      "id": "fence",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 0,
+        "y": 102,
+        "width": 1407,
+        "height": 404
+      },
+      "target": {
+        "x": 50,
+        "y": 40.0390625,
+        "width": 100,
+        "height": 54.036458333333336,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 2,
+      "parent": null,
+      "sha256": "8e68c738f683b6d65e3d801d984a4cba50a1020b033de0a21537f86e0fe4a106"
+    },
+    {
+      "page": 6,
+      "id": "grass",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 13,
+        "y": 460,
+        "width": 1381,
+        "height": 200
+      },
+      "target": {
+        "x": 50,
+        "y": 76.5625,
+        "width": 100,
+        "height": 22.916666666666664,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 3,
+      "parent": null,
+      "sha256": "ee4d78b1897ae0241814e38df7cdec0a6d915b7b01f4e11a7b71d18db59bd9b5"
+    },
+    {
+      "page": 6,
+      "id": "left-background-pots",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 39,
+        "y": 502,
+        "width": 418,
+        "height": 183
+      },
+      "target": {
+        "x": 17.66169154228856,
+        "y": 72.59114583333334,
+        "width": 29.35323383084577,
+        "height": 21.484375,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 5,
+      "parent": null,
+      "sha256": "3f1f4dfc45b01318db81fe3f12f7037db4cf72cd6b6f1aabea21205bcf68095b"
+    },
+    {
+      "page": 6,
+      "id": "left-flowering-plants",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 0,
+        "y": 207,
+        "width": 501,
+        "height": 327
+      },
+      "target": {
+        "x": 16.453447050461975,
+        "y": 49.54427083333333,
+        "width": 32.90689410092395,
+        "height": 47.78645833333333,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 6,
+      "parent": "left-background-pots",
+      "sha256": "c9a30fdcd125911f4f4f00ca1aa203053fc5fd9bd3781cd6ece12125422f4f1d"
+    },
+    {
+      "page": 6,
+      "id": "wooden-table",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 182,
+        "y": 653,
+        "width": 1223,
+        "height": 115
+      },
+      "target": {
+        "x": 58.13788201847904,
+        "y": 92.05729166666666,
+        "width": 83.72423596304193,
+        "height": 15.885416666666666,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 20,
+      "parent": null,
+      "sha256": "24f75285e5ee5ac967933768e784888c71868533c41fe6b8a29d1030e9127b7c"
+    },
+    {
+      "page": 6,
+      "id": "left-foreground-pot",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 0,
+        "y": 518,
+        "width": 223,
+        "height": 175
+      },
+      "target": {
+        "x": 7.498223169864961,
+        "y": 92.70833333333334,
+        "width": 14.996446339729921,
+        "height": 14.583333333333334,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 21,
+      "parent": null,
+      "sha256": "270ec9e384fb06a255db485d4f2667674aa8c48fcb9a2255cfe302c8dd8dbe7b"
+    },
+    {
+      "page": 6,
+      "id": "left-foreground-plant",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 0,
+        "y": 431,
+        "width": 389,
+        "height": 337
+      },
+      "target": {
+        "x": 11.194029850746269,
+        "y": 81.11979166666666,
+        "width": 22.388059701492537,
+        "height": 37.76041666666667,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 22,
+      "parent": "left-foreground-pot",
+      "sha256": "38167e9a2dea5eb86722269cdd5490443153dfe772ff7573fc0660769e2bd4a7"
+    },
+    {
+      "page": 6,
+      "id": "maryam",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 643,
+        "y": 0,
+        "width": 372,
+        "height": 749
+      },
+      "target": {
+        "x": 60.73205401563611,
+        "y": 45.18229166666667,
+        "width": 24.662402274342572,
+        "height": 90.36458333333334,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 25,
+      "parent": null,
+      "sha256": "e061b47eab25610b7af22ed2407645fca3f73095f6a28f8fb22c5d6469166738"
+    },
+    {
+      "page": 6,
+      "id": "central-pot",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 522,
+        "y": 456,
+        "width": 386,
+        "height": 311
+      },
+      "target": {
+        "x": 50.95948827292111,
+        "y": 80.33854166666666,
+        "width": 27.292110874200425,
+        "height": 39.32291666666667,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 30,
+      "parent": "wooden-table",
+      "sha256": "74fae72e0cd716671eea10154ff166b833651882d477a3e494680f21a65773d0"
+    },
+    {
+      "page": 6,
+      "id": "soil",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 546,
+        "y": 477,
+        "width": 327,
+        "height": 48
+      },
+      "target": {
+        "x": 50.888415067519546,
+        "y": 64.97395833333334,
+        "width": 23.312011371712867,
+        "height": 5.46875,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 31,
+      "parent": "central-pot",
+      "sha256": "58193f7e9443be1c8e01edc9e13b90b8b5ec83ffaaba9ec9411b8e61ef4c8468"
+    },
+    {
+      "page": 6,
+      "id": "spilled-soil",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 310,
+        "y": 689,
+        "width": 755,
+        "height": 76
+      },
+      "target": {
+        "x": 48.791755508173416,
+        "y": 95.18229166666666,
+        "width": 50.675195451314856,
+        "height": 9.635416666666668,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 32,
+      "parent": "wooden-table",
+      "sha256": "21254bdfe4f7cb90d9422cb19553a45b000a79c954bc56935e7606df1293bc43"
+    },
+    {
+      "page": 6,
+      "id": "main-stem-leaves",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 578,
+        "y": 425,
+        "width": 182,
+        "height": 88
+      },
+      "target": {
+        "x": 47.6545842217484,
+        "y": 59.440104166666664,
+        "width": 12.295664534470504,
+        "height": 11.848958333333332,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 35,
+      "parent": "central-pot",
+      "sha256": "68ef94f7a90a0f1d0a56a4e5aad6944e7dd74e5a485562b9812cc9a1034f7bbb"
+    },
+    {
+      "page": 6,
+      "id": "main-bloom",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 522,
+        "y": 250,
+        "width": 229,
+        "height": 203
+      },
+      "target": {
+        "x": 45.38024164889837,
+        "y": 45.63802083333333,
+        "width": 14.427860696517413,
+        "height": 23.307291666666664,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 36,
+      "parent": "main-stem-leaves",
+      "sha256": "4fcf698c0d4f083569e0e73c230fdf29a0ea30fcdeea72dc6db5fd0cd8c0202d"
+    },
+    {
+      "page": 6,
+      "id": "watering-can",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 1020,
+        "y": 549,
+        "width": 223,
+        "height": 177
+      },
+      "target": {
+        "x": 80.4904051172708,
+        "y": 83.07291666666666,
+        "width": 15.707178393745558,
+        "height": 23.177083333333336,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 53,
+      "parent": null,
+      "sha256": "0c93eb105c6b4942ac7c33f69f5541c89a26efdbf35b41e5bcd4db794231132f"
+    },
+    {
+      "page": 6,
+      "id": "right-foreground-pots",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 1062,
+        "y": 491,
+        "width": 345,
+        "height": 277
+      },
+      "target": {
+        "x": 87.73987206823027,
+        "y": 81.8359375,
+        "width": 24.520255863539443,
+        "height": 36.328125,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 51,
+      "parent": null,
+      "sha256": "414e5e2d69873c0b07054d7b19923d4afb6952c93e165d4392d88bb76717187f"
+    },
+    {
+      "page": 6,
+      "id": "right-flowering-plants",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 1048,
+        "y": 245,
+        "width": 359,
+        "height": 428
+      },
+      "target": {
+        "x": 87.31343283582089,
+        "y": 59.700520833333336,
+        "width": 25.37313432835821,
+        "height": 55.859375,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 52,
+      "parent": "right-foreground-pots",
+      "sha256": "840f57710d193e17068c01961d6a9ced2fa6e6d3da7d2c076e8c8d5ef36434aa"
+    },
+    {
+      "page": 6,
+      "id": "watch-complete",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 1144,
+        "y": 555,
+        "width": 63,
+        "height": 148
+      },
+      "target": {
+        "x": 84.32835820895522,
+        "y": 83.13802083333334,
+        "width": 3.9090262970859984,
+        "height": 15.755208333333334,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 55,
+      "parent": "watering-can",
+      "sha256": "85cdb508718b25fcc5a1134cd17751715a43ff83b39e0def1a9ce4c2c7f993e7"
+    },
+    {
+      "page": 6,
+      "id": "butterfly-turquoise",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 509,
+        "y": 222,
+        "width": 46,
+        "height": 46
+      },
+      "target": {
+        "x": 37.77540867093106,
+        "y": 31.770833333333332,
+        "width": 3.0561478322672353,
+        "height": 5.46875,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 60,
+      "parent": null,
+      "sha256": "53c7f61f3e23da560150ef7c70c68ad6257c8616baf3c15ffaf7ad7e4cbead33"
+    },
+    {
+      "page": 6,
+      "id": "butterfly-purple",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 638,
+        "y": 210,
+        "width": 37,
+        "height": 35
+      },
+      "target": {
+        "x": 46.766169154228855,
+        "y": 29.4921875,
+        "width": 2.55863539445629,
+        "height": 4.557291666666666,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 60,
+      "parent": null,
+      "sha256": "39f789e4cb6f837a5aa2444b3b3de151ade9b39f24cbd44e4ac737ea6d6489b3"
+    },
+    {
+      "page": 6,
+      "id": "butterfly-orange",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 470,
+        "y": 320,
+        "width": 38,
+        "height": 31
+      },
+      "target": {
+        "x": 34.68372423596304,
+        "y": 43.9453125,
+        "width": 2.4164889836531627,
+        "height": 4.296875,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 60,
+      "parent": null,
+      "sha256": "3915f5003c8b846b7e8f81ad89fce641a762fc9b8117e3b32d0d57acbc1e79be"
+    },
+    {
+      "page": 6,
+      "id": "butterfly-pink",
+      "role": "sprite",
+      "canvas": {
+        "width": 1407,
+        "height": 768
+      },
+      "bbox": {
+        "x": 502,
+        "y": 407,
+        "width": 36,
+        "height": 37
+      },
+      "target": {
+        "x": 36.99360341151386,
+        "y": 55.46875,
+        "width": 2.4875621890547266,
+        "height": 4.6875,
+        "unit": "percent",
+        "xyOrigin": "center"
+      },
+      "z": 60,
+      "parent": null,
+      "sha256": "3a841503260ccec97009f1a0039a84c48addbea31749b750c02bb3b44bcd147b"
+    }
+  ]
+}

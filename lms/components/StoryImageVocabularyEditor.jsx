@@ -1,7 +1,7 @@
 'use client';
 import { useState } from 'react';
 import AudioClipField from './AudioClipField';
-import { normalizeStoryImageVocabulary } from '../lib/story-learning';
+import { MAX_STORY_IMAGE_VOCABULARY_ITEMS, normalizeStoryImageVocabulary } from '../lib/story-learning';
 
 const control = { display:'flex', alignItems:'center', gap:8, minHeight:44, fontSize:14, fontWeight:700 };
 const inputStyle = { display:'block', width:'100%', boxSizing:'border-box', minHeight:44, border:'1px solid #EDE5D8', borderRadius:10, padding:8, font:'inherit', marginTop:6 };
@@ -29,7 +29,7 @@ export default function StoryImageVocabularyEditor({ value, onChange, pageImageU
     return true;
   });
   const addWord = () => {
-    if (config.items.length >= 20) return;
+    if (config.items.length >= MAX_STORY_IMAGE_VOCABULARY_ITEMS) return;
     const id = makeId();
     onChange(current => ({ ...current, items:[...(current.items || []), {
       id, enabled:true, word:'', forms:[], audioUrl:'', audioEnabled:true, highlightEnabled:true,
@@ -225,7 +225,7 @@ export default function StoryImageVocabularyEditor({ value, onChange, pageImageU
         <button type="button" onClick={() => onChange(current => ({ ...current, items:(current.items || []).filter(entry => entry.id !== item.id) }))} style={buttonStyle}>حذف الكلمة من هذه الصفحة</button>
       </div>
     </fieldset>)}
-    <button type="button" disabled={config.items.length >= 20} onClick={addWord} style={{ ...buttonStyle, background:'#E8B84B', marginTop:6 }}>إضافة كلمة مرتبطة بالصورة</button>
+    <button type="button" disabled={config.items.length >= MAX_STORY_IMAGE_VOCABULARY_ITEMS} onClick={addWord} style={{ ...buttonStyle, background:'#E8B84B', marginTop:6 }}>إضافة كلمة مرتبطة بالصورة</button>
     <p style={{ fontSize:14, lineHeight:1.8, margin:'10px 0 0' }}>التعطيل يحفظ الكلمات والتسجيلات والمواضع لاستخدامها مجددًا. تُحفظ هذه الإعدادات مع «حفظ التغييرات».</p>
   </section>;
 }

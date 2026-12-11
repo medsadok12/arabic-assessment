@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { htmlToText } from './html-text';
-import { hasStoryImageVocabulary, hasStoryVocabulary, normalizeStoryImageVocabulary, normalizeStoryLearning, readableStoryPage, readStoryLearning, writeStoryLearning } from './story-learning';
+import { MAX_STORY_IMAGE_VOCABULARY_ITEMS, hasStoryImageVocabulary, hasStoryVocabulary, normalizeStoryImageVocabulary, normalizeStoryLearning, readableStoryPage, readStoryLearning, writeStoryLearning } from './story-learning';
 
 const image='https://example.test/carrot.webp', audio='https://example.test/carrot.mp3';
 const html='<div data-sp-layout="img-top" data-sp-img="https://example.test/page.webp"><img src="https://example.test/page.webp"><div class="sp-text"><p>هَذِهِ جَزَرَةٌ.</p></div></div>';
@@ -68,8 +68,28 @@ describe('story page learning metadata',()=>{
     expect(new Set(imageWords.items.map(item=>item.id)).size).toBe(3);
     expect(imageWords.handImageUrl).toBe('');
     expect(imageWords.items[2]).toMatchObject({forms:['الكرة','كرته'],audioUrl:'',x:12,y:50,width:24,height:100});
-    expect(normalizeStoryImageVocabulary({items:Array.from({length:30},()=>({}))}).items).toHaveLength(20);
     expect(normalizeStoryLearning().imageVocabulary).toMatchObject({enabled:false,handEnabled:true,handImageUrl:'/story-vocabulary/hand-point-down.webp'});
+  });
+  it('accepts 40 image objects and caps a 41st object at the shared limit',()=>{
+    const items=Array.from({length:41},(_,index)=>({id:`object-${index}`,word:'عُنْصُرٌ'}));
+    expect(MAX_STORY_IMAGE_VOCABULARY_ITEMS).toBe(40);
+    expect(normalizeStoryImageVocabulary({items:items.slice(0,40)}).items.map(item=>item.id)).toEqual(items.slice(0,40).map(item=>item.id));
+    expect(normalizeStoryImageVocabulary({items}).items.map(item=>item.id)).toEqual(items.slice(0,40).map(item=>item.id));
+  });
+  it('round-trips all 24 independent layers and their media, parents and controls',()=>{
+    const imageVocabulary={enabled:true,liftEnabled:true,liftSceneUrl:'/layers/background.webp',items:Array.from({length:24},(_,index)=>({
+      id:`layer-${index}`,word:'عُنْصُرٌ',forms:[`عنصر${index}`],audioUrl:`/voices/layer-${index}.mp3`,
+      liftImageUrl:`/layers/layer-${index}.webp`,liftParentId:index ? 'layer-0' : '',liftZ:index,
+      enabled:index!==21,audioEnabled:index!==22,liftEnabled:index!==23,liftFitToTarget:true,
+      x:30,y:40,width:12,height:18,liftOriginX:30,liftOriginY:49,
+    }))};
+    const saved=writeStoryLearning(html,{imageVocabulary});
+    const restored=readStoryLearning(saved).imageVocabulary;
+    expect(restored.items).toHaveLength(24);
+    expect(restored).toEqual(normalizeStoryImageVocabulary(imageVocabulary));
+    expect(restored.items[23]).toMatchObject({id:'layer-23',liftParentId:'layer-0',liftEnabled:false,
+      liftFitToTarget:true,liftImageUrl:'/layers/layer-23.webp',audioUrl:'/voices/layer-23.mp3'});
+    expect(saved.replace(/\sdata-sp-learning\s*=\s*"[^"]*"/gi,'')).toBe(html);
   });
   it('round-trips a larger configured page without dropping its learning settings',()=>{
     const forms=Array.from({length:12},(_,index)=>`كلمة${index}${'ع'.repeat(65)}`);

@@ -3,7 +3,7 @@ import React, { act, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import StoryImageVocabularyEditor from './StoryImageVocabularyEditor';
-import { normalizeStoryImageVocabulary, readStoryLearning, writeStoryLearning } from '../lib/story-learning';
+import { MAX_STORY_IMAGE_VOCABULARY_ITEMS, normalizeStoryImageVocabulary, readStoryLearning, writeStoryLearning } from '../lib/story-learning';
 
 vi.mock('./AudioClipField', () => ({ default:({ onChange, upload, texts }) => <button type="button" data-test-upload onClick={() => upload(new Blob(['voice']), () => {}).then(onChange)}>{texts.title}</button> }));
 const initial = normalizeStoryImageVocabulary({ enabled:true, handImageUrl:'/hands/selected.webp', liftEnabled:true, liftSceneUrl:'/layers/background.webp', liftForegroundUrl:'/layers/fixed-boy.webp', liftForegroundZ:90, items:[
@@ -36,6 +36,19 @@ afterEach(() => { act(() => root.unmount()); host.remove(); vi.restoreAllMocks()
 const render = async startingValue => act(async () => root.render(<Harness startingValue={startingValue} />));
 
 describe('story image vocabulary controls', () => {
+  it('adds a 40th image object and then disables adding another object', async () => {
+    const startingValue=normalizeStoryImageVocabulary({...initial,items:Array.from({length:39},(_,index)=>({
+      id:`object-${index}`,word:`عُنْصُرٌ ${index}`,liftImageUrl:`/layers/object-${index}.webp`,
+    }))});
+    await render(startingValue);
+    expect(button('إضافة كلمة مرتبطة بالصورة').disabled).toBe(false);
+    await act(async()=>button('إضافة كلمة مرتبطة بالصورة').click());
+    expect(latest.items).toHaveLength(MAX_STORY_IMAGE_VOCABULARY_ITEMS);
+    expect(latest.items.slice(0,39)).toEqual(startingValue.items);
+    expect(button('إضافة كلمة مرتبطة بالصورة').disabled).toBe(true);
+    await act(async()=>button('إضافة كلمة مرتبطة بالصورة').click());
+    expect(latest.items).toHaveLength(MAX_STORY_IMAGE_VOCABULARY_ITEMS);
+  });
   it('keeps traced shapes, holes and media when region recognition is disabled, reordered and saved', async () => {
     const hitRegions=[{points:[[0,65],[100,65],[100,100],[0,100]],holes:[[[40,65],[60,65],[60,85],[40,85]]]}];
     const startingValue=normalizeStoryImageVocabulary({...initial,items:[...initial.items,{
