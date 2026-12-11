@@ -4,8 +4,10 @@ import {createRoot} from 'react-dom/client';
 import {afterEach,beforeEach,describe,expect,it,vi} from 'vitest';
 import {storyMediaWindow,useStoryMediaPreload} from './use-story-media-preload';
 import {normalizeStoryLearning} from './story-learning';
+import {cachedStoryLiftAlphaMask} from './story-lift-mask-cache';
 
 vi.mock('../components/StoryReadAlong',()=>({warmStoryReadingPage:vi.fn()}));
+vi.mock('./story-lift-mask-cache',()=>({cachedStoryLiftAlphaMask:vi.fn()}));
 const pages=Array.from({length:4},(_,i)=>`<div><img src="https://media.test/page-${i}.webp"><p>نَصٌّ ${i}</p></div>`);
 const audio=pages.map((_,i)=>`https://media.test/page-${i}.mp3`);
 const learning=pages.map((_,i)=>normalizeStoryLearning({vocabulary:{enabled:true,word:'كَلِمَةٌ',imageUrl:`https://media.test/word-${i}.webp`,audioUrl:`https://media.test/word-${i}.mp3`}}));
@@ -15,6 +17,7 @@ function Harness({current=0,sound=true,enabled=true,pageLearning=learning,nonce=
   return <output data-nonce={nonce}>{resolve(audio[current])}</output>;
 }
 beforeEach(()=>{
+  cachedStoryLiftAlphaMask.mockClear();
   globalThis.IS_REACT_ACT_ENVIRONMENT=true;
   created=vi.fn(()=>`blob:clip-${created.mock.calls.length}`);revoked=vi.fn();
   const OriginalURL=URL;class TestURL extends OriginalURL {}
@@ -22,6 +25,90 @@ beforeEach(()=>{
   fetcher=vi.fn(async()=>({ok:true,headers:new Headers({'content-type':'audio/mpeg','content-length':'4'}),blob:async()=>new Blob(['clip'],{type:'audio/mpeg'})}));
   vi.stubGlobal('fetch',fetcher);
   host=document.createElement('div');document.body.append(host);root=createRoot(host);
+});
+
+describe('idle preparation of exact nearby sprite masks',()=>{
+  let images,idleJobs,nextJob;
+  const liftLearning=()=>pages.map((_,index)=>({imageEnabled:true,imageVocabulary:{enabled:true,
+    handEnabled:false,liftEnabled:true,liftSceneUrl:`https://media.test/clean-${index}.webp`,items:[
+      {id:'ball',enabled:true,liftImageUrl:`https://media.test/ball-${index}.webp`},
+      {id:'cat',enabled:false,liftImageUrl:`https://media.test/cat-${index}.webp`},
+    ]}}));
+  const runIdle=()=>{
+    while(idleJobs.size) {
+      const [id,callback]=idleJobs.entries().next().value;idleJobs.delete(id);
+      const before=cachedStoryLiftAlphaMask.mock.calls.length;
+      callback({didTimeout:false,timeRemaining:()=>50});
+      expect(cachedStoryLiftAlphaMask.mock.calls.length-before).toBeLessThanOrEqual(1);
+    }
+  };
+  const resolveImages=async()=>act(async()=>{
+    images.forEach(image=>image.resolve?.());await Promise.resolve();await Promise.resolve();
+  });
+  beforeEach(()=>{
+    images=[];idleJobs=new Map();nextJob=0;
+    vi.stubGlobal('requestIdleCallback',vi.fn(callback=>{idleJobs.set(++nextJob,callback);return nextJob;}));
+    vi.stubGlobal('cancelIdleCallback',vi.fn(id=>idleJobs.delete(id)));
+    class PreparedImage {
+      constructor(){
+        this.ownerDocument=document;this.complete=true;this.naturalWidth=1408;this.naturalHeight=768;
+        this.removeAttribute=vi.fn();this.srcAssignments=[];images.push(this);
+        this.decode=vi.fn(()=>new Promise((resolve,reject)=>{this.resolve=resolve;this.reject=reject;}));
+      }
+      set src(value){this.source=value;this.srcAssignments.push({value,crossOrigin:this.crossOrigin});}
+      get src(){return this.source;}
+    }
+    vi.stubGlobal('Image',PreparedImage);
+  });
+  it('waits for decoded sprites and warms one mask per idle callback in the current±1 window',async()=>{
+    await render({current:1,pageLearning:liftLearning(),sound:false});
+    runIdle();expect(cachedStoryLiftAlphaMask).not.toHaveBeenCalled();
+    await resolveImages();expect(cachedStoryLiftAlphaMask).not.toHaveBeenCalled();
+    expect(idleJobs.size).toBe(1); // One pump, not six expiring mask jobs.
+    runIdle();
+    const sources=cachedStoryLiftAlphaMask.mock.calls.map(([image])=>image.src);
+    expect(sources).toEqual([1,2,0].flatMap(index=>[
+      `https://media.test/ball-${index}.webp`,`https://media.test/cat-${index}.webp`,
+    ]));
+    expect(sources.some(source=>source.includes('-3.webp'))).toBe(false);
+  });
+  it('matches rendered sprite CORS before setting src, without changing other picture requests',async()=>{
+    await render({current:1,pageLearning:liftLearning(),sound:false});
+    for(const image of images) {
+      const sprite=/\/(ball|cat)-/.test(image.src);
+      expect(image.srcAssignments[0].crossOrigin).toBe(sprite ? 'anonymous' : undefined);
+    }
+  });
+  it('cancels old queued work on navigation and never warms sources outside the new window',async()=>{
+    await render({current:0,pageLearning:liftLearning(),sound:false});await resolveImages();
+    await render({current:3,pageLearning:liftLearning(),sound:false});await resolveImages();runIdle();
+    const sources=cachedStoryLiftAlphaMask.mock.calls.map(([image])=>image.src);
+    expect(sources).toHaveLength(4);
+    expect(sources.every(source=>/-(2|3)\.webp$/.test(source))).toBe(true);
+  });
+  it('does not schedule masks after an old decode resolves following disable',async()=>{
+    const pageLearning=liftLearning();await render({pageLearning,sound:false});
+    await render({pageLearning,sound:false,enabled:false});await resolveImages();runIdle();
+    expect(cachedStoryLiftAlphaMask).not.toHaveBeenCalled();
+    expect(images.every(image=>image.removeAttribute.mock.calls.some(([name])=>name==='src'))).toBe(true);
+  });
+  it('cancels already queued sprite masks when lift media is disabled',async()=>{
+    const pageLearning=liftLearning();await render({pageLearning,sound:false});await resolveImages();
+    await render({pageLearning:pageLearning.map(page=>({...page,imageVocabulary:{...page.imageVocabulary,liftEnabled:false}})),sound:false});
+    runIdle();expect(cachedStoryLiftAlphaMask).not.toHaveBeenCalled();
+    expect(pageLearning[0].imageVocabulary.items[0].liftImageUrl).toBe('https://media.test/ball-0.webp');
+  });
+  it('does not warm failed decodes or block ordinary scene preparation',async()=>{
+    await render({pageLearning:liftLearning(),sound:false});
+    await act(async()=>{images.forEach(image=>image.reject(new Error('decode failed')));await Promise.resolve();});
+    runIdle();expect(cachedStoryLiftAlphaMask).not.toHaveBeenCalled();
+    expect(host.querySelector('output')).not.toBe(null);
+  });
+  it('cancels queued and late decode work on unmount',async()=>{
+    await render({pageLearning:liftLearning(),sound:false});await resolveImages();
+    act(()=>root.unmount());root=createRoot(host);runIdle();
+    expect(cachedStoryLiftAlphaMask).not.toHaveBeenCalled();
+  });
 });
 afterEach(()=>{act(()=>root.unmount());host.remove();vi.unstubAllGlobals();delete globalThis.IS_REACT_ACT_ENVIRONMENT;});
 async function render(props={}) {await act(async()=>root.render(<Harness {...props}/>));}

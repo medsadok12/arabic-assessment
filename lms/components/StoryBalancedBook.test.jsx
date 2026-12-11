@@ -155,7 +155,7 @@ describe('balanced story book integration', () => {
     const reading = host.querySelector('.story-page-reading');
     expect(reading).not.toBeNull();
     act(() => reading.dispatchEvent(new MouseEvent('click', { bubbles: true, clientX: 2 })));
-    act(() => { touch(reading, 'touchstart', 290, 150); touch(reading, 'touchend', 285, 310); });
+    act(() => { touch(reading, 'touchstart', 70, 150); touch(reading, 'touchend', 75, 310); });
     act(() => reading.dispatchEvent(new KeyboardEvent('keydown', { bubbles: true, key: 'ArrowDown' })));
     expect(engine().dataset.enginePage).toBe('0');
     expect(button('رجوع').disabled).toBe(true);
@@ -164,16 +164,16 @@ describe('balanced story book integration', () => {
   it('uses only a deliberate horizontal swipe to turn a page outside the reading region', async () => {
     await render({pageAudio:[]});
     const area = host.querySelector('.sfb-page-area-inner');
-    act(() => { touch(area, 'touchstart', 290, 100); touch(area, 'touchend', 230, 300); });
+    act(() => { touch(area, 'touchstart', 70, 100); touch(area, 'touchend', 130, 300); });
     expect(engine().dataset.enginePage).toBe('0');
-    act(() => { touch(area, 'touchstart', 290, 100); touch(area, 'touchend', 40, 106); });
+    act(() => { touch(area, 'touchstart', 70, 100); touch(area, 'touchend', 320, 106); });
     expect(engine().dataset.enginePage).toBe('1');
   });
 
   it('also turns from a deliberate swipe over the reading text', async () => {
     await render({pageAudio:[]});
     const reading = host.querySelector('.story-page-reading');
-    act(() => { touch(reading, 'touchstart', 290, 150); touch(reading, 'touchend', 20, 154); });
+    act(() => { touch(reading, 'touchstart', 70, 150); touch(reading, 'touchend', 340, 154); });
     expect(engine().dataset.enginePage).toBe('1');
   });
 

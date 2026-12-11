@@ -4,6 +4,7 @@ import { createRoot } from 'react-dom/client';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import StoryImageVocabulary from './StoryImageVocabulary';
 import { decorateStoryImageVocabulary } from '../lib/story-image-vocabulary';
+import { clearStoryLiftMaskCache } from '../lib/story-lift-mask-cache';
 
 const audio = vi.hoisted(()=>({play:vi.fn(),stop:vi.fn(),failed:false,playingId:null}));
 vi.mock('../lib/use-story-word-audio',()=>({useStoryWordAudio:()=>audio}));
@@ -12,6 +13,7 @@ const item=(id,word,x)=>({id,word,enabled:true,forms:[word],x,y:50,width:20,heig
 const config={enabled:true,handEnabled:false,highlightEnabled:true,audioEnabled:true,handImageUrl:'/hand.webp',items:[item('ball','الكرة',50),item('cat','القطة',80)]};
 let host,root,content,contentRef,alphaSample,outlinePixels;
 beforeEach(()=>{
+  clearStoryLiftMaskCache();
   vi.useFakeTimers(); vi.clearAllMocks(); audio.failed=false;
   globalThis.IS_REACT_ACT_ENVIRONMENT=true;
   outlinePixels=[];

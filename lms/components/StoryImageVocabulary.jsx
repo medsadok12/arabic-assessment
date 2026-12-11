@@ -2,7 +2,8 @@
 import { Fragment, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { containedStoryImageRect, imageVocabularyItems, storyImageTargetRect, storyVocabularyWordVisible } from '../lib/story-image-vocabulary';
 import { useStoryWordAudio } from '../lib/use-story-word-audio';
-import { createStoryLiftAlphaMask, createStoryRegionAlphaMask, pickStoryVocabularyTarget, storyLiftMotionItem } from '../lib/story-lift-hit';
+import { createStoryRegionAlphaMask, pickStoryVocabularyTarget, storyLiftMotionItem } from '../lib/story-lift-hit';
+import { cachedStoryLiftAlphaMask } from '../lib/story-lift-mask-cache';
 import { layoutStoryVocabularyCallout, storyLiftAlphaBounds, storyVocabularyCalloutArrow } from '../lib/story-vocabulary-callout';
 import { createStoryObjectOutline } from '../lib/story-object-outline';
 import { storyLiftSpriteFrame, storyLiftFrameOrigin } from '../lib/story-lift-frame';
@@ -86,7 +87,7 @@ export default function StoryImageVocabulary({ contentRef, contentKey, config, a
   const liftRequested = !!(enabled && config?.liftEnabled && config?.liftSceneUrl && sprites.some(item=>!item.static)
     && (!config.liftForegroundUrl || config.liftForegroundEnabled !== false));
   const liftSources = useMemo(() => liftRequested ? [...new Set([config.liftSceneUrl,...sprites.map(item=>item.liftImageUrl)])] : [], [liftRequested,config,sprites]);
-  const liftKey = JSON.stringify([contentKey || '',liftSources]);
+  const liftKey = useMemo(()=>JSON.stringify([contentKey || '',liftSources]),[contentKey,liftSources]);
   const liftKeyRef = useRef(liftKey); liftKeyRef.current = liftKey;
   const [liftAssets, setLiftAssets] = useState({key:'',loaded:[],failed:false});
   const liftMasks = useRef({key:'',items:new Map()});
@@ -136,7 +137,7 @@ export default function StoryImageVocabulary({ contentRef, contentKey, config, a
       if (liftMasks.current.key !== key) liftMasks.current = {key,items:new Map()};
       const cached = liftMasks.current.items.get(spriteId);
       if (!cached || cached.image !== image || cached.source !== source) {
-        try { liftMasks.current.items.set(spriteId,{image,source,mask:createStoryLiftAlphaMask(image)}); maskChanged = true; }
+        try { liftMasks.current.items.set(spriteId,{image,source,mask:cachedStoryLiftAlphaMask(image)}); maskChanged = true; }
         catch { failLiftAsset(key); return; }
       }
     }

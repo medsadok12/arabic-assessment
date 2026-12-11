@@ -112,10 +112,11 @@ export default function StoryReadAlong({ html, enabled = false, activeWord = -1,
   const imageScene=learning.imageEnabled ? learning.imageScene : undefined;
   const useBalanced = balanced || paged;
   const needsWords = enabled || paged || !!imageVocabulary?.enabled;
-  const markupKey = preparedKey(html,needsWords,useBalanced);
+  const markupKey = useMemo(() => preparedKey(html,needsWords,useBalanced), [html,needsWords,useBalanced]);
   const [prepared, setPrepared] = useState(() => ({key:markupKey,markup:preparedPages.get(markupKey) ?? null}));
   const clean = prepared.key === markupKey ? prepared.markup : null;
-  const readingStyle=useMemo(()=>({...style,...storyReadingStyle(html)}),[html,style]);
+  const fontStyle=useMemo(()=>storyReadingStyle(html),[html]);
+  const readingStyle=useMemo(()=>({...style,...fontStyle}),[style,fontStyle]);
   const safeMarkup = useMemo(() => ({ __html: clean || '' }), [clean]);
   useClientLayoutEffect(() => {
     setPrepared({key:markupKey,markup:prepareMarkup(html,needsWords,useBalanced)});

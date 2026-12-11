@@ -1,5 +1,5 @@
 'use client';
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 
 const OPTIONAL_IMAGE = '.story-image-vocabulary-hand,[data-story-lift-outline-layer]';
 const MARKUP_PENDING = '[data-story-markup-ready="false"],[data-story-visual-pending="true"]';
@@ -9,7 +9,7 @@ const sourceKey = image => JSON.stringify([image.getAttribute('src'),image.getAt
 // A hidden frame still has layout, so its pager and scene geometry can settle.
 export function useStoryPageVisualReady(frameRef,contentKey,{enabled=true}={}) {
   const [attempt,setAttempt]=useState(0);
-  const scope=JSON.stringify([contentKey,attempt,enabled]);
+  const scope=useMemo(()=>JSON.stringify([contentKey,attempt,enabled]),[contentKey,attempt,enabled]);
   const [state,setState]=useState({scope:null,status:'loading'});
   const retry=useCallback(()=>setAttempt(value=>value+1),[]);
   useEffect(()=>{

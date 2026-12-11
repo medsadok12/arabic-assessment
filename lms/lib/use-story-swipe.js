@@ -45,7 +45,8 @@ export function useStorySwipe({ enabled, resetKey, onSwipe }) {
       // Suppress a drag's click even when narration/loading blocked the turn.
       // A subsequent real tap resets this guard; keyboard clicks stay usable.
       suppressClickUntil.current = Date.now() + 700;
-      if (start.allowed && enabled && start.resetKey === resetKey) onSwipe(dx < 0 ? 'next' : 'prev');
+      // Arabic pages turn forward with a rightward finger swipe.
+      if (start.allowed && enabled && start.resetKey === resetKey) onSwipe(dx > 0 ? 'next' : 'prev');
     },
     onTouchCancelCapture() { gesture.current = null; },
     onClickCapture(event) {

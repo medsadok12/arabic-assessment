@@ -287,7 +287,7 @@ export default function StoryFlipBook({
   }, []);
   const narrated = useRef(new Set());
   const learningKey = useMemo(()=>storedPages.join('\u0000') + storedAudio.join('\u0000'),[storedPages,storedAudio]);
-  const manualScope = JSON.stringify([storyId,shareToken,learningKey]);
+  const manualScope = useMemo(() => JSON.stringify([storyId,shareToken,learningKey]), [storyId,shareToken,learningKey]);
   const [manualRead, setManualRead] = useState({ scope:manualScope, pages:new Set() });
   useEffect(() => { vocabularyRead.current.clear(); imageVocabularySeen.current.clear(); narrated.current.clear(); setVocabularyPage(null); stopWordAudio(); }, [storyId,learningKey,stopWordAudio]);
   useEffect(() => { setVocabularyPage(null); }, [current]);

@@ -20,4 +20,18 @@ describe('prepared Naskh story pages',()=>{
     expect(host.querySelector('img')).toBe(image);expect(sanitize).toHaveBeenCalledTimes(1);
     expect(host.querySelector('[data-story-word="0"]').textContent).toBe('أَرْنَبٌ');
   });
+
+  it('does not repeatedly decode page settings on spoken-word updates with fresh parent style objects',async()=>{
+    const html=writeStoryLearning('<p>تَزْرَعُ مَرْيَمُ زَهْرَةً.</p>',{readingFont:'naskh'});
+    const decode=vi.spyOn(globalThis,'decodeURIComponent');
+    await act(async()=>root.render(<StoryReadAlong html={html} paged balanced enabled activeWord={0} style={{flex:'1 1 auto'}}/>));
+    const initial=decode.mock.calls.length;
+    expect(initial).toBeGreaterThan(0);
+    for(const word of [1,2,1,0]) {
+      await act(async()=>root.render(<StoryReadAlong html={html} paged balanced enabled activeWord={word} style={{flex:'1 1 auto'}}/>));
+      expect(host.querySelector('.story-read-current')?.dataset.storyWord).toBe(String(word));
+    }
+    expect(decode).toHaveBeenCalledTimes(initial);
+    expect(host.querySelector('[data-story-paged]').style.fontFamily).toContain('--font-naskh');
+  });
 });
