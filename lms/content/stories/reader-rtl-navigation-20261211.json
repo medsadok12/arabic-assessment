@@ -1,0 +1,52 @@
+{
+  "url": "https://www.aarem.net/library/stories/%D9%85%D8%B1%D9%8A%D9%85-%D9%88%D8%A7%D9%84%D8%B2%D9%87%D8%B1%D8%A9-mvge0pe1",
+  "featureCommit": "a7be94a962d9776f5abb5bdfb52dc857218eb6ff",
+  "pages": [
+    {
+      "maskReady": "true",
+      "page": 2,
+      "targets": 26,
+      "visual": "ready"
+    },
+    {
+      "maskReady": "true",
+      "page": 3,
+      "targets": 26,
+      "visual": "ready"
+    }
+  ],
+  "returnedPage": 2,
+  "selected": "pot",
+  "label": "أَصِيصٌ",
+  "atomicScenePreserved": true,
+  "physicalTouchTested": false,
+  "deviceTimingMeasured": false,
+  "schemaVersion": 1,
+  "date": "2026-12-11",
+  "direction": {
+    "right": "next",
+    "left": "previous"
+  },
+  "deploymentId": "dpl_EycBBv6nPFFHTfzvbjD74KxHiTUr",
+  "deploymentState": "READY",
+  "scope": "All shared story reader pages",
+  "tests": {
+    "passed": 194,
+    "files": 16,
+    "environment": "jsdom",
+    "rapidSwipesWithoutTimerAdvance": true
+  },
+  "maskCache": {
+    "maxEntries": 96,
+    "maxBytes": 16777216,
+    "exactPriorAlphaComputation": true,
+    "onePendingIdleMaskPump": true
+  },
+  "browserNavigationMethod": "Existing Next and Previous buttons",
+  "browserObjectSelection": [
+    "keyboard Enter",
+    "physical pointer click"
+  ],
+  "physicalIPhoneOrIPadTested": false,
+  "databaseContentChanged": false
+}
