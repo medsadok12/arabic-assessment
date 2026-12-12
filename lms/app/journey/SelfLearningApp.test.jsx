@@ -109,6 +109,17 @@ beforeEach(() => {
 afterEach(async () => { await act(async () => root.unmount()); vi.restoreAllMocks(); vi.unstubAllGlobals(); });
 
 describe('child-facing self-learning flow against the server contract', () => {
+  it.each([
+    ['نَافِذَةٌ', 'ف', ['فِ']],
+    ['بَابٌ', 'ب', ['بَ', 'بٌ']],
+  ])('highlights each target with its marks in %s', async (text, focusLetter, expected) => {
+    prepare([{ ...teachingStep(), kind: 'letter-teach', displayText: text, focusLetter, showText: true }]);
+    await mountAndStart();
+    await loadImages();
+    expect(document.querySelector('.sl-word-model').textContent).toBe(text);
+    expect([...document.querySelectorAll('.sl-focus-letter')].map(node => node.textContent)).toEqual(expected);
+  });
+
   it('uses an illustrated task without a teacher request, written lesson or exposed listening answer', async () => {
     await mountAndStart(); await loadImages();
     expect(document.querySelector('[data-step-kind="listen-pick"]')).toBeTruthy();

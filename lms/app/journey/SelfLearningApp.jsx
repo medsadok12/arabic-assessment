@@ -55,7 +55,12 @@ function WorldArt({ module }) {
 
 function WordDisplay({ text, focusLetter }) {
   if (!focusLetter || !text) return <>{text}</>;
-  return <>{Array.from(String(text).normalize('NFC')).map((letter, i) => <span key={i} className={lettersOnly(letter) === lettersOnly(focusLetter) ? 'sl-focus-letter' : ''}>{letter}</span>)}</>;
+  // Keep each Arabic letter, its dot(s) and its vowel marks together.
+  const clusters = text.normalize('NFC').match(/[^\p{M}]\p{M}*/gu) || [];
+  const target = lettersOnly(focusLetter);
+  return <>{clusters.map((cluster, index) => lettersOnly(cluster) === target
+    ? <span key={index} className="sl-focus-letter">{cluster}</span>
+    : cluster)}</>;
 }
 
 export default function SelfLearningApp() {

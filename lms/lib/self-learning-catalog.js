@@ -49,6 +49,27 @@ function reviewedJourneyNoun(sources) {
   return null;
 }
 
+// Reading sequence (READING.md), with the introductory ب in the home unit.
+// أ is an independent hamza example, never a substitute for the long vowel ا.
+const LETTER_ORDER = [...'مبلادرسنفكتويجحقعهشزخطصثذغضظأ'];
+
+function reviewExample(pool, model, letter) {
+  // An already introduced word can illustrate the same letter even when the
+  // native game asks about a different one. Keep its own image and spelling.
+  const examples = pool.filter(word => word !== model && !word.key.includes(' ') &&
+    word.key.split(letter).length === 2);
+  const modelIndex = pool.indexOf(model);
+  return examples.find(word => pool.indexOf(word) > modelIndex) || examples[0] || model;
+}
+
+function maskLetter(label, target) {
+  const letters = label.normalize('NFC').match(/[^\p{M}]\p{M}*/gu) || [];
+  const index = letters.findIndex(letter => bareLetter(letter) === target);
+  if (index < 0) return '';
+  letters[index] = '_';
+  return letters.join('');
+}
+
 const HOME_ORDER = ['باب', 'نافذة', 'كرسي', 'طاولة', 'بيت', 'كرة'];
 const FOUNDATION_ORDER = ['hadha', 'hadhihi', 'demonstratives-review', 'my-object'];
 const HOME_SCENE = { portraitUrl: '/picture-quest/home-story-portrait-v1.webp', landscapeUrl: '/picture-quest/home-story-wide-v1.webp', openPortraitUrl: '/picture-quest/home-story-open-portrait-v1.webp', openLandscapeUrl: '/picture-quest/home-story-open-wide-v1.webp', source: 'picture-quest' };
@@ -164,11 +185,16 @@ export function buildSelfLearningCatalog(bundle = {}, options = {}) {
     module.wordIds = pool.map(word => word.id); module.sharedWordIds = pool.filter(word => word.topicIds.length > 1).map(word => word.id);
     if (!module.imageUrl && module.imageEnabled) module.imageUrl = pool[0]?.imageUrl || '';
     const taught = new Map(), writtenModels = new Map(), wordChecks = new Map();
-    const addStep = value => {
+    const registerStep = value => {
       const step = { moduleId: module.id, prompt: '', mediaEnabled: { image: true, audio: true }, assistance: { replay: true, model: true }, ...value };
-      step.contentVersion = selfLearningHash(step); steps.push(step); module.stepIds.push(step.id);
+      step.contentVersion = selfLearningHash(step); steps.push(step);
       if (!stepVersions.has(step.id)) stepVersions.set(step.id, step.contentVersion);
       return step.id;
+    };
+    const addStep = value => {
+      const id = registerStep(value);
+      module.stepIds.push(id);
+      return id;
     };
     const discover = word => {
       if (taught.has(word.id)) return taught.get(word.id);
@@ -202,12 +228,6 @@ export function buildSelfLearningCatalog(bundle = {}, options = {}) {
       else addGap('need-two-ready-picture-choices', { moduleId: module.id, wordId: word.id });
       candidates.forEach(showWord);
       if (listeningId) wordChecks.set(word.id, addStep({ id: `${module.id}:${word.id}:word`, kind: 'word-pick', imageUrl: word.imageUrl, audioUrl: word.audioUrl, promptAudioUrl: word.audioUrl, choices: candidates.map(other => ({ id: other.id, label: other.label, imageUrl: '' })), correctChoiceId: word.id, target: { id: word.id, modality: 'written-word-recognition' }, sourceRefs: sourceRefsFor(word), requires: [listeningId, ...candidates.map(other => writtenModels.get(other.id))], completionGate: 'answer', evidenceKind: 'picture-written-word-choice', feedback: feedbackFor(word) }));
-      const missing = bareLetter(word.letter?.missingLetter), letter = letterByKey.get(missing);
-      if (!word.letter || !missing) continue;
-      if (!letter?.audioUrl || !letter.audioEnabled) { addGap('letter-name-audio-missing', { moduleId: module.id, wordId: word.id, letter: missing }); continue; }
-      const teachId = addStep({ id: `${module.id}:${word.id}:letter-teach`, kind: 'letter-teach', label: word.label, displayWord: word.label, highlightLetter: missing, letter: missing, imageUrl: word.imageUrl, wordAudioUrl: word.audioUrl, audioUrl: letter.audioUrl, promptAudioUrl: letter.audioUrl, audioMeaning: 'letter-name', target: { id: letter.id, wordId: word.id, modality: 'letter-exposure' }, sourceRefs: [...sourceRefsFor(word), letter.sourceRef], requires: [wordChecks.get(word.id) || writtenModels.get(word.id)], completionGate: 'audio-ended', evidenceKind: 'letter-name-exposure', feedback: { label: missing, imageUrl: word.imageUrl, audioUrl: letter.audioUrl } });
-      const choices = [...new Set([missing, ...list(word.letter.options).map(bareLetter)])].filter(value => value.length === 1).slice(0, 3).map(value => ({ id: `letter:${value}`, label: value, imageUrl: '' }));
-      if (choices.length >= 2) addStep({ id: `${module.id}:${word.id}:letter`, kind: 'letter-pick', imageUrl: word.imageUrl, displayWord: word.letter.maskedWord.includes('_') ? word.letter.maskedWord : '', audioUrl: letter.audioUrl, promptAudioUrl: letter.audioUrl, choices, correctChoiceId: `letter:${missing}`, target: { id: letter.id, wordId: word.id, modality: 'letter-recognition' }, sourceRefs: [...sourceRefsFor(word), letter.sourceRef], requires: [teachId], completionGate: 'answer', evidenceKind: 'letter-choice', feedback: { label: missing, imageUrl: word.imageUrl, audioUrl: letter.audioUrl } });
     }
     appendSentenceSteps();
     function appendSentenceSteps() {
@@ -228,9 +248,62 @@ export function buildSelfLearningCatalog(bundle = {}, options = {}) {
       if (!unitChecks.has(sentence.unitId)) unitChecks.set(sentence.unitId, []); unitChecks.get(sentence.unitId).push(checkId); module.sentenceIds.push(sentence.id);
     }
     }
+    // The shared catalog contains the alternatives. A child follows just one
+    // path for the entire session. Each path adds the same number of steps.
+    const order = topic.id === 'home' ? ['ب', ...LETTER_ORDER.filter(key => key !== 'ب')] : LETTER_ORDER;
+    const plans = [];
+    for (const key of order) {
+      const word = pool.find(item => bareLetter(item.letter?.missingLetter) === key &&
+        list(item.letter?.options).some(value => bareLetter(value).length === 1 && bareLetter(value) !== key));
+      if (!word) continue;
+      const letter = letterByKey.get(key);
+      if (!letter?.audioUrl || !letter.audioEnabled) {
+        addGap('letter-name-audio-missing', { moduleId: module.id, wordId: word.id, letter: key });
+        continue;
+      }
+      const choices = [...new Set([key, ...list(word.letter.options).map(bareLetter)])]
+        .filter(value => value.length === 1).slice(0, 3)
+        .map(value => ({ id: 'letter:' + value, label: value, imageUrl: '' }));
+      // Leave a retrieval gap even for the very last word. Its written model
+      // has already been heard, so the word check can sit between the trials.
+      const check = wordChecks.get(word.id);
+      const prerequisite = check && check !== module.stepIds.at(-1) ? check : writtenModels.get(word.id);
+      const example = reviewExample(pool, word, key);
+      const audio = { audioUrl: letter.audioUrl, promptAudioUrl: letter.audioUrl, audioMeaning: 'letter-name' };
+      const teach = registerStep({
+        id: module.id + ':' + word.id + ':letter-teach', kind: 'letter-teach', ...audio,
+        label: word.label, displayWord: word.label, highlightLetter: key, letter: key,
+        imageUrl: word.imageUrl, wordAudioUrl: word.audioUrl,
+        target: { id: letter.id, wordId: word.id, modality: 'letter-exposure' },
+        sourceRefs: [...sourceRefsFor(word), letter.sourceRef], requires: [prerequisite],
+        completionGate: 'audio-ended', evidenceKind: 'letter-name-exposure',
+        feedback: { label: key, imageUrl: word.imageUrl, audioUrl: letter.audioUrl },
+      });
+      const addChoice = (item, suffix, displayWord, requires) => registerStep({
+        id: module.id + ':' + word.id + suffix, kind: 'letter-pick', ...audio,
+        imageUrl: item.imageUrl, displayWord, choices, correctChoiceId: 'letter:' + key,
+        target: { id: letter.id, wordId: item.id, modality: 'letter-recognition' },
+        sourceRefs: [...sourceRefsFor(item), letter.sourceRef], requires,
+        completionGate: 'answer', evidenceKind: 'letter-choice',
+        feedback: { label: key, imageUrl: item.imageUrl, audioUrl: letter.audioUrl },
+      });
+      const pick = addChoice(word, ':letter', word.letter.maskedWord.includes('_') ? word.letter.maskedWord : '', [teach]);
+      const path = [...module.stepIds];
+      const position = path.indexOf(prerequisite) + 1;
+      path.splice(position, 0, teach, pick);
+      const exampleId = wordChecks.get(example.id) || writtenModels.get(example.id);
+      const review = addChoice(example, ':letter-review', maskLetter(example.label, key), [pick, exampleId]);
+      path.splice(Math.max(position + 5, path.indexOf(exampleId) + 1), 0, review);
+      plans.push({ key, stepIds: path, review });
+    }
+    if (plans.length) {
+      module.letterPlans = plans;
+      module.stepIds = plans[0].stepIds;
+    }
     module.available = module.enabled && module.stepIds.length > 0;
     module.stepCount = module.stepIds.length;
-    module.contentVersion = selfLearningHash({ ...module, steps: module.stepIds.map(id => stepVersions.get(id)) });
+    const versionedIds = new Set(plans.length ? plans.flatMap(plan => plan.stepIds) : module.stepIds);
+    module.contentVersion = selfLearningHash({ ...module, steps: [...versionedIds].map(id => stepVersions.get(id)) });
     modules.push(module);
   }
   if (topicMap.has('home')) addGap('action-recording-unavailable', { moduleId: 'home', label: 'افتح الباب', detail: 'No current standalone action recording is supplied; no command comprehension step is claimed.' });
@@ -245,5 +318,5 @@ export function buildSelfLearningCatalog(bundle = {}, options = {}) {
     seenGaps.add(key);
     return true;
   });
-  return { schemaVersion: SELF_LEARNING_SCHEMA, version: selfLearningHash({ modules, steps }), modules, steps, assets, gaps: uniqueGaps, sources, summary: { modules: modules.filter(module => module.available).length, steps: steps.length, readyWords: words.filter(word => word.ready).length, words: words.length, sentences: sentenceAssets.filter(sentence => sentence.ready).length, gaps: uniqueGaps.length } };
+  return { schemaVersion: SELF_LEARNING_SCHEMA, version: selfLearningHash({ modules, steps }), modules, steps, assets, gaps: uniqueGaps, sources, summary: { modules: modules.filter(module => module.available).length, steps: modules.reduce((sum, module) => sum + module.stepCount, 0), readyWords: words.filter(word => word.ready).length, words: words.length, sentences: sentenceAssets.filter(sentence => sentence.ready).length, gaps: uniqueGaps.length } };
 }

@@ -1,3 +1,5 @@
+import { randomUUID } from 'node:crypto';
+import { applySelfAction, freshSelfState, publicSelfSession, publicPreparedNextSession } from './self-learning-state';
 import { describe, expect, it } from 'vitest';
 import { buildSelfLearningCatalog, selfLearningWordKey } from './self-learning-catalog';
 import { selfLearningStoryWords } from './self-learning-sources';
@@ -171,6 +173,61 @@ describe('self learning content projection', () => {
     expect(disabled.assets.words.find(word => word.key === 'كوب')).toMatchObject({ imageUrl: '/real-cup.webp', imageEnabled: false, ready: false });
     input.sources.find(source => source.id === 'letter-catcher').status = 'error';
     expect(buildSelfLearningCatalog(input).assets.words.find(word => word.key === 'كوب').ready).toBe(false);
+  });
+
+  it('holds a single letter across lessons, retries, resume and the delayed check before advancing', () => {
+    const input = bundle();
+    input.content.pictureQuest.words.push(picture('house', 'بَيْتٌ'));
+    input.content.storyVocabulary.push(storyWord('بَيْتٌ', '/house.mp3'));
+    input.content.letterWords.push(
+      { id: 'lc-window', word: 'نَا_ذَةٌ', missing_letter: 'فِ', options: ['ف', 'ق'], category: 'البيت' },
+      { id: 'lc-chair', word: 'كُرْ_يٌّ', missing_letter: 'سِ', options: ['س', 'ش'], category: 'البيت' },
+    );
+    input.content.huroofLetters.push(
+      { idx: 2, l: 'ف', letter_audio_url: '/faa.mp3' },
+      { idx: 3, l: 'س', letter_audio_url: '/seen.mp3' },
+    );
+    const catalog = buildSelfLearningCatalog(input);
+    const home = catalog.modules.find(module => module.id === 'home');
+    expect(home.letterPlans.map(plan => plan.key)).toEqual(['ب', 'س', 'ف']);
+    const actorId = randomUUID();
+    let state = freshSelfState({ id: actorId, preview: false });
+    const send = body => {
+      state = applySelfAction(state, { ...body, requestId: randomUUID() }, { catalog, actorId }).state;
+      return state.sessions.at(-1);
+    };
+    const start = () => send({ action: 'start', moduleId: 'home' });
+    for (const [target, help] of [['ب', true], ['ب', false], ['س', false]]) {
+      let session = start();
+      expect(session.focusLetter).toBe(target);
+      const letters = [];
+      for (let i = 0; i < home.stepCount; i++) {
+        const step = publicSelfSession(session, catalog).currentStep;
+        const command = { sessionId: session.id, stepId: step.id };
+        const model = catalog.steps.find(item => item.id === step.id);
+        if (step.kind.startsWith('letter-')) {
+          expect(start().id).toBe(session.id);
+          letters.push({ index: i, step });
+          expect(step.focusLetter || model.feedback.label).toBe(target);
+          if (help && letters.length === 3) {
+            send({ ...command, action: 'help', audioCompleted: true });
+            send({ ...command, action: 'retry' });
+          }
+        }
+        if (step.choices) {
+          const answer = model.choices.find(choice => choice.id === model.correctChoiceId);
+          const match = step.choices.find(choice => choice.label ? choice.label === answer.label : choice.imageUrl === answer.imageUrl);
+          session = send({ ...command, action: 'answer', choiceId: match.id, audioCompleted: true });
+        }
+        const prepared = publicPreparedNextSession(session, catalog);
+        session = send({ ...command, action: 'next', ...(!step.choices && { audioCompleted: true }) });
+        expect(publicSelfSession(session, catalog).currentStep?.id).toBe(prepared?.currentStep.id);
+      }
+      expect(session.status).toBe('completed');
+      expect(letters).toHaveLength(3);
+      expect(letters[2].index).toBeGreaterThan(letters[1].index + 1);
+      if (target === 'ب') expect(letters[2].step.displayText).toBe('_يْتٌ');
+    }
   });
 
   it('starts at home with current reused speech, preserves missing assets, and teaches before testing', () => {

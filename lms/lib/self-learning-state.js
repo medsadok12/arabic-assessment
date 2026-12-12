@@ -55,14 +55,30 @@ function beginStep(session, step, now) {
   }
   return record;
 }
+function nextLetterPlan(state, module) {
+  const plans = module.letterPlans;
+  if (!plans?.length) return null;
+  const last = state.sessions.findLast(item => item.moduleId === module.id &&
+    item.contentVersion === module.contentVersion && item.status === 'completed');
+  if (!last) return plans[0];
+  const index = plans.findIndex(plan => plan.key === last.focusLetter);
+  if (index < 0) return plans[0];
+  const independent = last.evidence.some(item => item.stepId === plans[index].review && item.independent)
+    && !last.evidence.some(item => item.kind === 'letter-pick' && item.assisted);
+  return independent ? plans[(index + 1) % plans.length] : plans[index];
+}
+
 function currentPrivateStep(session, catalog) {
   const module = selfModule(catalog, session.moduleId);
-  return module ? selfStep(catalog, module.stepIds[session.stepIndex]) : null;
+  if (!module) return null;
+  const plan = module.letterPlans?.find(item => item.key === session.focusLetter);
+  return selfStep(catalog, (plan || module).stepIds[session.stepIndex]);
 }
 function canNext(step, record) { return isTeachingStep(step) ? !selfAudioRequired(step) || record.audioReady : record.correct; }
 function responseScope(step) {
   if (step.kind === 'listen-pick') return 'audio-to-picture-choice';
   if (step.kind === 'word-pick') return step.audioUrl ? 'audio-to-written-word-choice' : 'picture-to-written-word-choice';
+  if (step.kind === 'letter-pick' && step.audioMeaning === 'letter-name') return 'letter-name-to-symbol-choice';
   if (step.kind === 'letter-pick') return step.audioUrl ? 'letter-sound-to-symbol-choice' : 'constrained-letter-choice';
   return step.audioUrl ? 'heard-sentence-reconstruction' : 'given-token-sentence-construction';
 }
@@ -90,7 +106,9 @@ export function applySelfAction(input, body, { catalog, actorId, now = new Date(
     session = [...state.sessions].reverse().find(item => item.moduleId === module.id && item.contentVersion === module.contentVersion && item.status === 'active');
     if (!session) {
       session = { id: randomUUID(), moduleId: module.id, contentVersion: module.contentVersion, stepIndex: 0, total: module.stepIds.length, status: 'active', steps: [], events: [], evidence: [], startedAt: now, updatedAt: now };
-      const first = selfStep(catalog, module.stepIds[0]); assertRequirements(session, first); beginStep(session, first, now);
+      const plan = nextLetterPlan(state, module);
+      if (plan) session.focusLetter = plan.key;
+      const first = currentPrivateStep(session, catalog); assertRequirements(session, first); beginStep(session, first, now);
       state.sessions.push(session);
     }
     state.activeSessionId = session.id;

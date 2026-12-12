@@ -233,3 +233,7 @@ fixture uses 7 reads instead of 18 with equal generated step/content hashes.
 The pending indicator clears on settlement, error, step/screen change or unmount.
 The existing UUID/body retry contract remains responsible for ambiguous network
 outcomes; pending UI does not create evidence or authorize another learner.
+
+## Journey letter focus (2026-12-12)
+
+The server pins one optional focusLetter per topic session. Current and prepared steps use the same private letterPlans path, including on resume. Paths have equal length. After completion, the next run of this topic and content version repeats an assisted target or advances cyclically after independent recall. Name audio measures letter-name-to-symbol choice only. Earlier content versions follow the usual restart rules.
