@@ -1,0 +1,60 @@
+{
+  "date": "2026-12-12",
+  "scope": "Only Noor single-damma ending; retain all other speech and media.",
+  "voice": {
+    "provider": "ElevenLabs",
+    "voiceId": "A9ATTqUUQ6GHu0coCz8t",
+    "name": "Hamid - Friendly, Natural and Positive",
+    "newNameModel": "eleven_v4",
+    "nameGenerationId": "WoFOPF00cEQk0Gz97uqm"
+  },
+  "review": {
+    "readyForPublication": true,
+    "basis": "Independent blind raw-acoustic phoneme review with old nasal-positive controls: all six final narration contexts and isolated name show a post-r rounded vowel with no following nasal. Five edited narrations preserve decoded PCM16 outside Noor byte-for-byte; bird page 6 retains original MP3 bytes. Automated review, not human listening.",
+    "evidence": "lms/content/stories/noor-damma-20261212/audio-review.json"
+  },
+  "entries": [
+    {
+      "key": "name",
+      "file": "/story-audio/noor-damma-20261212/noor-name-single-damma.mp3",
+      "sha256": "f12952109a2c82a70ca34e590cb9731abbc4810c9a58ea818286fff7878fbe90",
+      "text": "نُورُ"
+    },
+    {
+      "key": "bird-1",
+      "file": "/story-audio/noor-damma-20261212/bird-page-01-noor-u.wav",
+      "sha256": "0506068d60184f5b7cd0a96f4bf893bee005350431dad30175fe29d7d988b88e",
+      "text": "هَذِهِ نُورُ.\nهَذَا عُصْفُورٌ."
+    },
+    {
+      "key": "bird-3",
+      "file": "/story-audio/noor-damma-20261212/bird-page-03-noor-u.wav",
+      "sha256": "8d45775c0cf38c4ffcf33124521d5703b9b244d430c391191a31b7b3766cb626",
+      "text": "نُورُ تَسْكُبُ الْمَاءَ في الطَّبَقِ."
+    },
+    {
+      "key": "bird-6",
+      "file": "/story-audio/noor-damma-20261212/bird-page-06-original.mp3",
+      "sha256": "36c796274e8169edf5eef901d5834d5702b34f26307ea31276c3d001ea413094",
+      "text": "نُورُ سَعِيدَةٌ."
+    },
+    {
+      "key": "rabbit-1",
+      "file": "/story-audio/noor-damma-20261212/rabbit-page-01-noor-u.wav",
+      "sha256": "9897a87371b5b0cf551f5717696115f7f93b1044d4e023954357e9fe14962ff1",
+      "text": "هَذِهِ نُورُ.\nهَذَا صُنْدُوقٌ."
+    },
+    {
+      "key": "rabbit-2",
+      "file": "/story-audio/noor-damma-20261212/rabbit-page-02-noor-u.wav",
+      "sha256": "d112d577510758be7eabbabae35b08145c9f0a0ced4ecf26bcde1f321eb3cac9",
+      "text": "نُورُ تَفْتَحُ الصُّنْدُوقَ."
+    },
+    {
+      "key": "rabbit-8",
+      "file": "/story-audio/noor-damma-20261212/rabbit-page-08-noor-u.wav",
+      "sha256": "f74aeb5d6cc449189dc279680104af8bec9f1411a2d00c14a01df26382ed1c82",
+      "text": "نُورُ سَعِيدَةٌ.\nالْأَرْنَبُ يَقْفِزُ!"
+    }
+  ]
+}

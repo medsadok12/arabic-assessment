@@ -1,0 +1,700 @@
+{
+  "date": "2026-12-12",
+  "status": "passed-automatic-acoustic-target-review",
+  "scope": "SinglecasevowelafterNoor-r with no appendednasal;6narratives+isolatedname. No humanlistening claim.",
+  "model": {
+    "modelId": "facebook/wav2vec2-xlsr-53-espeak-cv-ft",
+    "modelRepositoryCommit": "2c733782da5604684829819a5eb744c193fe9398",
+    "modelWeightsSha256": "04366b6c8d24099ef313cf02f0e58d26f5dddfda16edbfc8eb2c713d94a9f551",
+    "inputSampleRate": 16000,
+    "decoding": "greedy acoustic CTC argmax with blank and adjacent-repeat collapse",
+    "targetTextUsed": false,
+    "languageModelUsed": false,
+    "dictionaryUsed": false,
+    "forcedAlignmentUsed": false,
+    "audioUploadedToExternalService": false,
+    "versions": {
+      "python": "3.12.16",
+      "torch": "2.15.0+cpu",
+      "transformers": "5.27.1",
+      "numpy": "2.3.5"
+    },
+    "sources": [
+      "https://huggingface.co/facebook/wav2vec2-xlsr-53-espeak-cv-ft",
+      "https://arxiv.org/pdf/2109.11680"
+    ],
+    "limits": [
+      "Automatic acoustic phone predictions, not human listening.",
+      "No source text, expected word, dictionary, language model, phonemizer or forced alignment was supplied to model.",
+      "Terminal nasal detection is supporting ending evidence only; not certification of every vowel/consonant, lexical identity or speaker/voice identity.",
+      "Arabic phone identities are imperfect and flags may be false negatives.",
+      "Softmax values are uncalibrated and are not probabilities of correct Arabic pronunciation."
+    ],
+    "weightsHashReverifiedThisRun": true
+  },
+  "positiveControls": [
+    "Oldisolatednames both n u r u n",
+    "Oldbirdpage3 n uː r u n...",
+    "Oldrabbitpage2 n uː r u n...",
+    "Oldrabbitpage8 n uː r u n...",
+    "Oldrabbitpage1targetwindow i n uː r u n (wholecontextdropsthe weakending)"
+  ],
+  "fullContextFinalPhones": {
+    "bird-page-01": "h aː ð i h i n uː r u h aː ð ʕ s f uː r",
+    "bird-page-03": "n uː r u t a s k u b u l m aː ʔ a f i t a b a q",
+    "rabbit-page-01": "h aː ð i h iː n uː ɹ uː h aː ð s n d uː q",
+    "rabbit-page-02": "n uː r u t a f t a ħ o s u n d u q",
+    "rabbit-page-08": "n u r u s a ʕ iː d a a l a r n a b u j a q f i",
+    "bird-page-06": "n u r u s a ʕ iː d a",
+    "noor-name": "n u r u"
+  },
+  "allFinalNoorWindowsHavePostRVowelWithoutFollowingNasal": true,
+  "outsideNoorPreservation": "Fivepatches preserve decodedPCM16prefix/suffixbyte-for-byte;birdpage6originalMP3retainedbyte-for-byte.",
+  "files": [
+    {
+      "id": "bird-page-01",
+      "fileSha256": "0506068d60184f5b7cd0a96f4bf893bee005350431dad30175fe29d7d988b88e",
+      "file": "/story-audio/noor-damma-20261212/bird-page-01-noor-u.wav"
+    },
+    {
+      "id": "bird-page-03",
+      "fileSha256": "8d45775c0cf38c4ffcf33124521d5703b9b244d430c391191a31b7b3766cb626",
+      "file": "/story-audio/noor-damma-20261212/bird-page-03-noor-u.wav"
+    },
+    {
+      "id": "rabbit-page-01",
+      "fileSha256": "9897a87371b5b0cf551f5717696115f7f93b1044d4e023954357e9fe14962ff1",
+      "file": "/story-audio/noor-damma-20261212/rabbit-page-01-noor-u.wav"
+    },
+    {
+      "id": "rabbit-page-02",
+      "fileSha256": "d112d577510758be7eabbabae35b08145c9f0a0ced4ecf26bcde1f321eb3cac9",
+      "file": "/story-audio/noor-damma-20261212/rabbit-page-02-noor-u.wav"
+    },
+    {
+      "id": "rabbit-page-08",
+      "fileSha256": "f74aeb5d6cc449189dc279680104af8bec9f1411a2d00c14a01df26382ed1c82",
+      "file": "/story-audio/noor-damma-20261212/rabbit-page-08-noor-u.wav"
+    },
+    {
+      "id": "bird-page-06",
+      "fileSha256": "36c796274e8169edf5eef901d5834d5702b34f26307ea31276c3d001ea413094",
+      "file": "/story-audio/noor-damma-20261212/bird-page-06-original.mp3"
+    },
+    {
+      "id": "noor-name",
+      "fileSha256": "f12952109a2c82a70ca34e590cb9731abbc4810c9a58ea818286fff7878fbe90",
+      "file": "/story-audio/noor-damma-20261212/noor-name-single-damma.mp3"
+    }
+  ],
+  "limits": [
+    "Blind acoustic CTC inference with no reference text, LM, dictionary or forced alignment, not human listening.",
+    "Phone softmax values are uncalibrated, not probabilities of correct Arabic pronunciation.",
+    "Vowel length labels can vary in the cross-lingual recognizer; target contrast verified is a post-r rounded vowel with no following nasal.",
+    "Rabbitpage1 finalchosenvariant has3dBnameclaritygain beyondreferenceRMSmatchand6dBfinal-uclaritygain; allwithinNoor. Its finalfullcontextdecodes n uː ɹ uː; sourceworddecodes n u r u.",
+    "Otherwords are preserved as originalPCM16outside the narrownamepatch, not regenerated from the rejectedfull-take clips."
+  ],
+  "spliceRecords": [
+    {
+      "id": "bird-page-01",
+      "story": "bird",
+      "page": 1,
+      "path": "bird-page-01-noor-u.wav",
+      "format": "PCM16 WAV mono44100",
+      "oldPath": "bird-page-01.mp3",
+      "oldFileSha256": "33ef59e1cf86159eb567882c2dab6ee53c0032bab1608dfa4f85e448c2d6ab83",
+      "fileSha256": "0506068d60184f5b7cd0a96f4bf893bee005350431dad30175fe29d7d988b88e",
+      "sourceNamePath": "name-take-2.mp3",
+      "sourceNameFileSha256": "f12952109a2c82a70ca34e590cb9731abbc4810c9a58ea818286fff7878fbe90",
+      "replacedOriginalSamples": [
+        28214,
+        54675
+      ],
+      "replacedOriginalSeconds": [
+        0.6397732426303855,
+        1.239795918367347
+      ],
+      "newSourceSamples": [
+        2646,
+        32634
+      ],
+      "newSourceSeconds": [
+        0.06,
+        0.74
+      ],
+      "newPatchSamples": 29988,
+      "newPatchSeconds": 0.68,
+      "deltaSamples": 3527,
+      "deltaSeconds": 0.07997732426303855,
+      "gainDbOnNewNameOnly": -5.112843239956915,
+      "originalPcmSamples": 134153,
+      "finalPcmSamples": 137680,
+      "originalDurationSeconds": 3.042018140589569,
+      "finalDurationSeconds": 3.1219954648526076,
+      "prefixPcmSha256": "f5c56676fc83efc5282c08e07fedfec1557f40d15c6c814d4dc60d305ae01285",
+      "finalPrefixPcmSha256": "f5c56676fc83efc5282c08e07fedfec1557f40d15c6c814d4dc60d305ae01285",
+      "suffixPcmSha256": "50731e0a3dbedc75c3e11a3ae31db17817131142d7b480911be3ceed3ec90f00",
+      "finalSuffixPcmSha256": "50731e0a3dbedc75c3e11a3ae31db17817131142d7b480911be3ceed3ec90f00",
+      "outsidePatchPcm16BitIdentical": true,
+      "otherAudioProcessed": false,
+      "notes": "Whole name replaced, not speculative removal of a nasal. Boundary selected from blind phoneme pulses plus waveform energy/spectral transition and snapped within1ms to near-zero amplitude. Prefix/suffix decoded PCM16 is byte-identical. No new surrounding words used.",
+      "postRVowelClarityGainDbWithinNewNameOnly": 0,
+      "nameClarityGainDbWithinNewNameOnly": 0,
+      "blindAcousticPhones": "h aː ð i h i n uː r u h aː ð ʕ s f uː r",
+      "noorPhoneCheck": {
+        "status": "single-u-no-following-nasal-decoded",
+        "start": 0.74,
+        "lastDecisionPulseEnd": 1.105,
+        "sequence": [
+          {
+            "phone": "n",
+            "start": 0.74,
+            "end": 0.765,
+            "posteriorMean": 0.9516,
+            "posteriorMax": 0.9516
+          },
+          {
+            "phone": "uː",
+            "start": 0.8,
+            "end": 0.825,
+            "posteriorMean": 0.6632,
+            "posteriorMax": 0.6632
+          },
+          {
+            "phone": "r",
+            "start": 1.02,
+            "end": 1.045,
+            "posteriorMean": 0.5803,
+            "posteriorMax": 0.5803
+          },
+          {
+            "phone": "u",
+            "start": 1.08,
+            "end": 1.105,
+            "posteriorMean": 0.4838,
+            "posteriorMax": 0.4838
+          },
+          {
+            "phone": "h",
+            "start": 1.82,
+            "end": 1.845,
+            "posteriorMean": 0.6474,
+            "posteriorMax": 0.6474
+          },
+          {
+            "phone": "aː",
+            "start": 1.88,
+            "end": 1.905,
+            "posteriorMean": 0.653,
+            "posteriorMax": 0.653
+          }
+        ],
+        "remainderPhones": "u h aː ð ʕ s f uː r"
+      },
+      "publishedFile": "bird-page-01-noor-u.wav"
+    },
+    {
+      "id": "bird-page-03",
+      "story": "bird",
+      "page": 3,
+      "path": "bird-page-03-noor-u.wav",
+      "format": "PCM16 WAV mono44100",
+      "oldPath": "bird-page-03.mp3",
+      "oldFileSha256": "c7ec60da2ed4ae8b838f586ae2ccbf4400ca7fd77c408cdb93594a676c21c7db",
+      "fileSha256": "8d45775c0cf38c4ffcf33124521d5703b9b244d430c391191a31b7b3766cb626",
+      "sourceNamePath": "name-take-2.mp3",
+      "sourceNameFileSha256": "f12952109a2c82a70ca34e590cb9731abbc4810c9a58ea818286fff7878fbe90",
+      "replacedOriginalSamples": [
+        0,
+        31760
+      ],
+      "replacedOriginalSeconds": [
+        0.0,
+        0.7201814058956916
+      ],
+      "newSourceSamples": [
+        0,
+        32634
+      ],
+      "newSourceSeconds": [
+        0.0,
+        0.74
+      ],
+      "newPatchSamples": 32634,
+      "newPatchSeconds": 0.74,
+      "deltaSamples": 874,
+      "deltaSeconds": 0.01981859410430839,
+      "gainDbOnNewNameOnly": 0.5288539605320361,
+      "originalPcmSamples": 122112,
+      "finalPcmSamples": 122986,
+      "originalDurationSeconds": 2.7689795918367346,
+      "finalDurationSeconds": 2.788798185941043,
+      "prefixPcmSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "finalPrefixPcmSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "suffixPcmSha256": "6ff0b8a6872677c219b16f526d319abb58fdabd629d75e4ea0d48374f134825f",
+      "finalSuffixPcmSha256": "6ff0b8a6872677c219b16f526d319abb58fdabd629d75e4ea0d48374f134825f",
+      "outsidePatchPcm16BitIdentical": true,
+      "otherAudioProcessed": false,
+      "notes": "Whole name replaced, not speculative removal of a nasal. Boundary selected from blind phoneme pulses plus waveform energy/spectral transition and snapped within1ms to near-zero amplitude. Prefix/suffix decoded PCM16 is byte-identical. No new surrounding words used.",
+      "postRVowelClarityGainDbWithinNewNameOnly": 0,
+      "nameClarityGainDbWithinNewNameOnly": 0,
+      "blindAcousticPhones": "n uː r u t a s k u b u l m aː ʔ a f i t a b a q",
+      "noorPhoneCheck": {
+        "status": "single-u-no-following-nasal-decoded",
+        "start": 0.16,
+        "lastDecisionPulseEnd": 0.505,
+        "sequence": [
+          {
+            "phone": "n",
+            "start": 0.16,
+            "end": 0.185,
+            "posteriorMean": 0.9672,
+            "posteriorMax": 0.9672
+          },
+          {
+            "phone": "uː",
+            "start": 0.22,
+            "end": 0.245,
+            "posteriorMean": 0.5116,
+            "posteriorMax": 0.5116
+          },
+          {
+            "phone": "r",
+            "start": 0.44,
+            "end": 0.465,
+            "posteriorMean": 0.7366,
+            "posteriorMax": 0.7366
+          },
+          {
+            "phone": "u",
+            "start": 0.48,
+            "end": 0.505,
+            "posteriorMean": 0.6513,
+            "posteriorMax": 0.6513
+          },
+          {
+            "phone": "t",
+            "start": 0.78,
+            "end": 0.805,
+            "posteriorMean": 0.9553,
+            "posteriorMax": 0.9553
+          },
+          {
+            "phone": "a",
+            "start": 0.82,
+            "end": 0.845,
+            "posteriorMean": 0.5046,
+            "posteriorMax": 0.5046
+          }
+        ],
+        "remainderPhones": "u t a s k u b u l m aː ʔ a f i t a b a q"
+      },
+      "publishedFile": "bird-page-03-noor-u.wav"
+    },
+    {
+      "id": "rabbit-page-01",
+      "story": "rabbit",
+      "page": 1,
+      "path": "rabbit-page-01-noor-u.wav",
+      "format": "PCM16 WAV mono44100",
+      "oldPath": "rabbit-page-01.mp3",
+      "oldFileSha256": "36ee5af8532bdcb5be424362ee952edfd37339e60f08e8774d4d7f45348f686a",
+      "fileSha256": "9897a87371b5b0cf551f5717696115f7f93b1044d4e023954357e9fe14962ff1",
+      "sourceNamePath": "name-take-2.mp3",
+      "sourceNameFileSha256": "f12952109a2c82a70ca34e590cb9731abbc4810c9a58ea818286fff7878fbe90",
+      "replacedOriginalSamples": [
+        39646,
+        68794
+      ],
+      "replacedOriginalSeconds": [
+        0.8990022675736962,
+        1.5599546485260771
+      ],
+      "newSourceSamples": [
+        4410,
+        32634
+      ],
+      "newSourceSeconds": [
+        0.1,
+        0.74
+      ],
+      "newPatchSamples": 28224,
+      "newPatchSeconds": 0.64,
+      "deltaSamples": -924,
+      "deltaSeconds": -0.02095238095238095,
+      "gainDbOnNewNameOnly": -4.571562655020924,
+      "originalPcmSamples": 153216,
+      "finalPcmSamples": 152292,
+      "originalDurationSeconds": 3.474285714285714,
+      "finalDurationSeconds": 3.453333333333333,
+      "prefixPcmSha256": "f68687bfb06ce57a215ed3d3749d6bd9466c298394acc8c83840c50c1b0bf136",
+      "finalPrefixPcmSha256": "f68687bfb06ce57a215ed3d3749d6bd9466c298394acc8c83840c50c1b0bf136",
+      "suffixPcmSha256": "7f06c9e86eeb883c5daa224731285d5b8b6d8bcf7738310257a65d83108b0cdc",
+      "finalSuffixPcmSha256": "7f06c9e86eeb883c5daa224731285d5b8b6d8bcf7738310257a65d83108b0cdc",
+      "outsidePatchPcm16BitIdentical": true,
+      "otherAudioProcessed": false,
+      "notes": "Whole name replaced, not speculative removal of a nasal. Boundary selected from blind phoneme pulses plus waveform energy/spectral transition and snapped within1ms to near-zero amplitude. Prefix/suffix decoded PCM16 is byte-identical. No new surrounding words used.",
+      "postRVowelClarityGainDbWithinNewNameOnly": 6,
+      "nameClarityGainDbWithinNewNameOnly": 3,
+      "blindAcousticPhones": "h aː ð i h iː n uː ɹ uː h aː ð s n d uː q",
+      "noorPhoneCheck": {
+        "status": "single-u-no-following-nasal-decoded",
+        "start": 0.96,
+        "lastDecisionPulseEnd": 1.325,
+        "sequence": [
+          {
+            "phone": "n",
+            "start": 0.96,
+            "end": 0.985,
+            "posteriorMean": 0.9493,
+            "posteriorMax": 0.9493
+          },
+          {
+            "phone": "uː",
+            "start": 1.02,
+            "end": 1.045,
+            "posteriorMean": 0.7668,
+            "posteriorMax": 0.7668
+          },
+          {
+            "phone": "ɹ",
+            "start": 1.24,
+            "end": 1.265,
+            "posteriorMean": 0.6357,
+            "posteriorMax": 0.6357
+          },
+          {
+            "phone": "uː",
+            "start": 1.3,
+            "end": 1.325,
+            "posteriorMean": 0.3152,
+            "posteriorMax": 0.3152
+          },
+          {
+            "phone": "h",
+            "start": 2.04,
+            "end": 2.065,
+            "posteriorMean": 0.5813,
+            "posteriorMax": 0.5813
+          },
+          {
+            "phone": "aː",
+            "start": 2.12,
+            "end": 2.145,
+            "posteriorMean": 0.6496,
+            "posteriorMax": 0.6496
+          }
+        ],
+        "remainderPhones": "uː h aː ð s n d uː q"
+      },
+      "publishedFile": "rabbit-page-01-noor-u.wav"
+    },
+    {
+      "id": "rabbit-page-02",
+      "story": "rabbit",
+      "page": 2,
+      "path": "rabbit-page-02-noor-u.wav",
+      "format": "PCM16 WAV mono44100",
+      "oldPath": "rabbit-page-02.mp3",
+      "oldFileSha256": "31c14a45ecabeacf6f42c579395e56ba87884db4defc41ee7421da87743e308c",
+      "fileSha256": "d112d577510758be7eabbabae35b08145c9f0a0ced4ecf26bcde1f321eb3cac9",
+      "sourceNamePath": "name-take-2.mp3",
+      "sourceNameFileSha256": "f12952109a2c82a70ca34e590cb9731abbc4810c9a58ea818286fff7878fbe90",
+      "replacedOriginalSamples": [
+        0,
+        32644
+      ],
+      "replacedOriginalSeconds": [
+        0.0,
+        0.7402267573696145
+      ],
+      "newSourceSamples": [
+        0,
+        32634
+      ],
+      "newSourceSeconds": [
+        0.0,
+        0.74
+      ],
+      "newPatchSamples": 32634,
+      "newPatchSeconds": 0.74,
+      "deltaSamples": -10,
+      "deltaSeconds": -0.00022675736961451248,
+      "gainDbOnNewNameOnly": 2.3385027378430765,
+      "originalPcmSamples": 93312,
+      "finalPcmSamples": 93302,
+      "originalDurationSeconds": 2.115918367346939,
+      "finalDurationSeconds": 2.115691609977324,
+      "prefixPcmSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "finalPrefixPcmSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "suffixPcmSha256": "abfd2a75900e29f8e4b732178695d7eb52be3214bcb1a42d7f996f3ee0259adc",
+      "finalSuffixPcmSha256": "abfd2a75900e29f8e4b732178695d7eb52be3214bcb1a42d7f996f3ee0259adc",
+      "outsidePatchPcm16BitIdentical": true,
+      "otherAudioProcessed": false,
+      "notes": "Whole name replaced, not speculative removal of a nasal. Boundary selected from blind phoneme pulses plus waveform energy/spectral transition and snapped within1ms to near-zero amplitude. Prefix/suffix decoded PCM16 is byte-identical. No new surrounding words used.",
+      "postRVowelClarityGainDbWithinNewNameOnly": 0,
+      "nameClarityGainDbWithinNewNameOnly": 0,
+      "blindAcousticPhones": "n uː r u t a f t a ħ o s u n d u q",
+      "noorPhoneCheck": {
+        "status": "single-u-no-following-nasal-decoded",
+        "start": 0.16,
+        "lastDecisionPulseEnd": 0.505,
+        "sequence": [
+          {
+            "phone": "n",
+            "start": 0.16,
+            "end": 0.185,
+            "posteriorMean": 0.9597,
+            "posteriorMax": 0.9597
+          },
+          {
+            "phone": "uː",
+            "start": 0.22,
+            "end": 0.245,
+            "posteriorMean": 0.6365,
+            "posteriorMax": 0.6365
+          },
+          {
+            "phone": "r",
+            "start": 0.44,
+            "end": 0.465,
+            "posteriorMean": 0.8094,
+            "posteriorMax": 0.8094
+          },
+          {
+            "phone": "u",
+            "start": 0.48,
+            "end": 0.505,
+            "posteriorMean": 0.6306,
+            "posteriorMax": 0.6306
+          },
+          {
+            "phone": "t",
+            "start": 0.76,
+            "end": 0.785,
+            "posteriorMean": 0.8374,
+            "posteriorMax": 0.8374
+          },
+          {
+            "phone": "a",
+            "start": 0.8,
+            "end": 0.825,
+            "posteriorMean": 0.5793,
+            "posteriorMax": 0.5793
+          }
+        ],
+        "remainderPhones": "u t a f t a ħ o s u n d u q"
+      },
+      "publishedFile": "rabbit-page-02-noor-u.wav"
+    },
+    {
+      "id": "rabbit-page-08",
+      "story": "rabbit",
+      "page": 8,
+      "path": "rabbit-page-08-noor-u.wav",
+      "format": "PCM16 WAV mono44100",
+      "oldPath": "rabbit-page-08.mp3",
+      "oldFileSha256": "62d965c8b2126749e8a245b07f980df6f3e2d9bc7e840fe88f7557f7607f2303",
+      "fileSha256": "f74aeb5d6cc449189dc279680104af8bec9f1411a2d00c14a01df26382ed1c82",
+      "sourceNamePath": "name-take-2.mp3",
+      "sourceNameFileSha256": "f12952109a2c82a70ca34e590cb9731abbc4810c9a58ea818286fff7878fbe90",
+      "replacedOriginalSamples": [
+        0,
+        28651
+      ],
+      "replacedOriginalSeconds": [
+        0.0,
+        0.6496825396825396
+      ],
+      "newSourceSamples": [
+        0,
+        30870
+      ],
+      "newSourceSeconds": [
+        0.0,
+        0.7
+      ],
+      "newPatchSamples": 30870,
+      "newPatchSeconds": 0.7,
+      "deltaSamples": 2219,
+      "deltaSeconds": 0.050317460317460316,
+      "gainDbOnNewNameOnly": 1.9476519287736758,
+      "originalPcmSamples": 156672,
+      "finalPcmSamples": 158891,
+      "originalDurationSeconds": 3.5526530612244898,
+      "finalDurationSeconds": 3.60297052154195,
+      "prefixPcmSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "finalPrefixPcmSha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "suffixPcmSha256": "e701a59f97fba4908bd7b3c51b9b57182a0d9d1b472ba0a785a7820ed1a44583",
+      "finalSuffixPcmSha256": "e701a59f97fba4908bd7b3c51b9b57182a0d9d1b472ba0a785a7820ed1a44583",
+      "outsidePatchPcm16BitIdentical": true,
+      "otherAudioProcessed": false,
+      "notes": "Whole name replaced, not speculative removal of a nasal. Boundary selected from blind phoneme pulses plus waveform energy/spectral transition and snapped within1ms to near-zero amplitude. Prefix/suffix decoded PCM16 is byte-identical. No new surrounding words used.",
+      "postRVowelClarityGainDbWithinNewNameOnly": 0,
+      "nameClarityGainDbWithinNewNameOnly": 0,
+      "blindAcousticPhones": "n u r u s a ʕ iː d a a l a r n a b u j a q f i",
+      "noorPhoneCheck": {
+        "status": "single-u-no-following-nasal-decoded",
+        "start": 0.16,
+        "lastDecisionPulseEnd": 0.525,
+        "sequence": [
+          {
+            "phone": "n",
+            "start": 0.16,
+            "end": 0.185,
+            "posteriorMean": 0.9704,
+            "posteriorMax": 0.9704
+          },
+          {
+            "phone": "u",
+            "start": 0.22,
+            "end": 0.245,
+            "posteriorMean": 0.5113,
+            "posteriorMax": 0.5113
+          },
+          {
+            "phone": "r",
+            "start": 0.44,
+            "end": 0.465,
+            "posteriorMean": 0.9441,
+            "posteriorMax": 0.9441
+          },
+          {
+            "phone": "u",
+            "start": 0.5,
+            "end": 0.525,
+            "posteriorMean": 0.5637,
+            "posteriorMax": 0.5637
+          },
+          {
+            "phone": "s",
+            "start": 0.78,
+            "end": 0.805,
+            "posteriorMean": 0.9402,
+            "posteriorMax": 0.9402
+          },
+          {
+            "phone": "a",
+            "start": 0.84,
+            "end": 0.865,
+            "posteriorMean": 0.7467,
+            "posteriorMax": 0.7467
+          }
+        ],
+        "remainderPhones": "u s a ʕ iː d a a l a r n a b u j a q f i"
+      },
+      "publishedFile": "rabbit-page-08-noor-u.wav"
+    },
+    {
+      "id": "bird-page-06",
+      "story": "bird",
+      "page": 6,
+      "path": "bird-page-06.mp3",
+      "fileSha256": "36c796274e8169edf5eef901d5834d5702b34f26307ea31276c3d001ea413094",
+      "retainedOriginal": true,
+      "reason": "Independent raw acoustic phones n u r u s a ʕ iː d a; no following nasal. Original audio is already suitable; only displaytext changes.",
+      "blindAcousticPhones": "n u r u s a ʕ iː d a",
+      "noorPhoneCheck": {
+        "status": "single-u-no-following-nasal-decoded",
+        "start": 0.16,
+        "lastDecisionPulseEnd": 0.505,
+        "sequence": [
+          {
+            "phone": "n",
+            "start": 0.16,
+            "end": 0.205,
+            "posteriorMean": 0.8324,
+            "posteriorMax": 0.895
+          },
+          {
+            "phone": "u",
+            "start": 0.22,
+            "end": 0.245,
+            "posteriorMean": 0.596,
+            "posteriorMax": 0.596
+          },
+          {
+            "phone": "r",
+            "start": 0.44,
+            "end": 0.465,
+            "posteriorMean": 0.9048,
+            "posteriorMax": 0.9048
+          },
+          {
+            "phone": "u",
+            "start": 0.48,
+            "end": 0.505,
+            "posteriorMean": 0.8474,
+            "posteriorMax": 0.8474
+          },
+          {
+            "phone": "s",
+            "start": 0.62,
+            "end": 0.645,
+            "posteriorMean": 0.9656,
+            "posteriorMax": 0.9656
+          },
+          {
+            "phone": "a",
+            "start": 0.68,
+            "end": 0.705,
+            "posteriorMean": 0.9063,
+            "posteriorMax": 0.9063
+          }
+        ],
+        "remainderPhones": "u s a ʕ iː d a"
+      },
+      "publishedFile": "bird-page-06-original.mp3"
+    },
+    {
+      "id": "noor-name",
+      "path": "noor-name-single-damma.mp3",
+      "fileSha256": "f12952109a2c82a70ca34e590cb9731abbc4810c9a58ea818286fff7878fbe90",
+      "sourceNamePath": "name-take-2.mp3",
+      "sourceNameFileSha256": "f12952109a2c82a70ca34e590cb9731abbc4810c9a58ea818286fff7878fbe90",
+      "noAudioEditing": true,
+      "blindAcousticPhones": "n u r u",
+      "noorPhoneCheck": {
+        "status": "single-u-no-following-nasal-decoded",
+        "start": 0.16,
+        "lastDecisionPulseEnd": 0.525,
+        "sequence": [
+          {
+            "phone": "n",
+            "start": 0.16,
+            "end": 0.185,
+            "posteriorMean": 0.9758,
+            "posteriorMax": 0.9758
+          },
+          {
+            "phone": "u",
+            "start": 0.22,
+            "end": 0.245,
+            "posteriorMean": 0.7228,
+            "posteriorMax": 0.7228
+          },
+          {
+            "phone": "r",
+            "start": 0.44,
+            "end": 0.465,
+            "posteriorMean": 0.9034,
+            "posteriorMax": 0.9034
+          },
+          {
+            "phone": "u",
+            "start": 0.5,
+            "end": 0.525,
+            "posteriorMean": 0.858,
+            "posteriorMax": 0.858
+          }
+        ],
+        "remainderPhones": "u"
+      },
+      "publishedFile": "noor-name-single-damma.mp3"
+    }
+  ],
+  "generatedTakesUsed": 1,
+  "generatedTakesNotPublished": 13,
+  "generationCreditsForAllTakes": 198,
+  "sourceSpliceManifestSha256": "0139cfa067ce53e85842638312dcfd082eb2751a2a2fb70eeaea8ae9782d7aaf"
+}

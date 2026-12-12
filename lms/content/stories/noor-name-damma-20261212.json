@@ -1,6 +1,6 @@
 {
-  "status": "awaiting-corrected-audio",
-  "reason": "ElevenLabs workspace out of credits; audio tool result unsupported by active model",
+  "status": "ready-for-deployment-not-db-published",
+  "reason": "All seven final media entries passed independent raw-acoustic target review and original surrounding-PCM preservation; live timing preparation, compare-and-swap publication and live verification remain",
   "stories": [
     {
       "storyId": "f846e029-c0c8-42ab-b699-9601f82c1b86",
@@ -46,7 +46,7 @@
     "voiceId": "A9ATTqUUQ6GHu0coCz8t"
   },
   "liveDataChanged": false,
-  "newAudioCreated": false,
+  "newAudioCreated": true,
   "auditoryVerificationCompleted": false,
   "oldAudioSurgeryRejected": true,
   "preserve": [
@@ -57,11 +57,56 @@
     "Existing interaction and read-along readiness gates"
   ],
   "resume": [
-    "Re-read live rows and compare original content MD5 and updated_at before mutation",
-    "Generate six affected narration clips and an isolated Noor name with approved voice when credits are available",
-    "Verify the audible single damma, preserving the rest of the sentences",
-    "Prepare actual read-along word offsets for corrected audio and exact corrected text",
-    "Upload immutable versioned media and update titles, content and audio together with compare-and-swap safeguards",
-    "Verify both published stories and each Noor target before reporting completion"
-  ]
+    "Deploy validated immutable media and prepare read-along offsets for exact final audio and corrected text",
+    "Compare current live rows to baseline and reject stale teacher-edited data",
+    "Update only Noor text, titles, targets and affected audio with atomic compare-and-swap safeguards",
+    "Verify both live stories, Noor targets, preserved surrounding speech and word tracking before reporting completion"
+  ],
+  "publicationAuthorized": true,
+  "scopeClarified": "Change only the Noor name ending; keep every other word, nunation, illustration and setting unchanged",
+  "humanListeningClaimed": false,
+  "publicationVerified": false,
+  "plannedMethod": {
+    "type": "replace-whole-Noor-only-in-original-PCM",
+    "splicedNarrationPages": {
+      "bird": [
+        1,
+        3
+      ],
+      "rabbit": [
+        1,
+        2,
+        8
+      ]
+    },
+    "originalNarrationRetained": {
+      "bird": [
+        6
+      ]
+    },
+    "isolatedNameSharedBetweenStories": true,
+    "unchangedNarrations": 9,
+    "otherNarrationPcmPreserved": true,
+    "patchedFormat": "PCM16 WAV",
+    "wholeSentenceRegenerationsUsed": false,
+    "speculativeNasalOnlyCutUsed": false
+  },
+  "independentAcousticReview": {
+    "type": "blind raw-audio phoneme CTC classification",
+    "referenceTextProvided": false,
+    "forcedAlignmentUsed": false,
+    "originalNasalControlsUsed": true,
+    "finalFilesStatus": "passed",
+    "finalContextCount": 7,
+    "postRVowelNoFollowingNasal": true,
+    "evidence": "lms/content/stories/noor-damma-20261212/audio-review.json",
+    "rawChecks": "lms/content/stories/noor-damma-20261212/final-phoneme-checks.json",
+    "mediaManifest": "lms/content/stories/noor-damma-20261212/media-manifest.json",
+    "humanListening": false
+  },
+  "audioPrepared": true,
+  "preservationVerified": {
+    "fivePatchesOutsideNamePcm16BitIdentical": true,
+    "birdPage6OriginalMp3ByteIdentical": true
+  }
 }
