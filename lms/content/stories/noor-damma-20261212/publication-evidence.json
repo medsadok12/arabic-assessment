@@ -1,0 +1,337 @@
+{
+  "date": "2026-12-12",
+  "status": "published-verified-reader-ui-blocked-by-login",
+  "releaseCommit": "a184e69a354b3e80f5aa4128b7aecf4e5b4cfbac",
+  "deployment": {
+    "id": "dpl_qAvNXHCH4Qcedu6jAr7BuWWb1e2G",
+    "status": "READY",
+    "alias": "www.aarem.net"
+  },
+  "publishedAtUTC": "2026-12-12T06:38:45.273451Z",
+  "publishedAtQatar": "2026-12-12T09:38:45.273451+03:00",
+  "databaseVerification": {
+    "published": true,
+    "releaseCommit": "a184e69a354b3e80f5aa4128b7aecf4e5b4cfbac",
+    "deployment": "dpl_qAvNXHCH4Qcedu6jAr7BuWWb1e2G",
+    "rows": [
+      {
+        "id": "f846e029-c0c8-42ab-b699-9601f82c1b86",
+        "title": "نُورُ وَالْعُصْفُورُ",
+        "slug": "noor-and-the-bird-level-1",
+        "status": "published",
+        "content_md5": "0c703b1af34d74df86b5eea5d1297ff5",
+        "page_audio": [
+          "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/noor-damma-20261212/bird-page-01-noor-u-0506068d60184f5b.wav",
+          "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/noor-and-the-bird-level-1/page-audio-02-9e65332cbca827dd.mp3",
+          "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/noor-damma-20261212/bird-page-03-noor-u-8d45775c0cf38c4f.wav",
+          "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/noor-and-the-bird-level-1/page-audio-06-e9097add0c452691.mp3",
+          "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/noor-and-the-bird-level-1/page-audio-07-632a2a0e26e1a988.mp3",
+          "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/noor-damma-20261212/bird-page-06-original-36c796274e8169ed.mp3"
+        ],
+        "audio_url": null,
+        "updated_at": "2026-12-12 06:38:45.273451+00",
+        "old_body_names": 0,
+        "new_body_names": 3
+      },
+      {
+        "id": "82640465-8936-430a-b459-80fe0cf147cd",
+        "title": "نُورُ وَالْأَرْنَبُ",
+        "slug": "noor-and-the-rabbit-level-1",
+        "status": "published",
+        "content_md5": "0fccc541e3f8db00dbda15eb52d955ea",
+        "page_audio": [
+          "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/noor-damma-20261212/rabbit-page-01-noor-u-9897a87371b5b0cf.wav",
+          "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/noor-damma-20261212/rabbit-page-02-noor-u-d112d577510758be.wav",
+          "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/82640465-8936-430a-b459-80fe0cf147cd-p3-1796460888268-z7qnbk.mp3",
+          "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/noor-and-the-rabbit-level-1/page-04-4d1bb34e87978fad.mp3",
+          "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/noor-and-the-rabbit-level-1/page-05-4001027b88edf5c6.mp3",
+          "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/noor-and-the-rabbit-level-1/page-06-f031064abc363885.mp3",
+          "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/noor-and-the-rabbit-level-1/page-07-6493d722e0eacc17.mp3",
+          "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/noor-damma-20261212/rabbit-page-08-noor-u-f74aeb5d6cc44918.wav"
+        ],
+        "audio_url": null,
+        "updated_at": "2026-12-12 06:38:45.273451+00",
+        "old_body_names": 0,
+        "new_body_names": 3
+      }
+    ],
+    "exactPreparedPayloadMatched": true,
+    "originalNineNarrationWaveformsPreserved": true,
+    "storyImageAndSettingsPreservedExceptNoorLabelAndAudio": true
+  },
+  "mediaVerification": {
+    "marker": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/imports/noor-damma-20261212-media-ac033709a20783f4.json",
+    "review": {
+      "readyForPublication": true,
+      "basis": "Independent blind raw-acoustic phoneme review with old nasal-positive controls: all six final narration contexts and isolated name show a post-r rounded vowel with no following nasal. Five edited narrations preserve decoded PCM16 outside Noor byte-for-byte; bird page 6 retains original MP3 bytes. Automated review, not human listening.",
+      "evidence": "lms/content/stories/noor-damma-20261212/audio-review.json"
+    },
+    "checks": [
+      {
+        "key": "name",
+        "sha256": "f12952109a2c82a70ca34e590cb9731abbc4810c9a58ea818286fff7878fbe90",
+        "bytes": 33469,
+        "alignedWords": 0
+      },
+      {
+        "key": "bird-1",
+        "sha256": "0506068d60184f5b7cd0a96f4bf893bee005350431dad30175fe29d7d988b88e",
+        "bytes": 275404,
+        "alignedWords": 4
+      },
+      {
+        "key": "bird-3",
+        "sha256": "8d45775c0cf38c4ffcf33124521d5703b9b244d430c391191a31b7b3766cb626",
+        "bytes": 246016,
+        "alignedWords": 5
+      },
+      {
+        "key": "bird-6",
+        "sha256": "36c796274e8169edf5eef901d5834d5702b34f26307ea31276c3d001ea413094",
+        "bytes": 22612,
+        "alignedWords": 2
+      },
+      {
+        "key": "rabbit-1",
+        "sha256": "9897a87371b5b0cf551f5717696115f7f93b1044d4e023954357e9fe14962ff1",
+        "bytes": 304628,
+        "alignedWords": 4
+      },
+      {
+        "key": "rabbit-2",
+        "sha256": "d112d577510758be7eabbabae35b08145c9f0a0ced4ecf26bcde1f321eb3cac9",
+        "bytes": 186648,
+        "alignedWords": 3
+      },
+      {
+        "key": "rabbit-8",
+        "sha256": "f74aeb5d6cc449189dc279680104af8bec9f1411a2d00c14a01df26382ed1c82",
+        "bytes": 317826,
+        "alignedWords": 4
+      }
+    ],
+    "databaseModified": false
+  },
+  "readAlong": {
+    "recordCount": 6,
+    "totalWords": 22,
+    "source": "actual final narration audio",
+    "records": [
+      {
+        "key": "bird-1",
+        "source": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/noor-damma-20261212/bird-page-01-noor-u-0506068d60184f5b.wav",
+        "sha256": "0506068d60184f5b7cd0a96f4bf893bee005350431dad30175fe29d7d988b88e",
+        "alignment": {
+          "words": 4,
+          "alignedWords": 4,
+          "cache": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/read-along/timings/v1/6e67f425547a433db66b36dea7f1f6b84b7d24dda6adcefd3145cf275460b3a5.json",
+          "timings": [
+            {
+              "index": 0,
+              "start": 0.02,
+              "end": 0.62
+            },
+            {
+              "index": 1,
+              "start": 0.65,
+              "end": 1.41
+            },
+            {
+              "index": 2,
+              "start": 1.64,
+              "end": 2.25
+            },
+            {
+              "index": 3,
+              "start": 2.26,
+              "end": 3.1
+            }
+          ]
+        }
+      },
+      {
+        "key": "bird-3",
+        "source": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/noor-damma-20261212/bird-page-03-noor-u-8d45775c0cf38c4f.wav",
+        "sha256": "8d45775c0cf38c4ffcf33124521d5703b9b244d430c391191a31b7b3766cb626",
+        "alignment": {
+          "words": 5,
+          "alignedWords": 5,
+          "cache": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/read-along/timings/v1/f1a07ba460e35c298b7581070ead7caa8a88825b73d741430cd9e53b948cde2f.json",
+          "timings": [
+            {
+              "index": 0,
+              "start": 0.02,
+              "end": 0.69
+            },
+            {
+              "index": 1,
+              "start": 0.72,
+              "end": 1.25
+            },
+            {
+              "index": 2,
+              "start": 1.26,
+              "end": 1.79
+            },
+            {
+              "index": 3,
+              "start": 1.8,
+              "end": 1.91
+            },
+            {
+              "index": 4,
+              "start": 1.92,
+              "end": 2.76
+            }
+          ]
+        }
+      },
+      {
+        "key": "bird-6",
+        "source": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/noor-damma-20261212/bird-page-06-original-36c796274e8169ed.mp3",
+        "sha256": "36c796274e8169edf5eef901d5834d5702b34f26307ea31276c3d001ea413094",
+        "alignment": {
+          "words": 2,
+          "alignedWords": 2,
+          "cache": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/read-along/timings/v1/5d0f6b904f99f713c322aeed1df7a6a37a973737586fa7aabc2e99c53fd65669.json",
+          "timings": [
+            {
+              "index": 0,
+              "start": 0.02,
+              "end": 0.53
+            },
+            {
+              "index": 1,
+              "start": 0.54,
+              "end": 1.31
+            }
+          ]
+        }
+      },
+      {
+        "key": "rabbit-1",
+        "source": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/noor-damma-20261212/rabbit-page-01-noor-u-9897a87371b5b0cf.wav",
+        "sha256": "9897a87371b5b0cf551f5717696115f7f93b1044d4e023954357e9fe14962ff1",
+        "alignment": {
+          "words": 4,
+          "alignedWords": 4,
+          "cache": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/read-along/timings/v1/212f080e4988d7ad838d4cc958e433f76de808a0790aa40e1734759085a2a0c2.json",
+          "timings": [
+            {
+              "index": 0,
+              "start": 0.06,
+              "end": 0.89
+            },
+            {
+              "index": 1,
+              "start": 0.9,
+              "end": 1.64
+            },
+            {
+              "index": 2,
+              "start": 1.86,
+              "end": 2.47
+            },
+            {
+              "index": 3,
+              "start": 2.48,
+              "end": 3.43
+            }
+          ]
+        }
+      },
+      {
+        "key": "rabbit-2",
+        "source": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/noor-damma-20261212/rabbit-page-02-noor-u-d112d577510758be.wav",
+        "sha256": "d112d577510758be7eabbabae35b08145c9f0a0ced4ecf26bcde1f321eb3cac9",
+        "alignment": {
+          "words": 3,
+          "alignedWords": 3,
+          "cache": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/read-along/timings/v1/00ad68ad21f3dc3d5bb8eea3c4e349eeacd74f984ed0e3881d285f94a3ed30fe.json",
+          "timings": [
+            {
+              "index": 0,
+              "start": 0.02,
+              "end": 0.68
+            },
+            {
+              "index": 1,
+              "start": 0.71,
+              "end": 1.13
+            },
+            {
+              "index": 2,
+              "start": 1.14,
+              "end": 2.09
+            }
+          ]
+        }
+      },
+      {
+        "key": "rabbit-8",
+        "source": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/noor-damma-20261212/rabbit-page-08-noor-u-f74aeb5d6cc44918.wav",
+        "sha256": "f74aeb5d6cc449189dc279680104af8bec9f1411a2d00c14a01df26382ed1c82",
+        "alignment": {
+          "words": 4,
+          "alignedWords": 4,
+          "cache": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/read-along/timings/v1/27fdd75498ba9d16f4f6137e99c33f09c43fdbec5c0fb8f0f22ebe9c60daaabf.json",
+          "timings": [
+            {
+              "index": 0,
+              "start": 0.02,
+              "end": 0.63
+            },
+            {
+              "index": 1,
+              "start": 0.66,
+              "end": 1.59
+            },
+            {
+              "index": 2,
+              "start": 1.82,
+              "end": 2.59
+            },
+            {
+              "index": 3,
+              "start": 2.62,
+              "end": 3.58
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "scope": {
+    "bodyNameOccurrences": 6,
+    "sceneNameTargets": 14,
+    "titles": 2,
+    "changedNarrationWordsOnly": "Noor",
+    "originalFullNarrationFilesRetained": 9,
+    "fivePatchedNarrationPcmOutsideNameBitIdentical": true,
+    "allOtherWordsNunationImagesAndSettingsPreserved": true
+  },
+  "audioVerification": {
+    "type": "independent blind raw-acoustic CTC phone review",
+    "contexts": 7,
+    "targetTextSupplied": false,
+    "dictionaryOrLanguageModelUsed": false,
+    "forcedAlignmentUsed": false,
+    "originalNasalPositiveControls": true,
+    "postRVowelNoFollowingNasal": true,
+    "humanListening": false,
+    "limits": "Automatic acoustic evidence may err; it is not certification of all Arabic phones or human listening. Other speech preserved from originals rather than regenerated.",
+    "evidence": "lms/content/stories/noor-damma-20261212/audio-review.json"
+  },
+  "browserVerification": {
+    "status": "blocked-by-login",
+    "requestedUrl": "https://www.aarem.net/library/stories/noor-and-the-bird-level-1",
+    "redirectUrl": "https://www.aarem.net/auth/login",
+    "observed": "Academy sign-in choices displayed; no academy session in this browser",
+    "readerUiTested": false,
+    "audioPlaybackUiTested": false,
+    "wordTrackingUiTested": false,
+    "credentialsRequestedOrEntered": false,
+    "noClaim": "No interactive reader test or human-listening verification was completed in the browser."
+  },
+  "mediaVerificationRecordedBeforeDatabaseMutation": true
+}

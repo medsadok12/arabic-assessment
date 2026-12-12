@@ -1,6 +1,6 @@
 {
-  "status": "ready-for-deployment-not-db-published",
-  "reason": "All seven final media entries passed independent raw-acoustic target review and original surrounding-PCM preservation; live timing preparation, compare-and-swap publication and live verification remain",
+  "status": "published-verified-reader-ui-blocked-by-login",
+  "reason": "Atomic story publication and exact database readback verified; seven public media hashes and six actual timing records verified; reader UI redirected to academy login so no interactive reader or human-listening claim",
   "stories": [
     {
       "storyId": "f846e029-c0c8-42ab-b699-9601f82c1b86",
@@ -16,8 +16,13 @@
         6
       ],
       "preparedTextContentMD5": "66cfe941f5b4a9fb19432e1ba11f4d26",
-      "audioCorrected": false,
-      "published": false
+      "audioCorrected": true,
+      "published": true,
+      "publishedContentMD5": "0c703b1af34d74df86b5eea5d1297ff5",
+      "publishedUpdatedAt": "2026-12-12 06:38:45.273451+00",
+      "publishedTitle": "نُورُ وَالْعُصْفُورُ",
+      "bodyNameCountAfter": 3,
+      "oldBodyNameCountAfter": 0
     },
     {
       "storyId": "82640465-8936-430a-b459-80fe0cf147cd",
@@ -33,8 +38,13 @@
         8
       ],
       "preparedTextContentMD5": "6fbe15b0be30c89e01b40e1ac1d24b4c",
-      "audioCorrected": false,
-      "published": false
+      "audioCorrected": true,
+      "published": true,
+      "publishedContentMD5": "0fccc541e3f8db00dbda15eb52d955ea",
+      "publishedUpdatedAt": "2026-12-12 06:38:45.273451+00",
+      "publishedTitle": "نُورُ وَالْأَرْنَبُ",
+      "bodyNameCountAfter": 3,
+      "oldBodyNameCountAfter": 0
     }
   ],
   "requestedAt": "2026-12-12",
@@ -45,7 +55,7 @@
     "name": "Hamid - Friendly, Natural and Positive",
     "voiceId": "A9ATTqUUQ6GHu0coCz8t"
   },
-  "liveDataChanged": false,
+  "liveDataChanged": true,
   "newAudioCreated": true,
   "auditoryVerificationCompleted": false,
   "oldAudioSurgeryRejected": true,
@@ -56,16 +66,11 @@
     "Other vocabulary nunation and all audio settings",
     "Existing interaction and read-along readiness gates"
   ],
-  "resume": [
-    "Deploy validated immutable media and prepare read-along offsets for exact final audio and corrected text",
-    "Compare current live rows to baseline and reject stale teacher-edited data",
-    "Update only Noor text, titles, targets and affected audio with atomic compare-and-swap safeguards",
-    "Verify both live stories, Noor targets, preserved surrounding speech and word tracking before reporting completion"
-  ],
+  "resume": [],
   "publicationAuthorized": true,
   "scopeClarified": "Change only the Noor name ending; keep every other word, nunation, illustration and setting unchanged",
   "humanListeningClaimed": false,
-  "publicationVerified": false,
+  "publicationVerified": true,
   "plannedMethod": {
     "type": "replace-whole-Noor-only-in-original-PCM",
     "splicedNarrationPages": {
@@ -108,5 +113,19 @@
   "preservationVerified": {
     "fivePatchesOutsideNamePcm16BitIdentical": true,
     "birdPage6OriginalMp3ByteIdentical": true
+  },
+  "publishedAtUTC": "2026-12-12T06:38:45.273451Z",
+  "publishedAtQatar": "2026-12-12T09:38:45.273451+03:00",
+  "releaseCommit": "a184e69a354b3e80f5aa4128b7aecf4e5b4cfbac",
+  "deployment": "dpl_qAvNXHCH4Qcedu6jAr7BuWWb1e2G",
+  "publicationEvidence": "lms/content/stories/noor-damma-20261212/publication-evidence.json",
+  "browserVerification": {
+    "status": "blocked-by-login",
+    "requestedUrl": "https://www.aarem.net/library/stories/noor-and-the-bird-level-1",
+    "resultUrl": "https://www.aarem.net/auth/login",
+    "readerUiTested": false,
+    "audioPlaybackUiTested": false,
+    "wordTrackingUiTested": false,
+    "credentialsRequestedOrEntered": false
   }
 }
