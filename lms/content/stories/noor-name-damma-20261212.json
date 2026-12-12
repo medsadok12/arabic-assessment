@@ -1,0 +1,67 @@
+{
+  "status": "awaiting-corrected-audio",
+  "reason": "ElevenLabs workspace out of credits; audio tool result unsupported by active model",
+  "stories": [
+    {
+      "storyId": "f846e029-c0c8-42ab-b699-9601f82c1b86",
+      "slug": "noor-and-the-bird-level-1",
+      "originalContentMD5": "d8a56f1ec318cb6b14892ffba6e1333a",
+      "originalUpdatedAt": "2026-12-07 13:23:08.769688+00",
+      "requestedName": "نُورُ",
+      "bodyOccurrences": 3,
+      "sceneLabels": 6,
+      "narrationPages": [
+        1,
+        3,
+        6
+      ],
+      "preparedTextContentMD5": "66cfe941f5b4a9fb19432e1ba11f4d26",
+      "audioCorrected": false,
+      "published": false
+    },
+    {
+      "storyId": "82640465-8936-430a-b459-80fe0cf147cd",
+      "slug": "noor-and-the-rabbit-level-1",
+      "originalContentMD5": "d0a5c8ace03c55579a30b7cc505fbb45",
+      "originalUpdatedAt": "2026-12-07 13:39:20.432752+00",
+      "requestedName": "نُورُ",
+      "bodyOccurrences": 3,
+      "sceneLabels": 8,
+      "narrationPages": [
+        1,
+        2,
+        8
+      ],
+      "preparedTextContentMD5": "6fbe15b0be30c89e01b40e1ac1d24b4c",
+      "audioCorrected": false,
+      "published": false
+    }
+  ],
+  "requestedAt": "2026-12-12",
+  "requestedName": "نُورُ",
+  "previousName": "نُورٌ",
+  "voice": {
+    "provider": "ElevenLabs",
+    "name": "Hamid - Friendly, Natural and Positive",
+    "voiceId": "A9ATTqUUQ6GHu0coCz8t"
+  },
+  "liveDataChanged": false,
+  "newAudioCreated": false,
+  "auditoryVerificationCompleted": false,
+  "oldAudioSurgeryRejected": true,
+  "preserve": [
+    "All illustrations and scene assets",
+    "All narration text apart from the Noor ending",
+    "Eight unaffected narration recordings",
+    "Other vocabulary nunation and all audio settings",
+    "Existing interaction and read-along readiness gates"
+  ],
+  "resume": [
+    "Re-read live rows and compare original content MD5 and updated_at before mutation",
+    "Generate six affected narration clips and an isolated Noor name with approved voice when credits are available",
+    "Verify the audible single damma, preserving the rest of the sentences",
+    "Prepare actual read-along word offsets for corrected audio and exact corrected text",
+    "Upload immutable versioned media and update titles, content and audio together with compare-and-swap safeguards",
+    "Verify both published stories and each Noor target before reporting completion"
+  ]
+}

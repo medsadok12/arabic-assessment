@@ -6,7 +6,9 @@
 
 - Letter Catcher audio balance (Mohamed, 2026-12-07): keep victory music moderate and slightly below clear word pronunciation. The Carnival cue asset is attenuated by 7 dB (about -25 LUFS before the shared 0.9 playback level); do not restore its louder original. Version its URL when replacing it. Apply the same speech level to direct listening, pronunciation after the cue, teacher preview and device speech; reset reused media volume before each playback. Preserve the independent victory-sound toggle and pronunciation-completion gate.
 
-## قواعد القصص المعتمدة — آخر تحديث 2026-12-11
+## قواعد القصص المعتمدة — آخر تحديث 2026-12-12
+
+اسم نور (تصحيح محمد، 2026-12-12): في «نور والعصفور» و«نور والأرنب» الضبط المطلوب هو **نُورُ** بضمة واحدة، لا «نُورٌ». يشمل السرد وصوت التعرف على الشخصية والنص والعنوان، دون تغيير بقية تنوين المفردات. النطاق الحي ستة مواضع سردية و14 اسم عنصر وعنوانان؛ تبقى القصتان 6 و8 صفحات وبقية الكلمات والصور والأصوات كما هي. التصحيح الصوتي غير منشور حتى الآن: نفد رصيد ElevenLabs ولم يُنتج بديل معتمد. لا يُنشر تغيير النص وحده مع بقاء النطق القديم، ولا يدعى التحقق السمعي من التفريغ أو التحليل الطيفي. راجع `lms/content/stories/noor-name-damma-20261212.json` وSTATUS قبل الاستئناف.
 
 التنقل بالسحب (طلب محمد، 2026-12-11): جميع صفحات القصص في القارئ المشترك تدعم سحب إصبع واحد فوق الصورة والنص والعناصر التفاعلية على الهاتف والآيباد؛ السحب إلى اليمين للتالي وإلى اليسار للرجوع، وفق تصحيح محمد لاتجاه الصفحات العربية في 2026-12-11؛ يلغي هذا اتجاه النسخة الأولى المخالف. تُميز السحبة الأفقية المقصودة عن الضغطة والتمرير العمودي والتكبير بإصبعين، ولا تشغل السحبة اسم عنصر أو إعادة قراءة. تُحفظ بوابات بدء القراءة وجاهزية المشهد ونهاية النطق وبطاقات المفردات، ومقاطع النص الطويل وأزرار التنقل. لا تمنح السحبة نقاط إكمال. المرجع `lms/docs/story-conventions.md`.
 
