@@ -123,23 +123,23 @@ const qs3=[
 ].map(([a,c,n],k)=>[thirdText[21+k],a,c,200+n])
 function detail3(n){
  const [w,a,x,y,z]=dict3[n],pos=v=>Math.min(100,Math.max(0,(v*z-50)/(z-1)))
- const img=x?'<div id="zoom" style="background-image:url(guide.webp);background-size:'+z*100+'% auto;background-position:'+pos(x)+'% '+pos(y)+'%"></div>':n===10?'<p><span dir="ltr">٢ &lt; ٥</span></p>':'<img id="zoom" src="water.webp" alt="دلفين وأسماك">'
+ const img=x?'<div id="zoom" style="background-image:url(guide.webp);background-size:'+z*100+'% auto;background-position:'+pos(x)+'% '+pos(y)+'%"></div>':n===10?'<p><span dir="ltr">2 &lt; 5</span></p>':'<img id="zoom" src="water.webp" alt="دلفين وأسماك">'
  pop(img+'<p><b>'+w+'</b></p><p>'+thirdText[a]+' '+soundBtn(59+a)+'</p>')
 }
 function scene3(){
  if(i===13){
- $('pic').innerHTML='<div class="routes"><img src="water.webp" alt="الأسماك"><svg viewBox="0 0 360 260" width="100%" height="100%"><g fill="none" stroke-width="13" stroke-linejoin="round"><path id="long" stroke="#b97727" d="M180 30H55V95H133V158H55V230H180"/><path id="short" stroke="#146b89" d="M180 30H270V230H180"/></g></svg><button onclick="choose3(false)" class="five">٥ دَقَائِقَ</button><button onclick="choose3(true)" class="two">دَقِيقَتَانِ</button><div class="start3"></div></div>'
+ $('pic').innerHTML='<div class="routes"><img src="water.webp" alt="الأسماك"><svg viewBox="0 0 360 260" width="100%" height="100%"><g fill="none" stroke-width="13" stroke-linejoin="round"><path id="long" stroke="#b97727" d="M180 30H55V95H133V158H55V230H180"/><path id="short" stroke="#146b89" d="M180 30H270V230H180"/></g></svg><button onclick="choose3(false)" class="five">5 دَقَائِقَ</button><button onclick="choose3(true)" class="two">دَقِيقَتَانِ</button><div class="start3"></div></div>'
  return}
  $('pic').innerHTML='<img src="guide.webp" alt="عائشة تتحدث إلى أبيها وخالد يحمل الخريطة">'+(i===14?'':[[0,14,52,19,36],[11,41,35,17,23],[12,72,10,20,37],[7,35,58,20,19]].map(([n,x,y,w,h])=>'<button aria-label="'+dict3[n][0]+'" onclick="detail3('+n+')" style="left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%"></button>').join(''))
 }
 function choose3(ok){
  stopVoice()
  $('long').style.opacity=ok?.24:1;$('short').style.opacity=ok?1:.35
- $('note').innerHTML=ok?'أَحْسَنْتَ! '+thirdText[28]+' '+soundBtn(87):'أَيُّهُمَا أَقَلُّ، ٢ أَمْ ٥؟ جَرِّبْ مَرَّةً أُخْرَى.'
+ $('note').innerHTML=ok?'أَحْسَنْتَ! '+thirdText[28]+' '+soundBtn(87):'أَيُّهُمَا أَقَلُّ، 2 أَمْ 5؟ جَرِّبْ مَرَّةً أُخْرَى.'
 }
 function third(){
  if(i===14)return quiz()
- if(i===13)return '<small>مِثَالٌ لِلتَّدْرِيبِ</small><p>'+thirdText[18]+' '+soundBtn(77)+'</p><div class="row"><button style="border-color:#146b89" onclick="choose3(true)">دَقِيقَتَانِ</button>'+soundBtn(78)+'<button style="border-color:#b97727" onclick="choose3(false)">٥ دَقَائِقَ</button>'+soundBtn(79)+'</div><div id="note" role="status"></div>'
+ if(i===13)return '<small>مِثَالٌ لِلتَّدْرِيبِ</small><p>'+thirdText[18]+' '+soundBtn(77)+'</p><div class="row"><button style="border-color:#146b89" onclick="choose3(true)">دَقِيقَتَانِ</button>'+soundBtn(78)+'<button style="border-color:#b97727" onclick="choose3(false)">5 دَقَائِقَ</button>'+soundBtn(79)+'</div><div id="note" role="status"></div>'
  const k=i-10,ix=[[-1,0,1,2,2,2,-1,3,3,3],[-1,12,4,4,-1,11,5,5,5],[6,7,7,8,-1,9,10,10,10]][k]
  const orig=thirdText[k].split(' ').map((w,j)=>ix[j]>=0?'<button class="word" onclick="detail3('+ix[j]+')">'+w+'</button>':w).join(' ')
  const easy=[[3],[4],[5,6]][k].map(a=>thirdText[a]+' '+soundBtn(59+a)).join('<br>')
@@ -163,8 +163,8 @@ if(i===1)h+='<p>مَنْ فِي الصُّورَةِ؟ '+soundBtn(28)+'</p>'+fac
 if(i===2||i===3){h+='<p>'+(hide?'':simple?readParts(i===2?'سَافَرَ خَالِدٌ مَعَ عَائِلَتِهِ إِلَى بَلَدٍ آخَرَ. هُنَاكَ زَارُوا حَدِيقَةَ حَيَوَانَاتٍ يَعْرِفُهَا نَاسٌ كَثِيرُونَ.':'أَعْطَى الْمُوَظَّفُ الزُّوَّارَ خَرَائِطَ عِنْدَ الدُّخُولِ. بِالْخَرِيطَةِ نَعْرِفُ أَيْنَ نَرَى الْحَيَوَانَاتِ وَأَيْنَ نَرْتَاحُ.'):lines[i].split(' ').map((w,k)=>ids[i][k]>=0?'<button class="word" onclick="explain('+ids[i][k]+')">'+w+'</button>':w).join(' '))+'</p>'+(!simple?soundBtn(i-2):'')+'<div id="tools" style="margin-top:8px"><button onclick="hide=!hide;render()">'+(hide?'إظهار النص':'إخفاء النص')+'</button><button onclick="simple=!simple;hide=false;render()">'+(simple?'نص الكتاب':'المعنى المبسّط')+'</button>'+(i===3?'<button onclick="stopVoice();map=!map;picture();this.textContent=map?\'المدخل\':\'الخريطة\'">'+(map?'المدخل':'الخريطة')+'</button>':'')+'</div>';if(!hide&&!simple)h+='<div id="note">اِضْغَطْ عَلَى الْكَلِمَةِ لِتَفْهَمَ مَعْنَاهَا.</div>'}
 if(i===4)h=quiz();if(i>=10)h=third();else if(i>=5)h=second()
 $('body').innerHTML=h+'<div id="sound"></div>';$('body').scrollTop=0;if(i%5!==4&&!simple)playback()}
-function quiz(){if(q===6)return '<h1>أَحْسَنْتَ!</h1><p>أَجَبْتَ عَنْ '+score+' مِنْ ٦ مِنَ الْمُحَاوَلَةِ الْأُولَى.</p><p>'+(i===14?'مَاذَا طَلَبَتْ عَائِشَةُ؟ وَمَاذَا اقْتَرَحَ الْأَبُ؟':i===9?'اِحْكِ مَا حَدَثَ عِنْدَ السِّيَاجِ.':'اِحْكِ مَا حَدَثَ عِنْدَ الْمَدْخَلِ.')+'</p><button onclick="q=score=0;tried=false;go(i)">إعادة الأسئلة</button> <button onclick="q=score=0;tried=false;go(i-4)">من البداية</button>'
-let [t,a]=(i===14?qs3:i===9?qs2:questions)[q];return '<small>السؤال '+(q+1)+' من ٦</small><p>'+t+(i===14?' '+soundBtn(80+q):i===9?' '+soundBtn(50+q):'')+'</p><div class="answers">'+a.map((x,k)=>'<button onclick="answer(this,'+k+')">'+x+'</button>').join('')+'</div><div role="status" id="note"></div>'}
+function quiz(){if(q===6)return '<h1>أَحْسَنْتَ!</h1><p>أَجَبْتَ عَنْ '+score+' مِنْ 6 مِنَ الْمُحَاوَلَةِ الْأُولَى.</p><p>'+(i===14?'مَاذَا طَلَبَتْ عَائِشَةُ؟ وَمَاذَا اقْتَرَحَ الْأَبُ؟':i===9?'اِحْكِ مَا حَدَثَ عِنْدَ السِّيَاجِ.':'اِحْكِ مَا حَدَثَ عِنْدَ الْمَدْخَلِ.')+'</p><button onclick="q=score=0;tried=false;go(i)">إعادة الأسئلة</button> <button onclick="q=score=0;tried=false;go(i-4)">من البداية</button>'
+let [t,a]=(i===14?qs3:i===9?qs2:questions)[q];return '<small>السؤال '+(q+1)+' من 6</small><p>'+t+(i===14?' '+soundBtn(80+q):i===9?' '+soundBtn(50+q):'')+'</p><div class="answers">'+a.map((x,k)=>'<button onclick="answer(this,'+k+')">'+x+'</button>').join('')+'</div><div role="status" id="note"></div>'}
 function answer(b,k){stopVoice();let [t,a,c,n]=(i===14?qs3:i===9?qs2:questions)[q];if(k!==c){tried=true;save();b.disabled=true;$('note').innerHTML='حَاوِلْ مَرَّةً أُخْرَى. <button onclick="explain('+n+')">ساعدني</button>';return}if(!tried)score++;tried=false;q++;save();b.className='good';document.querySelectorAll('.answers button').forEach(x=>x.onclick=null);$('note').innerHTML='<button class="go" onclick="render()">أَحْسَنْتَ! '+(q===6?'النتيجة':'تابع')+'</button>';$('note').scrollIntoView({block:'nearest'})}
 function playback(){try{let a=localStorage.getItem(key+i);if(a&&a.startsWith('data:audio/')){let el=new Audio(a);el.controls=true;$('sound').append(el)}}catch{}}
 let rec,stream
