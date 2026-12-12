@@ -4,7 +4,7 @@ import Link from 'next/link';
 import { parseDisplayDocument } from '../../../lib/curriculum-format';
 import styles from './curriculum.module.css';
 
-const names = {README:'المدخل',FRAMEWORK:'الإطار العلمي والتربوي',AUDIT:'جرد التطبيقات',VOCABULARY:'بنك المفردات',READING:'الحروف والقراءة',DECISIONS:'القرارات المعتمدة',STATUS:'سجل الإنجاز والاستئناف'};
+const names = {README:'المدخل',FOUNDATION:'خريطة التأسيس',FRAMEWORK:'الإطار العلمي والتربوي',AUDIT:'جرد التطبيقات',VOCABULARY:'بنك المفردات',READING:'الحروف والقراءة',DECISIONS:'القرارات المعتمدة',STATUS:'سجل الإنجاز والاستئناف'};
 function RichLine({text, ids}) {
   return String(text || '').split(/(`[^`]*`|\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g).map((part,i)=>{
     if(part.startsWith('`') && part.endsWith('`'))return <code key={i} dir="auto">{part.slice(1,-1)}</code>;

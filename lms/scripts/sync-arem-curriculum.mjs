@@ -1,5 +1,5 @@
 import { readFile, writeFile } from 'node:fs/promises';
-const ids = ['README','FRAMEWORK','AUDIT','VOCABULARY','READING','DECISIONS','STATUS'];
+const ids = ['README','FOUNDATION','FRAMEWORK','AUDIT','VOCABULARY','READING','DECISIONS','STATUS'];
 const docs = await Promise.all(ids.map(async id => ({
   id, markdown: (await readFile(new URL('../../docs/arem-curriculum/' + id + '.md', import.meta.url), 'utf8')).trim(),
 })));

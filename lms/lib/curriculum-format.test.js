@@ -4,7 +4,7 @@ import { parseDocument, plainText, wrapText } from './curriculum-format';
 import documents from '../content/arem-curriculum.json';
 describe('curriculum reader',()=>{
   it('uses the exact source document snapshots',()=>{
-    expect(documents).toHaveLength(7);
+    expect(documents.map(d => d.id)).toEqual(['README', 'FOUNDATION', 'FRAMEWORK', 'AUDIT', 'VOCABULARY', 'READING', 'DECISIONS', 'STATUS']);
     for(const d of documents)expect(d.markdown).toBe(readFileSync(new URL('../../docs/arem-curriculum/'+d.id+'.md',import.meta.url),'utf8').trim());
   });
   it('classifies headings and bullet points without discarding text',()=>{
