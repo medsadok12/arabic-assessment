@@ -1,0 +1,1475 @@
+{
+  "reviewDate": "2026-12-12",
+  "category": "المهن",
+  "scope": "Read-only review of the existing 24-word bank; no recording, wording, image or word-record mutation.",
+  "summary": {
+    "words": 24,
+    "imagesValid": 24,
+    "existingRecordings": 21,
+    "missingFixedRecordings": 3,
+    "distinctFileAndPcmHashes": true,
+    "loudnessRangeLufs": [
+      -25.75,
+      -21.14
+    ],
+    "loudnessSpreadDb": 4.61,
+    "terminalNasalDetected": 15,
+    "automaticEndingReviewFlags": 6,
+    "approvedHamidVoiceIdentityVerified": false
+  },
+  "voiceProvenanceNote": "Embedded MP3 metadata exposes encoder information only; URLs and filenames do not establish ElevenLabs voice identity.",
+  "model": {
+    "modelId": "facebook/wav2vec2-xlsr-53-espeak-cv-ft",
+    "modelRepositoryCommit": "2c733782da5604684829819a5eb744c193fe9398",
+    "modelWeightsSha256": "04366b6c8d24099ef313cf02f0e58d26f5dddfda16edbfc8eb2c713d94a9f551",
+    "inputSampleRate": 16000,
+    "decoding": "greedy acoustic CTC argmax with blank and adjacent-repeat collapse",
+    "targetTextUsed": false,
+    "languageModelUsed": false,
+    "dictionaryUsed": false,
+    "forcedAlignmentUsed": false,
+    "audioUploadedToExternalService": false,
+    "versions": {
+      "python": "3.12.16",
+      "torch": "2.15.0+cpu",
+      "transformers": "5.27.1",
+      "numpy": "2.3.5"
+    },
+    "sources": [
+      "https://huggingface.co/facebook/wav2vec2-xlsr-53-espeak-cv-ft",
+      "https://arxiv.org/pdf/2109.11680"
+    ],
+    "limits": [
+      "Automatic acoustic phone predictions, not human listening.",
+      "No source text, expected word, dictionary, language model, phonemizer or forced alignment was supplied to model.",
+      "Terminal nasal detection is supporting ending evidence only; not certification of every vowel/consonant, lexical identity or speaker/voice identity.",
+      "Arabic phone identities are imperfect and flags may be false negatives.",
+      "Softmax values are uncalibrated and are not probabilities of correct Arabic pronunciation."
+    ]
+  },
+  "limits": {
+    "humanListening": false,
+    "wholePronunciationApproved": false,
+    "voiceIdentityApproved": false,
+    "automaticEndingFlagsAreConfirmedErrors": false
+  },
+  "grammarNote": "Final ending only. Construct phrases have no tanween on their first noun; final term takes /in/. قاضٍ and محامٍ take /in/. طبيبٌ بيطريٌ takes /un/ on both nouns/adjective, but this automated check only summarizes final ending.",
+  "records": [
+    {
+      "id": "05499e40-4d41-4cda-9df8-89f02ef684f6",
+      "sourceText": "مُعَلِّمٌ",
+      "imageUrl": "/games/letter-catcher/illustrations-v1/05499e40-4d41-4cda-9df8-89f02ef684f6-0e852409d6f7.webp",
+      "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1795104735249-ctk06g.mp3",
+      "image": {
+        "status": 200,
+        "contentType": "image/webp",
+        "bytes": 85366,
+        "sha256": "0e852409d6f75798d47431db0701f024abe78ad58ba4d366ae29803ec780f322",
+        "width": 1024,
+        "height": 1024,
+        "ok": true
+      },
+      "audio": {
+        "status": 200,
+        "contentType": "audio/mpeg",
+        "bytes": 36581,
+        "sha256": "99f9bbffa412018345315a0c5fd23d6064355f11ae04db3b3cf0a12a54ae9072",
+        "duration": 1.22775,
+        "codec": "mp3",
+        "sampleRate": "44100",
+        "channels": 1,
+        "integratedLufs": "-22.73",
+        "truePeak": "-5.48",
+        "pcmSha256": "46cce990631a0d5342a9dbcb2d94e756c54f58e4f9cd2a7662fcf880da9fe7d4",
+        "tags": {
+          "encoder": "Lavf63.1.102"
+        },
+        "ok": true
+      },
+      "endingReview": {
+        "expectedFinalEnding": "un",
+        "nasalFlag": true,
+        "status": "terminal-nasal-detected",
+        "phones": "m u ʕ a l l i m u n",
+        "durationSeconds": 1.22775,
+        "tailSegments": [
+          {
+            "phone": "m",
+            "start": 0.62,
+            "end": 0.645,
+            "posteriorMean": 0.9929,
+            "posteriorMax": 0.9929
+          },
+          {
+            "phone": "u",
+            "start": 0.68,
+            "end": 0.705,
+            "posteriorMean": 0.7494,
+            "posteriorMax": 0.7494
+          },
+          {
+            "phone": "n",
+            "start": 0.8,
+            "end": 0.825,
+            "posteriorMean": 0.6861,
+            "posteriorMax": 0.6861
+          }
+        ]
+      }
+    },
+    {
+      "id": "4c4464c5-f649-4d49-a6c6-125145af746d",
+      "sourceText": "صَيَّادٌ",
+      "imageUrl": "/games/letter-catcher/illustrations-v1/4c4464c5-f649-4d49-a6c6-125145af746d-10818fa49061.webp",
+      "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1795104349108-f25peg.mp3",
+      "image": {
+        "status": 200,
+        "contentType": "image/webp",
+        "bytes": 118030,
+        "sha256": "10818fa490611228b466658a9447087825700533dade9aaf3e2b4cbf0bb40b48",
+        "width": 1024,
+        "height": 1024,
+        "ok": true
+      },
+      "audio": {
+        "status": 200,
+        "contentType": "audio/mpeg",
+        "bytes": 37834,
+        "sha256": "6c946be0019274166616ca13320f5eb7e0a3078345f058fcb1defc10834d155d",
+        "duration": 1.306063,
+        "codec": "mp3",
+        "sampleRate": "44100",
+        "channels": 1,
+        "integratedLufs": "-23.23",
+        "truePeak": "-6.19",
+        "pcmSha256": "84240fc42e56c1bef114639b2ca26015cf6c0f021a07b5592f35a514ba765a19",
+        "tags": {
+          "encoder": "Lavf63.1.102"
+        },
+        "ok": true
+      },
+      "endingReview": {
+        "expectedFinalEnding": "un",
+        "nasalFlag": true,
+        "status": "terminal-nasal-detected",
+        "phones": "s a j aː h d u n",
+        "durationSeconds": 1.306125,
+        "tailSegments": [
+          {
+            "phone": "d",
+            "start": 0.8,
+            "end": 0.825,
+            "posteriorMean": 0.9471,
+            "posteriorMax": 0.9471
+          },
+          {
+            "phone": "u",
+            "start": 0.84,
+            "end": 0.865,
+            "posteriorMean": 0.3923,
+            "posteriorMax": 0.3923
+          },
+          {
+            "phone": "n",
+            "start": 0.98,
+            "end": 1.005,
+            "posteriorMean": 0.5949,
+            "posteriorMax": 0.5949
+          }
+        ]
+      }
+    },
+    {
+      "id": "bf3dac0e-1d9f-4678-a7e8-1f286f837ffb",
+      "sourceText": "فَلَّاحٌ",
+      "imageUrl": "/games/letter-catcher/illustrations-v1/bf3dac0e-1d9f-4678-a7e8-1f286f837ffb-1ed281cc044b.webp",
+      "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1795104606532-dbvx80.mp3",
+      "image": {
+        "status": 200,
+        "contentType": "image/webp",
+        "bytes": 114638,
+        "sha256": "1ed281cc044bc7bac6ec2299193f10428958d3df5889cc3d505970d46e9924dd",
+        "width": 1024,
+        "height": 1024,
+        "ok": true
+      },
+      "audio": {
+        "status": 200,
+        "contentType": "audio/mpeg",
+        "bytes": 36581,
+        "sha256": "3f297e0cba09a26cabe257e129679504bf92dc352f4914b2460a531e0d3e2390",
+        "duration": 1.22775,
+        "codec": "mp3",
+        "sampleRate": "44100",
+        "channels": 1,
+        "integratedLufs": "-22.69",
+        "truePeak": "-5.52",
+        "pcmSha256": "d214ed5efeaa684d0762f76603250f0242649a02d1d9fddf12b72e16e79eca56",
+        "tags": {
+          "encoder": "Lavf63.1.102"
+        },
+        "ok": true
+      },
+      "endingReview": {
+        "expectedFinalEnding": "un",
+        "nasalFlag": true,
+        "status": "terminal-nasal-detected",
+        "phones": "f a l l aː ħ u n",
+        "durationSeconds": 1.22775,
+        "tailSegments": [
+          {
+            "phone": "ħ",
+            "start": 0.72,
+            "end": 0.745,
+            "posteriorMean": 0.4195,
+            "posteriorMax": 0.4195
+          },
+          {
+            "phone": "u",
+            "start": 0.78,
+            "end": 0.805,
+            "posteriorMean": 0.676,
+            "posteriorMax": 0.676
+          },
+          {
+            "phone": "n",
+            "start": 0.94,
+            "end": 0.965,
+            "posteriorMean": 0.5952,
+            "posteriorMax": 0.5952
+          }
+        ]
+      }
+    },
+    {
+      "id": "a2fe9de0-4d94-4d69-99b3-adc3328564e9",
+      "sourceText": "طَبِيبٌ",
+      "imageUrl": "/games/letter-catcher/illustrations-v1/a2fe9de0-4d94-4d69-99b3-adc3328564e9-e48c1319a30e.webp",
+      "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1795104393381-ki69ep.mp3",
+      "image": {
+        "status": 200,
+        "contentType": "image/webp",
+        "bytes": 88556,
+        "sha256": "e48c1319a30ed9e1a9185acdd28ea5ce958629b3b4689cabc252cd04d401590c",
+        "width": 1024,
+        "height": 1024,
+        "ok": true
+      },
+      "audio": {
+        "status": 200,
+        "contentType": "audio/mpeg",
+        "bytes": 35327,
+        "sha256": "48346be2909e0cc8c19883d34f2956591ddecb361e81dab543fb4f9a5e5bf340",
+        "duration": 1.149375,
+        "codec": "mp3",
+        "sampleRate": "44100",
+        "channels": 1,
+        "integratedLufs": "-23.42",
+        "truePeak": "-6.98",
+        "pcmSha256": "20b42f1425fdee2cc6caf12f6cff360c0c78c8ed4e9342421a3da428338f2b5d",
+        "tags": {
+          "encoder": "Lavf63.1.102"
+        },
+        "ok": true
+      },
+      "endingReview": {
+        "expectedFinalEnding": "un",
+        "nasalFlag": true,
+        "status": "terminal-nasal-detected",
+        "phones": "f a b iː iː b u n",
+        "durationSeconds": 1.149375,
+        "tailSegments": [
+          {
+            "phone": "b",
+            "start": 0.56,
+            "end": 0.585,
+            "posteriorMean": 0.9645,
+            "posteriorMax": 0.9645
+          },
+          {
+            "phone": "u",
+            "start": 0.62,
+            "end": 0.645,
+            "posteriorMean": 0.656,
+            "posteriorMax": 0.656
+          },
+          {
+            "phone": "n",
+            "start": 0.74,
+            "end": 0.765,
+            "posteriorMean": 0.8304,
+            "posteriorMax": 0.8304
+          }
+        ]
+      }
+    },
+    {
+      "id": "c8c509ed-fcc5-4be3-9f62-88cab650a85c",
+      "sourceText": "عَامِلُ نَظَافَةٍ",
+      "imageUrl": "/games/letter-catcher/illustrations-v1/c8c509ed-fcc5-4be3-9f62-88cab650a85c-b9b0a927009d.webp",
+      "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1795104527663-noss0q.mp3",
+      "image": {
+        "status": 200,
+        "contentType": "image/webp",
+        "bytes": 68106,
+        "sha256": "b9b0a927009d6a91e3daa217aa80831f886c34c4ef384c93485beada85d8c3e0",
+        "width": 1024,
+        "height": 1024,
+        "ok": true
+      },
+      "audio": {
+        "status": 200,
+        "contentType": "audio/mpeg",
+        "bytes": 48283,
+        "sha256": "de4f545eaaf93367d3cb87d5e707e72bdd329e7861612a9d4775ace8b592ce70",
+        "duration": 1.959125,
+        "codec": "mp3",
+        "sampleRate": "44100",
+        "channels": 1,
+        "integratedLufs": "-21.14",
+        "truePeak": "-1.21",
+        "pcmSha256": "3827992faaf91fbfd0dff9ee5e47f877318bf671d0e4d389bf4645ee2dd6d1ff",
+        "tags": {
+          "encoder": "Lavf63.1.102"
+        },
+        "ok": true
+      },
+      "endingReview": {
+        "expectedFinalEnding": "in",
+        "nasalFlag": true,
+        "status": "terminal-nasal-detected",
+        "phones": "aː m iː l uː n a v aː f a t i n",
+        "durationSeconds": 1.9591875,
+        "tailSegments": [
+          {
+            "phone": "t",
+            "start": 1.3,
+            "end": 1.325,
+            "posteriorMean": 0.9586,
+            "posteriorMax": 0.9586
+          },
+          {
+            "phone": "i",
+            "start": 1.36,
+            "end": 1.385,
+            "posteriorMean": 0.5772,
+            "posteriorMax": 0.5772
+          },
+          {
+            "phone": "n",
+            "start": 1.46,
+            "end": 1.485,
+            "posteriorMean": 0.5141,
+            "posteriorMax": 0.5141
+          }
+        ]
+      }
+    },
+    {
+      "id": "6f88f6cd-8c4c-43b0-a7aa-ed6eab68dd9e",
+      "sourceText": "مِيكَانِيكِيٌّ",
+      "imageUrl": "/games/letter-catcher/illustrations-v1/6f88f6cd-8c4c-43b0-a7aa-ed6eab68dd9e-3c218d6161af.webp",
+      "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1795104773458-kvw2lq.mp3",
+      "image": {
+        "status": 200,
+        "contentType": "image/webp",
+        "bytes": 111056,
+        "sha256": "3c218d6161af8a85620690559999fa87cef2176ce810eaad831de244376993f6",
+        "width": 1024,
+        "height": 1024,
+        "ok": true
+      },
+      "audio": {
+        "status": 200,
+        "contentType": "audio/mpeg",
+        "bytes": 36581,
+        "sha256": "c781d25f01eb15033419d9092bb66347662135b0635086312e2aca90a757817c",
+        "duration": 1.22775,
+        "codec": "mp3",
+        "sampleRate": "44100",
+        "channels": 1,
+        "integratedLufs": "-23.74",
+        "truePeak": "-6.78",
+        "pcmSha256": "efd3e5c2bf31dc5159920939a62efc393ff9611ebb96f459fd33e444621992af",
+        "tags": {
+          "encoder": "Lavf63.1.102"
+        },
+        "ok": true
+      },
+      "endingReview": {
+        "expectedFinalEnding": "un",
+        "nasalFlag": true,
+        "status": "terminal-nasal-detected",
+        "phones": "m i k a n i k i j u n",
+        "durationSeconds": 1.22775,
+        "tailSegments": [
+          {
+            "phone": "j",
+            "start": 0.82,
+            "end": 0.845,
+            "posteriorMean": 0.5283,
+            "posteriorMax": 0.5283
+          },
+          {
+            "phone": "u",
+            "start": 0.86,
+            "end": 0.885,
+            "posteriorMean": 0.6418,
+            "posteriorMax": 0.6418
+          },
+          {
+            "phone": "n",
+            "start": 1.0,
+            "end": 1.025,
+            "posteriorMean": 0.8218,
+            "posteriorMax": 0.8218
+          }
+        ]
+      }
+    },
+    {
+      "id": "f71aed5a-d374-466b-b65d-966fcd340acb",
+      "sourceText": "شُرْطِيُّ مُرُورٍ",
+      "imageUrl": "/games/letter-catcher/illustrations-v1/f71aed5a-d374-466b-b65d-966fcd340acb-b477f3bf46b9.webp",
+      "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1795104265669-p5grz3.mp3",
+      "image": {
+        "status": 200,
+        "contentType": "image/webp",
+        "bytes": 47132,
+        "sha256": "b477f3bf46b94dc0860936fc0cb432a67eb104447a75b896f6a3b8d3bfffc1ee",
+        "width": 1024,
+        "height": 1024,
+        "ok": true
+      },
+      "audio": {
+        "status": 200,
+        "contentType": "audio/mpeg",
+        "bytes": 44522,
+        "sha256": "705929429978842e83bf6063a8aa68d2e9d4cb7129899bf57f95a0fbb56c6710",
+        "duration": 1.724063,
+        "codec": "mp3",
+        "sampleRate": "44100",
+        "channels": 1,
+        "integratedLufs": "-23.00",
+        "truePeak": "-10.79",
+        "pcmSha256": "71e6a2e8b700365cdb0f54d167e56df6e073b622af9ca4c5ad5515e7370307bc",
+        "tags": {
+          "encoder": "Lavf63.1.102"
+        },
+        "ok": true
+      },
+      "endingReview": {
+        "expectedFinalEnding": "in",
+        "nasalFlag": false,
+        "status": "no-terminal-nasal-detected-review",
+        "phones": "ʃ u r t i j u m u r uː r i",
+        "durationSeconds": 1.7240625,
+        "tailSegments": [
+          {
+            "phone": "uː",
+            "start": 1.06,
+            "end": 1.085,
+            "posteriorMean": 0.6751,
+            "posteriorMax": 0.6751
+          },
+          {
+            "phone": "r",
+            "start": 1.26,
+            "end": 1.285,
+            "posteriorMean": 0.7321,
+            "posteriorMax": 0.7321
+          },
+          {
+            "phone": "i",
+            "start": 1.3,
+            "end": 1.325,
+            "posteriorMean": 0.8723,
+            "posteriorMax": 0.8723
+          }
+        ]
+      }
+    },
+    {
+      "id": "62518a73-f21a-4dc1-bb17-d43f21980933",
+      "sourceText": "قَاضٍ",
+      "imageUrl": "/games/letter-catcher/illustrations-v1/62518a73-f21a-4dc1-bb17-d43f21980933-aba8d0bd666a.webp",
+      "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1793616757329-fx3i4m.mp3",
+      "image": {
+        "status": 200,
+        "contentType": "image/webp",
+        "bytes": 82604,
+        "sha256": "aba8d0bd666a2a7139f395fbf14fe657a75bdebf184ff3a62c5770d662377b09",
+        "width": 1024,
+        "height": 1024,
+        "ok": true
+      },
+      "audio": {
+        "status": 200,
+        "contentType": "audio/mpeg",
+        "bytes": 35327,
+        "sha256": "e33b1b3928d0bd4f0c1ebd71f8d6c07675cd6f48ab69eb33ae6c706cd914baff",
+        "duration": 1.149375,
+        "codec": "mp3",
+        "sampleRate": "44100",
+        "channels": 1,
+        "integratedLufs": "-22.79",
+        "truePeak": "-7.03",
+        "pcmSha256": "231247d2ca71569a4bb0c6e331a83e389a381afc1de5d9c8951ce89184e7a725",
+        "tags": {
+          "encoder": "Lavf63.1.102"
+        },
+        "ok": true
+      },
+      "endingReview": {
+        "expectedFinalEnding": "in",
+        "nasalFlag": true,
+        "status": "terminal-nasal-detected",
+        "phones": "q aː b ɪ n",
+        "durationSeconds": 1.149375,
+        "tailSegments": [
+          {
+            "phone": "b",
+            "start": 0.48,
+            "end": 0.505,
+            "posteriorMean": 0.977,
+            "posteriorMax": 0.977
+          },
+          {
+            "phone": "ɪ",
+            "start": 0.54,
+            "end": 0.565,
+            "posteriorMean": 0.2386,
+            "posteriorMax": 0.2386
+          },
+          {
+            "phone": "n",
+            "start": 0.68,
+            "end": 0.705,
+            "posteriorMean": 0.5504,
+            "posteriorMax": 0.5504
+          }
+        ]
+      }
+    },
+    {
+      "id": "ffbede67-5303-4c97-85cb-9d52284884a7",
+      "sourceText": "مُهَنْدِسٌ",
+      "imageUrl": "/games/letter-catcher/illustrations-v1/ffbede67-5303-4c97-85cb-9d52284884a7-f3c924f81fb9.webp",
+      "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1795104822632-xryjvl.mp3",
+      "image": {
+        "status": 200,
+        "contentType": "image/webp",
+        "bytes": 63990,
+        "sha256": "f3c924f81fb94d7a180449fee5ef694fd61d5eff85dfcc3feb3c58f257f0f44e",
+        "width": 1024,
+        "height": 1024,
+        "ok": true
+      },
+      "audio": {
+        "status": 200,
+        "contentType": "audio/mpeg",
+        "bytes": 35327,
+        "sha256": "bb0b574bc165074fb58e259575d0d8e84db97750a3c24ebdc35c9fc992218242",
+        "duration": 1.149375,
+        "codec": "mp3",
+        "sampleRate": "44100",
+        "channels": 1,
+        "integratedLufs": "-25.50",
+        "truePeak": "-7.58",
+        "pcmSha256": "c1a8857ca5141f2680d3d051203b8b939dc9dcd729686d7e1efa8b8423d02f94",
+        "tags": {
+          "encoder": "Lavf63.1.102"
+        },
+        "ok": true
+      },
+      "endingReview": {
+        "expectedFinalEnding": "un",
+        "nasalFlag": true,
+        "status": "terminal-nasal-detected",
+        "phones": "m u h a n d i s o n",
+        "durationSeconds": 1.149375,
+        "tailSegments": [
+          {
+            "phone": "s",
+            "start": 0.68,
+            "end": 0.705,
+            "posteriorMean": 0.9713,
+            "posteriorMax": 0.9713
+          },
+          {
+            "phone": "o",
+            "start": 0.74,
+            "end": 0.765,
+            "posteriorMean": 0.9285,
+            "posteriorMax": 0.9285
+          },
+          {
+            "phone": "n",
+            "start": 0.86,
+            "end": 0.905,
+            "posteriorMean": 0.5081,
+            "posteriorMax": 0.5197
+          }
+        ]
+      }
+    },
+    {
+      "id": "a69be569-59c2-4f98-840c-734a331fe600",
+      "sourceText": "مُحَامٍ",
+      "imageUrl": "/games/letter-catcher/illustrations-v1/a69be569-59c2-4f98-840c-734a331fe600-72f66aef7882.webp",
+      "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1793616832172-9vqqff.mp3",
+      "image": {
+        "status": 200,
+        "contentType": "image/webp",
+        "bytes": 59446,
+        "sha256": "72f66aef788282305342ef8b8d069905bd6c37b48f48c7f0e69dd90c0c152069",
+        "width": 1024,
+        "height": 1024,
+        "ok": true
+      },
+      "audio": {
+        "status": 200,
+        "contentType": "audio/mpeg",
+        "bytes": 36581,
+        "sha256": "d84bfa4271577b3a0c189a9de11e7d7009214c5d379d437f3ee60a71c080dd27",
+        "duration": 1.22775,
+        "codec": "mp3",
+        "sampleRate": "44100",
+        "channels": 1,
+        "integratedLufs": "-24.58",
+        "truePeak": "-8.91",
+        "pcmSha256": "7f5847d0e8ad2bb92f96ac415f5663f585471902cc83af5c85780277cc5c1f0c",
+        "tags": {
+          "encoder": "Lavf63.1.102"
+        },
+        "ok": true
+      },
+      "endingReview": {
+        "expectedFinalEnding": "in",
+        "nasalFlag": true,
+        "status": "terminal-nasal-detected",
+        "phones": "m u a m i n",
+        "durationSeconds": 1.22775,
+        "tailSegments": [
+          {
+            "phone": "m",
+            "start": 0.58,
+            "end": 0.605,
+            "posteriorMean": 0.9925,
+            "posteriorMax": 0.9925
+          },
+          {
+            "phone": "i",
+            "start": 0.62,
+            "end": 0.645,
+            "posteriorMean": 0.5931,
+            "posteriorMax": 0.5931
+          },
+          {
+            "phone": "n",
+            "start": 0.76,
+            "end": 0.785,
+            "posteriorMean": 0.5092,
+            "posteriorMax": 0.5092
+          }
+        ]
+      }
+    },
+    {
+      "id": "d96866ab-2160-4cd1-baf7-d4ea9583c6a8",
+      "sourceText": "رَجُلُ إِطْفَاءٍ",
+      "imageUrl": "/games/letter-catcher/illustrations-v1/d96866ab-2160-4cd1-baf7-d4ea9583c6a8-31d0bdc193d3.webp",
+      "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1795104127538-ti160k.mp3",
+      "image": {
+        "status": 200,
+        "contentType": "image/webp",
+        "bytes": 90448,
+        "sha256": "31d0bdc193d3ea6907011261b9179d9de822a3a133794fde999004132761b7bd",
+        "width": 1024,
+        "height": 1024,
+        "ok": true
+      },
+      "audio": {
+        "status": 200,
+        "contentType": "audio/mpeg",
+        "bytes": 42014,
+        "sha256": "31d79e8e564845ecbc2363d01b72fb8beebd3debc4b990d1d225bc4852ec03ea",
+        "duration": 1.567313,
+        "codec": "mp3",
+        "sampleRate": "44100",
+        "channels": 1,
+        "integratedLufs": "-23.18",
+        "truePeak": "-5.76",
+        "pcmSha256": "021a50b2e8b44dad73f0f5b0696300d46ded83c43b9c8d057150bbf49667a2c9",
+        "tags": {
+          "encoder": "Lavf63.1.102"
+        },
+        "ok": true
+      },
+      "endingReview": {
+        "expectedFinalEnding": "in",
+        "nasalFlag": false,
+        "status": "no-terminal-nasal-detected-review",
+        "phones": "ɹ a dʒ l ʔ q f h ʔ i",
+        "durationSeconds": 1.567375,
+        "tailSegments": [
+          {
+            "phone": "h",
+            "start": 0.98,
+            "end": 1.005,
+            "posteriorMean": 0.9311,
+            "posteriorMax": 0.9311
+          },
+          {
+            "phone": "ʔ",
+            "start": 1.1,
+            "end": 1.125,
+            "posteriorMean": 0.491,
+            "posteriorMax": 0.491
+          },
+          {
+            "phone": "i",
+            "start": 1.14,
+            "end": 1.165,
+            "posteriorMean": 0.6243,
+            "posteriorMax": 0.6243
+          }
+        ]
+      }
+    },
+    {
+      "id": "f80a142e-e0cb-416f-91e2-8bbb3bc12b78",
+      "sourceText": "كَاتِبٌ",
+      "imageUrl": "/games/letter-catcher/illustrations-v1/f80a142e-e0cb-416f-91e2-8bbb3bc12b78-81f4bb169aec.webp",
+      "audioUrl": "/games/letter-catcher/audio-corrections-v1/f80a142e-e0cb-416f-91e2-8bbb3bc12b78-aa68ed6d06ef.mp3",
+      "image": {
+        "status": 200,
+        "contentType": "image/webp",
+        "bytes": 77140,
+        "sha256": "81f4bb169aec0d04a8e7f6a80d5cb8c06b9190acee1f44cf7a177f17d4d02803",
+        "width": 1024,
+        "height": 1024,
+        "ok": true
+      },
+      "audio": {
+        "status": 200,
+        "contentType": "audio/mpeg",
+        "bytes": 35327,
+        "sha256": "aa68ed6d06efc6874b435402696accc10f0e852c4339276897d1f93fd8343453",
+        "duration": 1.149375,
+        "codec": "mp3",
+        "sampleRate": "44100",
+        "channels": 1,
+        "integratedLufs": "-24.78",
+        "truePeak": "-10.92",
+        "pcmSha256": "a503d42f158e391523c48e1ced37b8a0918beab32aafe5555d26a1fdd3f891c7",
+        "tags": {
+          "encoder": "Lavf63.1.102"
+        },
+        "ok": true
+      },
+      "endingReview": {
+        "expectedFinalEnding": "un",
+        "nasalFlag": true,
+        "status": "terminal-nasal-detected",
+        "phones": "k a t i b u n",
+        "durationSeconds": 1.149375,
+        "tailSegments": [
+          {
+            "phone": "b",
+            "start": 0.5,
+            "end": 0.525,
+            "posteriorMean": 0.9751,
+            "posteriorMax": 0.9751
+          },
+          {
+            "phone": "u",
+            "start": 0.56,
+            "end": 0.585,
+            "posteriorMean": 0.7772,
+            "posteriorMax": 0.7772
+          },
+          {
+            "phone": "n",
+            "start": 0.68,
+            "end": 0.725,
+            "posteriorMean": 0.6458,
+            "posteriorMax": 0.7111
+          }
+        ]
+      }
+    },
+    {
+      "id": "38255560-ed82-4a89-9fd1-75c39da655a8",
+      "sourceText": "صَحَفِيٌّ",
+      "imageUrl": "/games/letter-catcher/illustrations-v1/38255560-ed82-4a89-9fd1-75c39da655a8-e52da552821c.webp",
+      "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1795104317314-isfinx.mp3",
+      "image": {
+        "status": 200,
+        "contentType": "image/webp",
+        "bytes": 54078,
+        "sha256": "e52da552821c75a1fbf96f089122a4658bd482ae1e689979d181b5c25f817c13",
+        "width": 1024,
+        "height": 1024,
+        "ok": true
+      },
+      "audio": {
+        "status": 200,
+        "contentType": "audio/mpeg",
+        "bytes": 36581,
+        "sha256": "d44e4761e6714e4af3a93beb28d82dd06dd21727eedac2bf0fb9bccd4b5a1b05",
+        "duration": 1.22775,
+        "codec": "mp3",
+        "sampleRate": "44100",
+        "channels": 1,
+        "integratedLufs": "-25.75",
+        "truePeak": "-8.08",
+        "pcmSha256": "dca82a511de9f0a0960790ebd2a2ca1bbabc298ce73008042c57b4799100e307",
+        "tags": {
+          "encoder": "Lavf63.1.102"
+        },
+        "ok": true
+      },
+      "endingReview": {
+        "expectedFinalEnding": "un",
+        "nasalFlag": false,
+        "status": "no-terminal-nasal-detected-review",
+        "phones": "s ħ a f i j u",
+        "durationSeconds": 1.22775,
+        "tailSegments": [
+          {
+            "phone": "i",
+            "start": 0.56,
+            "end": 0.585,
+            "posteriorMean": 0.4366,
+            "posteriorMax": 0.4366
+          },
+          {
+            "phone": "j",
+            "start": 0.74,
+            "end": 0.765,
+            "posteriorMean": 0.7891,
+            "posteriorMax": 0.7891
+          },
+          {
+            "phone": "u",
+            "start": 0.8,
+            "end": 0.825,
+            "posteriorMean": 0.58,
+            "posteriorMax": 0.58
+          }
+        ]
+      }
+    },
+    {
+      "id": "876b6776-714e-4451-94ff-28d3494d7c03",
+      "sourceText": "عَامِلُ بِنَاءٍ",
+      "imageUrl": "/games/letter-catcher/illustrations-v1/876b6776-714e-4451-94ff-28d3494d7c03-2e750b5c791d.webp",
+      "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1795104565855-pvzy9g.mp3",
+      "image": {
+        "status": 200,
+        "contentType": "image/webp",
+        "bytes": 92320,
+        "sha256": "2e750b5c791d4e23e456064881f15f3c22a1f8f10d52cd4b4c2e13d244e3f9c1",
+        "width": 1024,
+        "height": 1024,
+        "ok": true
+      },
+      "audio": {
+        "status": 200,
+        "contentType": "audio/mpeg",
+        "bytes": 43268,
+        "sha256": "1dafe9fefa2107012a91c41978dcc82598f1d814f43151e830403a6ca72d00c1",
+        "duration": 1.645688,
+        "codec": "mp3",
+        "sampleRate": "44100",
+        "channels": 1,
+        "integratedLufs": "-21.35",
+        "truePeak": "-1.78",
+        "pcmSha256": "a0c5112c4073707f86bab9ab049c1379c7e3ed5cf2ec3d2bba293d3eb4300f1e",
+        "tags": {
+          "encoder": "Lavf63.1.102"
+        },
+        "ok": true
+      },
+      "endingReview": {
+        "expectedFinalEnding": "in",
+        "nasalFlag": false,
+        "status": "no-terminal-nasal-detected-review",
+        "phones": "h m i l u b i n aː ʔ i",
+        "durationSeconds": 1.64575,
+        "tailSegments": [
+          {
+            "phone": "aː",
+            "start": 0.94,
+            "end": 0.965,
+            "posteriorMean": 0.7234,
+            "posteriorMax": 0.7234
+          },
+          {
+            "phone": "ʔ",
+            "start": 1.14,
+            "end": 1.165,
+            "posteriorMean": 0.4255,
+            "posteriorMax": 0.4255
+          },
+          {
+            "phone": "i",
+            "start": 1.18,
+            "end": 1.205,
+            "posteriorMean": 0.7198,
+            "posteriorMax": 0.7198
+          }
+        ]
+      }
+    },
+    {
+      "id": "5cd964b4-bd4a-49a5-9661-810a46a2e7be",
+      "sourceText": "خَبَّازٌ",
+      "imageUrl": "/games/letter-catcher/illustrations-v1/5cd964b4-bd4a-49a5-9661-810a46a2e7be-5c48cbc9a5e0.webp",
+      "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1795103925693-gowfhg.mp3",
+      "image": {
+        "status": 200,
+        "contentType": "image/webp",
+        "bytes": 86544,
+        "sha256": "5c48cbc9a5e08a57251da7a0a2173279dd6453a1d398a61a61ee01d8f1d4faee",
+        "width": 1024,
+        "height": 1024,
+        "ok": true
+      },
+      "audio": {
+        "status": 200,
+        "contentType": "audio/mpeg",
+        "bytes": 40760,
+        "sha256": "09ffe3fbb2b72f17d2c39f42fc50fc62cf98594d72e6c6c26777ca7dd9309d00",
+        "duration": 1.488938,
+        "codec": "mp3",
+        "sampleRate": "44100",
+        "channels": 1,
+        "integratedLufs": "-25.17",
+        "truePeak": "-7.34",
+        "pcmSha256": "b8673951b1f3d3e40972cfc7b9476bfe8f7f5c230dde25cb256af67688d43024",
+        "tags": {
+          "encoder": "Lavf63.1.102"
+        },
+        "ok": true
+      },
+      "endingReview": {
+        "expectedFinalEnding": "un",
+        "nasalFlag": true,
+        "status": "terminal-nasal-detected",
+        "phones": "x a b aː z u n",
+        "durationSeconds": 1.489,
+        "tailSegments": [
+          {
+            "phone": "z",
+            "start": 0.8,
+            "end": 0.825,
+            "posteriorMean": 0.9653,
+            "posteriorMax": 0.9653
+          },
+          {
+            "phone": "u",
+            "start": 0.84,
+            "end": 0.865,
+            "posteriorMean": 0.4507,
+            "posteriorMax": 0.4507
+          },
+          {
+            "phone": "n",
+            "start": 1.0,
+            "end": 1.025,
+            "posteriorMean": 0.6411,
+            "posteriorMax": 0.6411
+          }
+        ]
+      }
+    },
+    {
+      "id": "d84de957-fd58-4700-bfef-87b1ee5bd04a",
+      "sourceText": "جَزَّارٌ",
+      "imageUrl": "/games/letter-catcher/illustrations-v1/d84de957-fd58-4700-bfef-87b1ee5bd04a-21d1454123d0.webp",
+      "audioUrl": "/games/letter-catcher/audio-corrections-v1/d84de957-fd58-4700-bfef-87b1ee5bd04a-386c483a79ad.mp3",
+      "image": {
+        "status": 200,
+        "contentType": "image/webp",
+        "bytes": 73688,
+        "sha256": "21d1454123d03852ec70c11855552bb9d3a712d0645d61e0b72ec011881df665",
+        "width": 1024,
+        "height": 1024,
+        "ok": true
+      },
+      "audio": {
+        "status": 200,
+        "contentType": "audio/mpeg",
+        "bytes": 24493,
+        "sha256": "386c483a79add5095b9d0fa054fde109b93c9907e087f0e8eb7601e875f7ec69",
+        "duration": 0.992653,
+        "codec": "mp3",
+        "sampleRate": "44100",
+        "channels": 1,
+        "integratedLufs": "-23.06",
+        "truePeak": "-7.66",
+        "pcmSha256": "22ae0434c7c82792d061a6b700925c4afad589efaa9b47b20cfe4d8475261ca1",
+        "tags": {
+          "encoder": "Lavf61.7.103"
+        },
+        "ok": true
+      },
+      "endingReview": {
+        "expectedFinalEnding": "un",
+        "nasalFlag": true,
+        "status": "terminal-nasal-detected",
+        "phones": "dʒ a z aː r u n",
+        "durationSeconds": 0.965,
+        "tailSegments": [
+          {
+            "phone": "r",
+            "start": 0.62,
+            "end": 0.665,
+            "posteriorMean": 0.7671,
+            "posteriorMax": 0.8848
+          },
+          {
+            "phone": "u",
+            "start": 0.68,
+            "end": 0.705,
+            "posteriorMean": 0.7446,
+            "posteriorMax": 0.7446
+          },
+          {
+            "phone": "n",
+            "start": 0.78,
+            "end": 0.805,
+            "posteriorMean": 0.675,
+            "posteriorMax": 0.675
+          }
+        ]
+      }
+    },
+    {
+      "id": "0975eb10-8536-4da7-9114-4a109190dfe0",
+      "sourceText": "حَلَّاقٌ",
+      "imageUrl": "/games/letter-catcher/illustrations-v1/0975eb10-8536-4da7-9114-4a109190dfe0-a72ef6837ded.webp",
+      "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1795104076132-7fgz8r.mp3",
+      "image": {
+        "status": 200,
+        "contentType": "image/webp",
+        "bytes": 73390,
+        "sha256": "a72ef6837ded0e20d41fea37e8841ced9254f32a144b40fc42c0abbc2326ab5a",
+        "width": 1024,
+        "height": 1024,
+        "ok": true
+      },
+      "audio": {
+        "status": 200,
+        "contentType": "audio/mpeg",
+        "bytes": 39506,
+        "sha256": "907952aa620bcfaeb7e66f5e4218d6a5d42772b6983ec2dd1da92c5b54708637",
+        "duration": 1.410563,
+        "codec": "mp3",
+        "sampleRate": "44100",
+        "channels": 1,
+        "integratedLufs": "-24.64",
+        "truePeak": "-8.60",
+        "pcmSha256": "7201eeaa5240c172368daa0368f60c40478dcc2d967491985d0f18a8afac1075",
+        "tags": {
+          "encoder": "Lavf63.1.102"
+        },
+        "ok": true
+      },
+      "endingReview": {
+        "expectedFinalEnding": "un",
+        "nasalFlag": false,
+        "status": "no-terminal-nasal-detected-review",
+        "phones": "ħ a l l aː q u",
+        "durationSeconds": 1.410625,
+        "tailSegments": [
+          {
+            "phone": "aː",
+            "start": 0.48,
+            "end": 0.505,
+            "posteriorMean": 0.8679,
+            "posteriorMax": 0.8679
+          },
+          {
+            "phone": "q",
+            "start": 0.74,
+            "end": 0.765,
+            "posteriorMean": 0.7927,
+            "posteriorMax": 0.7927
+          },
+          {
+            "phone": "u",
+            "start": 0.78,
+            "end": 0.805,
+            "posteriorMean": 0.4305,
+            "posteriorMax": 0.4305
+          }
+        ]
+      }
+    },
+    {
+      "id": "64d9e5ea-8414-4a78-a29a-b59d5c5eb7c4",
+      "sourceText": "نَجَّارٌ",
+      "imageUrl": "/games/letter-catcher/illustrations-v1/64d9e5ea-8414-4a78-a29a-b59d5c5eb7c4-457ae91cb9f4.webp",
+      "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1795103882716-06lbcg.mp3",
+      "image": {
+        "status": 200,
+        "contentType": "image/webp",
+        "bytes": 85088,
+        "sha256": "457ae91cb9f4c8ff20c4140e24df1e9e423b1543fc60a4411f0721f6726b14f7",
+        "width": 1024,
+        "height": 1024,
+        "ok": true
+      },
+      "audio": {
+        "status": 200,
+        "contentType": "audio/mpeg",
+        "bytes": 37834,
+        "sha256": "5145c699a0d975ec7dc168b9a6a2626e552302d94416fd19286f5dd500e9b9fe",
+        "duration": 1.306063,
+        "codec": "mp3",
+        "sampleRate": "44100",
+        "channels": 1,
+        "integratedLufs": "-22.29",
+        "truePeak": "-6.47",
+        "pcmSha256": "db65fa616a5164d21e18778a98c147ed49899f3c573098344ca49480921b38a1",
+        "tags": {
+          "encoder": "Lavf63.1.102"
+        },
+        "ok": true
+      },
+      "endingReview": {
+        "expectedFinalEnding": "un",
+        "nasalFlag": true,
+        "status": "terminal-nasal-detected",
+        "phones": "n a dʒ aː r u n",
+        "durationSeconds": 1.306125,
+        "tailSegments": [
+          {
+            "phone": "r",
+            "start": 0.72,
+            "end": 0.745,
+            "posteriorMean": 0.8974,
+            "posteriorMax": 0.8974
+          },
+          {
+            "phone": "u",
+            "start": 0.76,
+            "end": 0.785,
+            "posteriorMean": 0.8353,
+            "posteriorMax": 0.8353
+          },
+          {
+            "phone": "n",
+            "start": 0.92,
+            "end": 0.945,
+            "posteriorMean": 0.758,
+            "posteriorMax": 0.758
+          }
+        ]
+      }
+    },
+    {
+      "id": "5a9bb123-0e20-4ea3-8161-0a18596f1473",
+      "sourceText": "حَدَّادٌ",
+      "imageUrl": "/games/letter-catcher/illustrations-v1/5a9bb123-0e20-4ea3-8161-0a18596f1473-60efee6dd97f.webp",
+      "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1795104011329-2fobea.mp3",
+      "image": {
+        "status": 200,
+        "contentType": "image/webp",
+        "bytes": 115822,
+        "sha256": "60efee6dd97f6ad1b1ce914e729ffc8c889b1d1326277f4aabd0ec3494bf8809",
+        "width": 1024,
+        "height": 1024,
+        "ok": true
+      },
+      "audio": {
+        "status": 200,
+        "contentType": "audio/mpeg",
+        "bytes": 37834,
+        "sha256": "34a7704428fb9b9e381895274ab5f7cdfdac8293be9122e7f237da3cf0bebf05",
+        "duration": 1.306063,
+        "codec": "mp3",
+        "sampleRate": "44100",
+        "channels": 1,
+        "integratedLufs": "-24.01",
+        "truePeak": "-5.33",
+        "pcmSha256": "943e2552fe92e90d1fd28ce9dcb5139dfcea59e09f02d8aa00e42528c77b642b",
+        "tags": {
+          "encoder": "Lavf63.1.102"
+        },
+        "ok": true
+      },
+      "endingReview": {
+        "expectedFinalEnding": "un",
+        "nasalFlag": true,
+        "status": "terminal-nasal-detected",
+        "phones": "a d aː d u n",
+        "durationSeconds": 1.306125,
+        "tailSegments": [
+          {
+            "phone": "d",
+            "start": 0.72,
+            "end": 0.745,
+            "posteriorMean": 0.9655,
+            "posteriorMax": 0.9655
+          },
+          {
+            "phone": "u",
+            "start": 0.76,
+            "end": 0.785,
+            "posteriorMean": 0.6117,
+            "posteriorMax": 0.6117
+          },
+          {
+            "phone": "n",
+            "start": 0.9,
+            "end": 0.925,
+            "posteriorMean": 0.6031,
+            "posteriorMax": 0.6031
+          }
+        ]
+      }
+    },
+    {
+      "id": "bcff43de-17ca-4f70-a180-d83836e8734f",
+      "sourceText": "طَيَّارٌ",
+      "imageUrl": "/games/letter-catcher/illustrations-v1/bcff43de-17ca-4f70-a180-d83836e8734f-0495b3cabf29.webp",
+      "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1795104480261-16q5fk.mp3",
+      "image": {
+        "status": 200,
+        "contentType": "image/webp",
+        "bytes": 50510,
+        "sha256": "0495b3cabf29c78b4d51a5da05e6586cfc9897e8176b93bfc49a01f0cdaf3c0f",
+        "width": 1024,
+        "height": 1024,
+        "ok": true
+      },
+      "audio": {
+        "status": 200,
+        "contentType": "audio/mpeg",
+        "bytes": 35327,
+        "sha256": "73a1d317ef7247f6d3442c6ea75480dff9dcba6cd1c8fa47d6d18c8603297fb2",
+        "duration": 1.149375,
+        "codec": "mp3",
+        "sampleRate": "44100",
+        "channels": 1,
+        "integratedLufs": "-22.83",
+        "truePeak": "-5.89",
+        "pcmSha256": "d18cd2cd52c0d5f30a8c460615fd47f639c729cf63fc6678430ecae1659ab4e4",
+        "tags": {
+          "encoder": "Lavf63.1.102"
+        },
+        "ok": true
+      },
+      "endingReview": {
+        "expectedFinalEnding": "un",
+        "nasalFlag": false,
+        "status": "no-terminal-nasal-detected-review",
+        "phones": "t a j aː r u",
+        "durationSeconds": 1.149375,
+        "tailSegments": [
+          {
+            "phone": "aː",
+            "start": 0.44,
+            "end": 0.465,
+            "posteriorMean": 0.7451,
+            "posteriorMax": 0.7451
+          },
+          {
+            "phone": "r",
+            "start": 0.72,
+            "end": 0.745,
+            "posteriorMean": 0.9282,
+            "posteriorMax": 0.9282
+          },
+          {
+            "phone": "u",
+            "start": 0.78,
+            "end": 0.805,
+            "posteriorMean": 0.5779,
+            "posteriorMax": 0.5779
+          }
+        ]
+      }
+    },
+    {
+      "id": "b448d4bf-bf82-4f2c-b87d-a64bbeefba2f",
+      "sourceText": "طَبِيبٌ بَيْطَرِيٌّ",
+      "imageUrl": "/games/letter-catcher/illustrations-v1/b448d4bf-bf82-4f2c-b87d-a64bbeefba2f-06e4405d2c85.webp",
+      "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/game-audio/letter-catcher/1795104433581-mjentt.mp3",
+      "image": {
+        "status": 200,
+        "contentType": "image/webp",
+        "bytes": 63918,
+        "sha256": "06e4405d2c85844eacd28f3837d6d51719cbdd516c6176b180168288193491f6",
+        "width": 1024,
+        "height": 1024,
+        "ok": true
+      },
+      "audio": {
+        "status": 200,
+        "contentType": "audio/mpeg",
+        "bytes": 49537,
+        "sha256": "ec671b4a0a14843ae4034090139b0686dd6a28e1117463e2dbcd7aaa26a5755d",
+        "duration": 2.0375,
+        "codec": "mp3",
+        "sampleRate": "44100",
+        "channels": 1,
+        "integratedLufs": "-23.12",
+        "truePeak": "-8.71",
+        "pcmSha256": "31e3b52ee9b90fe2be5c4dbb23b4b6aa425e77e296ad243b5c187dc982ba5163",
+        "tags": {
+          "encoder": "Lavf63.1.102"
+        },
+        "ok": true
+      },
+      "endingReview": {
+        "expectedFinalEnding": "un",
+        "nasalFlag": true,
+        "status": "terminal-nasal-detected",
+        "phones": "t a b iː b u n b a j t a r iː j u n",
+        "durationSeconds": 2.0375625,
+        "tailSegments": [
+          {
+            "phone": "j",
+            "start": 1.52,
+            "end": 1.545,
+            "posteriorMean": 0.6687,
+            "posteriorMax": 0.6687
+          },
+          {
+            "phone": "u",
+            "start": 1.6,
+            "end": 1.625,
+            "posteriorMean": 0.8012,
+            "posteriorMax": 0.8012
+          },
+          {
+            "phone": "n",
+            "start": 1.74,
+            "end": 1.765,
+            "posteriorMean": 0.6008,
+            "posteriorMax": 0.6008
+          }
+        ]
+      }
+    },
+    {
+      "id": "14245b4c-8da5-5fa2-9b02-48cccbe40506",
+      "sourceText": "طَبَّاخٌ",
+      "imageUrl": "/games/letter-catcher/review-20261126/s023-1.webp",
+      "audioUrl": null,
+      "image": {
+        "status": 200,
+        "contentType": "image/webp",
+        "bytes": 22536,
+        "sha256": "91174dfde1202001f891e5c78ae29cd5e381a910762ed0cb6eb408fb4fc4582d",
+        "width": 768,
+        "height": 768,
+        "ok": true
+      },
+      "audio": {
+        "status": null,
+        "contentType": null,
+        "bytes": null,
+        "sha256": null,
+        "duration": null,
+        "codec": null,
+        "sampleRate": null,
+        "channels": null,
+        "integratedLufs": null,
+        "truePeak": null,
+        "pcmSha256": null,
+        "tags": null,
+        "ok": false
+      },
+      "endingReview": {
+        "expectedFinalEnding": "un",
+        "nasalFlag": null,
+        "status": "missing-fixed-audio",
+        "phones": null,
+        "durationSeconds": null,
+        "tailSegments": []
+      }
+    },
+    {
+      "id": "16c78d3a-97d0-506b-85de-c8bba6005eb5",
+      "sourceText": "مُمَرِّضَةٌ",
+      "imageUrl": "/games/letter-catcher/review-20261126/s022-1.webp",
+      "audioUrl": null,
+      "image": {
+        "status": 200,
+        "contentType": "image/webp",
+        "bytes": 19624,
+        "sha256": "4a3fd591387be3cf46350b0e1378506079b55462d879d5fb94361af169762308",
+        "width": 768,
+        "height": 768,
+        "ok": true
+      },
+      "audio": {
+        "status": null,
+        "contentType": null,
+        "bytes": null,
+        "sha256": null,
+        "duration": null,
+        "codec": null,
+        "sampleRate": null,
+        "channels": null,
+        "integratedLufs": null,
+        "truePeak": null,
+        "pcmSha256": null,
+        "tags": null,
+        "ok": false
+      },
+      "endingReview": {
+        "expectedFinalEnding": "un",
+        "nasalFlag": null,
+        "status": "missing-fixed-audio",
+        "phones": null,
+        "durationSeconds": null,
+        "tailSegments": []
+      }
+    },
+    {
+      "id": "62aeef53-e9a2-5c3c-8461-ec800d9df1d2",
+      "sourceText": "خَيَّاطٌ",
+      "imageUrl": "/games/letter-catcher/review-20261126/s024-1.webp",
+      "audioUrl": null,
+      "image": {
+        "status": 200,
+        "contentType": "image/webp",
+        "bytes": 86424,
+        "sha256": "0d7c00f8d866453aa1a181c0bb5e6f3c9ba888c3d6f72fcef04a1cdc725b3c32",
+        "width": 768,
+        "height": 768,
+        "ok": true
+      },
+      "audio": {
+        "status": null,
+        "contentType": null,
+        "bytes": null,
+        "sha256": null,
+        "duration": null,
+        "codec": null,
+        "sampleRate": null,
+        "channels": null,
+        "integratedLufs": null,
+        "truePeak": null,
+        "pcmSha256": null,
+        "tags": null,
+        "ok": false
+      },
+      "endingReview": {
+        "expectedFinalEnding": "un",
+        "nasalFlag": null,
+        "status": "missing-fixed-audio",
+        "phones": null,
+        "durationSeconds": null,
+        "tailSegments": []
+      }
+    }
+  ]
+}

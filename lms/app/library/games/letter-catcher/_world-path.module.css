@@ -54,6 +54,8 @@
 .correctCount>span, .retryCount>span { font-family:Arial,sans-serif; font-size:18px; }
 .startBadge { position:absolute; z-index:7; top:-28px; left:50%; min-width:112px; min-height:43px; padding:4px 16px; transform:translateX(-50%); border:2px solid #fff0ba; border-radius:20px; background:#F3C95C; color:var(--navy); font-size:23px; font-weight:900; line-height:1.4; box-shadow:0 3px 0 #cba34c33; white-space:nowrap; }
 .startBadge::after { content:''; position:absolute; bottom:-10px; left:calc(50% - 8px); width:16px; height:16px; background:#F3C95C; transform:rotate(45deg); border-radius:0 0 4px; }
+.reviewBadge { position:absolute; z-index:7; top:-18px; left:50%; min-height:32px; padding:2px 15px; transform:translateX(-50%); border:2px solid #FFFDF4; border-radius:18px; background:var(--gold); color:var(--navy); font-size:19px; font-weight:800; line-height:1.4; white-space:nowrap; box-shadow:0 2px 4px #1a2b4a14; }
+.reviewBadgeAfterStart { top:22px; }
 .fahim { position:absolute; z-index:5; top:47px; left:calc(65% - var(--island-width)/2 - var(--fahim-width) + 9px); display:block; width:var(--fahim-width); height:auto; object-fit:contain; pointer-events:none; filter:drop-shadow(0 5px 2px #536a3e20); }
 .lockedIsland .worldWindow { filter:saturate(.7); }
 .lockedIsland { cursor:default !important; }

@@ -171,6 +171,39 @@ describe('Letter Catcher world selection path', () => {
     expect(html).not.toContain('data-scene=');
   });
 
+  it('shows the review badge only above Sports without renaming or disabling its card', () => {
+    const html = render({ categories: worlds, gameWords, isTeacher: true });
+    expect(worlds.slice(0, 5)).toEqual(['الحيوانات', 'الطبيعة', 'المهن', 'الرياضة والألعاب', 'الملابس والزينة']);
+    expect(html.match(/data-lc-world-review=/g)).toHaveLength(1);
+    expect(island(html, 'الرياضة والألعاب')).toContain('الرياضة والألعاب، للمراجعة، 1 كلمة');
+    expect(island(html, 'الرياضة والألعاب')).toContain('data-unlocked="true"');
+    expect(island(html, 'الرياضة والألعاب')).not.toContain('disabled=""');
+    expect(island(html, 'المهن')).not.toContain('للمراجعة');
+    expect(island(html, 'عالم الفضاء')).not.toContain('للمراجعة');
+    const sportsCard = html.match(/<button[^>]*data-lc-world-island="الرياضة والألعاب"[\s\S]*?<\/button>/)?.[0];
+    expect(sportsCard).toMatch(/data-lc-world-review="">للمراجعة<\/span><span/);
+  });
+
+  it('keeps the review indication on locked Sports and on its saved display alias', () => {
+    const locked = render({ categories: worlds, gameWords });
+    expect(island(locked, 'الرياضة والألعاب')).toContain('للمراجعة');
+    expect(island(locked, 'الرياضة والألعاب')).toContain('aria-disabled="true"');
+    const alias = 'الرّياضة والألعاب';
+    const aliased = render({ categories: [alias], gameWords: [{ id: 'old-sport', category: alias }], isTeacher: true });
+    expect(aliased.match(/data-lc-world-review=/g)).toHaveLength(1);
+    expect(island(aliased, alias)).toContain(`${alias}، للمراجعة، 1 كلمة`);
+  });
+
+  it('keeps previously opened Sports and Colors reachable after Jobs moves third', () => {
+    const categories = LC_CATEGORY_ORDER.slice(0, 6);
+    const nature = render({ categories, gameWords, catResults: { الطبيعة: { correct: 24, total: 24 } } });
+    expect(island(nature, 'المهن')).toContain('data-unlocked="true"');
+    expect(island(nature, 'الرياضة والألعاب')).toContain('data-unlocked="true"');
+    const jobs = render({ categories, gameWords, catResults: { المهن: { correct: 24, total: 24 } } });
+    expect(island(jobs, 'الألوان')).toContain('data-unlocked="true"');
+    expect(island(jobs, 'المهن')).toContain('24 إجابات صحيحة');
+  });
+
   it('preserves student locks, saved-result access and the teacher bypass', () => {
     const categories = worlds.slice(0, 3);
     const initial = render({ categories, gameWords });

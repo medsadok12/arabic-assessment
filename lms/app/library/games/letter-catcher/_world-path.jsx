@@ -4,7 +4,7 @@ import React, { memo, useEffect, useLayoutEffect, useMemo, useState } from 'reac
 import Link from 'next/link';
 import { SceneThumb } from '../../../../components/GameScene';
 import LetterCatcherPlayerAvatar from '../../../../components/LetterCatcherPlayerAvatar';
-import { isLcCategoryUnlocked, lcCategoryKey, lcCategoryScene } from '../../../../lib/letter-catcher-categories';
+import { isLcCategoryUnlocked, lcCategoryKey, lcCategoryReviewLabel, lcCategoryScene } from '../../../../lib/letter-catcher-categories';
 import { displayNumber } from '../../../../lib/display-number';
 import styles from './_world-path.module.css';
 
@@ -51,6 +51,7 @@ function Friends({ currentPlayer }) {
 }
 
 const WorldIsland = memo(function WorldIsland({ category, count, result, imageUrl, emoji, unlocked, previousCategory, first, onSelect, busy, artworkReady }) {
+  const reviewLabel = lcCategoryReviewLabel(category);
   const [imageNode, setImageNode] = useState(null);
   const [loadedImage, setLoadedImage] = useState(null);
   const [failedImage, setFailedImage] = useState(null);
@@ -93,9 +94,10 @@ const WorldIsland = memo(function WorldIsland({ category, count, result, imageUr
 
   const wholeScene = lcCategoryKey(category) === 'animals' && imageUrl === LC_ANIMALS_SCENE;
   return <button type="button" className={`${styles.island} ${unlocked ? styles.openIsland : styles.lockedIsland}`} data-lc-world-island={category} data-unlocked={unlocked} aria-disabled={!unlocked || busy} disabled={!unlocked || busy}
-    aria-label={unlocked ? `${displayNumber(category)}، ${displayNumber(count)} ${wordLabel(count)}${result ? `، ${displayNumber(countValue(result.correct))} إجابات صحيحة، ${displayNumber(countValue(result.wrong))} تحتاج إلى تدريب${masteryValue(result) ? `، ${displayNumber(masteryValue(result))} من 3 نجوم` : ''}` : ''}` : `${displayNumber(category)}، أكمل ${displayNumber(previousCategory || 'المجموعة السابقة')} أولًا`}
+    aria-label={unlocked ? `${displayNumber(category)}${reviewLabel ? `، ${reviewLabel}` : ''}، ${displayNumber(count)} ${wordLabel(count)}${result ? `، ${displayNumber(countValue(result.correct))} إجابات صحيحة، ${displayNumber(countValue(result.wrong))} تحتاج إلى تدريب${masteryValue(result) ? `، ${displayNumber(masteryValue(result))} من 3 نجوم` : ''}` : ''}` : `${displayNumber(category)}${reviewLabel ? `، ${reviewLabel}` : ''}، أكمل ${displayNumber(previousCategory || 'المجموعة السابقة')} أولًا`}
     onClick={() => { if (unlocked && !busy) onSelect?.(category); }}>
     {first && <span className={styles.startBadge}>ابدأ هنا</span>}
+    {reviewLabel && <span className={`${styles.reviewBadge} ${first ? styles.reviewBadgeAfterStart : ''}`} data-lc-world-review="">{reviewLabel}</span>}
     <span className={styles.land} aria-hidden="true">
       <span className={styles.worldWindow}>
         {(showEmoji || imageReady) && <SceneThumb category={category} scene={lcCategoryScene(category)} />}

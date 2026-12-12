@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import {
   LC_CATEGORY_ORDER, LC_LEGACY_PLACES, canonicalLcWord, isLcCategoryUnlocked,
   lcCategoryAccessKeys, lcCategoryAliases, lcCategoryKey, lcCategoryMatchesWord,
-  lcCategoryScene, lcNumberValue, lcUsesLegacySelection, normalizeLcCategory,
+  lcCategoryReviewLabel, lcCategoryScene, lcNumberValue, lcUsesLegacySelection, normalizeLcCategory,
   normalizeLcCategoryMeta, normalizeLcCategoryResults, pickLcOrderedRound,
   sortLcCategories, sortLcCategoryWords,
 } from './letter-catcher-categories';
@@ -31,15 +31,24 @@ describe('Letter Catcher category identity and word boundaries', () => {
     expect(lcCategoryAliases('بلدان ومدن')).not.toContain(LC_LEGACY_PLACES);
   });
 
-  it('retains the previous world order while replacing the mixed card in place', () => {
+  it('puts Jobs third while retaining the rest of the world order and identities', () => {
     expect(sortLcCategories(['الأشكال', 'الأرقام', 'الفلاحة', 'الغلال', 'الحيوانات', 'أدوات', 'المدرسة'])).toEqual([
       'الحيوانات', 'المدرسة', 'الأعداد', 'الفواكه', 'المزرعة', 'الأشكال',
     ]);
-    expect(LC_CATEGORY_ORDER.slice(0, 3)).toEqual(['الحيوانات', 'الطبيعة', 'الرياضة والألعاب']);
+    expect(LC_CATEGORY_ORDER.slice(0, 5)).toEqual(['الحيوانات', 'الطبيعة', 'المهن', 'الرياضة والألعاب', 'الملابس والزينة']);
+    expect(sortLcCategories(['الملابس والزّينة', 'الرّياضة والألعاب', 'مهن', 'الطقس', 'الحيوانات'])).toEqual(LC_CATEGORY_ORDER.slice(0, 5));
     expect(LC_CATEGORY_ORDER.slice(11, 14)).toEqual(['أماكن من حولنا', 'بلدان ومدن', 'الأسرة']);
     expect(sortLcCategories(['الطبيعة', 'الجوّ والفصول', 'الطقس', 'الحيوانات'])).toEqual(['الحيوانات', 'الطبيعة']);
     expect(new Set(LC_CATEGORY_ORDER).size).toBe(21);
     expect(LC_CATEGORY_ORDER.slice(15)).toEqual(['أعضاء الجسم', 'البيت', 'الطعام والشراب', 'وسائل النقل', 'المشاعر والحالات', 'العناية والنظافة']);
+  });
+
+  it('marks only the Sports identity for review, including its saved alias', () => {
+    expect(lcCategoryReviewLabel('الرياضة والألعاب')).toBe('للمراجعة');
+    expect(lcCategoryReviewLabel('الرّياضة والألعاب')).toBe('للمراجعة');
+    expect(lcCategoryReviewLabel('المهن')).toBeNull();
+    expect(lcCategoryReviewLabel('موضوع خاص')).toBeNull();
+    expect(normalizeLcCategory('الرّياضة والألعاب')).toBe('الرياضة والألعاب');
   });
 
   it('classifies each mixed old row without changing IDs, words, pictures or recordings', () => {
@@ -82,6 +91,27 @@ describe('Letter Catcher category identity and word boundaries', () => {
     expect(lcCategoryMatchesWord(zero, 'الأرقام', { legacy: true })).toBe(false);
     expect(lcCategoryMatchesWord(zero, 'الأرقام')).toBe(true);
     expect(lcCategoryMatchesWord(zero, 'الأعداد')).toBe(true);
+  });
+});
+
+describe('Jobs promotion keeps prior world access', () => {
+  it('opens Jobs after Nature and preserves every predecessor affected by the reorder', () => {
+    const nature = { الطبيعة: { correct: 24, total: 24 } };
+    expect(isLcCategoryUnlocked('المهن', nature, LC_CATEGORY_ORDER)).toBe(true);
+    expect(isLcCategoryUnlocked('الرياضة والألعاب', nature, LC_CATEGORY_ORDER)).toBe(true);
+    expect(isLcCategoryUnlocked('المهن', { 'الملابس والزينة': { correct: 25, total: 25 } }, LC_CATEGORY_ORDER)).toBe(true);
+    expect(isLcCategoryUnlocked('الألوان', { مهن: { correct: 24, total: 24 } }, LC_CATEGORY_ORDER)).toBe(true);
+    expect(isLcCategoryUnlocked('الألوان', { 'الملابس والزينة': { correct: 25, total: 25 } }, LC_CATEGORY_ORDER)).toBe(true);
+    expect(isLcCategoryUnlocked('المهن', { الحيوانات: { correct: 34, total: 34 } }, LC_CATEGORY_ORDER)).toBe(false);
+    expect(isLcCategoryUnlocked('الألوان', {}, LC_CATEGORY_ORDER)).toBe(false);
+  });
+
+  it('preserves access in a bank with missing worlds and its former first card', () => {
+    const available = ['الحيوانات', 'المهن', 'الرياضة والألعاب', 'الألوان'];
+    expect(isLcCategoryUnlocked('الرياضة والألعاب', { الحيوانات: { correct: 34 } }, available)).toBe(true);
+    expect(isLcCategoryUnlocked('الألوان', { مهن: { correct: 24 } }, available)).toBe(true);
+    expect(isLcCategoryUnlocked('الرياضة والألعاب', {}, ['المهن', 'الرياضة والألعاب'])).toBe(true);
+    expect(isLcCategoryUnlocked('المهن', {}, ['المهن', 'الرياضة والألعاب'])).toBe(true);
   });
 });
 

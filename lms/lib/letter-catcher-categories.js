@@ -14,9 +14,9 @@ export const LC_LEGACY_PLACES = 'الأماكن والمدن';
 export const LC_CATEGORIES = [
   { key: 'animals', name: 'الحيوانات', aliases: [], scene: 'savanna' },
   { key: 'nature', name: 'الطبيعة', aliases: ['الجوّ والفصول', 'الجو والفصول', 'الطقس', 'الطقس والفصول'], scene: 'meadow' },
-  { key: 'sports-games', name: 'الرياضة والألعاب', aliases: ['الرّياضة والألعاب'], scene: 'sports' },
-  { key: 'clothes-accessories', name: 'الملابس والزينة', aliases: ['الملابس والزّينة'], scene: 'clothes' },
   { key: 'jobs', name: 'المهن', aliases: ['مهن'], scene: 'jobs' },
+  { key: 'sports-games', name: 'الرياضة والألعاب', aliases: ['الرّياضة والألعاب'], scene: 'sports', reviewLabel: 'للمراجعة' },
+  { key: 'clothes-accessories', name: 'الملابس والزينة', aliases: ['الملابس والزّينة'], scene: 'clothes' },
   { key: 'colors', name: 'الألوان', aliases: [], scene: 'colors' },
   { key: 'vegetables', name: 'الخضروات', aliases: [], scene: 'garden' },
   { key: 'school', name: 'المدرسة', aliases: ['أدوات'], scene: 'workshop' },
@@ -35,6 +35,13 @@ export const LC_CATEGORIES = [
   { key: 'hygiene', name: 'العناية والنظافة', aliases: [], scene: 'workshop' },
 ];
 export const LC_CATEGORY_ORDER = LC_CATEGORIES.map(c => c.name);
+// The 2026-12-12 Jobs promotion changes presentation and adds its new next
+// step after Nature. Keep access under the former order too: moving a card
+// must not close a world that was already available, even in a filtered bank.
+const LC_BEFORE_JOBS_PROMOTION_ORDER = [
+  'الحيوانات', 'الطبيعة', 'الرياضة والألعاب', 'الملابس والزينة', 'المهن',
+  ...LC_CATEGORY_ORDER.slice(5),
+];
 export const LC_LEGACY_CATEGORY_ORDER = [
   'الحيوانات', 'الطقس', 'الرّياضة والألعاب', 'الملابس والزّينة', 'المهن',
   'الألوان', 'الخضروات', 'أدوات', 'الأرقام', 'الغلال', 'الفلاحة',
@@ -62,12 +69,18 @@ export function lcCategoryAccessKeys(name) {
 export function lcCategoryScene(name) {
   return definitions.get(folded(name))?.scene || null;
 }
-export function sortLcCategories(names) {
+export function lcCategoryReviewLabel(name) {
+  return definitions.get(folded(name))?.reviewLabel || null;
+}
+function sortLcCategoriesByOrder(names, order) {
   const unique = [...new Set((names || []).map(normalizeLcCategory).filter(Boolean))];
-  const rank = name => name === LC_LEGACY_PLACES ? 11 : LC_CATEGORY_ORDER.indexOf(name);
+  const rank = name => name === LC_LEGACY_PLACES ? 11 : order.indexOf(name);
   return unique.map((name, index) => ({ name, index, rank: rank(name) }))
     .sort((a, b) => (a.rank < 0 ? 1000 : a.rank) - (b.rank < 0 ? 1000 : b.rank) || a.index - b.index)
     .map(item => item.name);
+}
+export function sortLcCategories(names) {
+  return sortLcCategoriesByOrder(names, LC_CATEGORY_ORDER);
 }
 
 const fullWord = row => String(row?.word ?? '').replace('_', row?.missing_letter || '');
@@ -226,6 +239,9 @@ export function isLcCategoryUnlocked(name, results, availableCategories) {
   if (index < 0) return false;
   if (index === 0 || lcCategoryAccessKeys(category).some(key => reports[normalizeLcCategory(key)])) return true;
   if (reports[categories[index - 1]]) return true;
+  const previousOrder = sortLcCategoriesByOrder(availableCategories || LC_CATEGORY_ORDER, LC_BEFORE_JOBS_PROMOTION_ORDER);
+  const previousIndex = previousOrder.indexOf(category);
+  if (previousIndex === 0 || (previousIndex > 0 && reports[previousOrder[previousIndex - 1]])) return true;
   // Preserve the former mixed card's access only for old farm completions.
   // New learners follow the canonical order; nature is now the second world.
   if (splitNames.has(category) && reports['المزرعة']?.legacyAliases?.some(alias => folded(alias) === folded('الفلاحة'))) return true;
