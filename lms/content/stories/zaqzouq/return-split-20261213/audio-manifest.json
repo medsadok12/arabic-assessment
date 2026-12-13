@@ -1,0 +1,190 @@
+{
+  "date": "2026-12-13",
+  "scope": "Split original page-6 narration after حدث before ابتسمت; preserve all spoken words and performance, with no regenerated speech.",
+  "source": {
+    "url": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/0c81ec56-3e59-4fac-8cc3-1679df195c1b-p4-1792311626896-ni2ctq.mp3",
+    "sha256": "9411dfd61b517dfcc81de4eaf6c5d773201bc2b2cde589ac8fe6fd5c5c6d26d1",
+    "bytes": 226334,
+    "sampleRate": 44100,
+    "channelCount": 1,
+    "decodedChannelCount": 2,
+    "decodedChannelsIdentical": true,
+    "frames": 577152,
+    "seconds": 13.08734693877551,
+    "canonicalPCM16Sha256": "2cab0a0105523cce3d6bab8f8276998dfabe3ba2167dca800fa9a8cf98304c6f",
+    "canonicalWavSha256": "168228d5762ec52cbb88f13482f5de6b5a41cbb09d262ab8d8506aaa2db139df",
+    "timingsCache": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/read-along/timings/v1/2073fc5745aa58dc87fd8964904cd290179c6f53813efdd1a976d68f7b41faa1.json",
+    "timingsSha256": "0a890822d823b1d082b9ed0ec7b1e2bc6e042581ef909b62c7adcb647db57bcb"
+  },
+  "cut": {
+    "seconds": 5.38,
+    "frame": 237258,
+    "observedSilenceSeconds": [
+      5.082562,
+      5.658231
+    ],
+    "lastWordBefore": {
+      "index": 8,
+      "start": 4.64,
+      "end": 5.12
+    },
+    "firstWordAfter": {
+      "index": 9,
+      "start": 5.64,
+      "end": 6.4
+    },
+    "centered200msRMS": 5.222191021416728e-05,
+    "centered200msPeak": 0.000213623046875
+  },
+  "decoder": "Existing decodeReadAlongAudio using pinned mpg123-decoder; mono channels are identical and one is retained, with deterministic standard PCM16 quantization; no resampling.",
+  "entries": [
+    {
+      "page": 6,
+      "key": "return",
+      "file": "return.wav",
+      "text": "عَادَ زَقْزُوقُ إِلَى عُشِّهِ سَعِيدًا، وَأَخْبَرَ أُمَّهُ بِمَا حَدَثَ.",
+      "words": 9,
+      "sha256": "330d5dc3684f885b3a5e12b706e762a1e311a6a9fe1b838214738a156d1f5a27",
+      "pcm16Sha256": "719987fc4f01c08d1e034558270ca59802ca448778383206799c470104bdea88",
+      "bytes": 474560,
+      "frames": 237258,
+      "seconds": 5.38,
+      "rangeFrames": [
+        0,
+        237258
+      ],
+      "storagePath": "stories/audio/zaqzouq-return-20261213/return-330d5dc3684f885b.wav",
+      "timingsFile": "return-timings.json",
+      "timings": [
+        {
+          "index": 0,
+          "start": 0.24,
+          "end": 0.64
+        },
+        {
+          "index": 1,
+          "start": 0.64,
+          "end": 1.28
+        },
+        {
+          "index": 2,
+          "start": 1.28,
+          "end": 1.56
+        },
+        {
+          "index": 3,
+          "start": 1.56,
+          "end": 2.08
+        },
+        {
+          "index": 4,
+          "start": 2.08,
+          "end": 2.96
+        },
+        {
+          "index": 5,
+          "start": 3.12,
+          "end": 3.84
+        },
+        {
+          "index": 6,
+          "start": 3.84,
+          "end": 4.32
+        },
+        {
+          "index": 7,
+          "start": 4.32,
+          "end": 4.64
+        },
+        {
+          "index": 8,
+          "start": 4.64,
+          "end": 5.12
+        }
+      ]
+    },
+    {
+      "page": 7,
+      "key": "reply",
+      "file": "reply.wav",
+      "text": "ابْتَسَمَتْ أُمُّهُ وَقَالَتْ: «يَا صَغِيرِي، إِنَّ مُسَاعَدَةَ الْآخَرِينَ تَجْعَلُ الْعَالَمَ أَجْمَلَ».",
+      "words": 11,
+      "sha256": "770ceb8ecb121093990640f01b611aee93b4383c8b45cacef1db76df8b0d11f9",
+      "pcm16Sha256": "4acd06db581d42e9d00da1e1700e721f810b5e3c36a0c1f11f9ce191155c1510",
+      "bytes": 679832,
+      "frames": 339894,
+      "seconds": 7.70734693877551,
+      "rangeFrames": [
+        237258,
+        577152
+      ],
+      "storagePath": "stories/audio/zaqzouq-return-20261213/reply-770ceb8ecb121093.wav",
+      "timingsFile": "reply-timings.json",
+      "timings": [
+        {
+          "index": 0,
+          "start": 0.26,
+          "end": 1.02
+        },
+        {
+          "index": 1,
+          "start": 1.02,
+          "end": 1.42
+        },
+        {
+          "index": 2,
+          "start": 1.42,
+          "end": 2.3
+        },
+        {
+          "index": 3,
+          "start": 2.54,
+          "end": 2.78
+        },
+        {
+          "index": 4,
+          "start": 2.78,
+          "end": 3.5
+        },
+        {
+          "index": 5,
+          "start": 3.82,
+          "end": 4.14
+        },
+        {
+          "index": 6,
+          "start": 4.14,
+          "end": 4.82
+        },
+        {
+          "index": 7,
+          "start": 4.82,
+          "end": 5.74
+        },
+        {
+          "index": 8,
+          "start": 5.74,
+          "end": 6.26
+        },
+        {
+          "index": 9,
+          "start": 6.26,
+          "end": 6.94
+        },
+        {
+          "index": 10,
+          "start": 6.94,
+          "end": 7.66
+        }
+      ]
+    }
+  ],
+  "review": {
+    "readyForPublication": true,
+    "basis": "Actual source word boundaries place the sentence break between حدث (end 5.12s) and ابتسمت (start 5.64s). Raw waveform silence detected from 5.082562s to 5.658231s. Exact frame split at 5.38s; WAV PCM payloads concatenate byte-for-byte to the canonical source PCM16. Original voice/performance retained; no omitted/duplicated frames, no clipping. Automated waveform and existing observed-offset review, not human listening or a new detailed phonetic audit.",
+    "canonicalPCMConcatenationExact": true,
+    "sourceClippedSamples": 0,
+    "sourcePeak": 0.6444533467292786,
+    "newSpeechGenerated": false
+  }
+}

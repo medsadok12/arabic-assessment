@@ -1,0 +1,118 @@
+{
+  "date": "2026-12-13",
+  "storyId": "0c81ec56-3e59-4fac-8cc3-1679df195c1b",
+  "slug": "قطتي-mq3w0tbq",
+  "pages": 7,
+  "independentObjects": 67,
+  "objectCounts": [
+    10,
+    9,
+    9,
+    9,
+    10,
+    10,
+    10
+  ],
+  "scope": "Split the original last page after حدث without rewriting any word; retain all first five pages, recordings and teacher settings. New final scene changes only the two speaking/listening bird poses.",
+  "source": {
+    "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/0c81ec56-3e59-4fac-8cc3-1679df195c1b-p4-1792311626896-ni2ctq.mp3",
+    "originalMp3Sha256": "9411dfd61b517dfcc81de4eaf6c5d773201bc2b2cde589ac8fe6fd5c5c6d26d1",
+    "originalPcmSha256": "168228d5762ec52cbb88f13482f5de6b5a41cbb09d262ab8d8506aaa2db139df",
+    "originalPcmPayloadSha256": "2cab0a0105523cce3d6bab8f8276998dfabe3ba2167dca800fa9a8cf98304c6f",
+    "audioStoredInGit": false,
+    "cutSeconds": 5.38,
+    "cutFrame": 237258,
+    "review": {
+      "readyForPublication": true,
+      "basis": "Actual source word boundaries place the sentence break between حدث (end 5.12s) and ابتسمت (start 5.64s). Raw waveform silence detected from 5.082562s to 5.658231s. Exact frame split at 5.38s; WAV PCM payloads concatenate byte-for-byte to the canonical source PCM16. Original voice/performance retained; no omitted/duplicated frames, no clipping. Automated waveform and existing observed-offset review, not human listening or a new detailed phonetic audit.",
+      "canonicalPCMConcatenationExact": true,
+      "sourceClippedSamples": 0,
+      "sourcePeak": 0.6444533467292786,
+      "newSpeechGenerated": false
+    }
+  },
+  "assets": [
+    {
+      "pageNumber": 6,
+      "text": "عَادَ زَقْزُوقُ إِلَى عُشِّهِ سَعِيدًا، وَأَخْبَرَ أُمَّهُ بِمَا حَدَثَ.",
+      "seconds": 5.38,
+      "audio": {
+        "file": "return.wav",
+        "derived": true,
+        "path": "stories/audio/zaqzouq-return-20261213/return-330d5dc3684f885b.wav",
+        "url": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/zaqzouq-return-20261213/return-330d5dc3684f885b.wav",
+        "sha256": "330d5dc3684f885b3a5e12b706e762a1e311a6a9fe1b838214738a156d1f5a27",
+        "contentType": "audio/wav"
+      },
+      "alignment": {
+        "file": "return-timings.json",
+        "path": "stories/read-along/timings/v1/a4192a6e32eb411fdfc1a917e52d3d6b62f91dc2a99bcb02c72a66873aad3801.json",
+        "sha256": "5a396774f35da94b3fb81d510fcf1d9d6626e8c98e85225e1febe7c1e2551b72",
+        "contentType": "application/json",
+        "words": 9
+      }
+    },
+    {
+      "pageNumber": 7,
+      "text": "ابْتَسَمَتْ أُمُّهُ وَقَالَتْ: «يَا صَغِيرِي، إِنَّ مُسَاعَدَةَ الْآخَرِينَ تَجْعَلُ الْعَالَمَ أَجْمَلَ».",
+      "seconds": 7.70734693877551,
+      "audio": {
+        "file": "reply.wav",
+        "derived": true,
+        "path": "stories/audio/zaqzouq-return-20261213/reply-770ceb8ecb121093.wav",
+        "url": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/zaqzouq-return-20261213/reply-770ceb8ecb121093.wav",
+        "sha256": "770ceb8ecb121093990640f01b611aee93b4383c8b45cacef1db76df8b0d11f9",
+        "contentType": "audio/wav"
+      },
+      "alignment": {
+        "file": "reply-timings.json",
+        "path": "stories/read-along/timings/v1/fe773f477d40bdc934ec0420188549a8b1880f791c29052976e2ada52bfefc1d.json",
+        "sha256": "9f50858c5909c4ac8c290e392f2ae741d985617c330a3e0f522052fe25aef2f9",
+        "contentType": "application/json",
+        "words": 11
+      }
+    }
+  ],
+  "scene": {
+    "imageUrl": "/story-vocabulary/zaqzouq-return-20261213/main-scene.webp",
+    "characters": {
+      "mother": {
+        "x": 66.19552414605418,
+        "y": 46.27429805615551,
+        "width": 33.686690223792695,
+        "height": 50.43196544276458,
+        "liftOriginX": 66.19552414605418,
+        "liftOriginY": 71.49028077753779,
+        "liftImageUrl": "/story-vocabulary/zaqzouq-return-20261213/mother-listening-scene.webp",
+        "liftArrowAnchorX": 66.19552414605418,
+        "liftArrowAnchorY": 46.27429805615551
+      },
+      "baby": {
+        "x": 47.67236299351797,
+        "y": 56.14886731391586,
+        "width": 15.321154979375368,
+        "height": 34.41208198489752,
+        "liftOriginX": 47.67236299351797,
+        "liftOriginY": 73.35490830636462,
+        "liftImageUrl": "/story-vocabulary/zaqzouq-return-20261213/baby-listening-scene.webp",
+        "liftArrowAnchorX": 47.67236299351797,
+        "liftArrowAnchorY": 56.14886731391586
+      }
+    },
+    "assets": [
+      {
+        "url": "/story-vocabulary/zaqzouq-return-20261213/mother-listening-scene.webp",
+        "sha256": "312dd6e500ece5538da8bd4a389c6d133d5a11783f4d6b0f2e7384f37aeef6a4"
+      },
+      {
+        "url": "/story-vocabulary/zaqzouq-return-20261213/baby-listening-scene.webp",
+        "sha256": "80fb545576404197a23d7e42b7ea9d2d7d384ecb65291aa000729b5e55ddee5c"
+      },
+      {
+        "url": "/story-vocabulary/zaqzouq-return-20261213/main-scene.webp",
+        "sha256": "37bbec994e82ae11b905b2e4eef19b2c1f68ae931c71552063775f468a47ec7e"
+      }
+    ],
+    "basis": "Original environment, nest and all eight other editable object layers retained exactly. Two transparent identity-preserving character pose edits generated with built-in image generation; geometry measured from actual alpha >=32."
+  }
+}
