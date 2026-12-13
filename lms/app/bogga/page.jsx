@@ -14,6 +14,7 @@ import {
 // OverviewTab renders on first paint (default tab) — kept as a static import.
 // Every other tab/panel loads only when its tab is opened, via next/dynamic
 // (same pattern as DashboardContent.jsx — see CLAUDE.md §12.4).
+import OwnerLessonsButton from '../../components/admin/OwnerLessonsButton';
 import OverviewTab      from '../../components/admin/tabs/OverviewTab';
 const GroupsManager     = dynamic(() => import('../../components/GroupsManager'));
 const TeacherSpace      = dynamic(() => import('../../components/TeacherSpace'));
@@ -1190,6 +1191,7 @@ export default function BoggarAdminPage() {
                 {isSuperAdmin ? tr('admin.superRole') : tr('admin.assistantRole')}
               </p>
             </div>
+            {isSuperAdmin && user?.id && <OwnerLessonsButton key={user.id} />}
             <div style={{ marginRight: 'auto', display: 'flex', alignItems: 'center', gap: 10, flexWrap: 'wrap' }}>
               {/* ── Notification Bell ── */}
               <NotificationBell userId={user?.id} role={role} lang={lang} />
