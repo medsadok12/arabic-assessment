@@ -122,30 +122,17 @@ dialog{width:min(94vw,620px);max-height:94dvh;border:0;background:#fffdf7;color:
 @media(max-height:740px) and (max-aspect-ratio:1/1){main #scene,main:has(.row) #scene{max-width:37dvh}.row{margin:4px 0}.choice{font-size:19px}button,select{min-height:37px;padding:4px 9px}.smalltext{font-size:21px}p{margin:4px 0}small,.hint{font-size:16px}}
 @media(max-height:540px) and (orientation:landscape){main{grid-template-columns:41% 1fr;gap:2%;padding:0 1.5%}header,footer{padding:3px 10px}button,select,.listen{min-height:32px;font-size:15px;padding:3px 8px}p,.smalltext{font-size:21px;line-height:1.6;margin:2px 0}.choice{font-size:18px;padding:2px}.row,.tools,.hint,#msg{margin:3px 0}small,.hint,#msg{font-size:16px}.flex{gap:4px}#scene{max-width:98vh}#steps{display:none}article{padding:1px}}
 @media(max-aspect-ratio:1/1){main:has(.results) #scene{max-width:33dvh}}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:8px}.pair button{overflow:hidden;padding:0;position:relative;border-width:3px}.pair img{display:block;width:100%}.pair b{position:absolute;top:5px;left:5px;border-radius:50%;width:34px;line-height:34px;background:#fff;font:bold 27px Arial}.pair .yes{border-color:#087354;color:#087354}.pair .no{border-color:#b03020;color:#b03020}#scene{cursor:zoom-in}#zoom{background-color:#1b3936}#scene:focus-visible{outline:3px solid #d68924}#scene .mark{border-radius:24px}#detail .smalltext{border-bottom:1px solid #e6e3d6;padding:8px 0}
 </style>
 <div id="app"><header><select id="index" aria-label="فهرس المصباح القديم" onchange="go(+this.value)"></select><div class="flex"><button onclick="teacher()">للمعلّم</button><button aria-label="ملء الشاشة" onclick="full()">⛶</button></div></header>
-<main><div id="scene"></div><article id="lesson"></article></main>
+<main><div id="scene" tabindex="0" role="button" onclick="magnify(event)" onkeydown="if(event.key==='Enter')magnify()"></div><article id="lesson"></article></main>
 <footer><button id="prev" onclick="go(i-1)">رجوع</button><div class="flex"><div id="steps"></div><div id="progress"><div id="bar"></div></div><span id="counter"></span></div><button id="next" class="primary" onclick="go(i+1)">التالي</button></footer></div>
 <dialog id="box"><div id="detail"></div><button onclick="box.close()">إغلاق</button></dialog>
 <script>
-const $=id=>document.getElementById(id), box=$('box'),T=["الْمِصْبَاحُ الْقَدِيمُ","هَذَا مِصْبَاحٌ كَهْرَبَائِيٌّ جَدِيدٌ.","يَمُرُّ التَّيَّارُ الْكَهْرَبَائِيُّ فِي السِّلْكِ، فَيُضِيءُ الْمِصْبَاحُ.","هَذَا مِصْبَاحٌ نَفْطِيٌّ قَدِيمٌ.","فِي أَسْفَلِهِ وِعَاءٌ فِيهِ نَفْطٌ، وَفِي دَاخِلِهِ فَتِيلٌ.","يَمْتَصُّ الْفَتِيلُ النَّفْطَ، وَتُضِيءُ الشُّعْلَةُ فَوْقَهُ.","كِلَاهُمَا يُضِيءُ، فَمَا الْفَرْقُ بَيْنَهُمَا؟","فِي اللَّيْلِ تَأَلَّقَ مِصْبَاحُ الْكَهْرَبَاءِ.","بَاتَ يَنْشُرُ ضِيَاءَهُ عَلَى أَفْرَادِ الْعَائِلَةِ، وَيُصْغِي إِلَيْهِمْ، وَهُمْ يَتَسَامَرُونَ.","قَالَ مَسْرُورًا: مَا أَكْثَرَ سَعَادَتِي، وَأَنَا أَنْشُرُ الضِّيَاءَ!","سَمِعَهُ مِصْبَاحٌ نَفْطِيٌّ قَدِيمٌ، يَرْقُدُ عَلَى ظَهْرِ خِزَانَةٍ، فَقَالَ لَهُ:","مَا أَعْظَمَكَ يَا وَلَدِي وَأَنْتَ تَنْفَعُ الْآخَرِينَ!","اِلْتَفَتَ مِصْبَاحُ الْكَهْرَبَاءِ إِلَى الْمِصْبَاحِ الْقَدِيمِ، وَسَأَلَهُ: مَنْ أَنْتَ؟","أَنَا أَحَدُ أَجْدَادِكَ، شَهِدْتُ مِيلَادَكَ، وَفَرِحْتُ بِكَ كَثِيرًا.","لِمَاذَا فَرِحْتَ بِي؟","لِأَنَّكَ تُوَاصِلُ عَمَلِي، وَتَنْشُرُ الضِّيَاءَ.","وَأَنْتَ يَا جَدِّي، أَلَمْ يَبْقَ لَكَ نَفْعٌ؟","وَقَبْلَ أَنْ يَسْمَعَ الْجَوَابَ، انْقَطَعَ تَيَّارُ الْكَهْرَبَاءِ، وَامْتَلَأَ الْبَيْتُ بِالظَّلَامِ.","قَامَتْ رَبَّةُ الْبَيْتِ وَأَشْعَلَتِ الْمِصْبَاحَ الْقَدِيمَ، وَأَنَارَتْ شُعْلَةُ ضِيَائِهِ الْمَكَانَ.","وَقَالَ مَسْرُورًا: مَا أَزَالُ نَافِعًا يَا وَلَدِي، مَا أَزَالُ نَافِعًا!","لَمَعَ الْمِصْبَاحُ وَأَضَاءَ الْغُرْفَةَ لَيْلًا.","ظَلَّ يُضِيءُ لِلْأُسْرَةِ وَيَسْتَمِعُ إِلَى حَدِيثِهَا.","فَرِحَ مِصْبَاحُ الْكَهْرَبَاءِ لِأَنَّهُ يُضِيءُ لِلنَّاسِ.","كَانَ الْمِصْبَاحُ الْقَدِيمُ فَوْقَ الْخِزَانَةِ، فَسَمِعَ الْمِصْبَاحَ الْجَدِيدَ.","أَعْجَبَ الْمِصْبَاحَ الْقَدِيمَ أَنَّ الْجَدِيدَ يُسَاعِدُ النَّاسَ.","نَظَرَ الْجَدِيدُ إِلَى الْقَدِيمِ وَسَأَلَهُ عَنْ هُوِيَّتِهِ.","أَنَا أَقْدَمُ مِنْكَ، وَفَرِحْتُ عِنْدَمَا ظَهَرْتَ.","مَا سَبَبُ فَرَحِكَ؟","أَنْتَ تُضِيءُ لِلنَّاسِ كَمَا كُنْتُ أَفْعَلُ.","هَلْ مَا زِلْتَ تُفِيدُ النَّاسَ يَا جَدِّي؟","تَوَقَّفَ الْمِصْبَاحُ الْكَهْرَبَائِيُّ عَنِ الْعَمَلِ، فَأَظْلَمَ الْبَيْتُ.","أَشْعَلَتِ الْأُمُّ الْمِصْبَاحَ النَّفْطِيَّ، فَعَادَ النُّورُ.","فَرِحَ الْمِصْبَاحُ الْقَدِيمُ لِأَنَّهُ مَا زَالَ يُفِيدُ الْأُسْرَةَ.","ضِيَاؤُهُ هُوَ نُورُهُ.","يَسْتَمِعُ بِانْتِبَاهٍ.","يَتَحَدَّثُونَ مَعًا فِي اللَّيْلِ.","مَسْرُورٌ يَعْنِي فَرِحًا.","نَفْطِيٌّ أَيْ يَعْمَلُ بِالنَّفْطِ.","الْفَتِيلُ خَيْطٌ يَمْتَصُّ النَّفْطَ.","الشُّعْلَةُ لَهَبٌ يُضِيءُ.","السِّلْكُ يَنْقُلُ الْكَهْرَبَاءَ إِلَى الْمِصْبَاحِ.","رَبَّةُ الْبَيْتِ فِي هَذِهِ الْقِصَّةِ هِيَ الْأُمُّ.","النَّفْعُ هُوَ الْفَائِدَةُ.","الظَّلَامُ عَكْسُ النُّورِ.","شَهِدْتُ مِيلَادَكَ أَيْ رَأَيْتُكَ عِنْدَمَا ظَهَرْتَ.","اِنْقَطَعَ التَّيَّارُ أَيْ تَوَقَّفَ عَنِ الْمُرُورِ.","بَاتَ أَيْ قَضَى اللَّيْلَ.","يَرْقُدُ هُنَا تَعْنِي أَنَّهُ مَوْضُوعٌ فَوْقَ الْخِزَانَةِ.","شَبَّهَ الْكَاتِبُ الْمِصْبَاحَ الْقَدِيمَ بِالْجَدِّ لِأَنَّهُ ظَهَرَ قَبْلَ الْجَدِيدِ.","مَاذَا يَحْدُثُ إِذَا انْقَطَعَتِ الْكَهْرَبَاءُ؟","مَنْ يَتَكَلَّمُ؟","رَتِّبِ الْأَحْدَاثَ مِنَ الْبِدَايَةِ إِلَى النِّهَايَةِ.","اُنْظُرْ إِلَى الصُّورَةِ، ثُمَّ احْكِ مَا حَدَثَ.","الْمِصْبَاحُ الْكَهْرَبَائِيُّ","الْمِصْبَاحُ النَّفْطِيُّ","الْأُمُّ","الْكَهْرَبَاءُ","النَّفْطُ","الْمَاءُ","السِّلْكُ","الْفَتِيلُ","الشُّعْلَةُ","النُّورُ","الظَّلَامُ","الْفَائِدَةُ","فِي اللَّيْلِ","فِي الصَّبَاحِ","عِنْدَ الظُّهْرِ","فَوْقَ الْخِزَانَةِ","تَحْتَ الْكُرْسِيِّ","عَلَى الْأَرْضِ","يَسْتَمِعُ بِانْتِبَاهٍ","يَتَكَلَّمُ","يَنَامُ","يَتَحَدَّثُونَ لَيْلًا","يَلْعَبُونَ","يَكْتُبُونَ","الْجَدُّ","الْحَفِيدُ","فَرِحًا","حَزِينًا","غَاضِبًا","الْجَدِيدُ","الْقَدِيمُ","كِلَاهُمَا","اِنْقَطَعَتِ الْكَهْرَبَاءُ.","أَضَاءَ الْمِصْبَاحُ الْكَهْرَبَائِيُّ.","أَضَاءَ الْمِصْبَاحُ النَّفْطِيُّ.","أَيُّ الْمِصْبَاحَيْنِ يَحْتَاجُ إِلَى الْكَهْرَبَاءِ؟","بِمَ يَعْمَلُ الْمِصْبَاحُ الْقَدِيمُ؟","مَا الَّذِي يَمْتَصُّ النَّفْطَ؟","مَا الَّذِي يَنْقُلُ الْكَهْرَبَاءَ إِلَى الْمِصْبَاحِ؟","أَيُّ الْمِصْبَاحَيْنِ يُمْكِنُهُ إِضَاءَةُ الْغُرْفَةِ؟","مَتَى تَأَلَّقَ مِصْبَاحُ الْكَهْرَبَاءِ؟","مَا مَعْنَى يُصْغِي؟","مَاذَا كَانَ أَفْرَادُ الْعَائِلَةِ يَفْعَلُونَ؟","مَا مَعْنَى الضِّيَاءِ؟","كَيْفَ شَعَرَ الْمِصْبَاحُ وَهُوَ يُضِيءُ لِلْعَائِلَةِ؟","أَيْنَ كَانَ الْمِصْبَاحُ النَّفْطِيُّ؟","مَنْ قَالَ: مَنْ أَنْتَ؟","أَيُّ الْمِصْبَاحَيْنِ ظَهَرَ أَوَّلًا؟","مَا مَعْنَى النَّفْعِ؟","مَنْ شَبَّهَ نَفْسَهُ بِالْجَدِّ؟","مَنْ سَأَلَ: لِمَاذَا فَرِحْتَ بِي؟","مَا الْعَمَلُ الَّذِي يُوَاصِلُهُ الْمِصْبَاحُ الْجَدِيدُ؟","إِضَاءَةُ الْبَيْتِ","تَرْتِيبُ الْبَيْتِ","تَنْظِيفُ الْبَيْتِ","مَنْ قَالَ: وَأَنْتَ يَا جَدِّي؟","مَاذَا حَدَثَ قَبْلَ أَنْ يَسْمَعَ الْجَوَابَ؟","بِمَاذَا امْتَلَأَ الْبَيْتُ؟","مَنْ أَشْعَلَ الْمِصْبَاحَ الْقَدِيمَ؟","مَا الَّذِي أَضَاءَ الْمَكَانَ عِنْدَ انْقِطَاعِ الْكَهْرَبَاءِ؟","مَا الَّذِي يُضِيءُ فِي الْمِصْبَاحِ النَّفْطِيِّ؟","مَنْ قَالَ: مَا أَزَالُ نَافِعًا؟","لِمَاذَا فَرِحَ الْمِصْبَاحُ الْقَدِيمُ فِي النِّهَايَةِ؟","لِأَنَّهُ أَضَاءَ الْبَيْتَ","لِأَنَّهُ نَامَ","لِأَنَّهُ اخْتَبَأَ","مَاذَا نَتَعَلَّمُ مِنَ الْقِصَّةِ؟","قَدْ يَكُونُ الْقَدِيمُ نَافِعًا","كُلُّ قَدِيمٍ بِلَا فَائِدَةٍ","الْجَدِيدُ لَا يَنْفَعُ"]
-const names=['المصباح القديم','المصباح الكهربائي','المصباح النفطي','أقارن المصباحين','أميّز المصباحين','في الليل','سهرة العائلة','سعادة المصباح','الضوء والظلام','أفهم السهرة','فوق الخزانة','كلمات الإعجاب','مَنْ أَنْتَ؟','مَنْ يتكلّم؟','أفهم الحوار','أحد أجدادك','لماذا فرحت بي؟','تواصل عملي','هل بقي نفع؟','أفهم السبب','انقطاع الكهرباء','عودة النور','ما أزال نافعًا','ماذا يحدث؟','أفهم النهاية','أرتّب الأحداث','أحكي بالصور','حوار المصباحين','ماذا تعلّمت؟','نتيجتي']
-const pics=[0,1,3,0,0,4,4,4,4,4,1,1,1,1,1,1,1,1,1,1,5,6,7,4,7,4,4,1,7,0]
-const nums=[0,1,3,6,null,7,8,9,49,null,10,11,12,50,null,13,14,15,16,null,17,18,19,49,null,51,52,50,null,120]
-const titles=['أَتَعَرَّفُ الْمِصْبَاحَيْنِ','سَهْرَةُ الْعَائِلَةِ','الْمِصْبَاحَانِ يَتَحَاوَرَانِ','الْجَدُّ وَالْحَفِيدُ','عَادَ النُّورُ','أَحْكِي وَأَسْتَنْتِجُ']
-const tests=[
-[[88,82,83,84,0,2],[89,56,57,58,1,37],[90,59,61,60,2,38],[91,59,60,61,0,40],[92,83,84,82,1,6]],
-[[93,66,67,65,2,20],[94,71,72,73,0,34],[95,76,74,75,1,35],[96,63,64,62,2,33],[97,79,80,81,0,22]],
-[[98,69,68,70,1,23],[99,54,55,53,2,25],[100,83,82,84,0,3],[101,62,64,63,1,42],[113,59,60,61,2,39]],
-[[103,53,55,54,0,13],[104,106,107,105,2,28],[108,55,53,54,1,29],[102,53,54,55,1,48],[99,55,53,54,1,25]],
-[[111,53,55,54,1,41],[112,54,53,55,0,31],[110,62,64,63,2,43],[114,53,54,55,1,32],[115,117,118,116,2,32]],
-[[90,59,60,61,1,38],[109,86,87,85,2,30],[104,105,107,106,0,28],[112,53,55,54,2,31],[119,121,120,122,1,32]]]
-const key='aarem-lamp-v1',fresh=()=>({q:0,score:0,miss:false})
-let i=0,results=tests.map(fresh),simple=false,hidden=false,active=null,stage=0,order=[],answered=false
-try{let data=JSON.parse(localStorage.getItem(key));if(data?.results?.length===6&&names[data.i])({i,results}=data)}catch{}
-function save(){try{localStorage.setItem(key,JSON.stringify({i,results}))}catch{}}
-function group(){return Math.floor(i/5)}
-const quizIndex=()=>[4,9,14,19,24,28].indexOf(i)
+const $=id=>document.getElementById(id),box=$('box'),T=["الْمِصْبَاحُ الْقَدِيمُ","فِي اللَّيْلِ تَأَلَّقَ مِصْبَاحُ الْكَهْرَبَاءِ.","بَاتَ يَنْشُرُ ضِيَاءَهُ عَلَى أَفْرَادِ الْعَائِلَةِ، وَيُصْغِي إِلَيْهِمْ، وَهُمْ يَتَسَامَرُونَ.","قَالَ مَسْرُورًا: مَا أَكْثَرَ سَعَادَتِي، وَأَنَا أَنْشُرُ الضِّيَاءَ!","سَمِعَهُ مِصْبَاحٌ نَفْطِيٌّ قَدِيمٌ، يَرْقُدُ عَلَى ظَهْرِ خِزَانَةٍ، فَقَالَ لَهُ:","مَا أَعْظَمَكَ يَا وَلَدِي وَأَنْتَ تَنْفَعُ الْآخَرِينَ!","اِلْتَفَتَ مِصْبَاحُ الْكَهْرَبَاءِ إِلَى الْمِصْبَاحِ الْقَدِيمِ، وَسَأَلَهُ: مَنْ أَنْتَ؟","أَنَا أَحَدُ أَجْدَادِكَ، شَهِدْتُ مِيلَادَكَ، وَفَرِحْتُ بِكَ كَثِيرًا.","لِمَاذَا فَرِحْتَ بِي؟","لِأَنَّكَ تُوَاصِلُ عَمَلِي، وَتَنْشُرُ الضِّيَاءَ.","وَأَنْتَ يَا جَدِّي، أَلَمْ يَبْقَ لَكَ نَفْعٌ؟","وَقَبْلَ أَنْ يَسْمَعَ الْجَوَابَ، انْقَطَعَ تَيَّارُ الْكَهْرَبَاءِ، وَامْتَلَأَ الْبَيْتُ بِالظَّلَامِ.","قَامَتْ رَبَّةُ الْبَيْتِ وَأَشْعَلَتِ الْمِصْبَاحَ الْقَدِيمَ، وَأَنَارَتْ شُعْلَةُ ضِيَائِهِ الْمَكَانَ.","وَقَالَ مَسْرُورًا: مَا أَزَالُ نَافِعًا يَا وَلَدِي، مَا أَزَالُ نَافِعًا!"]
+const key='aarem-lamp-source-2',clip=j=>j?j+6:0,pics=[0,1,4,4,1,1,1,1,1,1,1,5,6,7]
+let i=0,active=null,covered=false
+try{i=Number(localStorage.getItem(key));if(!T[i])i=0}catch{}
 function sound(n,label='النص'){return '<button class="listen" aria-label="استمع إلى '+label+'" aria-pressed="false" data-n="'+n+'" onclick="listen(this)">◀ استمع</button>'}
 function stop(){document.querySelectorAll('article audio').forEach(el=>el.pause());if(!active)return;let {a,b}=active;active=null;a.pause();b.textContent='◀ استمع';b.setAttribute('aria-pressed','false')}
 function listen(b){const was=active?.b===b;stop();if(was)return;document.querySelectorAll('audio').forEach(a=>a.pause());let a=new Audio('lamp/'+b.dataset.n+'.mp3');active={a,b};b.textContent='■ إيقاف';b.setAttribute('aria-pressed','true');a.onended=()=>{if(active?.a===a)stop()};a.play().catch(()=>{if(active?.a===a){stop();b.textContent='أعد المحاولة'}})}
@@ -154,132 +141,58 @@ document.addEventListener('play',e=>{if(e.target.tagName==='AUDIO'&&active){let 
 function pop(html){stop();$('detail').innerHTML=html;box.showModal();box.scrollTop=0}
 function path(n){return 'lamp/s'+n+'.webp'}
 function crop(n,x=50,y=50,z=1){const pct=t=>z===1?50:Math.max(0,Math.min(100,(t*z-50)/(z-1)));return '<div id="zoom" style="background-image:url('+path(n)+');background-size:'+100*z+'% auto;background-position:'+pct(x)+'% '+pct(y)+'%"></div>'}
-const zoom={1:[1,66,24,1.94],2:[1,66,20,1.85],3:[3,22,41,1.35],4:[1,22,56,2.1],5:[3,22,42,3.2],20:[4,54,23,1.9],21:[4],22:[4],23:[1,22,42,1.24],24:[4],25:[1],26:[0],27:[1],28:[4],29:[1],30:[5],31:[6],32:[7],33:[4],34:[4,53,24,1.95],35:[4,54,67,1.42],36:[7,55,65,1.4],37:[3,22,40,1.3],38:[1,22,46,5.4],39:[3,22,38,3.45],40:[1,66,9,3.5],41:[6,70,55,1.8],42:[7],43:[5],44:[0],45:[2],46:[4,90,21,2.25],47:[1,22,47,1.18],48:[0],53:[1,66,24,1.9],54:[3,22,38,1.27],55:[6,70,55,1.75],57:[3,22,64,3.1],59:[1,66,8,3.8],60:[1,22,46,6],61:[3,22,40,3.9],63:[5],68:[1,22,56,1.15]}
-function explain(n,title=''){if(n===40){parts(false);selectPart(n);return}if(n===38||n===37||n===39){parts(true);selectPart(n);return}pop(crop(...(zoom[n]||[pics[i]]))+(title?'<h2>'+title+'</h2>':'')+'<p>'+T[n]+'</p>'+sound(n,'الشرح'))}
-function scene(n,focus=''){
- const big=n<4,mom=n===6
- let areas=big?[[54,12,5,20,68],[53,53,0,26,44],[68,0,73,44,27]]:[[54,4,20,16,43],[53,44,0,19,30],[55,23,38,19,34],[35,44,57,52,41]]
- if(mom)areas=[[39,10,16,20,58],[53,44,0,20,29],[41,54,30,37,60]]
- if(n===7)areas[3]=[32,44,55,53,44]
- if(n===5)areas[3]=[43,44,55,53,44]
- let img='<img alt="'+['المصباحان','المصباح الكهربائي يضيء','المصباحان مطفآن','شعلة المصباح النفطي','الأسرة تتسامر','الأسرة في الظلام','ربّة البيت والمصباح','الأسرة في ضوء الشعلة'][n]+'" src="'+path(n)+'">'
- if(focus&&big)img+='<div class="mark" style="left:'+(focus==='old'?11:52)+'%;top:1%;width:'+(focus==='old'?22:28)+'%;height:'+(focus==='old'?72:44)+'%"></div>'
- if(quizIndex()<0&&i!==13&&i!==27)img+=areas.map(([id,x,y,w,h])=>'<button class="hot" aria-label="'+T[id]+'" style="left:'+x+'%;top:'+y+'%;width:'+w+'%;height:'+h+'%" onclick="explain('+id+')"></button>').join('')
- $('scene').innerHTML=img
+
+const areas={
+ both:[[22,40,1.35],[66,23,1.85],[21,81,1.8]],
+ family:[[12,51,1.8],[54,14,2.1],[61,67,1.35],[94,17,2.7]],
+ mother:[[20,44,1.5],[54,11,2],[69,52,1.6],[20,37,3.2]]
 }
-const meanings=[
-[null,46,20,53,53],[46,21,33,null,35,35,34,null,null,35],
-[null,36,22,22,22,null,22,33],[23,54,37,54,47,null,47,47,null,53],
-[24,24,null,53,null,42,24],[25,53,53,null,54,54,25,null,null],
-[54,null,48,44,44,26,53,null],[27,27,53],[null,28,28,28,33],[54,null,48,29,29,null,42],
-[null,null,null,null,45,45,45,30,null,43],[null,41,41,31,54,54,31,39,33,null],[null,36,32,32,42,null,53,32,32,42]]
-const speaker={9:53,11:54,12:53,13:54,14:53,15:54,16:53,19:54}
-function textLine(n){return T[n].split(' ').map((w,k)=>{let d=meanings[n-7][k];return d==null?w:'<button class="word" onclick="explain('+d+',this.textContent)">'+w+'</button>'}).join(' ')}
-function toggleSimple(){simple=!simple;hidden=false;render()}
-function toggleText(){hidden=!hidden}
-function tools(){return '<div class="tools flex"><button onclick="toggleText();render()">'+(hidden?'إظهار النص':'إخفاء النص')+'</button><button onclick="toggleSimple()">'+(simple?'نصّ الكتاب':'المعنى المبسّط')+'</button></div>'}
-function read(n){let id=simple?n+13:n,txt=simple?T[id]:textLine(n)
- return (speaker[n]?'<h2>'+T[speaker[n]]+'</h2>':'')+'<p class="'+(txt.length&&T[id].length>64?'smalltext':'')+'">'+(hidden?'':txt)+'</p>'+sound(id)+tools()+(n===13?'<div class="tools"><button onclick="explain(48)">لِمَاذَا قَالَ «أَجْدَادِكَ»؟</button></div>':'')}
-function line(n){return '<p class="smalltext">'+T[n]+' '+sound(n)+'</p>'}
-function tag(n,ex){return '<button onclick="explain('+ex+',T['+n+'])">'+T[n]+'</button>'}
-function row(id,code,label='',state=''){return '<div class="row"><button class="choice '+state+'" onclick="'+code+'">'+label+T[id]+'</button>'+sound(id,'الخيار')+'</div>'}
-function selectPart(d){
- stop()
- const n={37:57,38:60,39:61,40:59,2:53}[d]
- for(const el of document.querySelectorAll('#detail [data-part]'))el.classList.toggle('selected',Number(el.dataset.part)===d)
- $('partInfo').innerHTML='<h2>'+T[n]+' '+sound(n,'الكلمة')+'</h2>'+line(d)
+const spots=()=>i===12?areas.mother:pics[i]<4?areas.both:areas.family
+const focus=[null,1,null,1,0,0,1,0,1,0,1,null,3,0]
+function enlarge(k){pop(crop(pics[i],...spots()[k]))}
+function magnify(e){
+ let r=$('scene').getBoundingClientRect(),x=e?(e.clientX-r.left)/r.width*100:50,y=e?(e.clientY-r.top)/r.height*100:50
+ pop(crop(pics[i],x,y,2))
 }
-function parts(oil){
-const drawing=oil?`<path d="M94 162Q47 137 72 82Q90 51 87 16H137Q134 51 152 82Q177 137 130 162Z" fill="#e2f5f4" stroke="#649492" stroke-width="3"/>
-<path d="M83 162H141L157 183Q182 198 166 246H58Q42 198 67 183Z" fill="#fdf5e6" stroke="#804a2c" stroke-width="4"/>
-<path d="M56 201H168Q173 215 164 244H60Q51 217 56 201Z" fill="#eeb557"/>
-<path d="M112 136V189Q112 233 84 233" stroke="#5f3927" stroke-width="10" fill="none"/>
-<path d="M112 136V189Q112 233 84 233" stroke="#ffe5a6" stroke-width="4" stroke-dasharray="3 3" fill="none"/>
-<rect x="78" y="150" width="68" height="15" rx="6" fill="#a8612f"/>
-<path d="M112 136C70 120 116 89 108 57C154 118 130 133 112 136" fill="#f57a19"/><path d="M112 133Q93 125 114 94Q129 129 112 133" fill="#ffed77"/>
-<rect x="47" y="245" width="130" height="12" rx="6" fill="#733f26"/>`:`<path stroke="#34474b" stroke-width="9" d="M112 0V100"/>
-<rect x="87" y="80" width="50" height="65" rx="10" fill="#986138"/>
-<circle cx="112" cy="176" r="77" fill="#ffedac"/><circle cx="112" cy="176" r="51" fill="#fffad6" stroke="#f8b64c" stroke-width="4"/>
-<path d="M26 155Q37 94 112 94Q187 94 198 155Z" fill="#224444"/>`
-let pts=oil?[[61,127,108,50,39],[60,113,177,143,38],[57,149,223,232,37]]:[[59,112,45,45,40],[53,155,180,183,2]]
-pop('<h2>'+T[oil?54:53]+'</h2><div style="position:relative;width:min(100%,47vh);margin:auto;aspect-ratio:340/270"><svg style="width:100%;height:100%;display:block" viewBox="0 0 340 270">'+drawing+pts.map(([n,x,y,h])=>'<path fill="none" stroke="#116462" stroke-width="2.5" d="M'+x+' '+y+' L183 '+h+' H230"/><circle fill="#116462" stroke="white" stroke-width="2" cx="'+x+'" cy="'+y+'" r="6"/>').join('')+'</svg>'+pts.map(([n,x,y,h,d])=>'<button style="position:absolute;margin:0;right:0;top:'+h/2.7+'%;transform:translateY(-50%);width:35%;padding:2px;font-size:clamp(15px,2.7vh,22px)" data-part="'+d+'" onclick="selectPart('+d+')">'+T[n]+'</button>').join('')+'</div><div id="partInfo">'+line(oil?5:2)+'</div>')
-}
-function intro(){
- if(i===0)return '<h1>'+T[0]+'</h1><h2>لِلْكَاتِبِ عَارِفِ الْخَطِيبِ</h2><div class="tools">'+sound(0,'العنوان')+'</div>'
- if(i===1)return line(1)+line(2)+'<div class="flex">'+tag(59,40)+'<button onclick="parts(false)">رَسْمٌ تَوْضِيحِيٌّ</button>'+'</div>'
- if(i===2)return line(3)+line(4)+line(5)+'<div class="flex">'+tag(57,37)+tag(60,38)+tag(61,39)+'<button onclick="parts(true)">الأَجْزَاءُ</button>'+'</div>'
- return line(6)+row(53,'compare(1)')+row(54,'compare(3)')+'<div id="msg" role="status"></div>'
-}
-function compare(n){stop();scene(n,n===1?'new':'old');$('msg').innerHTML=line(n===1?2:5)}
-function quiz(){
- const u=quizIndex(),s=results[u]
- if(s.q===5)return '<h2>اِكْتَمَلَ التَّدْرِيبُ</h2><p dir="ltr">'+s.score+' / 5</p><small>الإجابات الصحيحة من المحاولة الأولى</small><div class="tools"><button onclick="retry('+u+')">إعادة التدريب</button></div>'
- const a=tests[u][s.q]
- return '<small>السؤال '+(s.q+1)+' من 5</small><p class="smalltext">'+T[a[0]]+' '+sound(a[0],'السؤال')+'</p>'+a.slice(1,4).map((id,k)=>row(id,'pick(this,'+k+')')).join('')+'<div id="msg" role="status"></div>'
-}
-function retry(u){results[u]=fresh();go([4,9,14,19,24,28][u])}
-function pick(b,k){
- if(answered)return
- stop();let u=quizIndex(),s=results[u],a=tests[u][s.q]
- if(k!==a[4]){s.miss=true;b.disabled=true;$('msg').innerHTML='حَاوِلْ مَرَّةً أُخْرَى. <button onclick="explain('+a[5]+')">ساعدني</button>'}
- else{answered=true;b.classList.add('good');if(!s.miss)s.score++;s.q++;s.miss=false;$('msg').innerHTML='<button class="primary" onclick="render()">أَحْسَنْتَ! '+(s.q===5?'النتيجة':'السؤال التالي')+'</button>'}
- save();$('msg').scrollIntoView({block:'nearest'})
-}
-function simulation(){
- const ids=i===8?[86,85]:[86,85,87]
- scene([4,5,7][stage])
- return line(49)+'<div class="flex">'+ids.map((n,k)=>'<button class="'+(k===stage?'selected':'')+'" onclick="stage='+k+';render()">'+['الكهرباء تعمل','انقطاع الكهرباء','إضاءة المصباح القديم'][k]+'</button>').join('')+'</div>'+line(ids[stage])+(i===23?'<small>محاكاة على الشاشة فقط</small>':'')
-}
-function roles(){
- let a=i===13?[11,12]:[13,14,15,16,19],n=a[stage]
- return line(50)+line(n)+[53,54].map(id=>row(id,'pickSpeaker(this,'+id+','+speaker[n]+','+a.length+')')).join('')+'<div id="msg" role="status"></div>'
-}
-function pickSpeaker(b,id,correct,count){
- if(answered)return;stop()
- if(correct===id){answered=true;b.classList.add('good');scene(1,id===53?'new':'old');$('msg').innerHTML='<button class="primary" onclick="stage=(stage+1)%'+count+';render()">'+(stage+1===count?'أحسنت! أعد الحوار':'الجملة التالية')+'</button>'}
- else{$('msg').innerHTML='مَنْ يَقُولُ هَذَا؟ '+sound((i===13?[11,12]:[13,14,15,16,19])[stage]);b.disabled=true}
-}
-function sequence(){
- let html=line(51)
- for(let k of [2,0,1]){let pos=order.indexOf(k);html+=row([86,85,87][k],'arrange('+k+')',pos<0?'':(pos+1)+' • ',pos<0?'':'good')}
- return html+'<div id="msg" role="status">'+(order.length===3?'أَحْسَنْتَ! <button onclick="order=[];render()">إعادة</button>':'')+'</div>'
-}
-function arrange(k){stop();if(order.includes(k))return;if(order.length===k){order.push(k);render()}else $('msg').textContent='تَذَكَّرْ مَا حَدَثَ أَوَّلًا.'}
-function report(){let done=results.reduce((a,b)=>a+b.q,0),total=results.reduce((a,b)=>a+b.score,0)
- return '<h2 class="results">'+(done===30?'أَتْمَمْتَ الدَّرْسَ':'تَقَدُّمِي')+'</h2><p dir="ltr">'+(done===30?total:done)+' / 30</p><small>'+(done===30?'إجابة صحيحة من المحاولة الأولى':'سؤالًا أُجيب عنه')+'</small><div class="tools flex">'+results.map((s,k)=>'<button onclick="go('+[4,9,14,19,24,28][k]+')">'+titles[k]+' · '+(s.q===5?s.score+' من 5':'تابع')+'</button>').join('')+'</div>'+line(120)}
-function content(){
- if(quizIndex()>=0)return quiz()
- if(i<4)return intro()
- if(i===8||i===23)return simulation()
- if(i===13||i===27)return roles()
- if(i===25){scene([4,4,5,7][order.length]);return sequence()}
- if(i===26){scene([4,1,5,6,7][stage]);return line(52)+'<div class="flex">'+[1,2,3,4,5].map((k,j)=>'<button onclick="stage='+j+';render()" class="'+(j===stage?'selected':'')+'">'+k+'</button>').join('')+'</div><div class="tools"><button onclick="explain('+[21,23,30,31,32][stage]+')">ساعدني</button></div>'}
- if(i===29)return report()
- return read(nums[i])
-}
+const links=[{}, {1:1,2:2,3:2,4:2}, {2:2,4:2,5:2,9:2},{7:2},
+ {1:1,2:1,3:1,6:3,7:3},{3:2},{1:2,2:2,4:1,5:1},
+ {2:1,6:2},{2:1},{0:2,4:2},{2:1},{9:3},{1:3,2:3,4:1,5:1,7:4},{6:2}]
+function passage(){return T[i].split(' ').map((w,k)=>links[i][k]?'<button class="word" onclick="enlarge('+(links[i][k]-1)+')">'+w+'</button>':w).join(' ')}
 function render(){
- stop();answered=false;save()
- $('index').value=i;$('prev').disabled=i===0;$('next').textContent=i===0?'ابدأ':i===29?'الغلاف':i===28?'النتيجة':'التالي'
- $('bar').style.width=(i+1)*100/30+'%';$('counter').textContent=(i+1)+' / 30'
- $('steps').innerHTML=names.map((v,k)=>Math.floor(k/5)===group()?'<button class="step '+(i===k?'now':'')+'" aria-label="'+v+'" onclick="go('+k+')"></button>':'').join('')
- scene(pics[i],i===1?'new':i===2?'old':'')
- $('lesson').innerHTML=(i&&quizIndex()<0&&i!==29?'<small>'+titles[group()]+'</small>':'')+content()+'<div id="sound"></div>'
- $('lesson').scrollTop=0
- if(!simple&&quizIndex()<0)playback()
+ stop()
+ const a=focus[i],pt=a==null?null:spots()[a]
+ $('scene').innerHTML='<img alt="" src="'+path(pics[i])+'">'+(pt?'<div class="mark" style="left:'+Math.max(0,pt[0]-12)+'%;width:24%;top:'+Math.max(0,pt[1]-(a===1?19:33))+'%;height:'+(a===1?43:63)+'%"></div>':'')
+ $('scene').setAttribute('aria-label','تكبير الصورة')
+ $('lesson').innerHTML=(i===0?'<h1>'+T[0]+'</h1><h2>لِلْكَاتِبِ عَارِفِ الْخَطِيبِ</h2>':covered?'':'<p class="'+(T[i].length>64?'smalltext':'')+'">'+passage()+'</p>')+'<div class="tools flex">'+sound(clip(i))+(i?'<button onclick="covered=!covered;render()">'+(covered?'إظهار النص':'إخفاء النص')+'</button>':'')+'</div><div id="sound"></div>'
+ $('lesson').scrollTop=0;$('index').value=i;$('prev').disabled=!i;$('next').textContent=i===0?'ابدأ':i===13?'الغلاف':'التالي'
+ $('bar').style.width=(i+1)*100/14+'%';$('counter').textContent=(i+1)+' / 14'
+ $('steps').innerHTML=T.map((s,j)=>'<button title="'+s+'" aria-label="'+(j+1)+'" class="step '+(j===i?'now':'')+'" onclick="go('+j+')"></button>').join('')
+ try{localStorage.setItem(key,i);let v=localStorage.getItem(key+'rec'+i);if(v?.startsWith('data:audio/')){let a=new Audio(v);a.controls=true;$('sound').append(a)}}catch{}
 }
-function go(n){if(n<0)return;i=n===30?0:n;simple=hidden=false;order=[];stage=0;render()}
-const tips=['اعرض الغلاف واطلب من الطالب الإشارة إلى المصباحين قبل تسميتهما.','أشر إلى السلك ثم اللمبة. ماذا تحتاج اللمبة لتضيء؟','افتح شرح الفتيل ثم الشعلة. النفط في الوعاء، والضوء من الشعلة. يكتفى بالمشاهدة.','قارن مصدر الضوء. ما الوظيفة المشتركة؟','اطلب تبرير الاختيار بعد الإجابة.','كيف عرفنا أن الوقت ليل؟','من يتحدث ومن يصغي؟ اجعل الطالب يمثّل الإصغاء.','لماذا يسعد المصباح؟','بدّل بين الحالتين واترك الطالب يصف ما تغيّر.','اطلب من الطالب وصف سهرة الأسرة.','هل ينام المصباح حقًا؟ بيّن أن الكاتب يتخيّل المصباح إنسانًا.','من ينادي الآخر يا ولدي؟','مثّل السؤال دون إظهار النص.','بدّلا دورَي المصباحين.','اطلب من الطالب تحديد المتحدث والدليل.','فسّر أن الجدّ تشبيه للأقدم، والميلاد ظهور المصباح الجديد.','اطلب توقّع الإجابة قبل المتابعة.','ما العمل الذي لم يتغيّر بين الماضي والحاضر؟','توقف هنا واسأل هل بقي للقديم نفع؟','اطلب التمييز بين السبب والنتيجة.','ما السؤال الذي لم يسمع الجديد جوابه؟','من أعاد النور؟ اكتفِ بالمحاكاة ولا تطلب إشعال مصباح حقيقي.','كيف أجاب القديم عن السؤال بعمله؟','أرِ الطالب أن اللمبة ما زالت مطفأة بعدما عاد الضوء.','كيف تغيّر رأيك في فائدة المصباح القديم؟','اختَر الأحداث بالترتيب.','دع الطالب يحكي باستعمال أولًا ثم أخيرًا.','اختر المتحدث ثم اقرأ الحوار بتبادل الأدوار.','اطلب من الطالب ذكر شيء قديم لا يزال نافعًا.','تعرض النتيجة بعد إتمام 6 تدريبات. إعادة التدريب تستبدل نتيجته فقط.']
-function teacher(){pop('<h2>'+names[i]+'</h2><p>'+tips[i]+'</p><div id="teacherPage">الأرقام في الفهرس تفتح أي صفحة. اسحب يمينًا للتالي ويسارًا للرجوع. اضغط الكلمات الملوّنة أو المصباح لفتح الشرح. الصوت يعمل عند الضغط فقط. يُحفظ التقدّم على هذا المتصفّح.</div>'+(quizIndex()<0?'<button id="record" onclick="record()">سجّل قراءتك للصفحة</button><div id="recordMsg">تسجيل محلي اختياري يحلّ محلّ تسجيلك السابق لهذه الصفحة.</div>':'')+'<button onclick="fullText()">النصّ كاملًا</button>')}
-function fullText(){if(rec?.state==='recording')return;stop();$('detail').innerHTML='<h2>'+T[0]+'</h2><small>عارف الخطيب</small>'+Array.from({length:13},(_,j)=>line(j+7)).join('');box.scrollTop=0}
-function playback(){try{let a=localStorage.getItem(key+i);if(a?.startsWith('data:audio/')){let el=new Audio(a);el.controls=true;$('sound').append(el)}}catch{}}
+function go(j){if(j<0)return;i=j%14;covered=false;render()}
+function line(j){return '<p class="smalltext">'+T[j]+' '+sound(clip(j))+'</p>'}
+function teacher(){pop('<h2>'+T[0]+'</h2><div class="flex tools"><button onclick="fullText()">النصّ كاملًا</button><button onclick="practice(0)">اختر الصورة</button><button id="record" onclick="record()">سجّل قراءتك</button></div><small id="msg"></small>')}
+function fullText(){if(rec?.state==='recording')return;stop();$('detail').innerHTML='<h2>'+T[0]+'</h2>'+T.slice(1).map((_,j)=>line(j+1)).join('');box.scrollTop=0}
+const rounds=[[1,2,1],[2,4,5],[4,1,4],[11,7,5],[12,4,6],[13,7,5]]
+function practice(k){
+ if(rec?.state==='recording')return
+ stop();const [j,...options]=rounds[k]
+ $('detail').innerHTML='<small dir="ltr">'+(k+1)+' / 6</small>'+line(j)+'<div class="pair">'+options.map((n,x)=>'<button aria-label="'+(x+1)+'" onclick="chooseScene(this,'+k+','+n+')"><img alt="" src="'+path(n)+'"></button>').join('')+'</div><div id="result" class="tools" role="status"></div>';box.scrollTop=0
+}
+function chooseScene(b,k,n){
+ const ok=n===pics[rounds[k][0]]
+ b.className=ok?'yes':'no';b.innerHTML+='<b>'+(ok?'✓':'×')+'</b>';b.disabled=true
+ if(ok){document.querySelectorAll('.pair button').forEach(x=>x.disabled=true);$('result').innerHTML=k===5?'<button onclick="practice(0)">إعادة</button>':'<button onclick="practice('+(k+1)+')">التالي</button>'}
+}
 let rec,stream
-async function record(){if(rec?.state==='recording'){rec.stop();return}let n=i;try{$('record').disabled=true;stream=await navigator.mediaDevices.getUserMedia({audio:true});if(!box.open){stream.getTracks().forEach(t=>t.stop());return}let parts=[],r=rec=new MediaRecorder(stream);r.ondataavailable=e=>parts.push(e.data);r.onstop=()=>{r.stream.getTracks().forEach(t=>t.stop());let f=new FileReader;f.onload=()=>{try{localStorage.setItem(key+n,f.result);box.close();render()}catch{alert('تعذّر حفظ التسجيل')}};f.readAsDataURL(new Blob(parts,{type:r.mimeType}))};r.start();$('record').disabled=false;$('record').textContent='إيقاف وحفظ';setTimeout(()=>{if(r.state==='recording')r.stop()},45000)}catch{stream?.getTracks().forEach(t=>t.stop());$('msg').textContent='تعذّر التسجيل. تحقّق من إذن الميكروفون.'}}
+async function record(){if(rec?.state==='recording'){rec.stop();return}let n=i;try{$('record').disabled=true;stream=await navigator.mediaDevices.getUserMedia({audio:true});if(!box.open||!$('record')){stream.getTracks().forEach(t=>t.stop());return}let parts=[],r=rec=new MediaRecorder(stream);r.ondataavailable=e=>parts.push(e.data);r.onstop=()=>{r.stream.getTracks().forEach(t=>t.stop());let f=new FileReader;f.onload=()=>{try{localStorage.setItem(key+'rec'+n,f.result);box.close();render()}catch{alert('تعذّر حفظ التسجيل')}};f.readAsDataURL(new Blob(parts,{type:r.mimeType}))};r.start();$('record').disabled=false;$('record').textContent='إيقاف وحفظ';setTimeout(()=>{if(r.state==='recording')r.stop()},45000)}catch{stream?.getTracks().forEach(t=>t.stop());if($('msg'))$('msg').textContent='تعذّر التسجيل. تحقّق من إذن الميكروفون.'}}
 box.onclose=()=>{stop();if(rec?.state==='recording')rec.stop()}
 
 async function full(){try{if(document.fullscreenElement)await document.exitFullscreen();else await document.documentElement.requestFullscreen()}catch{pop('استخدم خيار ملء الشاشة من المتصفّح.')}}
 let start;document.ontouchstart=e=>start=e.touches.length===1?e.touches[0]:null;document.ontouchend=e=>{if(!start||box.open)return;let dx=e.changedTouches[0].clientX-start.clientX,dy=e.changedTouches[0].clientY-start.clientY;if(Math.abs(dx)>65&&Math.abs(dx)>2*Math.abs(dy))go(i+Math.sign(dx));start=null}
 document.onkeydown=e=>{if(!box.open&&e.target.tagName!=='SELECT'&&['ArrowLeft','ArrowRight'].includes(e.key))go(i+(e.key==='ArrowRight'?1:-1))}
-$('index').innerHTML=names.map((n,k)=>'<option value="'+k+'">'+(k+1)+' · '+n+'</option>').join('')
-function openAt(){let m=location.hash.match(/^#page(\d+)$/);if(m&&+m[1]>=1&&+m[1]<=30){go(+m[1]-1);history.replaceState(null,'',location.pathname+location.search)}else render()}
+
+$('index').innerHTML=T.map((n,k)=>'<option value="'+k+'">'+(k+1)+' · '+n.split(' ').slice(0,4).join(' ')+'</option>').join('')
+function openAt(){let m=location.hash.match(/^#page(\d+)$/);if(m&&+m[1]>=1){let n=+m[1];go(n<=14?n-1:n===24?11:0);history.replaceState(null,'',location.pathname+location.search)}else render()}
 window.onhashchange=openAt;openAt()
 </script></html>
