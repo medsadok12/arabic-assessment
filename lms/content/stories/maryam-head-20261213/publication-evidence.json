@@ -1,0 +1,91 @@
+{
+  "date": "2026-12-13",
+  "publishedAtUtc": "2026-12-13 08:20:56.797431+00",
+  "publishedAtQatar": "2026-12-13 11:20:56 +03:00",
+  "story": {
+    "id": "2cf6de8c-e7f2-4ef0-aaa4-103df25b2b4e",
+    "slug": "maryam-and-the-flying-hat",
+    "page": 7,
+    "pages": 7,
+    "text": "تَضَعُ مَرْيَمُ الْقُبَّعَةَ فَوْقَ رَأْسِهَا، وَتُمْسِكُهَا بِيدِهَا.",
+    "beforeContentMD5": "39852217335d6a7eeff67759643b3554",
+    "afterContentMD5": "36a6f834daf095c3f82041315d80b174"
+  },
+  "commit": "1c4e8fe47c24543ad6c1714615fade2ad9e49530",
+  "deployment": {
+    "id": "dpl_6nVAAqMDyAQRLNKkcV1Vzs6RkoaT",
+    "state": "READY",
+    "target": "production"
+  },
+  "media": {
+    "marker": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/imports/maryam-head-20261213-media-22834dc8867fa0f0.json",
+    "audio": {
+      "file": "/story-audio/maryam-head-20261213/page-07-head-v1.mp3",
+      "source": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/maryam-head-20261213/page-07-head-v1-5a15df02009a5f8f.mp3",
+      "sha256": "5a15df02009a5f8f82bb4de83c929f2881b99c7a2b95ee110f3e379df03d7ffc",
+      "bytes": 91147,
+      "seconds": 4.56
+    },
+    "alignment": {
+      "words": 7,
+      "alignedWords": 7,
+      "cache": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/read-along/timings/v1/15b0ddbe85f5479f8555f0edcfebd5d28a8232698d3eab251543e5a1ad64c63a.json",
+      "timings": [
+        {
+          "index": 0,
+          "start": 0.02,
+          "end": 0.41
+        },
+        {
+          "index": 1,
+          "start": 0.42,
+          "end": 0.83
+        },
+        {
+          "index": 2,
+          "start": 0.84,
+          "end": 1.63
+        },
+        {
+          "index": 3,
+          "start": 1.64,
+          "end": 1.93
+        },
+        {
+          "index": 4,
+          "start": 1.94,
+          "end": 2.77
+        },
+        {
+          "index": 5,
+          "start": 2.84,
+          "end": 3.75
+        },
+        {
+          "index": 6,
+          "start": 3.76,
+          "end": 4.53
+        }
+      ]
+    },
+    "review": {
+      "readyForPublication": true,
+      "basis": "Automatic Scribe transcription confirms all seven words in order, including فوق رأسها. Local decoded MP3 has no clipped samples. Automated checks only; not a human listening review and not proof of every diacritic. Observed read-along timings are verified separately before the story update.",
+      "evidence": "lms/content/stories/maryam-head-20261213/audio-review.json"
+    },
+    "databaseModified": false
+  },
+  "readback": {
+    "matchesPreparedPayload": true,
+    "firstSixPagesUnchanged": true,
+    "firstSixAudioUrlsUnchanged": true,
+    "titleUnchanged": true,
+    "audioUrlUnchanged": true,
+    "onlyLiteralPage7TextInsertion": true,
+    "imagesAndLearningSettingsUnchanged": true
+  },
+  "limitations": [
+    "Audio review is automated Scribe transcription and decoded-signal checks, not human listening or proof of every diacritic.",
+    "Production database read-back, exact media-byte hash and seven observed read-along timings were verified; no signed-in browser UI test was performed."
+  ]
+}
