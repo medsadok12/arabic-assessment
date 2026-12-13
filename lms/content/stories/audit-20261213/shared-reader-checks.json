@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-13",
+  "kind": "Read-only existing automated tests and source inspection, not live signed-in UI QA",
+  "repository": "/workspace/scratch/f35e4d2c75e2/zaqzouq-return-split",
+  "sourceRevision": "9708acfbd7b1e5eb93bd70d8ca34e12c32bcee9a",
+  "workingDirectory": "/workspace/scratch/f35e4d2c75e2/zaqzouq-return-split/lms",
+  "command": "npm run test -- lib/use-story-page-visual-ready.test.jsx lib/use-story-media-preload.test.jsx lib/story-reading-pager.test.js lib/story-scene.test.js lib/story-lift-hit.test.js lib/story-lift-frame.test.js components/StorySwipeBook.test.jsx components/StoryBalancedBook.test.jsx components/StoryImageVocabulary.test.jsx components/StorySceneLayers.test.jsx --reporter=json --outputFile=/workspace/scratch/f35e4d2c75e2/stories-audit-20261213/vitest-shared-reader.json",
+  "exitCode": 0,
+  "passedTests": 160,
+  "failedTests": 0,
+  "pendingTests": 0,
+  "testFiles": 10,
+  "reportedSuites": 26,
+  "perFile": [
+    {
+      "file": "components/StoryBalancedBook.test.jsx",
+      "status": "passed",
+      "tests": 9
+    },
+    {
+      "file": "components/StoryImageVocabulary.test.jsx",
+      "status": "passed",
+      "tests": 32
+    },
+    {
+      "file": "components/StorySceneLayers.test.jsx",
+      "status": "passed",
+      "tests": 24
+    },
+    {
+      "file": "components/StorySwipeBook.test.jsx",
+      "status": "passed",
+      "tests": 26
+    },
+    {
+      "file": "lib/story-lift-frame.test.js",
+      "status": "passed",
+      "tests": 4
+    },
+    {
+      "file": "lib/story-lift-hit.test.js",
+      "status": "passed",
+      "tests": 10
+    },
+    {
+      "file": "lib/story-reading-pager.test.js",
+      "status": "passed",
+      "tests": 10
+    },
+    {
+      "file": "lib/story-scene.test.js",
+      "status": "passed",
+      "tests": 15
+    },
+    {
+      "file": "lib/use-story-media-preload.test.jsx",
+      "status": "passed",
+      "tests": 19
+    },
+    {
+      "file": "lib/use-story-page-visual-ready.test.jsx",
+      "status": "passed",
+      "tests": 11
+    }
+  ],
+  "verifiedContracts": [
+    {
+      "area": "Arabic swipe navigation",
+      "evidence": "26 tests in StorySwipeBook.test.jsx plus9 balanced-book tests",
+      "bounds": "Rightward one-finger horizontal gesture advances; leftward returns. Minimum horizontal motion48px and horizontal distance>1.25vertical. Multi-touch, vertical-first, short/diagonal/cancelled/stale/rotation gestures ignored. Gestures cannot cross active narration/visualpreparation/popups or award completion. Text and picture/objectstartpoints covered; native compatibility click suppressed700ms without a navigationcooldown."
+    },
+    {
+      "area": "Visual readiness and narration gate",
+      "evidence": "11tests in use-story-page-visual-ready.test.jsx; StoryFlipBook.jsx26–76,599–607",
+      "bounds": "Image decoding and preparedmarkup/native-scene readiness required before visible sheet and input. Error retains gate with explicit retry; earlier page decode/sourcechange completion ignored. Optional hand/outlines do notblock. Source gate enabled in quietmode usedbyofficialreader."
+    },
+    {
+      "area": "Bounded preload and cleanup",
+      "evidence": "19tests in use-story-media-preload.test.jsx",
+      "bounds": "Current,next,previous only; imagepriority currenthigh/neighborslow. No hiddenaudio playback. Preservesneededdisabledwordillustrations, respectsimage/audio toggles, limitsaudioblob3MiB and releasesoldURLs/aborts. Sequentialidle alpha-maskwork avoidsmanyexpiredcallbacks."
+    },
+    {
+      "area": "Multipart text paging",
+      "evidence": "10tests in story-reading-pager.test.js",
+      "bounds": "RTL columns and per-wordindexmapping, navigation/reset/keyboardbounds injsdom geometryfixtures. Storytext/audioindexesnotrewritten."
+    },
+    {
+      "area": "Object selection and scene relationships",
+      "evidence": "32StoryImageVocabulary+24StorySceneLayers+15story-scene+10story-lift-hit+4story-lift-frame tests",
+      "bounds": "Logical alpha-hitpicking/front-layer priority/transparentpadding/parent-linked objects/spritefit and arrow/label/gating behavior verified in syntheticcanvas/DOMdata; doesnotproveevery liveobjectpixel or actualdevice rendering."
+    }
+  ],
+  "limitations": [
+    "No browser could be authenticated in the live audit; these are jsdom/unit integration checks, not a signed-in site or phone/iPad test.",
+    "Mocked image/media/geometry and some pager surfaces are used by the existing tests; no real network speed, animation frame timing, device touch physics or browser audio permission was measured.",
+    "Passing generic reader tests does not repair or invalidate content-specific timing defects or missing object configurations already listed in media-findings.",
+    "No source files changed, no browser/package installation, no paid provider call or production write."
+  ],
+  "gitWorkingTreeClean": true
+}
