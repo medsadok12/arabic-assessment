@@ -147,10 +147,15 @@ function save(){try{localStorage.setItem(key,JSON.stringify({i,results}))}catch{
 function group(){return Math.floor(i/5)}
 const quizIndex=()=>[4,9,14,19,24,28].indexOf(i)
 function sound(n,label='النص'){return '<button class="listen" aria-label="استمع إلى '+label+'" aria-pressed="false" data-n="'+n+'" onclick="listen(this)">◀ استمع</button>'}
-function stop(){document.querySelectorAll('article audio').forEach(el=>el.pause());if(!active)return;let {a,b}=active;active=null;a.pause();b.textContent='◀ استمع';b.setAttribute('aria-pressed','false')}
+const winCue=new Audio('/sounds/letter-catcher-carnival-win.mp3?v=balanced-20261207')
+winCue.preload='auto'
+function playWin(){
+ try{winCue.currentTime=0;winCue.volume=0.9;winCue.play().catch(()=>{})}catch{}
+}
+function stop(){winCue.pause();document.querySelectorAll('article audio').forEach(el=>el.pause());if(!active)return;let {a,b}=active;active=null;a.pause();b.textContent='◀ استمع';b.setAttribute('aria-pressed','false')}
 function listen(b){const was=active?.b===b;stop();if(was)return;document.querySelectorAll('audio').forEach(a=>a.pause());let a=new Audio('lamp/'+b.dataset.n+'.mp3');active={a,b};b.textContent='■ إيقاف';b.setAttribute('aria-pressed','true');a.onended=()=>{if(active?.a===a)stop()};a.play().catch(()=>{if(active?.a===a){stop();b.textContent='أعد المحاولة'}})}
 document.addEventListener('visibilitychange',()=>{if(document.hidden)stop()})
-document.addEventListener('play',e=>{if(e.target.tagName==='AUDIO'&&active){let {a,b}=active;active=null;a.pause();b.textContent='◀ استمع';b.setAttribute('aria-pressed','false')}},true)
+document.addEventListener('play',e=>{if(e.target.tagName==='AUDIO')winCue.pause();if(e.target.tagName==='AUDIO'&&active){let {a,b}=active;active=null;a.pause();b.textContent='◀ استمع';b.setAttribute('aria-pressed','false')}},true)
 function pop(html){stop();$('detail').innerHTML=html;box.showModal();box.scrollTop=0}
 function path(n){return 'lamp/s'+n+'.webp'}
 function crop(n,x=50,y=50,z=1){const pct=t=>z===1?50:Math.max(0,Math.min(100,(t*z-50)/(z-1)));return '<div id="zoom" style="background-image:url('+path(n)+');background-size:'+100*z+'% auto;background-position:'+pct(x)+'% '+pct(y)+'%"></div>'}
@@ -222,7 +227,7 @@ function pick(b,k){
  if(answered)return
  stop();let u=quizIndex(),s=results[u],a=tests[u][s.q]
  if(k!==a[4]){s.miss=true;b.disabled=true;$('msg').innerHTML='حَاوِلْ مَرَّةً أُخْرَى. <button onclick="explain('+a[5]+')">ساعدني</button>'}
- else{answered=true;b.classList.add('good');if(!s.miss)s.score++;s.q++;s.miss=false;$('msg').innerHTML='<button class="primary" onclick="render()">أَحْسَنْتَ! '+(s.q===5?'النتيجة':'السؤال التالي')+'</button>'}
+ else{answered=true;b.classList.add('good');playWin();if(!s.miss)s.score++;s.q++;s.miss=false;$('msg').innerHTML='<button class="primary" onclick="render()">أَحْسَنْتَ! '+(s.q===5?'النتيجة':'السؤال التالي')+'</button>'}
  save();$('msg').scrollIntoView({block:'nearest'})
 }
 function simulation(){
@@ -236,7 +241,7 @@ function roles(){
 }
 function pickSpeaker(b,id,correct,count){
  if(answered)return;stop()
- if(correct===id){answered=true;b.classList.add('good');scene(1,id===53?'new':'old');$('msg').innerHTML='<button class="primary" onclick="stage=(stage+1)%'+count+';render()">'+(stage+1===count?'أحسنت! أعد الحوار':'الجملة التالية')+'</button>'}
+ if(correct===id){answered=true;b.classList.add('good');playWin();scene(1,id===53?'new':'old');$('msg').innerHTML='<button class="primary" onclick="stage=(stage+1)%'+count+';render()">'+(stage+1===count?'أحسنت! أعد الحوار':'الجملة التالية')+'</button>'}
  else{$('msg').innerHTML='مَنْ يَقُولُ هَذَا؟ '+sound((i===13?[11,12]:[13,14,15,16,19])[stage]);b.disabled=true}
 }
 function sequence(){
@@ -244,7 +249,7 @@ function sequence(){
  for(let k of [2,0,1]){let pos=order.indexOf(k);html+=row([86,85,87][k],'arrange('+k+')',pos<0?'':(pos+1)+' • ',pos<0?'':'good')}
  return html+'<div id="msg" role="status">'+(order.length===3?'أَحْسَنْتَ! <button onclick="order=[];render()">إعادة</button>':'')+'</div>'
 }
-function arrange(k){stop();if(order.includes(k))return;if(order.length===k){order.push(k);render()}else $('msg').textContent='تَذَكَّرْ مَا حَدَثَ أَوَّلًا.'}
+function arrange(k){stop();if(order.includes(k))return;if(order.length===k){order.push(k);render();playWin()}else $('msg').textContent='تَذَكَّرْ مَا حَدَثَ أَوَّلًا.'}
 function report(){let done=results.reduce((a,b)=>a+b.q,0),total=results.reduce((a,b)=>a+b.score,0)
  return '<h2 class="results">'+(done===30?'أَتْمَمْتَ الدَّرْسَ':'تَقَدُّمِي')+'</h2><p dir="ltr">'+(done===30?total:done)+' / 30</p><small>'+(done===30?'إجابة صحيحة من المحاولة الأولى':'سؤالًا أُجيب عنه')+'</small><div class="tools flex">'+results.map((s,k)=>'<button onclick="go('+[4,9,14,19,24,28][k]+')">'+titles[k]+' · '+(s.q===5?s.score+' من 5':'تابع')+'</button>').join('')+'</div>'+line(120)}
 function content(){
