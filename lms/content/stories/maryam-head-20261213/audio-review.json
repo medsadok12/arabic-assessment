@@ -1,0 +1,61 @@
+{
+  "text": "تَضَعُ مَرْيَمُ الْقُبَّعَةَ فَوْقَ رَأْسِهَا، وَتُمْسِكُهَا بِيَدِهَا.",
+  "words": [
+    {
+      "text": "تَضَعُ",
+      "type": "word",
+      "start": 0,
+      "end": 0.4
+    },
+    {
+      "text": "مَرْيَمُ",
+      "type": "word",
+      "start": 0.48,
+      "end": 0.88
+    },
+    {
+      "text": "الْقُبَّعَةَ",
+      "type": "word",
+      "start": 0.92,
+      "end": 1.6
+    },
+    {
+      "text": "فَوْقَ",
+      "type": "word",
+      "start": 1.68,
+      "end": 1.96
+    },
+    {
+      "text": "رَأْسِهَا،",
+      "type": "word",
+      "start": 2,
+      "end": 2.88
+    },
+    {
+      "text": "وَتُمْسِكُهَا",
+      "type": "word",
+      "start": 2.96,
+      "end": 3.68
+    },
+    {
+      "text": "بِيَدِهَا.",
+      "type": "word",
+      "start": 3.76,
+      "end": 4.64
+    }
+  ],
+  "wordCount": 7,
+  "flowId": "AZniDYrmMThGSw8xPWrT",
+  "nodeId": "CqTLhFWPF4dtMZH61gfC",
+  "transcriptionGenerationId": "3YtJdmw6wjqOzwu16bKD",
+  "basis": "Automatic Scribe transcription of the generated audio, plus local decode and peak/clipping checks; not a human listening review and not proof of every diacritic.",
+  "selectedGenerationId": "5RtVNeCHuN2OaOgwlp5p",
+  "sourceMatchesSelectedGeneration": true,
+  "signal": {
+    "seconds": 4.56,
+    "peak": 0.5661262273788452,
+    "rms": 0.06621414251098938,
+    "clippedSamples": 0
+  },
+  "scope": "Page 7 narration only; all other pages and media retained."
+}

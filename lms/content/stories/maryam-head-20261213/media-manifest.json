@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-13",
+  "page": 7,
+  "text": "تَضَعُ مَرْيَمُ الْقُبَّعَةَ فَوْقَ رَأْسِهَا، وَتُمْسِكُهَا بِيدِهَا.",
+  "file": "/story-audio/maryam-head-20261213/page-07-head-v1.mp3",
+  "sha256": "5a15df02009a5f8f82bb4de83c929f2881b99c7a2b95ee110f3e379df03d7ffc",
+  "voice": {
+    "provider": "ElevenLabs",
+    "voiceId": "A9ATTqUUQ6GHu0coCz8t",
+    "name": "Hamid - Friendly, Natural and Positive",
+    "model": "eleven_v4",
+    "generationId": "5RtVNeCHuN2OaOgwlp5p",
+    "flowId": "AZniDYrmMThGSw8xPWrT"
+  },
+  "review": {
+    "readyForPublication": true,
+    "basis": "Automatic Scribe transcription confirms all seven words in order, including فوق رأسها. Local decoded MP3 has no clipped samples. Automated checks only; not a human listening review and not proof of every diacritic. Observed read-along timings are verified separately before the story update.",
+    "evidence": "lms/content/stories/maryam-head-20261213/audio-review.json"
+  }
+}
