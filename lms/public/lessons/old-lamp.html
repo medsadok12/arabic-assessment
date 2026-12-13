@@ -230,10 +230,19 @@ function pick(b,k){
  else{answered=true;b.classList.add('good');playWin();if(!s.miss)s.score++;s.q++;s.miss=false;$('msg').innerHTML='<button class="primary" onclick="render()">أَحْسَنْتَ! '+(s.q===5?'النتيجة':'السؤال التالي')+'</button>'}
  save();$('msg').scrollIntoView({block:'nearest'})
 }
+function chooseLight(k){
+ if(stage===k)return
+ stage=k
+ render()
+ if(k===1)playWin()
+}
 function simulation(){
- const ids=i===8?[86,85]:[86,85,87]
+ const ids=i===8?[86,30]:[86,30,87]
  scene([4,5,7][stage])
- return line(49)+'<div class="flex">'+ids.map((n,k)=>'<button class="'+(k===stage?'selected':'')+'" onclick="stage='+k+';render()">'+['الكهرباء تعمل','انقطاع الكهرباء','إضاءة المصباح القديم'][k]+'</button>').join('')+'</div>'+line(ids[stage])+(i===23?'<small>محاكاة على الشاشة فقط</small>':'')
+ return line(49)+'<div class="flex">'+ids.map((n,k)=>{
+  const chosen=k===stage,correct=chosen&&k===1
+  return '<button aria-pressed="'+chosen+'" class="'+(correct?'good':chosen?'selected':'')+'" onclick="chooseLight('+k+')">'+(correct?'✓ ':'')+['الكهرباء تعمل','انقطاع الكهرباء','إضاءة المصباح القديم'][k]+'</button>'
+ }).join('')+'</div><div role="status">'+(stage===1?'<strong style="color:#14613d;font-size:21px">إِجَابَةٌ صَحِيحَةٌ</strong>':'')+line(ids[stage])+'</div>'+(i===23?'<small>محاكاة على الشاشة فقط</small>':'')
 }
 function roles(){
  let a=i===13?[11,12]:[13,14,15,16,19],n=a[stage]
