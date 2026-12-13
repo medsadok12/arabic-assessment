@@ -1,0 +1,163 @@
+.match {
+  display: grid;
+  grid-template-columns: 28% 26% 46%;
+  grid-template-rows: minmax(0, 1fr);
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  container-type: size;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+.column {
+  grid-row: 1;
+  display: grid;
+  grid-template-rows: repeat(3, minmax(0, 1fr));
+  min-width: 0;
+  min-height: 0;
+}
+.column:first-child { grid-column: 3 }
+.column:last-child { grid-column: 1 }
+.wordCard, .match .slot {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 0;
+  min-height: 0;
+  box-sizing: border-box;
+  padding: 0;
+  margin: clamp(6px, 3cqh, 16px) 0;
+  border: 2px solid #ded9cf;
+  border-radius: clamp(13px, min(5cqw, 8cqh), 24px);
+  box-shadow: 0 3px 0 #ded9cf;
+  background: #fff;
+}
+.wordCard { flex-direction: row-reverse; padding-inline-start: 2px }
+.match .word:disabled, .match .slot:disabled { opacity: 1 }
+.match .word, .match .slot { touch-action: none; cursor: grab }
+.match .word:enabled:active, .match .slot:enabled:active { cursor: grabbing }
+.wordCard::after, .slot::after {
+  content: '';
+  pointer-events: none;
+  position: absolute;
+  width: clamp(9px, 2cqw, 14px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid white;
+  background: #9b99ac;
+  box-shadow: 0 0 0 1.5px #dcd8e4;
+  top: 50%;
+  left: -2px;
+  transform: translate(-50%, -50%);
+}
+.slot::after { left:auto; right:-2px; transform: translate(50%, -50%) }
+.match [data-linked=true], .match .slot[aria-pressed=true], .wordCard:has([aria-pressed=true]) {
+  border-color: var(--ink);
+  box-shadow: 0 3px 0 color-mix(in srgb, var(--ink) 42%, white);
+}
+.match [data-linked=true]::after, .slot[aria-pressed=true]::after, .wordCard:has([aria-pressed=true])::after {
+  background: var(--ink);
+  box-shadow: 0 0 0 1.5px var(--ink);
+}
+.match .slot[aria-pressed=true], .wordCard:has([aria-pressed=true]) {
+  background: color-mix(in srgb, var(--ink) 8%, white);
+  outline: 4px solid color-mix(in srgb, var(--ink) 18%, transparent);
+}
+.word {
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  flex: 1;
+  height: 100%;
+  min-width: 0;
+  margin: 0;
+  border: 0;
+  padding: 1px 1px 1px 7px;
+  border-radius: inherit;
+  background: transparent;
+  color: var(--sl-ink, #1a2b4a);
+  font: 600 clamp(21px, min(6.9cqw, 13cqh), 42px)/1.35 var(--font-naskh, serif);
+  white-space: nowrap;
+}
+.word img {
+  width: 47%;
+  height: 85%;
+  object-fit: contain;
+  pointer-events: none;
+  mix-blend-mode: multiply;
+}
+.listen {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: clamp(37px, min(11cqw, 23cqh), 51px);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 0;
+  padding: 0;
+  background: #fff0c2;
+  color: #1a2b4a;
+}
+.listen svg { width: 58%; height: 58% }
+.listen:enabled:active { background: #f2cc6f }
+.match .slot { gap: 5% }
+.slot > span {
+  width: 21%;
+  aspect-ratio: .87;
+  max-height: 57%;
+  background: #edeaf5;
+  border: 1.5px solid #d6cfe9;
+  border-radius: 24%;
+}
+.slot > [data-mark=true] {
+  position: relative;
+  background: #7054b7;
+  border-color: #5737a3;
+}
+.slot > [data-mark=true]::after {
+  content: '';
+  position: absolute;
+  width: 39%;
+  aspect-ratio: 1;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background: white;
+}
+.lane {
+  grid-row: 1;
+  grid-column: 2;
+  position: relative;
+  pointer-events: none;
+}
+.lane svg { width: 100%; height: 100%; display: block }
+.tip {
+  position: absolute;
+  width: clamp(9px, 2cqw, 13px);
+  aspect-ratio: 1;
+  left: clamp(8px, 1.5cqw, 11px);
+  transform: translateY(-50%) rotate(45deg);
+  border-bottom: 4px solid currentColor;
+  border-left: 4px solid currentColor;
+  border-radius: 1px;
+}
+@container (max-aspect-ratio: 13/10) {
+  .word { flex-direction: column; font-size: clamp(22px, min(9cqw, 9cqh), 40px) }
+  .word img { width: 94%; min-height: 0; flex: 1; height: 0 }
+}
+@container (min-aspect-ratio: 13/10) and (max-width: 380px) {
+  .word { font-size: 20px }
+  .word img { width: 42% }
+}
+@keyframes cue {
+  50% {background: #7959c0; box-shadow: 0 0 0 6px #d9ccefad}
+}
+@media (prefers-reduced-motion: no-preference) {
+  .match[data-motion=yes][data-ready=true] .wordCard:first-child::after { animation: cue 1s ease-in-out 2 }
+  .match[data-motion=yes] .wordCard,
+  .match[data-motion=yes] .slot { transition: background .12s, border-color .12s, box-shadow .12s }
+}

@@ -34,7 +34,17 @@ from the existing teacher-reviewed journey and from native games and points.
 
 `session` is null before starting. `currentStep` is null after completion.
 Supported kinds: `discover`, `listen-pick`, `word-teach`, `word-pick`, `letter-teach`,
-`letter-pick`, `sentence-teach`, `sentence-build`.
+`letter-pick`, `sentence-teach`, `sentence-build`, `baa-practice`, `baa-touch`, `baa-match`.
+
+The optional `foundation-baa` module has its own version. Existing topic cursors
+are unchanged. The `baa` presentation fields describe mode, phase, one-based
+index within phase, count and replay media. The server cursor remains global
+within the module. The phase pause button saves Next before returning home.
+`baa-practice` saves listening exposure only. Handwriting and spoken attempts
+remain local without upload or automatic assessment. The touch question keeps
+the joined word in reading order and checks distinct opaque token IDs in any
+order. Matching accepts a list of three opaque token IDs in the slot order
+initial, medial, final. A retry after help or a mistake remains assisted.
 
 Word teaching presents the written form with its image and approved word audio,
 after meaning discovery and before written-word choices. Like other teaching
@@ -46,7 +56,7 @@ Picture Quest's `answer_audio` belongs to native answer feedback and can contain
 praise and a sentence. The journey keeps that feedback out of its word prompts.
 
 Public choices/tokens use stable opaque IDs and a stable shuffled order for the
-current session. Correct IDs, target metadata, requirements, raw source records
+current session, except for the letters of a word in `baa-touch`. Correct IDs, target metadata, requirements, raw source records
 are not returned. Only the next public screen can be prepared, under the rules
 below; no later sequence or answer key is returned. Listening choices have pictures without word
 labels or candidate pronunciation clips before answering. Correct feedback or
@@ -68,7 +78,7 @@ request uses the same UUID/body. Reusing it for another action returns 409.
 | retry | `sessionId,stepId` | Clear feedback while retaining prior errors and help. |
 | next | `sessionId,stepId`; optional `audioCompleted:true` on a teaching step | Advance only after the required exposure or a correct response. |
 
-For interactive `listen-pick`, `word-pick`, `letter-pick` and `sentence-build`,
+For interactive `listen-pick`, `word-pick`, `letter-pick`, `baa-touch`, `baa-match` and `sentence-build`,
 the player enables a response after the current recording ends naturally. It
 sends `audioCompleted:true` with the first answer/help if completion is not yet
 saved, avoiding a standalone listening-save round trip. The server records the

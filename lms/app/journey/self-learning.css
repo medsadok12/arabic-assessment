@@ -124,3 +124,5 @@ html.sl-focus .navbar,html.sl-focus .nav-bottom-bar{display:none!important}
 .sl-sentence-tools{display:flex;align-items:center;gap:14px}.sl-sentence-tools>.sl-cta{flex:1;min-width:0}
 .sl-still *{animation:none!important;transition:none!important}
 @media(prefers-reduced-motion:reduce){.sl-root *{animation:none!important;transition:none!important}}
+.sl-baa-cover{display:grid;place-items:center;aspect-ratio:1;height:100%;max-width:100%;margin:auto;background:white;border-radius:38%;color:#b00020;font:700 6.1rem/1 var(--font-naskh),serif;box-shadow:inset 0 0 0 5px #f7dc91}
+.sl-hero-world .sl-baa-cover{font-size:clamp(100px,19dvh,195px);transform:rotate(5deg)}

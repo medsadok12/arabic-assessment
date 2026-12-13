@@ -619,3 +619,85 @@ describe('child-facing self-learning flow against the server contract', () => {
   });
 });
 
+
+describe('Baa lesson through the real session adapter', () => {
+  const words = ['بَيْتٌ','جَبَلٌ','كَلْبٌ','بَابٌ','بَحْرٌ','قَمَرٌ','حَبْلٌ','عِنَبٌ','كِتَابٌ'].map((label,i) => ({
+    label,key:label.replace(/\p{M}/gu,''),id:'word'+i,ready:true,imageUrl:'/image'+i+'.webp',audioUrl:'/word'+i+'.mp3',sourceRefs:[],
+  }));
+  const byLabel = name => document.querySelector('[aria-label="'+name+'"]');
+  async function startAt(mode, predicate=()=>true) {
+    const { buildBaaFoundation } = await import('../../lib/baa-foundation');
+    const unit = buildBaaFoundation({words,letter:{id:'b',audioEnabled:true,audioUrl:'/baa.mp3',sourceRef:{}},hash:()=> 'one'});
+    const start = unit.steps.findIndex(step=>step.baa.mode===mode && predicate(step));
+    expect(start).toBeGreaterThanOrEqual(0);
+    const steps = unit.steps.slice(start);
+    steps[0].requires=[];
+    catalog={modules:[{ ...unit.module,stepIds:steps.map(step=>step.id) }],steps};
+    await mountAndStart();
+    await loadImages();
+    await finishAudio();
+  }
+  it('keeps the two targets joined and neutral, waits for both, then speaks the saved answer', async () => {
+    await startAt('find', step => step.correctTokenIds.length===2);
+    const letters = [...document.querySelectorAll('span[role="button"]')];
+    expect(letters.map(node=>node.textContent)).toEqual(['بَ','ا','بٌ']);
+    expect(letters.every(el=>el.getAttribute('aria-pressed')==='false')).toBe(true);
+    await click(letters[2]);
+    expect(buttonByText('تَحَقَّقْ').disabled).toBe(true);
+    await click(letters[0]); await click(buttonByText('تَحَقَّقْ'));
+    expect(currentRecord().correct).toBe(true);
+    expect(buttonByText('التَّالِي').disabled).toBe(true);
+    expect(audios.at(-1).src).toBe('/word3.mp3');
+    await finishAudio(); await click(buttonByText('التَّالِي'));
+    expect(document.querySelector('.sl-counter').textContent).toContain('11 / 11');
+  });
+  it('requires the two spoken words without revealing their spelling', async () => {
+    await startAt('listen');
+    expect(document.body.textContent).not.toMatch(/بَحْرٌ|قَمَرٌ/);
+    const sea = document.querySelector('img[src="/image4.webp"]').closest('button');
+    expect(sea.disabled).toBe(true);
+    await click(byLabel('استمع للكلمة 1')); await finishAudio();
+    expect(sea.disabled).toBe(true);
+    await click(byLabel('استمع للكلمة 2')); await finishAudio();
+    await click(sea);
+    expect(currentRecord().correct).toBe(true);
+    await finishAudio(); await click(buttonByText('التَّالِي'));
+    await finishAudio();
+    expect(byLabel('أحفظ المرحلة وأعود إلى رحلتي')).toBeNull();
+    await click(buttonByText('أَسْمَعُ وَأُقَارِنُ')); await finishAudio();
+    await click(byLabel('أحفظ المرحلة وأعود إلى رحلتي'));
+    await click(buttonByText('نكمل'));
+    expect(document.querySelector('.sl-counter').textContent).toContain('1 / 11');
+    expect(document.querySelector('.sl-board').dataset.stepKind).toBe('baa-touch');
+    expect(currentSession().evidence).toHaveLength(1);
+  });
+  it('shows the indicated sentence only after listening and choosing the corresponding picture',async()=>{
+    await startAt('meaning');
+    expect(document.body.textContent).not.toContain('هَذَا كَلْبٌ');
+    await click(document.querySelector('img[src="/image2.webp"]').closest('button'));
+    expect(document.body.textContent).toContain('هَذَا كَلْبٌ');
+    await finishAudio(); await click(buttonByText('التَّالِي')); await loadImages(); await finishAudio();
+    await click(buttonByText('بَيْتٌ'));
+    expect(currentRecord().correct).toBe(true);
+    await finishAudio(); await click(buttonByText('التَّالِي')); await loadImages(); await finishAudio();
+    for (const label of ['هَذَا','كَلْبٌ']) {
+      await click(buttonByText(label));
+      expect(buttonByText('تَحَقَّقْ').disabled).toBe(true);
+      await finishAudio();
+    }
+    await click(buttonByText('تَحَقَّقْ'));
+    expect(currentRecord().correct).toBe(true);
+    expect(audios.at(-1).src).toContain('/dog.mp3');
+  });
+  it('records help, clears the model on retry, and requires a new independent action', async()=>{
+    await startAt('symbol',step=>step.correctChoiceId==='بَ');
+    expect(document.querySelector('.sl-board h2').textContent).not.toContain('بَ');
+    await click(buttonByText('بِ'));
+    await click(byLabel('ساعدني')); await finishAudio();
+    expect(buttonByText('بَ').disabled).toBe(true);
+    await click(buttonByText('أُجَرِّبُ'));
+    expect(buttonByText('بَ').disabled).toBe(false);
+    await click(buttonByText('بَ'));
+    expect(currentSession().evidence.at(-1)).toMatchObject({assisted:true,independent:false});
+  });
+});

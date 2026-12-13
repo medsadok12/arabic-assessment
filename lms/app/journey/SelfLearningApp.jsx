@@ -5,9 +5,10 @@ import { ArrowLeft, BookOpen, Check, CircleHelp, Home, LayoutGrid, LoaderCircle,
 import { displayNumber } from '../../lib/display-number';
 import JourneyArt from '../library/games/picture-quest/topics/JourneyArt';
 import useJourney from './use-journey';
+import BaaLesson from './BaaLesson';
 import useLearningAudio from './use-learning-audio';
 
-const teachingKinds = new Set(['discover', 'word-teach', 'letter-teach', 'sentence-teach']);
+const teachingKinds = new Set(['discover', 'word-teach', 'letter-teach', 'sentence-teach','baa-practice']);
 const lettersOnly = text => String(text || '').replace(/[\u064b-\u065f\u0670\u0640]/g, '');
 const array = value => Array.isArray(value) ? value : [];
 
@@ -47,6 +48,7 @@ function SoundIcon({ playing }) {
 }
 
 function WorldArt({ module }) {
+  if (module.id === 'foundation-baa') return <span className="sl-baa-cover" aria-hidden="true">ب</span>;
   if (module.mapImageEnabled === false) return <BookOpen aria-hidden="true"/>;
   return module.topicId || module.sourceTopicId || module.mapImageUrl
     ? <JourneyArt topic={{ id: module.topicId || module.sourceTopicId, title: module.title, map_image_url: module.mapImageUrl }}/>
@@ -262,8 +264,21 @@ export default function SelfLearningApp() {
       setProvisional(null);
     }
   }
-  function openExit() { audio.stop(); navigation.current = null; setProvisional(null); setShowExit(true); }
+  async function pauseAtBoundary() {
+    if (!prepared || waiting || !canNext || showExit || audioPending || correct && !successHeard || !visualReady) return;
+    audio.stop();
+    const result = await act('next');
+    if (result) leave();
+  }
+  function openExit() {
+    if (step?.baa) {
+      if (!audioReady) autoplayed.current = null;
+      if (!successHeard) successPlayed.current = null;
+    }
+    audio.stop(); navigation.current = null; setProvisional(null); setShowExit(true); }
   function leave() { audio.stop(); navigation.current = null; setProvisional(null); setShowExit(false); setScreen('home'); }
+  const activityTotal = step?.baa?.count || session?.total || session?.totalSteps || 1;
+  const activityIndex = step?.baa?.index || (session?.stepIndex || 0) + 1;
   const primaryModule = resumable ? activeModule || nextModule : nextModule;
 
   if (loading && !data) return <main className="sl-root sl-loading" dir="rtl">{mascot && <img src="/faheem-loading-sm.webp" alt="فهيم"/>}<span className="sl-loading-dots" aria-label="نستعد للعب"><i/><i/><i/></span><Link className="sl-icon sl-close" href="/dashboard" aria-label="العودة إلى الرئيسية"><X/></Link></main>;
@@ -290,9 +305,23 @@ export default function SelfLearningApp() {
         })}</div>{!modules.length && <div className="sl-empty"><img src="/faheem-loading-sm.webp" alt="فهيم"/><p>نجهّز مغامرتك</p><button className="sl-cta" onClick={load}><RotateCcw/>حاول مجدداً</button></div>}</section>
         <footer className="sl-home-footer"><Link href="/library"><BookOpen/>مكتبتي</Link>{data.identity?.preview && <span>معاينة مستقلة عن الطلاب</span>}</footer>
       </>}
-    </> : session?.status === 'completed' ? <section className="sl-finished"><button className="sl-icon sl-close" onClick={leave} aria-label="العودة إلى العوالم"><X/></button>{mascot && <img src="/faheem-sm.webp" alt="فهيم"/>}<div className="sl-finish-stars" aria-hidden="true"><Star fill="currentColor"/><Star fill="currentColor"/><Star fill="currentColor"/></div><h1>أحسنت!</h1><p>{activeModule?.title || 'خطوة جديدة'}</p><button className="sl-cta" onClick={() => nextModule && nextModule.id !== session.moduleId ? start(nextModule) : leave()}><Play fill="currentColor"/>نكمل اللعب</button><button className="sl-text-button" onClick={leave}><LayoutGrid/>العوالم</button></section> : step ? <section className={`sl-board ${imageQuestion ? 'sl-picture-question' : ''} ${teaching ? 'sl-teaching' : ''} ${correct ? 'sl-success' : ''} ${helped ? 'sl-helping' : ''}`} aria-label="نشاط التعلم" data-step-kind={step.kind} data-pending-action={preview ? undefined : pendingAction || undefined} data-navigation-pending={preview ? "true" : undefined}>
-      <header className="sl-top"><button className="sl-icon" onClick={openExit} aria-label="الخروج وحفظ مكاني"><X/></button><div className="sl-step-progress" role="progressbar" aria-label="تقدم النشاط" aria-valuemin={0} aria-valuemax={session.total || session.totalSteps || 1} aria-valuenow={session.stepIndex || 0}><i style={{width:`${Math.min(100,((session.stepIndex || 0)+1)/(session.total || session.totalSteps || 1)*100)}%`}}/></div><span className="sl-counter">{displayNumber((session.stepIndex || 0)+1)}<small> / {displayNumber(session.total || session.totalSteps || 1)}</small></span>{mascot && <img className="sl-small-fahim" src="/faheem-loading-sm.webp" alt=""/>}</header>
-      <div className="sl-main">
+    </> : session?.status === 'completed' ? <section className="sl-finished"><button className="sl-icon sl-close" onClick={leave} aria-label="العودة إلى العوالم"><X/></button>{mascot && <img src="/faheem-sm.webp" alt="فهيم"/>}<div className="sl-finish-stars" aria-hidden="true"><Star fill="currentColor"/><Star fill="currentColor"/><Star fill="currentColor"/></div><h1>أحسنت!</h1><p>{activeModule?.title || 'خطوة جديدة'}</p><button className="sl-cta" onClick={() => session.moduleId !== 'foundation-baa' && nextModule && nextModule.id !== session.moduleId ? start(nextModule) : leave()}><Play fill="currentColor"/>{session.moduleId==='foundation-baa'?'أَعُودُ إِلَى رِحْلَتِي':'نكمل اللعب'}</button>{session.moduleId!=='foundation-baa' && <button className="sl-text-button" onClick={leave}><LayoutGrid/>العوالم</button>}</section> : step ? <section className={`sl-board ${imageQuestion ? 'sl-picture-question' : ''} ${teaching ? 'sl-teaching' : ''} ${correct ? 'sl-success' : ''} ${helped ? 'sl-helping' : ''}`} aria-label="نشاط التعلم" data-step-kind={step.kind} data-pending-action={preview ? undefined : pendingAction || undefined} data-navigation-pending={preview ? "true" : undefined}>
+      <header className="sl-top">
+        <button className="sl-icon" onClick={openExit} aria-label="الخروج وحفظ مكاني"><X/></button>
+        <div className="sl-step-progress" role="progressbar" aria-label={step.baa?.phase || "تقدم النشاط"} aria-valuemin={0} aria-valuemax={activityTotal} aria-valuenow={activityIndex}>
+          <i style={{width:`${Math.min(100,activityIndex / activityTotal * 100)}%`}}/>
+        </div>
+        <span className="sl-counter">{displayNumber(activityIndex)}<small> / {displayNumber(activityTotal)}</small></span>
+        {mascot && !step.baa && <img className="sl-small-fahim" src="/faheem-loading-sm.webp" alt=""/>}
+      </header>
+      {step.baa ? <BaaLesson key={stepKey} {...{step,feedback,waiting,audio,audioPending,soundAllowed,canAct,successHeard,listen,next,help,retryStep,act,motion,Artwork,imageError,mediaRetry}}
+        pause={prepared ? pauseAtBoundary : null}
+        canNext={canNext && visualReady} onReady={()=>setReadyVisual(visualKey)}
+        onChoiceReady={id=>setChoiceReady(old=>old[id]?old:{...old,[id]:true})}
+        onImageError={()=>setImageError(true)}
+        retryImage={()=>{setImageError(false);setReadyVisual(null);setChoiceReady({});setMediaRetry(value=>value+1);}}
+        replayFeedback={()=>audio.play(feedback?.audioUrl || soundUrl,()=>setSuccessHeard(true))}/>
+        : <><div className="sl-main">
         <div className={`sl-stimulus ${imageQuestion && !correct && !helped ? 'sl-stimulus-listening' : ''}`}>
           {imageQuestion && !correct && !helped ? <button className={`sl-big-listen ${audio.playing ? 'is-playing' : ''}`} onClick={listen} disabled={waiting || audio.playing || !soundAllowed} aria-label="اسمع ثم اختر الصورة"><SoundIcon playing={audio.playing}/>{!audioReady && !audio.playing && <span className="sl-touch-hand" aria-hidden="true">☝️</span>}</button> : <button className={`sl-picture-button ${audio.playing ? 'is-playing' : ''}`} onClick={() => correct ? audio.play(feedback?.audioUrl || soundUrl,() => setSuccessHeard(true)) : listen()} disabled={audio.playing || !soundAllowed} aria-label={correct ? 'اسمع الإجابة' : 'اسمع وانظر'}>
             <Artwork key={`${stepKey}:${mediaRetry}`} src={correct || helped ? feedback?.imageUrl || step.imageUrl : step.imageUrl} alt="" onLoad={() => setReadyVisual(visualKey)} onError={() => setImageError(true)}/>
@@ -317,7 +346,7 @@ export default function SelfLearningApp() {
         {(['error','blocked','paused'].includes(audio.status)) && <button className="sl-audio-retry" onClick={() => correct ? audio.play(feedback?.audioUrl || soundUrl,() => setSuccessHeard(true)) : listen()}><Volume2/>{audio.status === 'blocked' ? 'اسمع' : 'أعد الصوت'}</button>}
         {!soundAllowed && <div className="sl-audio-retry" role="status"><Volume2/>الصوت غير متاح لهذا النشاط</div>}
         {teaching || correct ? <button className="sl-cta" onClick={next} disabled={waiting || audioPending || !canNext || correct && !successHeard || !visualReady}>{waiting && !preview ? <LoaderCircle className="sl-request-spinner"/> : <ArrowLeft/>}{correct ? 'التالي' : 'نجرّب'}</button> : helped ? <span/> : sentence ? <div className="sl-sentence-tools"><button className="sl-icon sl-help" onClick={help} disabled={!canAct} aria-label="ساعدني"><CircleHelp/></button><button className="sl-cta" disabled={!canAct || bank.length !== answerLength} onClick={() => act('answer',{tokenIds:bank})}>{waiting && !preview ? <LoaderCircle className="sl-request-spinner"/> : <Check/>}تحقّق</button></div> : <div className="sl-choice-tools"><button className="sl-icon sl-help" onClick={help} disabled={!canAct} aria-label="ساعدني"><CircleHelp/></button><span className="sl-sr-only">{imageQuestion ? 'المس الصورة التي سمعتها' : step.kind === 'letter-pick' ? 'اختر الحرف الذي تعلمته' : 'اختر الكلمة التي تعلمتها'}</span>{pendingAction && !preview && <span className="sl-request-status" role="status"><LoaderCircle aria-hidden="true"/><span className="sl-sr-only">{pendingAction === 'answer' ? 'نحفظ اختيارك' : pendingAction === 'audio-ended' ? 'نجهّز الاختيارات' : 'لحظة واحدة'}</span></span>}<button className="sl-icon sl-listen-again" onClick={listen} disabled={waiting || audio.playing || !soundAllowed} aria-label="أعد الاستماع"><SoundIcon playing={audio.playing}/></button></div>}
-      </footer>
+      </footer></>}
     </section> : <section className="sl-loading"><img src="/faheem-loading-sm.webp" alt="فهيم"/><button className="sl-cta" onClick={leave}><Home/>العوالم</button></section>}
     {showExit && <div className="sl-modal-backdrop"><section className="sl-exit-dialog" role="dialog" aria-modal="true" aria-label="حفظ مكاني"><Check/><h2>مكانك محفوظ</h2><button className="sl-cta" onClick={leave}><Home/>العوالم</button><button className="sl-text-button" onClick={() => setShowExit(false)}><Play/>أكمل اللعب</button></section></div>}
   </main>;

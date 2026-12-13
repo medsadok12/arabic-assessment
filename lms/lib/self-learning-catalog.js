@@ -1,3 +1,4 @@
+import { buildBaaFoundation } from './baa-foundation';
 import { createHash } from 'node:crypto';
 import { canonicalLcWord, lcCategoryKey, normalizeLcCategory } from './letter-catcher-categories';
 import { journeyMediaUrl } from './learning-journey-catalog';
@@ -6,7 +7,7 @@ import { isLegacyJourneyPicture, selfLearningSentencePicture, selfLearningWordPi
 // Pure server-side projection: current content in, reusable child steps out.
 // No progress reads, speech generation, points, edits, or learner/teacher tasks.
 export const SELF_LEARNING_SCHEMA = 1;
-export const SELF_LEARNING_KINDS = ['discover', 'listen-pick', 'word-teach', 'word-pick', 'letter-teach', 'letter-pick', 'sentence-teach', 'sentence-build'];
+export const SELF_LEARNING_KINDS = ['discover', 'listen-pick', 'word-teach', 'word-pick', 'letter-teach', 'letter-pick', 'sentence-teach', 'sentence-build', 'baa-practice', 'baa-touch', 'baa-match'];
 const list = value => Array.isArray(value) ? value : [];
 const stable = value => Array.isArray(value) ? value.map(stable) : value && typeof value === 'object' ? Object.fromEntries(Object.keys(value).sort().map(key => [key, stable(value[key])])) : value;
 export const selfLearningHash = value => createHash('sha256').update(JSON.stringify(stable(value))).digest('hex');
@@ -307,6 +308,17 @@ export function buildSelfLearningCatalog(bundle = {}, options = {}) {
     modules.push(module);
   }
   if (topicMap.has('home')) addGap('action-recording-unavailable', { moduleId: 'home', label: 'افتح الباب', detail: 'No current standalone action recording is supplied; no command comprehension step is claimed.' });
+  // Prepend a separate unit so that active topic sessions keep their version.
+  if (globallyEnabled && globalImage && globalAudio && home?.enabled) {
+    const foundation = buildBaaFoundation({
+      words, letter:letterByKey.get('ب'), hash:selfLearningHash,
+      withSentences: !sourceFailed('sentence-builder') && sentencePatch.enabled !== false &&
+        sentencePatch.audioEnabled !== false && sentencePatch.imageEnabled !== false &&
+        sentenceConfig.enabled !== false && sentenceConfig.learning?.enabled !== false,
+    });
+    if (foundation) { modules.unshift(foundation.module); steps.push(...foundation.steps); }
+    else addGap('foundation-baa-media-unavailable', { moduleId:'foundation-baa' });
+  }
   const assets = { words, letters, sentences: sentenceAssets };
   const sources = list(bundle.sources).map(source => ({ ...source }));
   // Preserve the first occurrence and its exact shape without serializing every

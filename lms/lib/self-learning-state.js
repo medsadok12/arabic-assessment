@@ -2,9 +2,9 @@ import { createHash, randomUUID } from 'node:crypto';
 import { journeyError, journeyUuid } from './learning-journey-access';
 
 export const SELF_PREFIX = 'self-learning:v1:';
-export const SELF_KINDS = ['discover', 'listen-pick', 'word-teach', 'word-pick', 'letter-teach', 'letter-pick', 'sentence-teach', 'sentence-build'];
-const TEACH_KINDS = new Set(['discover', 'word-teach', 'letter-teach', 'sentence-teach']);
-const INTERACTIVE_KINDS = new Set(['listen-pick', 'word-pick', 'letter-pick', 'sentence-build']);
+export const SELF_KINDS = ['discover', 'listen-pick', 'word-teach', 'word-pick', 'letter-teach', 'letter-pick', 'sentence-teach', 'sentence-build', 'baa-practice', 'baa-touch', 'baa-match'];
+const TEACH_KINDS = new Set(['discover', 'word-teach', 'letter-teach', 'sentence-teach', 'baa-practice']);
+const INTERACTIVE_KINDS = new Set(['listen-pick', 'word-pick', 'letter-pick', 'sentence-build', 'baa-touch', 'baa-match']);
 const ACTIONS = ['start', 'resume', 'audio-ended', 'answer', 'next', 'help', 'retry'];
 const list = value => Array.isArray(value) ? value : [];
 const stable = value => Array.isArray(value) ? value.map(stable) : value && typeof value === 'object' ? Object.fromEntries(Object.keys(value).sort().map(key => [key, stable(value[key])])) : value;
@@ -42,7 +42,10 @@ export function validateSelfAction(body) {
 function optionId(session, step, kind, id) { return selfHash([session.id, step.id, step.contentVersion, kind, id]).slice(0, 24); }
 function options(session, step, kind) {
   const input = list(kind === 'token' ? step.tokens : step.choices);
-  return input.map(item => ({ ...item, privateId: item.id, id: optionId(session, step, kind, item.id) }))
+  const masked = input.map(item => ({ ...item, privateId: item.id, id: optionId(session, step, kind, item.id) }));
+  // Preserve Arabic reading order, and keep repeated letters independently selectable.
+  if (step.kind === 'baa-touch') return masked;
+  return masked
     .sort((a, b) => selfHash([session.id, step.id, 'position', a.id]).localeCompare(selfHash([session.id, step.id, 'position', b.id])));
 }
 function stepRecord(session, step) { return session.steps.find(record => record.stepId === step.id); }
@@ -76,6 +79,7 @@ function currentPrivateStep(session, catalog) {
 }
 function canNext(step, record) { return isTeachingStep(step) ? !selfAudioRequired(step) || record.audioReady : record.correct; }
 function responseScope(step) {
+  if (step.baa && step.scope) return step.scope;
   if (step.kind === 'listen-pick') return 'audio-to-picture-choice';
   if (step.kind === 'word-pick') return step.audioUrl ? 'audio-to-written-word-choice' : 'picture-to-written-word-choice';
   if (step.kind === 'letter-pick' && step.audioMeaning === 'letter-name') return 'letter-name-to-symbol-choice';
@@ -141,14 +145,18 @@ export function applySelfAction(input, body, { catalog, actorId, now = new Date(
         if (record.correct) throw journeyError('حُفظت إجابتك. اضغط التالي.', 409);
         if (selfAudioRequired(step) && !record.audioReady) throw journeyError('استمع إلى التسجيل أولًا.', 409);
         let right, answer;
-        if (step.kind === 'sentence-build') {
+        if (['sentence-build','baa-touch','baa-match'].includes(step.kind)) {
           if (!Array.isArray(body.tokenIds) || body.choiceId !== undefined || new Set(body.tokenIds).size !== body.tokenIds.length) throw journeyError('رتّب كلمات النشاط دون تكرار القطعة نفسها.');
           const tokens = options(session, step, 'token'), selected = body.tokenIds.map(id => tokens.find(token => token.id === id));
           if (selected.some(item => !item)) throw journeyError('اختر كلمات هذه الخطوة.');
           const expected = list(step.correctTokenIds).map(id => list(step.tokens).find(token => token.id === id));
           if (!expected.length || expected.some(item => !item)) throw journeyError('هذه الخطوة قيد التجهيز.', 503);
           const label = item => item.text ?? item.label;
-          right = selected.length === expected.length && selected.every((item, index) => label(item) === label(expected[index]));
+          right = selected.length === expected.length && selected.every((item, index) => {
+            if (step.kind === 'baa-touch') return step.correctTokenIds.includes(item.privateId);
+            if (step.kind === 'baa-match') return item.privateId === expected[index].id;
+            return label(item) === label(expected[index]);
+          });
           answer = { tokenIds: selected.map(token => token.privateId) };
         } else {
           const selected = options(session, step, 'choice').find(choice => choice.id === body.choiceId);
@@ -221,9 +229,12 @@ export function publicSelfSession(session, catalog) {
       showText: step.kind === 'discover' ? step.showText === true : teaching && step.showText !== false,
       displayText: teaching ? step.displayText || step.displayWord || step.label || '' : maskedWord.includes('_') ? maskedWord : '', focusLetter: teaching ? step.focusLetter || step.highlightLetter || step.letter || '' : '',
       audioReady: record.audioReady, audioRequired: selfAudioRequired(step), helpUsed: record.helpUsed, canNext: canNext(step, record) };
-    if (step.choices) currentStep.choices = options(session, step, 'choice').map(choice => ({ id: choice.id, ...(step.mediaEnabled?.image !== false && choice.imageUrl ? { imageUrl: choice.imageUrl } : {}), ...(!listening && choice.label ? { label: choice.label } : {}) }));
-    if (step.kind === 'sentence-build') {
-      currentStep.tokens = options(session, step, 'token').map(token => ({ id: token.id, text: token.text ?? token.label }));
+    if (step.baa) currentStep.baa = step.baa;
+    if (step.choices) currentStep.choices = options(session, step, 'choice').map(choice => ({ id: choice.id, ...(step.mediaEnabled?.image !== false && choice.imageUrl ? { imageUrl: choice.imageUrl } : {}), ...(step.baa && choice.audioUrl ? { audioUrl: choice.audioUrl } : {}), ...(!listening && choice.label ? { label: choice.label } : {}) }));
+    if (['sentence-build','baa-touch','baa-match'].includes(step.kind)) {
+      currentStep.tokens = options(session, step, 'token').map(token => ({ id: token.id, text: token.text ?? token.label,
+        ...(step.baa && token.audioUrl ? {audioUrl:token.audioUrl} : {}),
+        ...(step.baa && token.imageUrl ? {imageUrl:token.imageUrl} : {}) }));
       currentStep.answerLength = list(step.correctTokenIds).length;
     }
     if (step.source?.links) currentStep.source = { links: step.source.links };

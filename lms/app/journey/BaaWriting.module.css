@@ -1,0 +1,104 @@
+.root {
+  container-type: size;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+  overflow: hidden;
+  background: white;
+  border-radius: 22px;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.layout {
+  position: relative;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 5px;
+  gap: 6px;
+}
+.pad, .letter {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  min-width: 0;
+  border-radius: 14px;
+}
+.pad {
+  cursor: crosshair;
+  touch-action: none;
+}
+.letter [role=button] { cursor: pointer; }
+.pad:focus-visible, .letter [role=button]:focus-visible {
+  outline: 3px solid #6053bb;
+  outline-offset: -3px;
+}
+.tools {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(7px, 3cqw, 14px);
+  padding: 6px;
+  flex: none;
+}
+.tools button, .replay {
+  width: clamp(44px, 12cqmin, 58px);
+  height: clamp(44px, 12cqmin, 58px);
+  padding: 0;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #1a2b4a;
+  border: 0;
+  background: #eef1f7;
+  box-shadow: 0 3px #c2ccdb;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+.tools button:enabled:active, .replay:enabled:active { transform: translateY(2px); box-shadow: none; }
+.tools .swatch {
+  color: white;
+  box-shadow: inset 0 -4px #162a4726;
+  border: 2px solid white;
+  outline: 1px solid #d6dbed;
+}
+.tools .swatch[aria-pressed=true] { outline: 3px solid #1a2b4a; }
+.tools .swatch:focus-visible { outline: 3px dashed #1a2b4a; outline-offset: 2px; }
+.tools button:disabled, .replay:disabled { cursor: default; opacity: .52; }
+.replay { position: absolute; bottom: 10px; left: 10px; }
+.replay:disabled { visibility: hidden; }
+.demo {
+  stroke-dasharray: 1;
+  animation: draw 1.65s ease-in-out .15s both;
+}
+.drop {
+  transform-origin: 157px 232px;
+  animation: dot .35s ease-out 1.9s both;
+}
+.pulse { animation: tap 1.35s ease-out infinite; }
+.retry { animation: shake .3s ease-out; }
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes dot {
+  from { opacity: 0; transform: scale(.1); }
+  70% { opacity: 1; transform: scale(1.12); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes tap { from { opacity: 1; transform: scale(.75); } to { opacity: 0; transform: scale(1.9); } }
+@keyframes shake { 25% { transform: translateX(7px); } 75% { transform: translateX(-7px); } }
+@container (min-aspect-ratio: 6 / 5) {
+  .layout { flex-direction: row; }
+  .tools { flex-direction: column; gap: 4px; padding: 4px; }
+}
+@container (min-aspect-ratio: 6 / 5) and (max-height: 215px) {
+  .tools { display: grid; grid-template-columns: repeat(2, 44px); gap: 9px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .demo, .drop, .pulse, .retry { animation: none; }
+}
+.keyboard { visibility: hidden; pointer-events: none; }
+.pad:focus-visible .keyboard { visibility: visible; }
