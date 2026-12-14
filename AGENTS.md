@@ -6,7 +6,9 @@
 
 - Letter Catcher audio balance (Mohamed, 2026-12-07): keep victory music moderate and slightly below clear word pronunciation. The Carnival cue asset is attenuated by 7 dB (about -25 LUFS before the shared 0.9 playback level); do not restore its louder original. Version its URL when replacing it. Apply the same speech level to direct listening, pronunciation after the cue, teacher preview and device speech; reset reused media volume before each playback. Preserve the independent victory-sound toggle and pronunciation-completion gate.
 
-## قواعد القصص المعتمدة — آخر تحديث 2026-12-13
+## قواعد القصص المعتمدة — آخر تحديث 2026-12-14
+
+سامي، حوار النافذة (طلب محمد، 2026-12-14). ختام «أَيْنَ اخْتَفَتِ الْكُرَةُ؟» صفحتان. تسأل الأم من النافذة في الصفحة 12 وسامي ينصت، ثم يبتسم سامي ويشير إلى القطة في الصفحة 13 وأمه تستمع. يُحفظ النص والتسجيل الأصليان مع تلوين 8 كلمات في كل صفحة. يُعتمد 13 صفحة و189 عنصرًا تفاعليًا في القصة، منها 16 في كل مشهد من الحوار. تبقى قواعد اللمس والألوان سارية على الصفحات كلها.
 
 زقزوق، تقسيم العودة ورد الأم (طلب محمد، 2026-12-13): تُقسم الصفحة6 الحالية بعد «حَدَثَ.» دون تغيير أي كلمة. تبقى صورة العودة وإعداداتها الأصلية في الصفحة6، وتتغير في الصفحة7 وضعيتا العصفورين لحديث الأم وإنصات زقزوق مع حفظ العش وطبقات البيئة الثماني وأسمائها وأصواتها. التسجيل الأصلي وحده يُقسم وسط الوقفة الفعلية عند5.38ث دون توليد كلام أو حذف إطارات؛ تُجهز توقيتات9 و11 كلمة. تصبح القصة7 صفحات و67 جزءًا مستقلاً، بالترتيب10،9،9،9،10،10،10. تبقى الصفحات الخمس الأخرى وتسجيلاتها وإعدادات المعلم حرفيًا. لا يُنشر الصف قبل تحقق الوسائط والحفظ المقارن؛ STATUS يسجل النتيجة الفعلية وحدود الفحص.
 

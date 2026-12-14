@@ -4,12 +4,13 @@ import { normalizeStoryImageVocabulary } from '../lib/story-learning.js';
 
 const path=process.argv[2] || new URL('../content/stories/where-is-the-red-ball/image-vocabulary.json',import.meta.url);
 const pages=JSON.parse(await readFile(path,'utf8'));
+const dialogue=JSON.parse(await readFile(new URL('../content/stories/where-is-the-red-ball/window-dialogue-20261214/scenes.json',import.meta.url),'utf8'));
 const audioQA=JSON.parse(await readFile(new URL('../content/stories/where-is-the-red-ball/word-audio-qa-20261208.json',import.meta.url),'utf8'));
 const stepsBytes=await readFile(new URL('../public'+audioQA.replacement.audioUrl,import.meta.url));
 const stepsHash=createHash('sha256').update(stepsBytes).digest('hex');
 if(stepsHash!==audioQA.replacement.sha256 || stepsHash===audioQA.problem.rugSha256)throw Error('Steps audio is not the verified separate recording');
 const required=['house','door','window','plant','shrub','sami','tree','chair','vase','grass','table','rug','steps'];
-if(pages.length!==12)throw Error('Sami must keep the approved twelve pages after the chair/tree split');
+if(pages.length!==13)throw Error('Sami must keep separate pages for the window question and reply');
 let targets=0;
 for(const [index,page] of pages.entries()){
   const config=normalizeStoryImageVocabulary({...page.lift,items:page.items});
@@ -37,6 +38,18 @@ for(const [index,page] of pages.entries()){
   if(config.items.some(item=>item.id==='cat-leg'))throw Error('The removed cat-limb teaching target must not return');
   if(index===10 && active.find(item=>item.id==='cat')?.liftImageUrl!=='/story-vocabulary/sami-page-07/cat-only.webp')
     throw Error('The play scene must keep the complete cat as one target');
+  if(index>=11){
+    const scene=dialogue.scenes[index+1];
+    const listener=active.find(item=>item.id===scene.character);
+    if(active.length!==16 || !['mother','cat','ball'].every(id=>active.some(item=>item.id===id)))
+      throw Error(`Missing dialogue target on page ${index+1}`);
+    if(page.imageUrl!==scene.scene || !listener || Object.entries(scene.patch).some(([key,value])=>listener[key]!==value))
+      throw Error(`Wrong window illustration or listening pose on page ${index+1}`);
+    for(const {url,sha256} of scene.artwork){
+      const bytes=await readFile(new URL('../public'+url,import.meta.url));
+      if(createHash('sha256').update(bytes).digest('hex')!==sha256)throw Error(`Unexpected artwork: ${url}`);
+    }
+  }
   if(page.pageNumber!==index+1 || !config.enabled || !config.liftEnabled || !config.liftMotionEnabled
     || !config.imageClickEnabled || !config.liftSceneUrl || config.liftForegroundUrl)throw Error(`Incomplete scene ${index+1}`);
   for(const id of required)if(!active.some(item=>item.id===id))throw Error(`Missing ${id} on page ${index+1}`);
@@ -47,5 +60,5 @@ for(const [index,page] of pages.entries()){
   }
   targets+=active.length;
 }
-if(targets!==173)throw Error('Keep all prior targets and the thirteen independent tree-search objects');
+if(targets!==189)throw Error('Keep all prior targets and the sixteen independent window reply objects');
 console.log(`Verified ${targets} independent speaking cutouts across all ${pages.length} Sami pages.`);

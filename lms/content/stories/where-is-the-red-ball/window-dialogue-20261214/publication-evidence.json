@@ -1,0 +1,54 @@
+{
+  "storyId": "2eddc112-d20f-4182-95cb-7eaecd719860",
+  "slug": "where-is-the-red-ball",
+  "updatedAt": "2026-12-14 07:47:51.274381+00",
+  "status": "published",
+  "productionMediaCommit": "4ac8e45f4b06626dd224bd38a754aebb0d3e7c00",
+  "productionMediaDeployment": "dpl_2Z2vWcb2A5wvbtEDrkYVBCb7hL7v",
+  "publicationChecks": {
+    "contentMd5Before": "a820677603bce8aa78656b4682ad81b8",
+    "contentMd5After": "343c5e6d1d51d7bde9a4682522115bf9",
+    "pages": 13,
+    "audioTracks": 13,
+    "page12Md5": "d2bf1ee9daa5b0939b05328b506afe51",
+    "page13Md5": "8f4827a1643d3f39984c3ff399087289",
+    "unchangedPages1Through11Md5": "a229a2bbdfb6a95b439364b14589f9d2",
+    "unchangedAudio1Through11JsonbMd5": "37f313caee6c70e4289b18afaf31644d",
+    "unchangedOtherFieldsJsonbMd5": "49b3efba6d5f6d47054a0cab17482553",
+    "originalWaveformPreserved": true,
+    "verifiedMediaSha256Against": [
+      "scenes.json",
+      "metadata.json"
+    ],
+    "verifiedRemoteFiles": 8
+  },
+  "readerChecks": {
+    "mode": "Local Chromium using the published reader components and matching page media, without a signed-in account or physical devices",
+    "desktop": [
+      1440,
+      900
+    ],
+    "touchEmulation": [
+      [
+        390,
+        844
+      ],
+      [
+        820,
+        1180
+      ]
+    ],
+    "wordsHighlighted": [
+      8,
+      8
+    ],
+    "touchTargetsPerScene": [
+      16,
+      16
+    ],
+    "lockedDuringNarration": true,
+    "swipeRightAdvances": true,
+    "swipeLeftReturns": true,
+    "vitestPassed": 119
+  }
+}
