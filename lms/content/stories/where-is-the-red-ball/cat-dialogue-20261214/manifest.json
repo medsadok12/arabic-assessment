@@ -1,0 +1,33 @@
+{
+  "storyId": "2eddc112-d20f-4182-95cb-7eaecd719860",
+  "pageNumber": 10,
+  "text": "ضَحِكَ وَقَالَ: «آه! أَنْتِ الَّتِي أَخَذْتِ كُرَتِي!»",
+  "words": [
+    "ضَحِكَ",
+    "وَقَالَ:",
+    "«آه!",
+    "أَنْتِ",
+    "الَّتِي",
+    "أَخَذْتِ",
+    "كُرَتِي!»"
+  ],
+  "narrator": "Hamid",
+  "provider": "ElevenLabs",
+  "take": 4,
+  "seconds": 5.44,
+  "previousAudio": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/2eddc112-d20f-4182-95cb-7eaecd719860-cat-dialogue-25addaf5034fea3d.wav",
+  "audio": {
+    "file": "corrected.wav",
+    "contentType": "audio/wav",
+    "path": "stories/audio/2eddc112-d20f-4182-95cb-7eaecd719860-cat-dialogue-c0c3ccbf691727c0.wav",
+    "url": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/2eddc112-d20f-4182-95cb-7eaecd719860-cat-dialogue-c0c3ccbf691727c0.wav",
+    "sha256": "c0c3ccbf691727c05cc3ffc03c0b367552c7bd11ebeff69e9dccf819679f89e7"
+  },
+  "alignment": {
+    "file": "timings.json",
+    "contentType": "application/json",
+    "path": "stories/read-along/timings/v1/cabad79e9237db29d9bb22dc8932ffb82b7b65be55063d31fae93a717ad58d27.json",
+    "url": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/read-along/timings/v1/cabad79e9237db29d9bb22dc8932ffb82b7b65be55063d31fae93a717ad58d27.json",
+    "sha256": "c85584dbedca261b9f37d7cd18d0b285002327f9485a7014ccc2eec0b3b8468d"
+  }
+}
