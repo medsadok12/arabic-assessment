@@ -1,0 +1,75 @@
+{
+  "storyId": "2eddc112-d20f-4182-95cb-7eaecd719860",
+  "slug": "where-is-the-red-ball",
+  "page": 2,
+  "text": "رَكَلَها بِقَدَمِهِ، ثُمَّ رَكَضَ خَلْفَها وَهُوَ يَضْحَكُ.",
+  "audioSha256": "3bddb74ff4fe4b3600246c75230dc2638fe924f1f18612900a163b731bf3c616",
+  "cachePath": "stories/read-along/timings/v1/12a04f37c347f5dd7189bdd2cc616fac6c7218af9b04bde8ae45d521c3e28b55.json",
+  "priorSha256": "b2886dd8db283df146d71016d24782093959b7c1670f69ef8253fe40f4a1578b",
+  "publishedSha256": "7cc596324bda45a9498021c5c996dcf191d440955e459e9004c1c944782b8faf",
+  "storageUpdatedAt": "2026-12-14T07:26:32.697142+00:00",
+  "timings": [
+    {
+      "index": 0,
+      "start": 0.24,
+      "end": 0.88
+    },
+    {
+      "index": 1,
+      "start": 0.88,
+      "end": 1.68
+    },
+    {
+      "index": 2,
+      "start": 2,
+      "end": 2.365
+    },
+    {
+      "index": 3,
+      "start": 2.365,
+      "end": 2.745
+    },
+    {
+      "index": 4,
+      "start": 2.745,
+      "end": 3.44
+    },
+    {
+      "index": 5,
+      "start": 3.44,
+      "end": 3.92
+    },
+    {
+      "index": 6,
+      "start": 3.92,
+      "end": 4.64
+    }
+  ],
+  "basis": "44.1 kHz narration. Onset of ر after the final vowel of ثُمَّ and the beginning of خ frication define the two boundaries. Only adjacent endpoints were adjusted.",
+  "verification": {
+    "storyContentAndAudioReferencesUnchanged": true,
+    "sourceRecordingUnchanged": true,
+    "storedAndExpectedBytesEqual": true,
+    "scope": "Local Chromium playback of original WAV and downloaded production timings using useStoryNarration and StoryReadAlong. API response simulated. Not a signed-in or physical device test.",
+    "observedHighlightOnsetsByViewportSeconds": {
+      "390": [
+        0.247,
+        0.897,
+        2.014,
+        2.38,
+        2.747,
+        3.447,
+        3.926
+      ],
+      "1000": [
+        0.245,
+        0.895,
+        2.011,
+        2.378,
+        2.761,
+        3.445,
+        3.928
+      ]
+    }
+  }
+}
