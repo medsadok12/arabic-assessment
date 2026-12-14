@@ -1,0 +1,50 @@
+{
+  "storyId": "2eddc112-d20f-4182-95cb-7eaecd719860",
+  "previousPageMD5": "360d53c744a7bca6351098f04a14f57f",
+  "pages": 13,
+  "interactiveObjects": 189,
+  "scenes": {
+    "12": {
+      "scene": "/story-vocabulary/sami-window-20261214/scene-12.webp",
+      "alt": "أُمُّ سَامِي تَسْأَلُهُ مِنَ النَّافِذَةِ، وَهُوَ يَنْظُرُ إِلَيْهَا وَيَسْتَمِعُ.",
+      "character": "sami",
+      "patch": {
+        "x": 29.9,
+        "liftOriginX": 29.9,
+        "width": 26.4,
+        "liftImageUrl": "/story-vocabulary/sami-window-20261214/sami-listening.webp"
+      },
+      "pageMD5": "d2bf1ee9daa5b0939b05328b506afe51",
+      "artwork": [
+        {
+          "url": "/story-vocabulary/sami-window-20261214/scene-12.webp",
+          "sha256": "a6c6731ef6d71b7a3cf12ea2c691660f98d278a4a0419f73e533f504fd5a5e9c"
+        },
+        {
+          "url": "/story-vocabulary/sami-window-20261214/sami-listening.webp",
+          "sha256": "c13e9334a99eda4de2e64814945a3eeb8bc40d419f7d82b25bf23723d9f4c061"
+        }
+      ]
+    },
+    "13": {
+      "scene": "/story-vocabulary/sami-window-20261214/scene-13.webp",
+      "alt": "يَبْتَسِمُ سَامِي وَيُشِيرُ إِلَى الْقِطَّةِ بِجَانِبِ كُرَتِهِ الْحَمْرَاءِ، وَأُمُّهُ تَسْتَمِعُ إِلَيْهِ.",
+      "character": "mother",
+      "patch": {
+        "liftFitToTarget": true,
+        "liftImageUrl": "/story-vocabulary/sami-window-20261214/mother-listening.webp"
+      },
+      "pageMD5": "8f4827a1643d3f39984c3ff399087289",
+      "artwork": [
+        {
+          "url": "/story-vocabulary/sami-window-20261214/scene-13.webp",
+          "sha256": "5b4af4e374b9bb0e409852daabe4b65645d87a23cb8ea88d6f62c32be17c4b2a"
+        },
+        {
+          "url": "/story-vocabulary/sami-window-20261214/mother-listening.webp",
+          "sha256": "9c0b5344cb1881cedd617bfed3edeefba644616ab4e6f94666c95ad4bd4b9f4d"
+        }
+      ]
+    }
+  }
+}

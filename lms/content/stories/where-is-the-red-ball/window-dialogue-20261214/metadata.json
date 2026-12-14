@@ -1,0 +1,293 @@
+{
+  "storyId": "2eddc112-d20f-4182-95cb-7eaecd719860",
+  "sourceStoryUpdatedAt": "2026-12-09 07:00:14.440792+00",
+  "sourceContentMd5": "a820677603bce8aa78656b4682ad81b8",
+  "source": {
+    "audioUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/2eddc112-d20f-4182-95cb-7eaecd719860-p8-1796456758080-rr5d4t.wav",
+    "originalWavSha256": "4de7c60c5dca1b65a7d3195a38544dd33e497557cc6cdf54bea30771e7075b27",
+    "originalPcmSha256": "4cbab941a377b794570d6c168bd4423ea3d0945f5736ad9b577ba9007d220a2e",
+    "sampleRate": 44100,
+    "channelCount": 1,
+    "bitsPerSample": 16,
+    "headerBytes": 44,
+    "frames": 439513,
+    "seconds": 9.966281179138322,
+    "cutFrame": 199332,
+    "cutSeconds": 4.52,
+    "timingsUrl": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/read-along/timings/v1/57b764a9236fec995c289434bac5dbd9b681777b0f8121a2be3638ce2fc16e77.json",
+    "timingsSha256": "59078c4c20025541725b93a8879ec0b469b0e173e5bc7a4fcf390c7c057cd400",
+    "timings": [
+      {
+        "index": 0,
+        "start": 0.08,
+        "end": 0.56
+      },
+      {
+        "index": 1,
+        "start": 0.56,
+        "end": 0.96
+      },
+      {
+        "index": 2,
+        "start": 0.96,
+        "end": 1.12
+      },
+      {
+        "index": 3,
+        "start": 1.12,
+        "end": 1.76
+      },
+      {
+        "index": 4,
+        "start": 1.76,
+        "end": 2.56
+      },
+      {
+        "index": 5,
+        "start": 2.96,
+        "end": 3.2
+      },
+      {
+        "index": 6,
+        "start": 3.2,
+        "end": 3.6
+      },
+      {
+        "index": 7,
+        "start": 3.6,
+        "end": 4.32
+      },
+      {
+        "index": 8,
+        "start": 4.72,
+        "end": 5.28
+      },
+      {
+        "index": 9,
+        "start": 5.28,
+        "end": 5.68
+      },
+      {
+        "index": 10,
+        "start": 5.68,
+        "end": 6.32
+      },
+      {
+        "index": 11,
+        "start": 6.56,
+        "end": 7.2
+      },
+      {
+        "index": 12,
+        "start": 7.28,
+        "end": 8
+      },
+      {
+        "index": 13,
+        "start": 8,
+        "end": 8.56
+      },
+      {
+        "index": 14,
+        "start": 8.56,
+        "end": 9.2
+      },
+      {
+        "index": 15,
+        "start": 9.2,
+        "end": 9.84
+      }
+    ],
+    "words": [
+      "أَطَلَّتْ",
+      "أُمُّهُ",
+      "مِنَ",
+      "النَّافِذَةِ",
+      "وَسَأَلَتْهُ:",
+      "«هَلْ",
+      "وَجَدْتَ",
+      "كُرَتَكَ؟»",
+      "ابْتَسَمَ",
+      "سَامِي",
+      "وَقَالَ:",
+      "«نَعَمْ،",
+      "وَوَجَدْتُ",
+      "صَدِيقَةً",
+      "جَدِيدَةً",
+      "أَيْضًا!»"
+    ],
+    "audioStoredInGit": false
+  },
+  "assets": [
+    {
+      "pageNumber": 12,
+      "text": "أَطَلَّتْ أُمُّهُ مِنَ النَّافِذَةِ وَسَأَلَتْهُ: «هَلْ وَجَدْتَ كُرَتَكَ؟»",
+      "words": [
+        "أَطَلَّتْ",
+        "أُمُّهُ",
+        "مِنَ",
+        "النَّافِذَةِ",
+        "وَسَأَلَتْهُ:",
+        "«هَلْ",
+        "وَجَدْتَ",
+        "كُرَتَكَ؟»"
+      ],
+      "frames": 199332,
+      "seconds": 4.52,
+      "audio": {
+        "file": "page-12.wav",
+        "sha256": "f036175675d8e6345bbc037113468f89779f020b640695ad4132554bcc46475d",
+        "pcmSha256": "6abba2022bf283336949570e32767751f6542d5ae8d9f0ff561fd895c1bd644c",
+        "contentType": "audio/wav",
+        "size": 398708,
+        "derived": true,
+        "path": "stories/audio/sami-window-20261214/page-12-f036175675d8e634.wav",
+        "url": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/sami-window-20261214/page-12-f036175675d8e634.wav"
+      },
+      "alignment": {
+        "file": "page-12-timings.json",
+        "sha256": "6fe23b09ff680ba437ef5a5c8580ea069fec61c260bd0810816271ef34d55088",
+        "contentType": "application/json",
+        "size": 297,
+        "timings": [
+          {
+            "index": 0,
+            "start": 0.08,
+            "end": 0.56
+          },
+          {
+            "index": 1,
+            "start": 0.56,
+            "end": 0.96
+          },
+          {
+            "index": 2,
+            "start": 0.96,
+            "end": 1.12
+          },
+          {
+            "index": 3,
+            "start": 1.12,
+            "end": 1.76
+          },
+          {
+            "index": 4,
+            "start": 1.76,
+            "end": 2.56
+          },
+          {
+            "index": 5,
+            "start": 2.96,
+            "end": 3.2
+          },
+          {
+            "index": 6,
+            "start": 3.2,
+            "end": 3.6
+          },
+          {
+            "index": 7,
+            "start": 3.6,
+            "end": 4.32
+          }
+        ],
+        "path": "stories/read-along/timings/v1/198762d3f72eeb4bba66875c51efbb25a2be9cc6159fd5f20efc5f720c0d08d6.json",
+        "url": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/read-along/timings/v1/198762d3f72eeb4bba66875c51efbb25a2be9cc6159fd5f20efc5f720c0d08d6.json"
+      }
+    },
+    {
+      "pageNumber": 13,
+      "text": "ابْتَسَمَ سَامِي وَقَالَ: «نَعَمْ، وَوَجَدْتُ صَدِيقَةً جَدِيدَةً أَيْضًا!»",
+      "words": [
+        "ابْتَسَمَ",
+        "سَامِي",
+        "وَقَالَ:",
+        "«نَعَمْ،",
+        "وَوَجَدْتُ",
+        "صَدِيقَةً",
+        "جَدِيدَةً",
+        "أَيْضًا!»"
+      ],
+      "frames": 240181,
+      "seconds": 5.446281179138322,
+      "audio": {
+        "file": "page-13.wav",
+        "sha256": "8a60dd42bda7cb905a29dc4e7d4b79dd10e080bf687d9402226139ff4bdb1945",
+        "pcmSha256": "f08cc8fafafea08f9ad4056b2451b79d872392158531d656d98654ddbc629865",
+        "contentType": "audio/wav",
+        "size": 480406,
+        "derived": true,
+        "path": "stories/audio/sami-window-20261214/page-13-8a60dd42bda7cb90.wav",
+        "url": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/audio/sami-window-20261214/page-13-8a60dd42bda7cb90.wav"
+      },
+      "alignment": {
+        "file": "page-13-timings.json",
+        "sha256": "fda06d1eb77ce1a652449753489c676592289c2f8b5176c54bc0e6aadf377e71",
+        "contentType": "application/json",
+        "size": 299,
+        "timings": [
+          {
+            "index": 0,
+            "start": 0.2,
+            "end": 0.76
+          },
+          {
+            "index": 1,
+            "start": 0.76,
+            "end": 1.16
+          },
+          {
+            "index": 2,
+            "start": 1.16,
+            "end": 1.8
+          },
+          {
+            "index": 3,
+            "start": 2.04,
+            "end": 2.68
+          },
+          {
+            "index": 4,
+            "start": 2.76,
+            "end": 3.48
+          },
+          {
+            "index": 5,
+            "start": 3.48,
+            "end": 4.04
+          },
+          {
+            "index": 6,
+            "start": 4.04,
+            "end": 4.68
+          },
+          {
+            "index": 7,
+            "start": 4.68,
+            "end": 5.32
+          }
+        ],
+        "path": "stories/read-along/timings/v1/f1bc6141aa8710ecf781dd0b217e8f4189e6ab02e7bb9be15c869c1cb06b5487.json",
+        "url": "https://uqspozzkzyytwwidojxv.supabase.co/storage/v1/object/public/media/stories/read-along/timings/v1/f1bc6141aa8710ecf781dd0b217e8f4189e6ab02e7bb9be15c869c1cb06b5487.json"
+      }
+    }
+  ],
+  "review": {
+    "method": "Original PCM16 split in measured silence. Existing word offsets preserved and shifted by 4.52 seconds for the reply, reindexed to zero. No speech regeneration, resampling, gain changes, fades or frame loss.",
+    "signalPauseAtMinus50dBFS": {
+      "start": 4.262449,
+      "end": 4.715306
+    },
+    "cutWindow": {
+      "start": 4.47,
+      "end": 4.57,
+      "rmsDbFS": -86.929,
+      "peakSample": 3
+    },
+    "joinedPcmSha256": "4cbab941a377b794570d6c168bd4423ea3d0945f5736ad9b577ba9007d220a2e",
+    "concatenatedPcmExactlyOriginal": true,
+    "wordBoundaryChecks": "start, midpoint and 1 ms before end on all 16 original words with native readAlongActiveWord",
+    "originalRecordingRetained": true,
+    "storyUpdated": false
+  }
+}
