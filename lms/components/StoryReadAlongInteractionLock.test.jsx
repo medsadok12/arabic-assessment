@@ -5,7 +5,13 @@ import {afterEach,beforeEach,describe,expect,it,vi} from 'vitest';
 import StoryReadAlong from './StoryReadAlong';
 import {writeStoryLearning} from '../lib/story-learning';
 
-vi.mock('./StoryImageVocabulary',()=>({default:({active,locked})=><div data-test-vocabulary data-active={String(active)} data-locked={String(locked)}/> }));
+vi.mock('./StoryImageVocabulary',async importOriginal=>{
+  const {STORY_IMAGE_VOCABULARY_CSS}=await importOriginal();
+  return {default:({active,locked})=><>
+    <style>{STORY_IMAGE_VOCABULARY_CSS}</style>
+    <div data-test-vocabulary data-active={String(active)} data-locked={String(locked)}/>
+  </>};
+});
 vi.mock('./StorySceneLayers',()=>({default:({active,locked})=><div data-test-scene data-active={String(active)} data-locked={String(locked)}/> }));
 let host,root;
 beforeEach(()=>{globalThis.IS_REACT_ACT_ENVIRONMENT=true;host=document.createElement('div');document.body.append(host);root=createRoot(host);});
@@ -15,6 +21,21 @@ const page=writeStoryLearning('<img src="/scene.webp"><p>مَعَهُ كُرَت
 const render=(locked,html=page)=>act(()=>root.render(<StoryReadAlong html={html} enabled activeWord={0} imageVocabularyActive imageVocabularyLocked={locked}/>));
 
 describe('قفل مفردات النص إلى أن تكتمل قراءة الصفحة',()=>{
+  it('يحافظ على خلفية التتبع عند الانتقال من كلمة عادية إلى مفردة مقفلة ثم إلى الكلمة التالية',()=>{
+    const show=index=>act(()=>root.render(<StoryReadAlong html={page} enabled activeWord={index}
+      imageVocabularyActive imageVocabularyLocked/>));
+    show(0);
+    const yellow=getComputedStyle(host.querySelector('[data-story-word="0"]')).backgroundColor;
+    expect(yellow).toBe('rgb(255, 223, 131)');
+    const ball=host.querySelector('[data-story-image-word="ball"]');
+    expect(getComputedStyle(ball).backgroundColor).not.toBe(yellow);
+    show(1);
+    expect(ball.disabled).toBe(true);
+    expect(getComputedStyle(ball).backgroundColor).toBe(yellow);
+    show(2);
+    expect(getComputedStyle(ball).backgroundColor).not.toBe(yellow);
+    expect(getComputedStyle(host.querySelector('[data-story-word="2"]')).backgroundColor).toBe(yellow);
+  });
   it('يعطّل زر الكلمة ولوحة المفاتيح مع بقاء النص وتظليل السرد والمشهد ظاهرين ثم يعيد إتاحته',()=>{
     render(true);
     const word=host.querySelector('[data-story-image-word="ball"]'),text=host.querySelector('[data-story-read-along]').textContent;

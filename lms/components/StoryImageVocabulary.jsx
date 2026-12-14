@@ -9,13 +9,15 @@ import { createStoryObjectOutline } from '../lib/story-object-outline';
 import { storyLiftSpriteFrame, storyLiftFrameOrigin } from '../lib/story-lift-frame';
 
 export const STORY_IMAGE_VOCABULARY_CSS = `
-  button.story-image-word{font:inherit;line-height:inherit;color:#765307;background:transparent;border:0;padding:0;
+  button.story-image-word{font:inherit;line-height:inherit;color:#765307;border:0;padding:0;
     margin:0;vertical-align:baseline;letter-spacing:inherit;text-align:inherit;cursor:pointer;
     text-decoration:underline dotted;text-decoration-thickness:2px;text-underline-offset:.2em;
     -webkit-tap-highlight-color:transparent;}
+  /* Keep the read-along highlight while the spoken word is locked against taps. */
+  button.story-image-word:not(.story-read-current){background:transparent;}
   button.story-image-word[aria-pressed="true"]{background:#ffdf83;color:#654100;}
   button.story-image-word:focus-visible{outline:2px solid #1A2B4A;outline-offset:3px;}
-  button.story-image-word:disabled{color:inherit;cursor:default;text-decoration:none;background:transparent;}
+  button.story-image-word:disabled{color:inherit;cursor:default;text-decoration:none;}
   /* A marked word gains its accent only after the reading gate unlocks it. */
   [data-sp-vocabulary-accent="red"] button.story-image-word:not(:disabled){color:#C62828;}
   .story-image-vocabulary-layer{position:absolute;inset:0;z-index:6;pointer-events:none;overflow:visible;}
