@@ -69,7 +69,7 @@ export function studyFile(params) {
   if (!/^[a-z0-9][a-z0-9-]{0,78}$/.test(params?.slug || '') || !Array.isArray(params.asset) ||
       !params.asset.every(x => typeof x === 'string' && /^[a-zA-Z0-9_-]+(?:\.[a-z0-9]+)?$/.test(x))) return null;
   const path = params.asset.join('/');
-  if (!/^(?:index\.html|lesson\.css|[a-z0-9-]+\.js|assets\/[A-Za-z0-9_-]+\.(?:woff|webp|txt)|audio\/[a-z]+[0-9]+\.mp3)$/.test(path)) return null;
+  if (!/^(?:index\.html|lesson\.css|[a-z0-9-]+\.js|assets\/[A-Za-z0-9_-]+\.(?:woff|webp|txt)|audio\/(?:[a-z]+[0-9]+|qa[0-9]+-h[a-f0-9]{16})\.mp3)$/.test(path)) return null;
   return { path, type: mime[path.split('.').pop()] };
 }
 
