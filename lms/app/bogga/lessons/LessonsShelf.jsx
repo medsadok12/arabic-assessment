@@ -131,6 +131,7 @@ export default function LessonsShelf({ initialItems = [] }) {
       <div className={styles.wrap}>
         <nav className={styles.nav} aria-label="التنقّل">
           <a href="/bogga"><Icon name="home" size={18} /> لوحة الإدارة</a>
+          <a href="/bogga/curriculum"><Icon name="book" size={18} /> الوحدات والتدريبات</a>
           <span><Icon name="lock" size={16} /> خاص بي</span>
         </nav>
         <header className={styles.heading}>

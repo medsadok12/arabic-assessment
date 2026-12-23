@@ -53,8 +53,8 @@ export default function CurriculumReader({documents}) {
     } finally {setBusy(false);}
   }
   return <div className={styles.shell} dir="rtl" lang="ar">
-    <header className={styles.header}>
-      <Link href="/bogga" className={styles.back}>العودة إلى لوحة الإدارة</Link>
+    <header id="documents" className={styles.header}>
+      <a href="#units" className={styles.back}>العودة إلى الوحدات والتدريبات ↑</a>
       <p className={styles.kicker}>أكاديمية عارم · إدارة المنهج</p>
       <h1>المرجعية التربوية</h1>
       <p>وثيقة حيّة تتطور مع كل مرحلة معتمدة. المقترحات ليست منهجاً نهائياً.</p>

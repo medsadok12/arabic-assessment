@@ -1200,7 +1200,9 @@ export default function BoggarAdminPage() {
               {/* ── صندوق «مشهدٌ وحكاية» بعدد ما ينتظر التقييم ── */}
               <SceneInboxButton />
               <Link href="/bogga/lexicon" className="btn btn-outline btn-sm">📖 {lang === 'ar' ? 'بنك الكلمات' : 'Word Bank'}</Link>
-              <Link href="/bogga/curriculum" className="btn btn-outline btn-sm">🎓 {lang === 'ar' ? 'المرجعية التربوية' : 'Curriculum Reference'}</Link>
+              <Link href="/bogga/curriculum" prefetch={false} className="btn btn-outline btn-sm">
+                🎓 {lang === 'ar' ? 'المرجعية التربوية · الوحدات' : 'Curriculum Reference · Units'}
+              </Link>
               <Link href="/journey/manage" className="btn btn-outline btn-sm">🧭 {lang === 'ar' ? 'إدارة الرحلة التعليمية' : 'Learning Journey'}</Link>
             </div>
           </div>
