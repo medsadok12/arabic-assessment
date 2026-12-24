@@ -2,8 +2,10 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpLeft, ArrowRight, BookOpen, ChevronLeft, Files, List, LockKeyhole, Printer, Search, X } from 'lucide-react';
-import { normalizeTerm, searchCatalog, sessionNames } from '../../../lib/curriculum-units';
+import { normalizeTerm, searchCatalog, sessionLabel, sessionNames } from '../../../lib/curriculum-units';
 import s from './UnitLibrary.module.css';
+
+const unitNames = [...sessionNames, 'الخامسة', 'السادسة', 'السابعة', 'الثامنة', 'التاسعة'];
 
 function Launch({ href, children, ...props }) {
   return <a href={href} target="_blank" rel="noopener noreferrer" {...props}>{children}</a>;
@@ -37,14 +39,14 @@ function LessonContents({ selection, onClose }) {
           <div><small>{unit.title} · الدرس {l.id}</small><h2 id="lesson-title">{l.title}</h2></div>
           <button type="button" className={s.close} aria-label="إغلاق الفهرس" onClick={onClose}><X size={21}/></button>
         </header>
-        <div role="group" aria-label="حصص الدرس" className={s.tabs}>
+        <div role="group" aria-label="حصص الدرس" className={s.tabs} style={{ '--tabs': l.sessions.length }}>
           {l.sessions.map((v,i) => <button key={i} type="button" aria-pressed={index===i}
             onClick={()=>{setIndex(i); list.current.scrollTop = 0;}}>
-            <small>الحصّة {sessionNames[i]}</small>{v.title}
+            <small>الحصّة {sessionLabel(v, i)}</small>{v.title}
           </button>)}
         </div>
         {session.items.some(a=>!a.hash) &&
-          <p className={s.guide}>{session.items.some(a=>a.hash) ? 'للبنود التي لا تحمل سهمًا، ' : ''}افتح الدرس واختر الحصّة {sessionNames[index]} من «{l.id === 1 ? 'أنشطة الدرس' : 'تدريبات الدرس'}».</p>}
+          <p className={s.guide}>{session.items.some(a=>a.hash) ? 'للبنود التي لا تحمل سهمًا، ' : ''}افتح الدرس واختر الحصّة {sessionLabel(session, index)} من «{l.id === 1 ? 'أنشطة الدرس' : 'تدريبات الدرس'}».</p>}
         <ol ref={list} aria-label={session.title} className={s.items}>
           {session.items.map((a,i)=><li key={i}><Activity item={a} lesson={l}/></li>)}
         </ol>
@@ -70,7 +72,7 @@ function LessonRow({ lesson:l, open }) {
     </div>
     {l.results?.length > 0 && <ul className={s.results}>
       {l.results.map((a,i) => {
-        const label = <><small>الحصّة {sessionNames[a.session]}{a.number != null && <> · <bdi dir="ltr">{a.number}</bdi></>}</small>
+        const label = <><small>الحصّة {sessionLabel(l.sessions[a.session], a.session)}{a.number != null && <> · <bdi dir="ltr">{a.number}</bdi></>}</small>
           <span>{a.title}</span></>;
         return <li key={i}>{a.hash
           ? <Launch href={l.url + a.hash}>{label}<ArrowUpLeft size={16}/></Launch>
@@ -86,7 +88,6 @@ export default function UnitLibrary({ units, failed }) {
   const field=useRef(null);
   const visible=searchCatalog(units, query);
   const lessons=units.flatMap(u=>u.lessons);
-  const count=lessons.reduce((n,l)=>n+l.sessions.length,0);
   const clear=()=>{setQuery(''); field.current.focus();};
   return <section id="units" dir="rtl" lang="ar" className={s.shell} aria-labelledby="level-title">
     <nav className={s.nav} aria-label="مسار المنهج">
@@ -96,7 +97,7 @@ export default function UnitLibrary({ units, failed }) {
     </nav>
     <header className={s.head}>
       <div><h1 id="level-title">وحدات المستوى الأوّل</h1>
-        {lessons.length>0 && <p>{lessons.length} دروس <i/> {count} حصّة <i/> <span>خطة المستوى من 28 درسًا</span></p>}
+        {lessons.length>0 && <p>{units.length} وحدات <i/> {lessons.length} {lessons.length > 10 ? 'درسًا' : 'دروس'} <i/> <span>خطّة المستوى 28 درسًا في 80 حصّة</span></p>}
       </div>
       <div className={s.search} role="search">
         <Search size={20}/><input type="text" ref={field} value={query} onChange={e=>setQuery(e.target.value)}
@@ -111,7 +112,7 @@ export default function UnitLibrary({ units, failed }) {
       {visible.map(unit=><article key={unit.id} data-unit={unit.id} className={s.unit}>
         <Launch href={unit.url} className={s.cover} aria-label={'فتح الوحدة '+unit.title}>
           <img alt="" src={unit.cover} width="860" height="420"/>
-          <div><span>الوحدة {sessionNames[unit.id-1] || unit.id}</span>
+          <div><span>الوحدة {unitNames[unit.id-1] || unit.id}</span>
           <h2>{unit.title}</h2><strong>فتح الوحدة <ArrowUpLeft size={16}/></strong></div>
         </Launch>
         <ol className={s.lessons}>

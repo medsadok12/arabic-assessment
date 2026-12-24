@@ -9,13 +9,26 @@ export function normalizeTerm(value) {
     .replace(/[^\p{Letter}\p{Number}]+/gu, ' ').trim().toLowerCase();
 }
 
+const ordinals = [
+  'الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر',
+  'الحادي عشر','الثاني عشر','الثالث عشر','الرابع عشر','الخامس عشر','السادس عشر',
+  'السابع عشر','الثامن عشر','التاسع عشر','العشرون','الحادي والعشرون','الثاني والعشرون',
+  'الثالث والعشرون','الرابع والعشرون','الخامس والعشرون','السادس والعشرون',
+  'السابع والعشرون','الثامن والعشرون',
+].map(normalizeTerm);
+
+export function sessionLabel(session, index) {
+  return session.number ?? sessionNames[index] ?? (index + 1);
+}
+
 function validUnit(unit) {
   const safePath = path => typeof path === 'string' &&
     /^[\w-][\w/-]*(?:\.(?:pdf|html)(?:\?lesson=\d+)?)?$/.test(path);
   return /^https:\/\/[a-z0-9-]+\.glossyhill18\.chatgpt\.site\/$/.test(unit.site_url) &&
     Array.isArray(unit.lessons) && unit.lessons.length > 0 && unit.lessons.every(l =>
       Number.isInteger(l.id) && safePath(l.path) && safePath(l.sheet) &&
-      Array.isArray(l.sessions) && l.sessions.length === 4 && l.sessions.every(s =>
+      Array.isArray(l.sessions) && l.sessions.length >= 1 && l.sessions.length <= 4 && l.sessions.every(s =>
+        (s.number == null || (Number.isInteger(s.number) && s.number >= 1 && s.number <= 80)) &&
         Array.isArray(s.items) && s.items.length && s.items.every(a =>
           typeof a.title === 'string' && (a.hash === null || /^#[a-z0-9/-]+$/i.test(a.hash)))));
 }
@@ -31,7 +44,7 @@ export function readCatalog(rows) {
 export function searchCatalog(units, query) {
   const q = normalizeTerm(query);
   if (!q) return units;
-  const ordinal = ['الاول','الثاني','الثالث','الرابع','الخامس','السادس','السابع'].indexOf(q.replace(/^الدرس /, '')) + 1;
+  const ordinal = ordinals.indexOf(q.replace(/^(?:الدرس|درس) /, '')) + 1;
   const byNumber = q.match(/^(?:(?:درس|الدرس) )?(\d+)$/);
   const byLetter = q.replace(/^حرف /, '').replace(/^ال(?=.{2})/, '');
   const matches = text => normalizeTerm(text).includes(q);
