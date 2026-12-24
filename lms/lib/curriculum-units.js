@@ -1,5 +1,7 @@
 // The catalog is a directory. It never reads or writes student results.
-export const sessionNames = ['الأولى', 'الثانية', 'الثالثة', 'الرابعة'];
+// The stored key stays "sessions". Its entries describe the four parts of one lesson.
+export const partTitles = ['أستمع وأفهم', 'أتحدّث وأتفاعل', 'أميّز الحرف وأقرأ', 'أكتب وأطبّق'];
+const partOrdinals = ['الأوّل', 'الثاني', 'الثالث', 'الرابع'];
 
 export function normalizeTerm(value) {
   return String(value ?? '').normalize('NFKD')
@@ -18,7 +20,7 @@ const ordinals = [
 ].map(normalizeTerm);
 
 export function sessionLabel(session, index) {
-  return session.number ?? sessionNames[index] ?? (index + 1);
+  return partOrdinals[session.number == null ? index : session.number - 1];
 }
 
 function validUnit(unit) {
@@ -27,8 +29,9 @@ function validUnit(unit) {
   return /^https:\/\/[a-z0-9-]+\.glossyhill18\.chatgpt\.site\/$/.test(unit.site_url) &&
     Array.isArray(unit.lessons) && unit.lessons.length > 0 && unit.lessons.every(l =>
       Number.isInteger(l.id) && safePath(l.path) && safePath(l.sheet) &&
-      Array.isArray(l.sessions) && l.sessions.length >= 1 && l.sessions.length <= 4 && l.sessions.every(s =>
-        (s.number == null || (Number.isInteger(s.number) && s.number >= 1 && s.number <= 80)) &&
+      Array.isArray(l.sessions) && l.sessions.length === partTitles.length && l.sessions.every((s, index) =>
+        (s.number == null || s.number === index + 1) &&
+        normalizeTerm(s.title) === normalizeTerm(partTitles[index]) &&
         Array.isArray(s.items) && s.items.length && s.items.every(a =>
           typeof a.title === 'string' && (a.hash === null || /^#[a-z0-9/-]+$/i.test(a.hash)))));
 }
@@ -36,7 +39,10 @@ function validUnit(unit) {
 export function readCatalog(rows) {
   return (rows || []).filter(validUnit).map(({unit_no, title, site_url, restricted, cover_webp, lessons}) => ({
     id: unit_no, title, url: site_url, restricted, cover: 'data:image/webp;base64,' + cover_webp,
-    lessons: lessons.map(l => ({...l, url: site_url + l.path, paper: site_url + l.sheet})),
+    lessons: lessons.map(l => ({
+      ...l, url: site_url + l.path, paper: site_url + l.sheet,
+      sessions: l.sessions.map((part, index) => ({...part, number:index + 1, title:partTitles[index]})),
+    })),
   }));
 }
 
@@ -46,6 +52,7 @@ export function searchCatalog(units, query) {
   if (!q) return units;
   const ordinal = ordinals.indexOf(q.replace(/^(?:الدرس|درس) /, '')) + 1;
   const byNumber = q.match(/^(?:(?:درس|الدرس) )?(\d+)$/);
+  const partQuery = q.match(/^(?:الجزء|جزء) (.+)$/)?.[1];
   const byLetter = q.replace(/^حرف /, '').replace(/^ال(?=.{2})/, '');
   const matches = text => normalizeTerm(text).includes(q);
   return units.map(unit => {
@@ -54,9 +61,12 @@ export function searchCatalog(units, query) {
       const letter = normalizeTerm(l.letterName).split(' ')[0].replace(/^ال/, '');
       if (q.length === 1) return normalizeTerm(l.letter) === q ? [l] : [];
       if (byLetter === letter || matches(unit.title) || matches(l.title)) return [l];
-      const results = l.sessions.flatMap((session, index) =>
-        session.items.filter(a => matches(session.title) || matches(a.title))
-          .map(item => ({...item, session:index})));
+      const results = l.sessions.flatMap((part, index) => {
+        const showPart = matches(part.title) || partQuery === String(index + 1) ||
+          partQuery === normalizeTerm(sessionLabel(part, index));
+        return part.items.filter(a => showPart || matches(a.title))
+          .map(item => ({...item, session:index}));
+      });
       return results.length ? [{...l, results}] : [];
     });
     return {...unit, lessons};

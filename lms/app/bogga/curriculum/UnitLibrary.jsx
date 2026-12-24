@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpLeft, ArrowRight, BookOpen, ChevronLeft, Files, List, LockKeyhole, Printer, Search, X } from 'lucide-react';
-import { normalizeTerm, searchCatalog, sessionLabel, sessionNames } from '../../../lib/curriculum-units';
+import { normalizeTerm, searchCatalog, sessionLabel } from '../../../lib/curriculum-units';
 import s from './UnitLibrary.module.css';
 
-const unitNames = [...sessionNames, 'الخامسة', 'السادسة', 'السابعة', 'الثامنة', 'التاسعة'];
+const unitNames = ['الأولى', 'الثانية', 'الثالثة', 'الرابعة', 'الخامسة', 'السادسة', 'السابعة', 'الثامنة', 'التاسعة'];
 
 function Launch({ href, children, ...props }) {
   return <a href={href} target="_blank" rel="noopener noreferrer" {...props}>{children}</a>;
@@ -39,14 +39,14 @@ function LessonContents({ selection, onClose }) {
           <div><small>{unit.title} · الدرس {l.id}</small><h2 id="lesson-title">{l.title}</h2></div>
           <button type="button" className={s.close} aria-label="إغلاق الفهرس" onClick={onClose}><X size={21}/></button>
         </header>
-        <div role="group" aria-label="حصص الدرس" className={s.tabs} style={{ '--tabs': l.sessions.length }}>
+        <div role="group" aria-label="أجزاء الدرس" className={s.tabs} style={{ '--tabs': l.sessions.length }}>
           {l.sessions.map((v,i) => <button key={i} type="button" aria-pressed={index===i}
             onClick={()=>{setIndex(i); list.current.scrollTop = 0;}}>
-            <small>الحصّة {sessionLabel(v, i)}</small>{v.title}
+            <small>الجزء {sessionLabel(v, i)}</small>{v.title}
           </button>)}
         </div>
         {session.items.some(a=>!a.hash) &&
-          <p className={s.guide}>{session.items.some(a=>a.hash) ? 'للبنود التي لا تحمل سهمًا، ' : ''}افتح الدرس واختر الحصّة {sessionLabel(session, index)} من «{l.id === 1 ? 'أنشطة الدرس' : 'تدريبات الدرس'}».</p>}
+          <p className={s.guide}>{session.items.some(a=>a.hash) ? 'للبنود التي لا تحمل سهمًا، ' : ''}افتح الدرس واختر الجزء {sessionLabel(session, index)} من فهرسه.</p>}
         <ol ref={list} aria-label={session.title} className={s.items}>
           {session.items.map((a,i)=><li key={i}><Activity item={a} lesson={l}/></li>)}
         </ol>
@@ -68,11 +68,11 @@ function LessonRow({ lesson:l, open }) {
         <ArrowUpLeft size={17} className={s.out}/>
       </Launch>
       <button type="button" className={s.contents} onClick={()=>open(0)}
-        aria-label={'حصص وتدريبات '+l.title} aria-haspopup="dialog"><List size={17}/> الحصص</button>
+        aria-label={'أجزاء وتدريبات '+l.title} aria-haspopup="dialog"><List size={17}/> الأجزاء</button>
     </div>
     {l.results?.length > 0 && <ul className={s.results}>
       {l.results.map((a,i) => {
-        const label = <><small>الحصّة {sessionLabel(l.sessions[a.session], a.session)}{a.number != null && <> · <bdi dir="ltr">{a.number}</bdi></>}</small>
+        const label = <><small>الجزء {sessionLabel(l.sessions[a.session], a.session)}{a.number != null && <> · <bdi dir="ltr">{a.number}</bdi></>}</small>
           <span>{a.title}</span></>;
         return <li key={i}>{a.hash
           ? <Launch href={l.url + a.hash}>{label}<ArrowUpLeft size={16}/></Launch>
@@ -97,12 +97,12 @@ export default function UnitLibrary({ units, failed }) {
     </nav>
     <header className={s.head}>
       <div><h1 id="level-title">وحدات المستوى الأوّل</h1>
-        {lessons.length>0 && <p>{units.length} وحدات <i/> {lessons.length} {lessons.length > 10 ? 'درسًا' : 'دروس'} <i/> <span>خطّة المستوى 28 درسًا في 80 حصّة</span></p>}
+        {lessons.length>0 && <p>{units.length} وحدات <i/> {lessons.length} {lessons.length > 10 ? 'درسًا' : 'دروس'} <i/> <span>خطّة المستوى 28 درسًا، لكلّ درس أربعة أجزاء</span></p>}
       </div>
       <div className={s.search} role="search">
         <Search size={20}/><input type="text" ref={field} value={query} onChange={e=>setQuery(e.target.value)}
-          onKeyDown={e=>{if(e.key==='Escape')clear();}} aria-label="ابحث عن وحدة أو درس أو حرف أو تدريب"
-          placeholder="ابحث عن درس أو حرف أو تدريب…"/>
+          onKeyDown={e=>{if(e.key==='Escape')clear();}} aria-label="ابحث عن وحدة أو درس أو حرف أو جزء أو تدريب"
+          placeholder="ابحث عن درس أو حرف أو جزء أو تدريب…"/>
         {query && <button type="button" aria-label="مسح البحث" onClick={clear}><X size={18}/></button>}
       </div>
     </header>
@@ -121,7 +121,7 @@ export default function UnitLibrary({ units, failed }) {
         {unit.restricted && <p className={s.note}><LockKeyhole size={16}/> قد تتطلّب هذه الوحدة تسجيل الدخول إلى حساب ChatGPT المعتمد.</p>}
       </article>)}
     </div>}
-    {!failed && !normalizeTerm(query) && <p className={s.tip}><BookOpen size={17}/> اضغط على اسم الدرس لفتحه في تبويب جديد، أو اختر «الحصص» لعرض تدريباته وورقة الكتابة.</p>}
+    {!failed && !normalizeTerm(query) && <p className={s.tip}><BookOpen size={17}/> اختر «الأجزاء» لفتح أيّ تدريب أو طباعة ورقة الكتابة. يحدّد المعلّم أين يتوقّف وأين يستأنف بحسب مستوى المتعلّمين وعددهم وتقدّمهم.</p>}
     {selection && <LessonContents selection={selection} onClose={()=>setSelection(null)}/>}
   </section>;
 }

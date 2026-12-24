@@ -14,6 +14,7 @@ import { readFileSync } from 'node:fs';
 import { resolve, join } from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { runInNewContext } from 'node:vm';
+import { normalizeTerm, partTitles } from '../lib/curriculum-units.js';
 
 const [root, receipt, cover] = process.argv.slice(2);
 assert(root && receipt, 'Expected the approved unit checkout and release receipt');
@@ -37,28 +38,71 @@ const git = (...args) => execFileSync('git',['-C',root,...args],{encoding:'utf8'
 assert.equal(git('rev-parse','HEAD'),commit);
 assert.equal(git('status','--porcelain','--',config.static.directory),'');
 const dir = resolve(root,config.static.directory);
-const path='lesson'+id+'/', sheet=path+'writing'+id+'.pdf';
-assert(read(join(dir,'index.html')).includes('href="'+path+'"'), 'Lesson not merged on unit home');
-assert(read(join(dir,path,'index.html')).includes('src="plan.js"'));
-assert.equal(readFileSync(join(dir,sheet)).subarray(0,5).toString(),'%PDF-');
-const source=read(join(dir,path,'plan.js'));
-const {activities,chapters}=JSON.parse(runInNewContext(source+'\n;JSON.stringify({activities,chapters})',{}, {timeout:1000}));
-assert(chapters.length>0 && chapters.length<=4);
-const sessions=chapters.map((label,i)=>{
-  const rows=activities.filter(x=>x.s===i+1);
-  assert(rows.length);
-  const number=Number(rows[0].path.match(/\/s([0-9]+)\//)?.[1]);
-  assert(Number.isInteger(number) && number>0 && number<=80);
-  const items=rows.map(({title,path:hash,local},n)=>{
+const home = read(join(dir,'index.html'));
+const fromPlan = (scripts, expression) => {
+  const source=scripts.map(f => read(join(dir,f))).join('\n;');
+  return JSON.parse(runInNewContext(source+'\n;JSON.stringify('+expression+')',{}, {timeout:1000}));
+};
+
+// The first two units use different renderers. Their verified directory is
+// versioned with the release, outside the static site. Never read a trial export.
+let path='lesson'+id+'/', sheet=path+'writing'+id+'.pdf';
+let parts;
+assert(id<=4 ? unit===1 : id<=7 ? unit===2 : unit>=3);
+if(unit<=2) {
+  assert.equal(git('status','--porcelain','--','approved-parts.json'),'');
+  const entries=JSON.parse(git('show','HEAD:approved-parts.json'));
+  assert.deepEqual(entries.map(row=>row.id),unit===1?[1,2,3,4]:[5,6,7]);
+  const entry=entries.find(row=>row.id===id);
+  assert(entry && entry.letter===letter && normalizeTerm(entry.title)===normalizeTerm(title));
+  assert.equal(normalizeTerm(entry.letterName),normalizeTerm(letterName));
+  ({path,sheet,sessions:parts}=entry);
+  if(unit===1){
+    assert.equal(path,['greetings/','introductions/','lesson.html?lesson=3','lesson.html?lesson=4'][id-1]);
+    assert(/^[\w/-]+\.pdf$/.test(sheet) && !sheet.startsWith('/'));
+  } else {
+    assert.equal(path,'lesson'+id+'/');
+    assert.equal(sheet,path+['dal','taa','kaf'][id-5]+'-paper.html');
+    assert(home.includes('src="unit.js"') && home.includes('src="content.js"'));
+    assert(read(join(dir,'unit.js')).includes("'./lesson' + item.id + '/'"));
+    assert(new RegExp('"id"\\s*:\\s*'+id+'\\s*,').test(read(join(dir,'content.js'))));
+    const actual=fromPlan(['recordings.js',path+'plan.js',path+'curriculum.js'],
+      'exercises.map(list=>list.map(({number,title,steps})=>({number,title,hash:steps[0].path})))');
+    assert.deepEqual(parts.map(s=>s.items),actual,'Directory differs from published exercises');
+  }
+} else {
+  assert(read(join(dir,path,'index.html')).includes('src="plan.js"'));
+  const {activities,chapters}=fromPlan([path+'plan.js'],'{activities,chapters}');
+  parts=chapters.map((label,i)=>({
+    number:i+1,title:label,
+    items:activities.filter(a=>a.s===i+1).map(a=>({number:a.local,title:a.title,hash:a.path})),
+  }));
+  assert.equal(parts.flatMap(s=>s.items).length,activities.length);
+}
+if(unit!==2)assert(home.includes('href="'+path+'"'), 'Lesson not merged on unit home');
+const screen=path.endsWith('/') ? path+'index.html' : path.split('?')[0];
+assert(read(join(dir,screen)).includes('<html'));
+if(sheet.endsWith('.pdf')) assert.equal(readFileSync(join(dir,sheet)).subarray(0,5).toString(),'%PDF-');
+else assert(read(join(dir,sheet)).includes('<html'));
+
+assert.equal(parts.length,partTitles.length,'Expected four learning parts');
+const sessions=parts.map((part,i)=>{
+  const number=i+1;
+  assert.equal(part.number ?? number,number);
+  assert.equal(normalizeTerm(part.title),normalizeTerm(partTitles[i]),'Wrong part title or order');
+  assert(Array.isArray(part.items) && part.items.length>0);
+  const items=part.items.map(({title,hash,number:local},n)=>{
     assert.equal(local,n+1);
-    assert.equal(hash,'#'+id+'/s'+number+'/t'+local);
-    assert(title.trim());
+    assert(typeof title==='string' && title.trim());
+    if(unit===1)assert.equal(hash,'#p'+number+'-t'+local);
+    else if(unit===2)assert(new RegExp('^#'+id+'/[ps]'+number+'/[a-zA-Z0-9-]+$').test(hash));
+    else assert.equal(hash,'#'+id+'/s'+number+'/t'+local);
     return {number:local,title,hash};
   });
-  return {number,title:label,items};
+  return {number,title:partTitles[i],items};
 });
-assert.equal(new Set(sessions.map(x=>x.number)).size,sessions.length);
-assert.equal(sessions.flatMap(s=>s.items).length,activities.length);
+const hashes=sessions.flatMap(s=>s.items.map(a=>a.hash));
+assert.equal(new Set(hashes).size,hashes.length,'Duplicate activity link');
 const lesson={id,path,sheet,title,letter,letterName,sessions};
 const quote=x=>"'"+x.replaceAll("'","''")+"'";
 const img=cover ? readFileSync(cover) : null;
