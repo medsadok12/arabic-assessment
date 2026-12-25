@@ -2,9 +2,25 @@
 
 آخر تحديث في 25 ديسمبر 2026 بتوقيت قطر. يتعلّم الطفل ذاتيًا من الصفر بالصورة والصوت والفعل، دون اشتراط حضور معلّم أو قراءة تعليمات. تظلّ أهداف المعلّم الـ343 ومراجعها للإدارة. تعمل «رحلتي» داخل الأكاديمية، وتُراجع وحدة الباء في صفحة منفصلة متاحة لمن لديه الرابط.
 
+## دمج «أعبّر عن حاجتي» وحرف الخاء • 25 ديسمبر 2026
+
+تضمّ [الوحدة الثامنة](https://arem-health.glossyhill18.chatgpt.site/) الطاء و[الخاء](https://arem-health.glossyhill18.chatgpt.site/lesson24/). يضمّ [فهرس الإدارة](https://www.aarem.net/bogga/curriculum#units) 8 وحدات و24 درسًا و96 جزءًا و1056 تدريبًا.
+
+| الجزء | التدريبات | الجولات |
+|---|---|---|
+| [أستمع وأفهم](https://arem-health.glossyhill18.chatgpt.site/lesson24/#24/s1/t1) | 8 | 20 |
+| [أتحدّث وأتفاعل](https://arem-health.glossyhill18.chatgpt.site/lesson24/#24/s2/t1) | 10 | 25 |
+| [أميّز الحرف وأقرأ](https://arem-health.glossyhill18.chatgpt.site/lesson24/#24/s3/t1) | 16 | 58 |
+| [أكتب وأطبّق](https://arem-health.glossyhill18.chatgpt.site/lesson24/#24/s4/t1) | 12 | 27 |
+| المجموع | 46 | 130 |
+
+تضاف 8 مهمّات في [استراحة اللعب](https://arem-health.glossyhill18.chatgpt.site/lesson24/try.html). روجعت وجهات 493 إحالة وطوبقت 107 صفحات في 9 وثائق عند نقلها إلى مسار الوحدة. يقرأ المعلّم نصوص السماع من [الدليل](https://arem-health.glossyhill18.chatgpt.site/lesson24/guide24.pdf) بعيدًا عن شاشة الطفل. بقيت التسجيلات مؤجّلة.
+
+اختُبر البحث بعناوين التدريبات الـ46 ومساراتها ورابط كرّاسة الكتابة. تبقى المعاينة بحساب إداري والطباعة الورقيّة والتطبيق مع الأطفال والاختبار على هاتف ولوح فعليّين.
+
 ## دمج «أحدّد موضع الألم» وحرف الطاء • 25 ديسمبر 2026
 
-تبدأ [الوحدة الثامنة](https://arem-health.glossyhill18.chatgpt.site/) بدرس [الطاء](https://arem-health.glossyhill18.chatgpt.site/lesson23/). يضمّ [فهرس الإدارة](https://www.aarem.net/bogga/curriculum#units) 8 وحدات و23 درسًا و92 جزءًا و1010 تدريبات. يفتح اسم الجزء أوّل تدريب فيه.
+تبدأ [الوحدة الثامنة](https://arem-health.glossyhill18.chatgpt.site/) بدرس [الطاء](https://arem-health.glossyhill18.chatgpt.site/lesson23/). ضمّ [فهرس الإدارة](https://www.aarem.net/bogga/curriculum#units) حينها 8 وحدات و23 درسًا و92 جزءًا و1010 تدريبات. يفتح اسم الجزء أوّل تدريب فيه.
 
 | الجزء | التدريبات | الجولات |
 |---|---|---|
