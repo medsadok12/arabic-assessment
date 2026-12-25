@@ -57,6 +57,13 @@
 - يميّز الحاء من الجيم سمعيًّا وبصريًّا. يقرأ [حَلِيب](https://arem-food-drinks.glossyhill18.chatgpt.site/lesson15/#15/s3/t15) قبل ظهور الصورة. تُلاحظ القراءة والفهم كلٌّ على حدة. في «حُوت» نفصل بعد الواو، وفي «حَلِيب» تتّصل الحروف الأربعة.
 - يكتب اسم الشراب على البطاقة ثم يحجبها. يرتّب صورتَي التمر والجبن قبل [الإملاء](https://arem-food-drinks.glossyhill18.chatgpt.site/lesson15/#15/s4/t11). تُفحص المحاولة قبل كشف المثال. ص 4 في [الكتابة](https://arem-food-drinks.glossyhill18.chatgpt.site/lesson15/writing15.pdf#page=4) تقابل [ص 17 في كرّاسة المتعلّم](https://arem-food-drinks.glossyhill18.chatgpt.site/lesson15/book15.pdf#page=17).
 
+### أعرض الطعام في الدرس السادس عشر • 25 ديسمبر 2026
+
+- يميّز الطفل [قَلْب وكَلْب بالسماع](https://arem-food-drinks.glossyhill18.chatgpt.site/lesson16/#16/s3/t1) قبل كشف الرسم، ويقارن الحركات القصيرة بمدودها في [ثلاثة أزواج](https://arem-food-drinks.glossyhill18.chatgpt.site/lesson16/#16/s3/t2).
+- يقرأ [دَقِيق وقَلْب وكَلْب](https://arem-food-drinks.glossyhill18.chatgpt.site/lesson16/#16/s3/t14) قبل ظهور الصور. يسجّل المعلّم القراءة والفهم كلًّا على حدة. في [حَمَلَ رَامِي دَقِيقًا](https://arem-food-drinks.glossyhill18.chatgpt.site/lesson16/#16/s3/t16) يسأل عمّا حمله رامي بعد قراءة الجملة.
+- يلاحظ [القافين في دَقِيق](https://arem-food-drinks.glossyhill18.chatgpt.site/lesson16/#16/s3/t11). الأولى في وسط الكلمة، وتُرسم «قـ» لأنّ الدال لا تتّصل بما بعدها. الأخيرة «ـق» تتّصل بالياء. يراجع نقطتَي كلّ قاف فوقها ونقطتَي الياء تحتها.
+- تقابل [كرّاسة الكتابة](https://arem-food-drinks.glossyhill18.chatgpt.site/lesson16/writing16.pdf) الصفحات 14–17 من [كرّاسة المتعلّم](https://arem-food-drinks.glossyhill18.chatgpt.site/lesson16/book16.pdf#page=14). يكتب الطفل «تَمْر» و«حَلِيب» في [قائمته](https://arem-food-drinks.glossyhill18.chatgpt.site/lesson16/#16/s4/t8) ويحجبها. يرتّب صورتَي الجبن والخبز بالسماع ثمّ يكتب «دَقِيق» [إملاءً](https://arem-food-drinks.glossyhill18.chatgpt.site/lesson16/#16/s4/t10). تُسجَّل كتابة القائمة والإملاء في سطرين منفصلين من [بطاقة الملاحظة](https://arem-food-drinks.glossyhill18.chatgpt.site/lesson16/observe16.pdf).
+
 ## الحروف أولًا، ثم الحركات القصيرة — 14 ديسمبر 2026
 
 1. **جولة تعرّف على الحروف الثمانية والعشرين.** نبدأ بالباء ونقدّم حرفًا جديدًا واحدًا على الأكثر في الجلسة. يسمع الطفل اسمه وصوته في كلمات مألوفة، ويميّز شكله ونقاطه واتصاله ويجرّب كتابته. نراجع مواضع الالتباس، ونختصر ما يعرفه الطفل. لا نطلب منه قراءة مقطع مشكول أو المقارنة بين الحركات.
