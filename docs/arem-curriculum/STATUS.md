@@ -2,9 +2,25 @@
 
 آخر تحديث في 25 ديسمبر 2026 بتوقيت قطر. يتعلّم الطفل ذاتيًا من الصفر بالصورة والصوت والفعل، دون اشتراط حضور معلّم أو قراءة تعليمات. تظلّ أهداف المعلّم الـ343 ومراجعها للإدارة. تعمل «رحلتي» داخل الأكاديمية، وتُراجع وحدة الباء في صفحة منفصلة متاحة لمن لديه الرابط.
 
+## دمج «أرحّب وأودّع» وحرف الغين • 25 ديسمبر 2026
+
+تضمّ [الوحدة التاسعة](https://arem-visits.glossyhill18.chatgpt.site/) [درس الظاء](https://arem-visits.glossyhill18.chatgpt.site/lesson26/) و[درس الضاد](https://arem-visits.glossyhill18.chatgpt.site/lesson27/) و[درس الغين](https://arem-visits.glossyhill18.chatgpt.site/lesson28/). فيها 138 تدريبًا و405 جولات ضمن الأجزاء الأربعة للدروس الثلاثة. يضمّ [فهرس الإدارة](https://www.aarem.net/bogga/curriculum#units) 9 وحدات و28 درسًا و112 جزءًا و1240 تدريبًا.
+
+### الدرس 28
+
+| الجزء | التدريبات | الجولات |
+|---|---|---|
+| [أستمع وأفهم](https://arem-visits.glossyhill18.chatgpt.site/lesson28/#28/s1/t1) | 8 | 20 |
+| [أتحدّث وأتفاعل](https://arem-visits.glossyhill18.chatgpt.site/lesson28/#28/s2/t1) | 10 | 25 |
+| [أميّز الحرف وأقرأ](https://arem-visits.glossyhill18.chatgpt.site/lesson28/#28/s3/t1) | 16 | 59 |
+| [أكتب وأطبّق](https://arem-visits.glossyhill18.chatgpt.site/lesson28/#28/s4/t1) | 12 | 34 |
+| المجموع | 46 | 138 |
+
+تضاف 8 مهمّات في [أجرّب ما تعلّمت](https://arem-visits.glossyhill18.chatgpt.site/lesson28/try.html). تتوزّع الوثائق التسع على 111 صفحة وفيها 500 إحالة. تُبيّن [خريطة الربط](https://arem-visits.glossyhill18.chatgpt.site/lesson28/map28.pdf) موضع كلّ تدريب في الكرّاسة والدليل. يقرأ المعلّم الحوار في ص 2 ونصوص الجولات من ص 25 في [الدليل](https://arem-visits.glossyhill18.chatgpt.site/lesson28/guide28.pdf) بعيدًا عن نظر الطفل.
+
 ## دمج «أدعو ضيفًا وأحدّد الموعد» وحرف الضاد • 25 ديسمبر 2026
 
-تضمّ [الوحدة التاسعة](https://arem-visits.glossyhill18.chatgpt.site/) [درس الظاء](https://arem-visits.glossyhill18.chatgpt.site/lesson26/) و[درس الضاد](https://arem-visits.glossyhill18.chatgpt.site/lesson27/). فيها 92 تدريبًا و267 جولة في الأجزاء الأربعة للدرسين. يضمّ [فهرس الإدارة](https://www.aarem.net/bogga/curriculum#units) 9 وحدات و27 درسًا و108 أجزاء و1194 تدريبًا.
+ضمّت [الوحدة التاسعة](https://arem-visits.glossyhill18.chatgpt.site/) عند اعتماد الضاد [درس الظاء](https://arem-visits.glossyhill18.chatgpt.site/lesson26/) و[درس الضاد](https://arem-visits.glossyhill18.chatgpt.site/lesson27/). كان فيها 92 تدريبًا و267 جولة في الأجزاء الأربعة للدرسين. ضمّ [فهرس الإدارة](https://www.aarem.net/bogga/curriculum#units) حينها 9 وحدات و27 درسًا و108 أجزاء و1194 تدريبًا.
 
 | الجزء | التدريبات | الجولات |
 |---|---|---|
