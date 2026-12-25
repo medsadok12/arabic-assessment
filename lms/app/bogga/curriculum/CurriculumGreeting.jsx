@@ -164,11 +164,13 @@ export default function CurriculumGreeting() {
 
   const label = muted ? 'سماع تحيّة بلال' : 'كتم صوت التحيّة';
   return (
-    <div hidden={!visible} className={s.greeting}>
-      <canvas ref={canvas} role="img" aria-label="بلال يلوّح بيده ويحيّيك" />
-      {!finished && <button type="button" aria-label={label} title={label} onClick={() => speaker.current?.()}>
-        {muted ? <VolumeX aria-hidden="true" size={19} /> : <Volume2 aria-hidden="true" size={19} />}
-      </button>}
+    <div hidden={!visible} className={s.greeting} data-finished={finished}>
+      <div className={s.figure}>
+        <canvas ref={canvas} role="img" aria-label="بلال يلوّح بيده ويحيّيك" />
+        {!finished && <button type="button" aria-label={label} title={label} onClick={() => speaker.current?.()}>
+          {muted ? <VolumeX aria-hidden="true" size={19} /> : <Volume2 aria-hidden="true" size={19} />}
+        </button>}
+      </div>
     </div>
   );
 }
