@@ -1,0 +1,38 @@
+.greeting {
+  position: fixed;
+  z-index: 40;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: min(410px, 46vh, 80vw);
+  width: min(410px, 46svh, 80vw);
+  pointer-events: none;
+  user-select: none;
+}
+.greeting canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+  filter: drop-shadow(0 5px 9px rgb(23 45 78 / 18%));
+  -webkit-mask-image: linear-gradient(black 96%, transparent);
+  mask-image: linear-gradient(black 96%, transparent);
+}
+.greeting button {
+  pointer-events: auto;
+  position: absolute;
+  inset-inline-end: 9%;
+  bottom: 4%;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 1px solid #d7e0e6;
+  border-radius: 50%;
+  color: #172d4e;
+  background: white;
+  box-shadow: 0 2px 8px rgb(23 45 78 / 12%);
+  cursor: pointer;
+}
+.greeting button:focus-visible { outline: 3px solid #553abc; outline-offset: 3px; }
+@media print { .greeting { display: none; } }

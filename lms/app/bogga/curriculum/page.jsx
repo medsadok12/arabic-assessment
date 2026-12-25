@@ -3,6 +3,7 @@ import { createClient } from '../../../lib/supabase-server';
 import { isAdmin, isSuspended } from '../../../lib/auth-role';
 import documents from '../../../content/arem-curriculum.json';
 import CurriculumReader from './CurriculumReader';
+import CurriculumGreeting from './CurriculumGreeting';
 import UnitLibrary from './UnitLibrary';
 import { createAdminClient } from '../../../lib/supabase-admin';
 import { readCatalog } from '../../../lib/curriculum-units';
@@ -31,6 +32,7 @@ export default async function CurriculumPage() {
   }
   return (
     <main>
+      {units.length > 0 && <CurriculumGreeting />}
       <UnitLibrary units={units} failed={!units.length} />
       <CurriculumReader documents={documents} />
     </main>
