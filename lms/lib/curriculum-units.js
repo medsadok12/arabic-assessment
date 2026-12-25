@@ -3,11 +3,17 @@
 export const partTitles = ['أستمع وأفهم', 'أتحدّث وأتفاعل', 'أميّز الحرف وأقرأ', 'أكتب وأطبّق'];
 const partOrdinals = ['الأوّل', 'الثاني', 'الثالث', 'الرابع'];
 
+// Standardize presentation and search without rewriting IDs or link destinations.
+export function displayDigits(value) {
+  if (typeof value !== 'string') return value;
+  return value.replace(/[\u0660-\u0669\u06f0-\u06f9]/g, digit =>
+    String(digit.charCodeAt(0) - (digit < '\u06f0' ? 0x0660 : 0x06f0)));
+}
+
 export function normalizeTerm(value) {
-  return String(value ?? '').normalize('NFKD')
+  return displayDigits(String(value ?? '')).normalize('NFKD')
     .replace(/[\u0640\u064B-\u065F\u0670]/g, '')
     .replace(/ى/g, 'ي')
-    .replace(/[٠-٩]/g, n => String(n.charCodeAt(0) - 1632))
     .replace(/[^\p{Letter}\p{Number}]+/gu, ' ').trim().toLowerCase();
 }
 
@@ -38,10 +44,17 @@ function validUnit(unit) {
 
 export function readCatalog(rows) {
   return (rows || []).filter(validUnit).map(({unit_no, title, site_url, restricted, cover_webp, lessons}) => ({
-    id: unit_no, title, url: site_url, restricted, cover: 'data:image/webp;base64,' + cover_webp,
+    id: unit_no, title: displayDigits(title), url: site_url, restricted, cover: 'data:image/webp;base64,' + cover_webp,
     lessons: lessons.map(l => ({
-      ...l, url: site_url + l.path, paper: site_url + l.sheet,
-      sessions: l.sessions.map((part, index) => ({...part, number:index + 1, title:partTitles[index]})),
+      ...l, title: displayDigits(l.title), letterName: displayDigits(l.letterName),
+      url: site_url + l.path, paper: site_url + l.sheet,
+      sessions: l.sessions.map((part, index) => ({
+        ...part, number: index + 1, title: partTitles[index],
+        items: part.items.map(item => ({
+          ...item, title: displayDigits(item.title),
+          ...(typeof item.number === 'string' ? {number: displayDigits(item.number)} : {}),
+        })),
+      })),
     })),
   }));
 }

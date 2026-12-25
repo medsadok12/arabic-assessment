@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import { ArrowUpLeft, ArrowRight, BookOpen, ChevronLeft, Files, List, LockKeyhole, Printer, Search, X } from 'lucide-react';
-import { normalizeTerm, searchCatalog, sessionLabel } from '../../../lib/curriculum-units';
+import { displayDigits, normalizeTerm, searchCatalog, sessionLabel } from '../../../lib/curriculum-units';
 import s from './UnitLibrary.module.css';
 
 const unitNames = ['الأولى', 'الثانية', 'الثالثة', 'الرابعة', 'الخامسة', 'السادسة', 'السابعة', 'الثامنة', 'التاسعة'];
@@ -100,7 +100,7 @@ export default function UnitLibrary({ units, failed }) {
         {lessons.length>0 && <p>{units.length} وحدات <i/> {lessons.length} {lessons.length > 10 ? 'درسًا' : 'دروس'} <i/> <span>خطّة المستوى 28 درسًا، لكلّ درس أربعة أجزاء</span></p>}
       </div>
       <div className={s.search} role="search">
-        <Search size={20}/><input type="text" ref={field} value={query} onChange={e=>setQuery(e.target.value)}
+        <Search size={20}/><input type="text" ref={field} value={query} onChange={e=>setQuery(displayDigits(e.target.value))}
           onKeyDown={e=>{if(e.key==='Escape')clear();}} aria-label="ابحث عن وحدة أو درس أو حرف أو جزء أو تدريب"
           placeholder="ابحث عن درس أو حرف أو جزء أو تدريب…"/>
         {query && <button type="button" aria-label="مسح البحث" onClick={clear}><X size={18}/></button>}

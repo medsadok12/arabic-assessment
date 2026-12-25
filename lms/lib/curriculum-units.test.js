@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { normalizeTerm, readCatalog, searchCatalog, sessionLabel } from './curriculum-units';
+import { displayDigits, normalizeTerm, readCatalog, searchCatalog, sessionLabel } from './curriculum-units';
 
 const labels=['أستمع وأفهم','أتحدّث وأتفاعل','أميّز الحرف وأقرأ','أكتب وأطبّق'];
 const names=['الأوّل','الثاني','الثالث','الرابع'];
@@ -15,12 +15,30 @@ const source = {
 const units=readCatalog([source]);
 describe('فهرس الوحدات الإداري',()=>{
   it('يعرض رقم الدرس والحرف المستهدف والعنوان مع التشكيل وبدونه',()=>{
-    for (const q of ['5','٥','الدرس 5','الدرس الخامس','د','حرف الدال','أُسَمِّي الأماكن','محيطي']) {
+    for (const q of ['5','\u0665','الدرس 5','الدرس الخامس','د','حرف الدال','أُسَمِّي الأماكن','محيطي']) {
       expect(searchCatalog(units,q)[0].lessons[0].id).toBe(5);
     }
     expect(searchCatalog(units,'ب')).toEqual([]);
     expect(normalizeTerm('الْـــكَلِمَة')).toBe('الكلمة');
     expect(searchCatalog(units,'')).toEqual(units);
+  });
+  it('يوحّد الأرقام من دون المساس بقيمها أو تغيير الروابط أو المصدر',()=>{
+    expect(displayDigits('\u0660\u0661\u0662\u0663\u0664\u0665\u0666\u0667\u0668\u0669 \u06f0\u06f1\u06f2\u06f3\u06f4\u06f5\u06f6\u06f7\u06f8\u06f9')).toBe('0123456789 0123456789');
+    expect(displayDigits(12)).toBe(12);
+    const data=structuredClone(source);
+    data.title='الوحدة \u0662';
+    data.lessons[0].title='الدرس \u06f5';
+    const item=data.lessons[0].sessions[2].items[0];
+    item.number='\u0661\u0662';
+    item.title='بطاقة \u0663';
+    const [unit]=readCatalog([data]);
+    expect(unit.title).toBe('الوحدة 2');
+    expect(unit.lessons[0].title).toBe('الدرس 5');
+    expect(unit.lessons[0].sessions[2].items[0]).toEqual({number:'12',title:'بطاقة 3',hash:'#5/s3/link'});
+    for (const q of ['بطاقة \u0663','بطاقة \u06f3','بطاقة 3']) {
+      expect(searchCatalog([unit],q)[0].lessons[0].results[0].number).toBe('12');
+    }
+    expect(item.title).toBe('بطاقة \u0663');
   });
   it('يبقي رقم الجزء ومسار النشاط بعد التصفية',()=>{
     const match=searchCatalog(units,'الكلمة والصورة')[0].lessons[0];
@@ -47,7 +65,7 @@ describe('أجزاء الدرس المرنة', () => {
   const catalog=readCatalog([source,unit]);
   it('يعرض أربعة أجزاء بالترتيب نفسه في كلّ درس ويبحث عن الدرس المعتمد فقط', () => {
     expect(catalog.map(u=>u.id)).toEqual([2,3]);
-    for (const q of ['٨','الدرس الثامن','حرف الفاء','ف','من هذا','أسرتي وبيتي']) {
+    for (const q of ['\u0668','الدرس الثامن','حرف الفاء','ف','من هذا','أسرتي وبيتي']) {
       expect(searchCatalog(catalog,q)[0].lessons[0].id).toBe(8);
     }
     expect(searchCatalog(catalog,'الدرس التاسع')).toEqual([]);
@@ -60,7 +78,7 @@ describe('أجزاء الدرس المرنة', () => {
     expect(catalog[1].lessons[0].paper).toBe(source.site_url+'lesson8/writing8.pdf');
   });
   it('يبحث عن الجزء بعنوانه أو ترتيبه دون الخلط برقم الدرس', () => {
-    for (const q of ['الجزء الثالث','الجزء ٣','جزء 3','أُمَيِّزُ الْحَرْفَ وَأَقْرَأُ']) {
+    for (const q of ['الجزء الثالث','الجزء \u0663','جزء 3','أُمَيِّزُ الْحَرْفَ وَأَقْرَأُ']) {
       const results=searchCatalog(catalog,q);
       expect(results.map(u=>u.lessons[0].results.map(a=>a.hash))).toEqual([['#5/s3/link'],['#8/s3/t1']]);
     }
