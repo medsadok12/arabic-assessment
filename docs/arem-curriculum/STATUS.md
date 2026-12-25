@@ -2,6 +2,20 @@
 
 آخر تحديث في 25 ديسمبر 2026 بتوقيت قطر. يتعلّم الطفل ذاتيًا من الصفر بالصورة والصوت والفعل، دون اشتراط حضور معلّم أو قراءة تعليمات. تظلّ أهداف المعلّم الـ343 ومراجعها للإدارة. تعمل «رحلتي» داخل الأكاديمية، وتُراجع وحدة الباء في صفحة منفصلة متاحة لمن لديه الرابط.
 
+## دمج «أفهم الدعوة وأحدّد مكانها» وحرف الظاء • 25 ديسمبر 2026
+
+تضمّ [الوحدة التاسعة](https://arem-visits.glossyhill18.chatgpt.site/) [الدرس 26](https://arem-visits.glossyhill18.chatgpt.site/lesson26/). يضمّ [فهرس الإدارة](https://www.aarem.net/bogga/curriculum#units) الآن 9 وحدات و26 درسًا و104 أجزاء و1148 تدريبًا.
+
+| الجزء | التدريبات | الجولات |
+|---|---|---|
+| [أستمع وأفهم](https://arem-visits.glossyhill18.chatgpt.site/lesson26/#26/s1/t1) | 8 | 20 |
+| [أتحدّث وأتفاعل](https://arem-visits.glossyhill18.chatgpt.site/lesson26/#26/s2/t1) | 10 | 25 |
+| [أميّز الحرف وأقرأ](https://arem-visits.glossyhill18.chatgpt.site/lesson26/#26/s3/t1) | 16 | 58 |
+| [أكتب وأطبّق](https://arem-visits.glossyhill18.chatgpt.site/lesson26/#26/s4/t1) | 12 | 29 |
+| المجموع | 46 | 132 |
+
+تضاف 8 مهمّات في [أجرّب ما تعلّمت](https://arem-visits.glossyhill18.chatgpt.site/lesson26/try.html). طابقت صفحات الوثائق التسع وعددها 107 صفحات النسخة المراجعة. فُحصت 495 إحالة بعد تحويل الروابط إلى مسار الوحدة. فُتحت الأجزاء الأربعة من الفهرس وجُرّب الرجوع إلى الوحدة. جرى التحقّق من توافق بيانات الفهرس مع التدريبات ومن البحث بعناوينها. يقرأ المعلّم حوارَي ص 2 ونصوص الجولات من ص 25 في [الدليل](https://arem-visits.glossyhill18.chatgpt.site/lesson26/guide26.pdf).
+
 ## دمج «أطمئنّ وأطلب المساعدة» وحرف الذال • 25 ديسمبر 2026
 
 تضمّ [الوحدة الثامنة](https://arem-health.glossyhill18.chatgpt.site/) دروس الطاء والخاء و[الذال](https://arem-health.glossyhill18.chatgpt.site/lesson25/). يضمّ [فهرس الإدارة](https://www.aarem.net/bogga/curriculum#units) 8 وحدات و25 درسًا و100 جزء و1102 تدريبًا.
