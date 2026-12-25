@@ -2,9 +2,23 @@
 
 آخر تحديث في 25 ديسمبر 2026 بتوقيت قطر. يتعلّم الطفل ذاتيًا من الصفر بالصورة والصوت والفعل، دون اشتراط حضور معلّم أو قراءة تعليمات. تظلّ أهداف المعلّم الـ343 ومراجعها للإدارة. تعمل «رحلتي» داخل الأكاديمية، وتُراجع وحدة الباء في صفحة منفصلة متاحة لمن لديه الرابط.
 
+## دمج «أدعو ضيفًا وأحدّد الموعد» وحرف الضاد • 25 ديسمبر 2026
+
+تضمّ [الوحدة التاسعة](https://arem-visits.glossyhill18.chatgpt.site/) [درس الظاء](https://arem-visits.glossyhill18.chatgpt.site/lesson26/) و[درس الضاد](https://arem-visits.glossyhill18.chatgpt.site/lesson27/). فيها 92 تدريبًا و267 جولة في الأجزاء الأربعة للدرسين. يضمّ [فهرس الإدارة](https://www.aarem.net/bogga/curriculum#units) 9 وحدات و27 درسًا و108 أجزاء و1194 تدريبًا.
+
+| الجزء | التدريبات | الجولات |
+|---|---|---|
+| [أستمع وأفهم](https://arem-visits.glossyhill18.chatgpt.site/lesson27/#27/s1/t1) | 8 | 20 |
+| [أتحدّث وأتفاعل](https://arem-visits.glossyhill18.chatgpt.site/lesson27/#27/s2/t1) | 10 | 25 |
+| [أميّز الحرف وأقرأ](https://arem-visits.glossyhill18.chatgpt.site/lesson27/#27/s3/t1) | 16 | 58 |
+| [أكتب وأطبّق](https://arem-visits.glossyhill18.chatgpt.site/lesson27/#27/s4/t1) | 12 | 32 |
+| المجموع | 46 | 135 |
+
+تضاف 8 مهمّات في [أجرّب ما تعلّمت](https://arem-visits.glossyhill18.chatgpt.site/lesson27/try.html). تتوزّع الوثائق التسع على 108 صفحات وفيها 498 إحالة. تُبيّن [خريطة الربط](https://arem-visits.glossyhill18.chatgpt.site/lesson27/map27.pdf) موضع كلّ تدريب في الكرّاسة والدليل. يقرأ المعلّم الحوارين من ص 2 ونصوص الجولات من ص 25 في [الدليل](https://arem-visits.glossyhill18.chatgpt.site/lesson27/guide27.pdf) بعيدًا عن نظر الطفل.
+
 ## دمج «أفهم الدعوة وأحدّد مكانها» وحرف الظاء • 25 ديسمبر 2026
 
-تضمّ [الوحدة التاسعة](https://arem-visits.glossyhill18.chatgpt.site/) [الدرس 26](https://arem-visits.glossyhill18.chatgpt.site/lesson26/). يضمّ [فهرس الإدارة](https://www.aarem.net/bogga/curriculum#units) الآن 9 وحدات و26 درسًا و104 أجزاء و1148 تدريبًا.
+ضمّت [الوحدة التاسعة](https://arem-visits.glossyhill18.chatgpt.site/) عند افتتاحها [الدرس 26](https://arem-visits.glossyhill18.chatgpt.site/lesson26/). ضمّ [فهرس الإدارة](https://www.aarem.net/bogga/curriculum#units) حينها 9 وحدات و26 درسًا و104 أجزاء و1148 تدريبًا.
 
 | الجزء | التدريبات | الجولات |
 |---|---|---|
