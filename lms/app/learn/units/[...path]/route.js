@@ -1,0 +1,57 @@
+import { unitReturnPath } from '../../../../lib/unit-return';
+import { createHash } from 'node:crypto';
+import { createAdminClient } from '../../../../lib/supabase-admin';
+import { getUnitAccess } from '../../../../lib/unit-access';
+import { resolveUnitResource, unitHeaders, unitResponse } from '../../../../lib/unit-resource';
+import manifest from '../../../../content/level-one.json';
+
+export const dynamic = 'force-dynamic';
+export const runtime = 'nodejs';
+
+// Cache immutable bytes by digest only, never session data or an authorization decision.
+const cache = new Map();
+const limit = 16 * 1024 * 1024;
+let total = 0;
+async function getBytes(id) {
+  if (cache.has(id)) return cache.get(id);
+  const { data,error } = await createAdminClient().storage.from('academy-curriculum')
+    .download('level-1/files/' + id);
+  if (error || !data) throw new Error('Unavailable file');
+  const bytes = Buffer.from(await data.arrayBuffer());
+  if (createHash('sha256').update(bytes).digest('hex') !== id) throw new Error('Invalid file');
+  if (bytes.length < 1024 * 1024 && !cache.has(id)) {
+    while (total + bytes.length > limit) {
+      const first = cache.keys().next().value;
+      total -= cache.get(first).length;
+      cache.delete(first);
+    }
+    cache.set(id, bytes);
+    total += bytes.length;
+  }
+  return bytes;
+}
+
+function redirectTo(location) {
+  return new Response(null, { status:307, headers:{...unitHeaders,Location:location} });
+}
+
+export async function GET(request, { params }) {
+  const { status, audience } = await getUnitAccess(request);
+  if (status !== 200) {
+    if (status === 401 && request.headers.get('sec-fetch-mode') === 'navigate') {
+      const url = new URL(request.url);
+      const next = unitReturnPath(url.pathname + url.search) || '/learn/units';
+      return redirectTo('/auth/login?next=' + encodeURIComponent(next));
+    }
+    return new Response(null,{status,headers:unitHeaders});
+  }
+  const resource = resolveUnitResource(manifest.assets,params.path,audience);
+  if (!resource) return new Response(null,{status:404,headers:unitHeaders});
+  if (resource.redirect) return redirectTo(resource.redirect + new URL(request.url).search);
+  try {
+    return unitResponse(request,resource,await getBytes(resource.id));
+  } catch {
+    return new Response('تعذّر تحميل الملف. حاول مرة أخرى.', {status:503,headers:unitHeaders});
+  }
+}
+export const HEAD = GET;

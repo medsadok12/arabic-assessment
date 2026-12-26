@@ -6,7 +6,7 @@ const source=readFileSync(new URL('../public/sw.js',import.meta.url),'utf8');
 function worker(cached,fresh=new Response('new deployment')){
  const handlers={},put=vi.fn(),remove=vi.fn(async()=>true);
  const cache={addAll:vi.fn(async()=>{}),put};
- const caches={match:vi.fn(async()=>cached),open:vi.fn(async()=>cache),keys:vi.fn(async()=>['aarem-v19','aarem-v20','aarem-v21','learning-downloads']),delete:remove};
+ const caches={match:vi.fn(async()=>cached),open:vi.fn(async()=>cache),keys:vi.fn(async()=>['aarem-v19','aarem-v20','aarem-v21','aarem-v22','learning-downloads']),delete:remove};
  const fetch=vi.fn(async()=>fresh),self={addEventListener:(type,fn)=>{handlers[type]=fn},skipWaiting:vi.fn(),clients:{claim:vi.fn()}};
  runInNewContext(source,{self,caches,fetch,URL,Response});
  function request(path,{headers={},mode='cors',destination='',method='GET'}={}){
@@ -40,8 +40,16 @@ describe('الانتقال بين صفحات التطبيق بعد نشر إصد
   for(const [path,options] of [['/api/games/sentence-builder/session',{}],['/voice.mp3',{destination:'audio'}],['/voice.mp3',{headers:{Range:'bytes=0-999'}}]])expect(w.request(path,options)).toBeUndefined();
   expect(w.caches.match).not.toHaveBeenCalled();expect(w.fetch).not.toHaveBeenCalled();
  });
+ it('لا يقرأ من الكاش ولا يحفظ فيه مواد المنهج المحمية حتى بعد تغيير الحساب',()=>{
+  const w=worker(new Response('other account'));
+  for (const path of ['/learn/units','/learn/units/1/greetings/index.html','/learn/units/5/lesson14/key14.pdf','/learn/units/2/lesson5/assets/cover.webp']) {
+    expect(w.request(path)).toBeUndefined();
+  }
+  expect(w.caches.match).not.toHaveBeenCalled();
+  expect(w.put).not.toHaveBeenCalled();
+ });
  it('يحذف كاش التطبيق القديم فقط عند تفعيل النسخة الجديدة',async()=>{
   const w=worker();let done;w.handlers.activate({waitUntil:promise=>{done=promise}});await done;
-  expect(w.remove.mock.calls.map(([key])=>key)).toEqual(['aarem-v19','aarem-v20']);expect(w.remove).not.toHaveBeenCalledWith('learning-downloads');
+  expect(w.remove.mock.calls.map(([key])=>key)).toEqual(['aarem-v19','aarem-v20','aarem-v21']);expect(w.remove).not.toHaveBeenCalledWith('learning-downloads');
  });
 });

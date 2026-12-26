@@ -3,6 +3,7 @@ import { cookies } from 'next/headers';
 import { NextResponse } from 'next/server';
 import { createAdminClient, fetchAllUsers } from '../../../lib/supabase-admin';
 import { getRole } from '../../../lib/auth-role';
+import { unitReturnForUser, unitReturnPath } from '../../../lib/unit-return';
 
 function destForRole(role) {
   if (role === 'super_admin' || role === 'admin') return '/bogga';
@@ -17,7 +18,15 @@ export async function GET(request) {
   const { searchParams, origin } = new URL(request.url);
   const code   = searchParams.get('code');
   const forCtx = searchParams.get('for');   // 'teacher' | 'student' | null
-  const next   = searchParams.get('next');  // e.g. '/auth/reset-password'
+  const next   = searchParams.get('next');
+  const unitPath = unitReturnPath(next);
+  const retry = (error) => {
+    const params = new URLSearchParams();
+    if (forCtx === 'teacher' && (unitPath || error !== 'confirmation_failed')) params.set('for', 'teacher');
+    params.set('error', error);
+    if (unitPath) params.set('next', unitPath);
+    return NextResponse.redirect(`${origin}/auth/login?${params}`);
+  };
 
   if (code) {
     const cookieStore = cookies();
@@ -39,7 +48,7 @@ export async function GET(request) {
 
     if (!error && user) {
       // ── إعادة تعيين كلمة المرور ──
-      if (next && next.startsWith('/')) {
+      if (next === '/auth/reset-password') {
         return NextResponse.redirect(`${origin}${next}`);
       }
 
@@ -52,12 +61,12 @@ export async function GET(request) {
         // طالب يحاول الدخول لبوابة المعلم
         if (isTeacherCtx && !isStaff) {
           await supabase.auth.signOut();
-          return NextResponse.redirect(`${origin}/auth/login?for=teacher&error=students_blocked`);
+          return retry('students_blocked');
         }
         // معلم/مشرف يحاول الدخول لبوابة الطالب
-        if (!isTeacherCtx && isStaff && !next) {
+        if (!isTeacherCtx && isStaff) {
           await supabase.auth.signOut();
-          return NextResponse.redirect(`${origin}/auth/login?error=teachers_blocked`);
+          return retry('teachers_blocked');
         }
 
         // استعادة البيانات المحفوظة إن أعاد Google الكتابة فوقها
@@ -73,7 +82,8 @@ export async function GET(request) {
           } catch (_) {}
         }
 
-        return NextResponse.redirect(`${origin}${destForRole(role)}`);
+        const destination = unitReturnForUser(user, unitPath) || destForRole(role);
+        return NextResponse.redirect(`${origin}${destination}`);
       }
 
       // ── المستخدم بدون دور (حساب Google جديد) ──
@@ -94,11 +104,11 @@ export async function GET(request) {
           // تحقق من تطابق السياق
           if (isTeacherCtx && !existingStaff) {
             await supabase.auth.signOut();
-            return NextResponse.redirect(`${origin}/auth/login?for=teacher&error=students_blocked`);
+            return retry('students_blocked');
           }
-          if (!isTeacherCtx && existingStaff && !next) {
+          if (!isTeacherCtx && existingStaff) {
             await supabase.auth.signOut();
-            return NextResponse.redirect(`${origin}/auth/login?error=teachers_blocked`);
+            return retry('teachers_blocked');
           }
 
           // انقل الدور لحساب Google الجديد
@@ -117,7 +127,7 @@ export async function GET(request) {
       if (isTeacherCtx) {
         // المعلمون لا يُسجَّلون بأنفسهم — يُضافون من الإدارة
         await supabase.auth.signOut();
-        return NextResponse.redirect(`${origin}/auth/login?for=teacher&error=not_registered`);
+        return retry('not_registered');
       }
 
       // طالب جديد → يحتاج كود الأكاديمية
@@ -125,5 +135,5 @@ export async function GET(request) {
     }
   }
 
-  return NextResponse.redirect(`${origin}/auth/login?error=confirmation_failed`);
+  return retry('confirmation_failed');
 }

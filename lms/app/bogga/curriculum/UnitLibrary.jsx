@@ -1,14 +1,16 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpLeft, ArrowRight, BookOpen, ChevronLeft, Files, List, LockKeyhole, Printer, Search, X } from 'lucide-react';
+import { ArrowUpLeft, ArrowRight, BookOpen, ChevronLeft, Files, List, Printer, Search, X } from 'lucide-react';
 import { displayDigits, normalizeTerm, searchCatalog, sessionLabel } from '../../../lib/curriculum-units';
 import s from './UnitLibrary.module.css';
 
 const unitNames = ['الأولى', 'الثانية', 'الثالثة', 'الرابعة', 'الخامسة', 'السادسة', 'السابعة', 'الثامنة', 'التاسعة'];
 
 function Launch({ href, children, ...props }) {
-  return <a href={href} target="_blank" rel="noopener noreferrer" {...props}>{children}</a>;
+  // Explicit index filenames avoid slash-normalization redirects and retain activity hashes.
+  const target = href.replace(/\/(?=#|$)/, '/index.html');
+  return <a href={target} target="_blank" rel="noopener noreferrer" {...props}>{children}</a>;
 }
 
 function Activity({ item, lesson }) {
@@ -82,7 +84,15 @@ function LessonRow({ lesson:l, open }) {
   </li>;
 }
 
-export default function UnitLibrary({ units, failed }) {
+const home = {
+  admin: ['/bogga', 'لوحة الإدارة'],
+  teacher: ['/teacher', 'لوحة المعلّم'],
+  learner: ['/dashboard', 'لوحتي'],
+};
+
+export default function UnitLibrary({ units, failed, audience = 'learner', withReference = false }) {
+  const [back, backLabel] = home[audience];
+  const reference = withReference && audience === 'admin';
   const [query, setQuery]=useState('');
   const [selection, setSelection]=useState(null);
   const field=useRef(null);
@@ -91,9 +101,15 @@ export default function UnitLibrary({ units, failed }) {
   const clear=()=>{setQuery(''); field.current.focus();};
   return <section id="units" dir="rtl" lang="ar" className={s.shell} aria-labelledby="level-title">
     <nav className={s.nav} aria-label="مسار المنهج">
-      <a href="/bogga"><ArrowRight size={18}/> لوحة الإدارة</a>
-      <span aria-hidden="true">/</span><span>المرجعية التربوية</span>
-      <a href="#documents" className={s.docs}><Files size={18}/> وثائق المنهج</a>
+      <a href={back}><ArrowRight size={18}/>{backLabel}</a>
+      {reference && <>
+        <span aria-hidden="true">/</span><span>المرجعية التربوية</span>
+        <a href="#documents" className={s.docs}><Files size={18}/> وثائق المنهج</a>
+      </>}
+      {!reference && audience === 'admin' &&
+        <a href="/bogga/curriculum" className={s.docs}><Files size={18}/> المرجعية التربوية</a>}
+      {audience === 'learner' &&
+        <a href="/journey" className={s.docs}><BookOpen size={18}/> رحلتي التعليمية</a>}
     </nav>
     <header className={s.head}>
       <div><h1 id="level-title">وحدات المستوى الأوّل</h1>
@@ -106,7 +122,7 @@ export default function UnitLibrary({ units, failed }) {
         {query && <button type="button" aria-label="مسح البحث" onClick={clear}><X size={18}/></button>}
       </div>
     </header>
-    {failed ? <p className={s.empty} role="alert">تعذّر تحميل الوحدات. <a href="/bogga/curriculum">إعادة المحاولة</a></p>
+    {failed ? <p className={s.empty} role="alert">تعذّر تحميل الوحدات. <a href={reference ? '/bogga/curriculum' : '/learn/units'}>إعادة المحاولة</a></p>
      : !visible.length ? <div className={s.empty} role="status">لم نجد ما يطابق بحثك. <button type="button" onClick={clear}>عرض كل الدروس</button></div>
      : <div className={s.grid}>
       {visible.map(unit=><article key={unit.id} data-unit={unit.id} className={s.unit}>
@@ -118,10 +134,9 @@ export default function UnitLibrary({ units, failed }) {
         <ol className={s.lessons}>
           {unit.lessons.map(l=><LessonRow key={l.id} lesson={l} open={index=>setSelection({unit,lesson:l,index})}/>)}
         </ol>
-        {unit.restricted && <p className={s.note}><LockKeyhole size={16}/> قد تتطلّب هذه الوحدة تسجيل الدخول إلى حساب ChatGPT المعتمد.</p>}
       </article>)}
     </div>}
-    {!failed && !normalizeTerm(query) && <p className={s.tip}><BookOpen size={17}/> اختر «الأجزاء» لفتح أيّ تدريب أو طباعة ورقة الكتابة. يحدّد المعلّم أين يتوقّف وأين يستأنف بحسب مستوى المتعلّمين وعددهم وتقدّمهم.</p>}
+    {!failed && !normalizeTerm(query) && <p className={s.tip}><BookOpen size={17}/> اختر «الأجزاء» لفتح أيّ تدريب أو طباعة ورقة الكتابة.{audience !== 'learner' && ' يحدّد المعلّم أين يتوقّف وأين يستأنف بحسب مستوى المتعلّمين وعددهم وتقدّمهم.'}</p>}
     {selection && <LessonContents selection={selection} onClose={()=>setSelection(null)}/>}
   </section>;
 }

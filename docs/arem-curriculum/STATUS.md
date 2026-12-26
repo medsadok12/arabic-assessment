@@ -1,160 +1,166 @@
 # حالة المنهج والرحلة — تصحيح تجربة التعلم الذاتي
 
-آخر تحديث في 25 ديسمبر 2026 بتوقيت قطر. يتعلّم الطفل ذاتيًا من الصفر بالصورة والصوت والفعل، دون اشتراط حضور معلّم أو قراءة تعليمات. تظلّ أهداف المعلّم الـ343 ومراجعها للإدارة. تعمل «رحلتي» داخل الأكاديمية، وتُراجع وحدة الباء في صفحة منفصلة متاحة لمن لديه الرابط.
+آخر تحديث في 26 ديسمبر 2026 بتوقيت قطر. يتعلّم الطفل ذاتيًا من الصفر بالصورة والصوت والفعل، دون اشتراط حضور معلّم أو قراءة تعليمات. تظلّ أهداف المعلّم الـ343 ومراجعها للإدارة. تعمل «رحلتي» داخل الأكاديمية، وتُراجع وحدة الباء في صفحة منفصلة متاحة لمن لديه الرابط.
+
+## فهرس الوحدات بحساب الأكاديمية • 26 ديسمبر 2026
+
+أُعدّ [فهرس المستوى الأوّل](https://www.aarem.net/learn/units) للمعلّمين والطلّاب مع ربط فهرس الإدارة بالوجهات نفسها. يحدّد رقم الوحدة مسارها داخل عارم. لا يعتمد فتح الدروس على روابط المعاينات السابقة.
+
+طابق الفحص المحلي بيانات الفهرس مع ملفات الوحدات التسع. شمل ذلك مداخل 28 درسًا، و28 ورقة كتابة، و112 جزءًا، و1240 رابط تدريب مميّزًا. روعي الترتيب الخاص بالجزء الرابع من الدرس 13. يخصّ هذا الفحص وجهات الروابط وترتيبها، ويُفحص الدخول بحسابات الأكاديمية بعد النشر على الموقع.
 
 ## دمج «أرحّب وأودّع» وحرف الغين • 25 ديسمبر 2026
 
-تضمّ [الوحدة التاسعة](https://arem-visits.glossyhill18.chatgpt.site/) [درس الظاء](https://arem-visits.glossyhill18.chatgpt.site/lesson26/) و[درس الضاد](https://arem-visits.glossyhill18.chatgpt.site/lesson27/) و[درس الغين](https://arem-visits.glossyhill18.chatgpt.site/lesson28/). فيها 138 تدريبًا و405 جولات ضمن الأجزاء الأربعة للدروس الثلاثة. يضمّ [فهرس الإدارة](https://www.aarem.net/bogga/curriculum#units) 9 وحدات و28 درسًا و112 جزءًا و1240 تدريبًا.
+تضمّ [الوحدة التاسعة](https://www.aarem.net/learn/units/9/) [درس الظاء](https://www.aarem.net/learn/units/9/lesson26/) و[درس الضاد](https://www.aarem.net/learn/units/9/lesson27/) و[درس الغين](https://www.aarem.net/learn/units/9/lesson28/). فيها 138 تدريبًا و405 جولات ضمن الأجزاء الأربعة للدروس الثلاثة. يضمّ [فهرس الإدارة](https://www.aarem.net/bogga/curriculum#units) 9 وحدات و28 درسًا و112 جزءًا و1240 تدريبًا.
 
 ### الدرس 28
 
 | الجزء | التدريبات | الجولات |
 |---|---|---|
-| [أستمع وأفهم](https://arem-visits.glossyhill18.chatgpt.site/lesson28/#28/s1/t1) | 8 | 20 |
-| [أتحدّث وأتفاعل](https://arem-visits.glossyhill18.chatgpt.site/lesson28/#28/s2/t1) | 10 | 25 |
-| [أميّز الحرف وأقرأ](https://arem-visits.glossyhill18.chatgpt.site/lesson28/#28/s3/t1) | 16 | 59 |
-| [أكتب وأطبّق](https://arem-visits.glossyhill18.chatgpt.site/lesson28/#28/s4/t1) | 12 | 34 |
+| [أستمع وأفهم](https://www.aarem.net/learn/units/9/lesson28/#28/s1/t1) | 8 | 20 |
+| [أتحدّث وأتفاعل](https://www.aarem.net/learn/units/9/lesson28/#28/s2/t1) | 10 | 25 |
+| [أميّز الحرف وأقرأ](https://www.aarem.net/learn/units/9/lesson28/#28/s3/t1) | 16 | 59 |
+| [أكتب وأطبّق](https://www.aarem.net/learn/units/9/lesson28/#28/s4/t1) | 12 | 34 |
 | المجموع | 46 | 138 |
 
-تضاف 8 مهمّات في [أجرّب ما تعلّمت](https://arem-visits.glossyhill18.chatgpt.site/lesson28/try.html). تتوزّع الوثائق التسع على 111 صفحة وفيها 500 إحالة. تُبيّن [خريطة الربط](https://arem-visits.glossyhill18.chatgpt.site/lesson28/map28.pdf) موضع كلّ تدريب في الكرّاسة والدليل. يقرأ المعلّم الحوار في ص 2 ونصوص الجولات من ص 25 في [الدليل](https://arem-visits.glossyhill18.chatgpt.site/lesson28/guide28.pdf) بعيدًا عن نظر الطفل.
+تضاف 8 مهمّات في [أجرّب ما تعلّمت](https://www.aarem.net/learn/units/9/lesson28/try.html). تتوزّع الوثائق التسع على 111 صفحة وفيها 500 إحالة. تُبيّن [خريطة الربط](https://www.aarem.net/learn/units/9/lesson28/map28.pdf) موضع كلّ تدريب في الكرّاسة والدليل. يقرأ المعلّم الحوار في ص 2 ونصوص الجولات من ص 25 في [الدليل](https://www.aarem.net/learn/units/9/lesson28/guide28.pdf) بعيدًا عن نظر الطفل.
 
 ## دمج «أدعو ضيفًا وأحدّد الموعد» وحرف الضاد • 25 ديسمبر 2026
 
-ضمّت [الوحدة التاسعة](https://arem-visits.glossyhill18.chatgpt.site/) عند اعتماد الضاد [درس الظاء](https://arem-visits.glossyhill18.chatgpt.site/lesson26/) و[درس الضاد](https://arem-visits.glossyhill18.chatgpt.site/lesson27/). كان فيها 92 تدريبًا و267 جولة في الأجزاء الأربعة للدرسين. ضمّ [فهرس الإدارة](https://www.aarem.net/bogga/curriculum#units) حينها 9 وحدات و27 درسًا و108 أجزاء و1194 تدريبًا.
+ضمّت [الوحدة التاسعة](https://www.aarem.net/learn/units/9/) عند اعتماد الضاد [درس الظاء](https://www.aarem.net/learn/units/9/lesson26/) و[درس الضاد](https://www.aarem.net/learn/units/9/lesson27/). كان فيها 92 تدريبًا و267 جولة في الأجزاء الأربعة للدرسين. ضمّ [فهرس الإدارة](https://www.aarem.net/bogga/curriculum#units) حينها 9 وحدات و27 درسًا و108 أجزاء و1194 تدريبًا.
 
 | الجزء | التدريبات | الجولات |
 |---|---|---|
-| [أستمع وأفهم](https://arem-visits.glossyhill18.chatgpt.site/lesson27/#27/s1/t1) | 8 | 20 |
-| [أتحدّث وأتفاعل](https://arem-visits.glossyhill18.chatgpt.site/lesson27/#27/s2/t1) | 10 | 25 |
-| [أميّز الحرف وأقرأ](https://arem-visits.glossyhill18.chatgpt.site/lesson27/#27/s3/t1) | 16 | 58 |
-| [أكتب وأطبّق](https://arem-visits.glossyhill18.chatgpt.site/lesson27/#27/s4/t1) | 12 | 32 |
+| [أستمع وأفهم](https://www.aarem.net/learn/units/9/lesson27/#27/s1/t1) | 8 | 20 |
+| [أتحدّث وأتفاعل](https://www.aarem.net/learn/units/9/lesson27/#27/s2/t1) | 10 | 25 |
+| [أميّز الحرف وأقرأ](https://www.aarem.net/learn/units/9/lesson27/#27/s3/t1) | 16 | 58 |
+| [أكتب وأطبّق](https://www.aarem.net/learn/units/9/lesson27/#27/s4/t1) | 12 | 32 |
 | المجموع | 46 | 135 |
 
-تضاف 8 مهمّات في [أجرّب ما تعلّمت](https://arem-visits.glossyhill18.chatgpt.site/lesson27/try.html). تتوزّع الوثائق التسع على 108 صفحات وفيها 498 إحالة. تُبيّن [خريطة الربط](https://arem-visits.glossyhill18.chatgpt.site/lesson27/map27.pdf) موضع كلّ تدريب في الكرّاسة والدليل. يقرأ المعلّم الحوارين من ص 2 ونصوص الجولات من ص 25 في [الدليل](https://arem-visits.glossyhill18.chatgpt.site/lesson27/guide27.pdf) بعيدًا عن نظر الطفل.
+تضاف 8 مهمّات في [أجرّب ما تعلّمت](https://www.aarem.net/learn/units/9/lesson27/try.html). تتوزّع الوثائق التسع على 108 صفحات وفيها 498 إحالة. تُبيّن [خريطة الربط](https://www.aarem.net/learn/units/9/lesson27/map27.pdf) موضع كلّ تدريب في الكرّاسة والدليل. يقرأ المعلّم الحوارين من ص 2 ونصوص الجولات من ص 25 في [الدليل](https://www.aarem.net/learn/units/9/lesson27/guide27.pdf) بعيدًا عن نظر الطفل.
 
 ## دمج «أفهم الدعوة وأحدّد مكانها» وحرف الظاء • 25 ديسمبر 2026
 
-ضمّت [الوحدة التاسعة](https://arem-visits.glossyhill18.chatgpt.site/) عند افتتاحها [الدرس 26](https://arem-visits.glossyhill18.chatgpt.site/lesson26/). ضمّ [فهرس الإدارة](https://www.aarem.net/bogga/curriculum#units) حينها 9 وحدات و26 درسًا و104 أجزاء و1148 تدريبًا.
+ضمّت [الوحدة التاسعة](https://www.aarem.net/learn/units/9/) عند افتتاحها [الدرس 26](https://www.aarem.net/learn/units/9/lesson26/). ضمّ [فهرس الإدارة](https://www.aarem.net/bogga/curriculum#units) حينها 9 وحدات و26 درسًا و104 أجزاء و1148 تدريبًا.
 
 | الجزء | التدريبات | الجولات |
 |---|---|---|
-| [أستمع وأفهم](https://arem-visits.glossyhill18.chatgpt.site/lesson26/#26/s1/t1) | 8 | 20 |
-| [أتحدّث وأتفاعل](https://arem-visits.glossyhill18.chatgpt.site/lesson26/#26/s2/t1) | 10 | 25 |
-| [أميّز الحرف وأقرأ](https://arem-visits.glossyhill18.chatgpt.site/lesson26/#26/s3/t1) | 16 | 58 |
-| [أكتب وأطبّق](https://arem-visits.glossyhill18.chatgpt.site/lesson26/#26/s4/t1) | 12 | 29 |
+| [أستمع وأفهم](https://www.aarem.net/learn/units/9/lesson26/#26/s1/t1) | 8 | 20 |
+| [أتحدّث وأتفاعل](https://www.aarem.net/learn/units/9/lesson26/#26/s2/t1) | 10 | 25 |
+| [أميّز الحرف وأقرأ](https://www.aarem.net/learn/units/9/lesson26/#26/s3/t1) | 16 | 58 |
+| [أكتب وأطبّق](https://www.aarem.net/learn/units/9/lesson26/#26/s4/t1) | 12 | 29 |
 | المجموع | 46 | 132 |
 
-تضاف 8 مهمّات في [أجرّب ما تعلّمت](https://arem-visits.glossyhill18.chatgpt.site/lesson26/try.html). طابقت صفحات الوثائق التسع وعددها 107 صفحات النسخة المراجعة. فُحصت 495 إحالة بعد تحويل الروابط إلى مسار الوحدة. فُتحت الأجزاء الأربعة من الفهرس وجُرّب الرجوع إلى الوحدة. جرى التحقّق من توافق بيانات الفهرس مع التدريبات ومن البحث بعناوينها. يقرأ المعلّم حوارَي ص 2 ونصوص الجولات من ص 25 في [الدليل](https://arem-visits.glossyhill18.chatgpt.site/lesson26/guide26.pdf).
+تضاف 8 مهمّات في [أجرّب ما تعلّمت](https://www.aarem.net/learn/units/9/lesson26/try.html). طابقت صفحات الوثائق التسع وعددها 107 صفحات النسخة المراجعة. فُحصت 495 إحالة بعد تحويل الروابط إلى مسار الوحدة. فُتحت الأجزاء الأربعة من الفهرس وجُرّب الرجوع إلى الوحدة. جرى التحقّق من توافق بيانات الفهرس مع التدريبات ومن البحث بعناوينها. يقرأ المعلّم حوارَي ص 2 ونصوص الجولات من ص 25 في [الدليل](https://www.aarem.net/learn/units/9/lesson26/guide26.pdf).
 
 ## دمج «أطمئنّ وأطلب المساعدة» وحرف الذال • 25 ديسمبر 2026
 
-تضمّ [الوحدة الثامنة](https://arem-health.glossyhill18.chatgpt.site/) دروس الطاء والخاء و[الذال](https://arem-health.glossyhill18.chatgpt.site/lesson25/). يضمّ [فهرس الإدارة](https://www.aarem.net/bogga/curriculum#units) 8 وحدات و25 درسًا و100 جزء و1102 تدريبًا.
+تضمّ [الوحدة الثامنة](https://www.aarem.net/learn/units/8/) دروس الطاء والخاء و[الذال](https://www.aarem.net/learn/units/8/lesson25/). يضمّ [فهرس الإدارة](https://www.aarem.net/bogga/curriculum#units) 8 وحدات و25 درسًا و100 جزء و1102 تدريبًا.
 
 | الجزء | التدريبات | الجولات |
 |---|---|---|
-| [أستمع وأفهم](https://arem-health.glossyhill18.chatgpt.site/lesson25/#25/s1/t1) | 8 | 20 |
-| [أتحدّث وأتفاعل](https://arem-health.glossyhill18.chatgpt.site/lesson25/#25/s2/t1) | 10 | 25 |
-| [أميّز الحرف وأقرأ](https://arem-health.glossyhill18.chatgpt.site/lesson25/#25/s3/t1) | 16 | 58 |
-| [أكتب وأطبّق](https://arem-health.glossyhill18.chatgpt.site/lesson25/#25/s4/t1) | 12 | 27 |
+| [أستمع وأفهم](https://www.aarem.net/learn/units/8/lesson25/#25/s1/t1) | 8 | 20 |
+| [أتحدّث وأتفاعل](https://www.aarem.net/learn/units/8/lesson25/#25/s2/t1) | 10 | 25 |
+| [أميّز الحرف وأقرأ](https://www.aarem.net/learn/units/8/lesson25/#25/s3/t1) | 16 | 58 |
+| [أكتب وأطبّق](https://www.aarem.net/learn/units/8/lesson25/#25/s4/t1) | 12 | 27 |
 | المجموع | 46 | 130 |
 
-تضاف 8 مهمّات في [أجرّب ما تعلّمت • رسالة الدمية](https://arem-health.glossyhill18.chatgpt.site/lesson25/try.html). تضمّ وثائق الدرس التسع 105 صفحات و493 إحالة. يقرأ المعلّم نصوص السماع من [الدليل](https://arem-health.glossyhill18.chatgpt.site/lesson25/guide25.pdf) بعيدًا عن شاشة الطفل. لم تُولَّد أصوات جديدة.
+تضاف 8 مهمّات في [أجرّب ما تعلّمت • رسالة الدمية](https://www.aarem.net/learn/units/8/lesson25/try.html). تضمّ وثائق الدرس التسع 105 صفحات و493 إحالة. يقرأ المعلّم نصوص السماع من [الدليل](https://www.aarem.net/learn/units/8/lesson25/guide25.pdf) بعيدًا عن شاشة الطفل. لم تُولَّد أصوات جديدة.
 
 اختُبر البحث بعناوين التدريبات الـ46 ومساراتها ورابط كرّاسة الكتابة. تبقى المعاينة بحساب إداري والطباعة الورقيّة والتطبيق مع الأطفال والاختبار على هاتف ولوح فعليّين.
 
 ## دمج «أعبّر عن حاجتي» وحرف الخاء • 25 ديسمبر 2026
 
-ضمّت [الوحدة الثامنة](https://arem-health.glossyhill18.chatgpt.site/) حينها الطاء و[الخاء](https://arem-health.glossyhill18.chatgpt.site/lesson24/). ضمّ [فهرس الإدارة](https://www.aarem.net/bogga/curriculum#units) حينها 8 وحدات و24 درسًا و96 جزءًا و1056 تدريبًا.
+ضمّت [الوحدة الثامنة](https://www.aarem.net/learn/units/8/) حينها الطاء و[الخاء](https://www.aarem.net/learn/units/8/lesson24/). ضمّ [فهرس الإدارة](https://www.aarem.net/bogga/curriculum#units) حينها 8 وحدات و24 درسًا و96 جزءًا و1056 تدريبًا.
 
 | الجزء | التدريبات | الجولات |
 |---|---|---|
-| [أستمع وأفهم](https://arem-health.glossyhill18.chatgpt.site/lesson24/#24/s1/t1) | 8 | 20 |
-| [أتحدّث وأتفاعل](https://arem-health.glossyhill18.chatgpt.site/lesson24/#24/s2/t1) | 10 | 25 |
-| [أميّز الحرف وأقرأ](https://arem-health.glossyhill18.chatgpt.site/lesson24/#24/s3/t1) | 16 | 58 |
-| [أكتب وأطبّق](https://arem-health.glossyhill18.chatgpt.site/lesson24/#24/s4/t1) | 12 | 27 |
+| [أستمع وأفهم](https://www.aarem.net/learn/units/8/lesson24/#24/s1/t1) | 8 | 20 |
+| [أتحدّث وأتفاعل](https://www.aarem.net/learn/units/8/lesson24/#24/s2/t1) | 10 | 25 |
+| [أميّز الحرف وأقرأ](https://www.aarem.net/learn/units/8/lesson24/#24/s3/t1) | 16 | 58 |
+| [أكتب وأطبّق](https://www.aarem.net/learn/units/8/lesson24/#24/s4/t1) | 12 | 27 |
 | المجموع | 46 | 130 |
 
-تضاف 8 مهمّات في [استراحة اللعب](https://arem-health.glossyhill18.chatgpt.site/lesson24/try.html). روجعت وجهات 493 إحالة وطوبقت 107 صفحات في 9 وثائق عند نقلها إلى مسار الوحدة. يقرأ المعلّم نصوص السماع من [الدليل](https://arem-health.glossyhill18.chatgpt.site/lesson24/guide24.pdf) بعيدًا عن شاشة الطفل. بقيت التسجيلات مؤجّلة.
+تضاف 8 مهمّات في [استراحة اللعب](https://www.aarem.net/learn/units/8/lesson24/try.html). روجعت وجهات 493 إحالة وطوبقت 107 صفحات في 9 وثائق عند نقلها إلى مسار الوحدة. يقرأ المعلّم نصوص السماع من [الدليل](https://www.aarem.net/learn/units/8/lesson24/guide24.pdf) بعيدًا عن شاشة الطفل. بقيت التسجيلات مؤجّلة.
 
 اختُبر البحث بعناوين التدريبات الـ46 ومساراتها ورابط كرّاسة الكتابة. تبقى المعاينة بحساب إداري والطباعة الورقيّة والتطبيق مع الأطفال والاختبار على هاتف ولوح فعليّين.
 
 ## دمج «أحدّد موضع الألم» وحرف الطاء • 25 ديسمبر 2026
 
-تبدأ [الوحدة الثامنة](https://arem-health.glossyhill18.chatgpt.site/) بدرس [الطاء](https://arem-health.glossyhill18.chatgpt.site/lesson23/). ضمّ [فهرس الإدارة](https://www.aarem.net/bogga/curriculum#units) حينها 8 وحدات و23 درسًا و92 جزءًا و1010 تدريبات. يفتح اسم الجزء أوّل تدريب فيه.
+تبدأ [الوحدة الثامنة](https://www.aarem.net/learn/units/8/) بدرس [الطاء](https://www.aarem.net/learn/units/8/lesson23/). ضمّ [فهرس الإدارة](https://www.aarem.net/bogga/curriculum#units) حينها 8 وحدات و23 درسًا و92 جزءًا و1010 تدريبات. يفتح اسم الجزء أوّل تدريب فيه.
 
 | الجزء | التدريبات | الجولات |
 |---|---|---|
-| [أستمع وأفهم](https://arem-health.glossyhill18.chatgpt.site/lesson23/#23/s1/t1) | 8 | 20 |
-| [أتحدّث وأتفاعل](https://arem-health.glossyhill18.chatgpt.site/lesson23/#23/s2/t1) | 10 | 25 |
-| [أميّز الحرف وأقرأ](https://arem-health.glossyhill18.chatgpt.site/lesson23/#23/s3/t1) | 16 | 58 |
-| [أكتب وأطبّق](https://arem-health.glossyhill18.chatgpt.site/lesson23/#23/s4/t1) | 12 | 27 |
+| [أستمع وأفهم](https://www.aarem.net/learn/units/8/lesson23/#23/s1/t1) | 8 | 20 |
+| [أتحدّث وأتفاعل](https://www.aarem.net/learn/units/8/lesson23/#23/s2/t1) | 10 | 25 |
+| [أميّز الحرف وأقرأ](https://www.aarem.net/learn/units/8/lesson23/#23/s3/t1) | 16 | 58 |
+| [أكتب وأطبّق](https://www.aarem.net/learn/units/8/lesson23/#23/s4/t1) | 12 | 27 |
 | المجموع | 46 | 130 |
 
-تضاف 8 مهمّات في [عيادة الدمى](https://arem-health.glossyhill18.chatgpt.site/lesson23/try.html). روجعت وجهات 493 إحالة وتطابقت 107 صفحات في 9 وثائق عند نقلها إلى مسار الوحدة. يقرأ المعلّم نصوص السماع من [الدليل](https://arem-health.glossyhill18.chatgpt.site/lesson23/guide23.pdf) بعيدًا عن شاشة الطفل. لم تُولَّد تسجيلات جديدة.
+تضاف 8 مهمّات في [عيادة الدمى](https://www.aarem.net/learn/units/8/lesson23/try.html). روجعت وجهات 493 إحالة وتطابقت 107 صفحات في 9 وثائق عند نقلها إلى مسار الوحدة. يقرأ المعلّم نصوص السماع من [الدليل](https://www.aarem.net/learn/units/8/lesson23/guide23.pdf) بعيدًا عن شاشة الطفل. لم تُولَّد تسجيلات جديدة.
 
 أُعيدت قراءة الفهرس بعد الحفظ وتحقّقت مطابقة التدريبات الـ46 ومساراتها ورابط كرّاسة الكتابة، وبقاء صفوف الوحدات السابقة كما هي. شمل الاختبار البحث في الفهرس المسترجع. تبقى المعاينة بحساب إداري والطباعة الورقيّة والتطبيق مع الأطفال والاختبار على هاتف ولوح فعليّين.
 
 ## دمج «أروي يومي إلى المدرسة» وحرف الصاد • 25 ديسمبر 2026
 
-تضمّ [الوحدة السابعة](https://arem-my-day.glossyhill18.chatgpt.site/) [الهاء](https://arem-my-day.glossyhill18.chatgpt.site/lesson20/) و[الثاء](https://arem-my-day.glossyhill18.chatgpt.site/lesson21/) و[الصاد](https://arem-my-day.glossyhill18.chatgpt.site/lesson22/)، بإجمالي 138 تدريبًا و397 جولة. ضمّ [فهرس الإدارة](https://www.aarem.net/bogga/curriculum#units) حينها 7 وحدات و22 درسًا و88 جزءًا و964 تدريبًا. يفتح اسم الجزء أوّل تدريب فيه.
+تضمّ [الوحدة السابعة](https://www.aarem.net/learn/units/7/) [الهاء](https://www.aarem.net/learn/units/7/lesson20/) و[الثاء](https://www.aarem.net/learn/units/7/lesson21/) و[الصاد](https://www.aarem.net/learn/units/7/lesson22/)، بإجمالي 138 تدريبًا و397 جولة. ضمّ [فهرس الإدارة](https://www.aarem.net/bogga/curriculum#units) حينها 7 وحدات و22 درسًا و88 جزءًا و964 تدريبًا. يفتح اسم الجزء أوّل تدريب فيه.
 
 | الجزء | التدريبات | الجولات |
 |---|---|---|
-| [أستمع وأفهم](https://arem-my-day.glossyhill18.chatgpt.site/lesson22/#22/s1/t1) | 8 | 20 |
-| [أتحدّث وأتفاعل](https://arem-my-day.glossyhill18.chatgpt.site/lesson22/#22/s2/t1) | 10 | 27 |
-| [أميّز الحرف وأقرأ](https://arem-my-day.glossyhill18.chatgpt.site/lesson22/#22/s3/t1) | 16 | 57 |
-| [أكتب وأطبّق](https://arem-my-day.glossyhill18.chatgpt.site/lesson22/#22/s4/t1) | 12 | 28 |
+| [أستمع وأفهم](https://www.aarem.net/learn/units/7/lesson22/#22/s1/t1) | 8 | 20 |
+| [أتحدّث وأتفاعل](https://www.aarem.net/learn/units/7/lesson22/#22/s2/t1) | 10 | 27 |
+| [أميّز الحرف وأقرأ](https://www.aarem.net/learn/units/7/lesson22/#22/s3/t1) | 16 | 57 |
+| [أكتب وأطبّق](https://www.aarem.net/learn/units/7/lesson22/#22/s4/t1) | 12 | 28 |
 | المجموع | 46 | 132 |
 
-تضاف إلى جولات الدرس 8 مهمّات في [مراسل الصباح](https://arem-my-day.glossyhill18.chatgpt.site/lesson22/try.html). رُوجعت [خريطة الربط](https://arem-my-day.glossyhill18.chatgpt.site/lesson22/map22.pdf) ضمن وثائق الدرس التسع، وطُوبقت 106 صفحات و503 إحالات بعد نقلها إلى مسار الوحدة. يقرأ المعلّم نصوص السماع من [الدليل](https://arem-my-day.glossyhill18.chatgpt.site/lesson22/guide22.pdf) بعيدًا عن شاشة الطفل. لم تُولَّد تسجيلات جديدة.
+تضاف إلى جولات الدرس 8 مهمّات في [مراسل الصباح](https://www.aarem.net/learn/units/7/lesson22/try.html). رُوجعت [خريطة الربط](https://www.aarem.net/learn/units/7/lesson22/map22.pdf) ضمن وثائق الدرس التسع، وطُوبقت 106 صفحات و503 إحالات بعد نقلها إلى مسار الوحدة. يقرأ المعلّم نصوص السماع من [الدليل](https://www.aarem.net/learn/units/7/lesson22/guide22.pdf) بعيدًا عن شاشة الطفل. لم تُولَّد تسجيلات جديدة.
 
 أُعيدت قراءة الفهرس بعد الحفظ وتحقّقت مطابقة عناوين التدريبات الـ46 ومساراتها ورابط كرّاسة الكتابة. بقيت بيانات الدروس السابقة والأغلفة وصلاحيّات الوصول كما هي. شمل الفحص البحث في بيانات الإدارة المسترجعة. تبقى المعاينة بحساب إداري والطباعة الورقيّة والملاحظة الصفّيّة وتجربة القلم على هاتف ولوح فعليّين.
 
 ## دمج «أختار لباسي» وحرف الثاء • 25 ديسمبر 2026
 
-عند دمج الثاء ضمّت [الوحدة السابعة](https://arem-my-day.glossyhill18.chatgpt.site/) درسين هما [أحدّد وقت الفعل](https://arem-my-day.glossyhill18.chatgpt.site/lesson20/) و[أختار لباسي](https://arem-my-day.glossyhill18.chatgpt.site/lesson21/)، بإجمالي 92 تدريبًا و265 جولة. وضمّ [فهرس الإدارة](https://www.aarem.net/bogga/curriculum#units) حينها 7 وحدات و21 درسًا و84 جزءًا و918 تدريبًا. يفتح اسم الجزء أوّل تدريب فيه.
+عند دمج الثاء ضمّت [الوحدة السابعة](https://www.aarem.net/learn/units/7/) درسين هما [أحدّد وقت الفعل](https://www.aarem.net/learn/units/7/lesson20/) و[أختار لباسي](https://www.aarem.net/learn/units/7/lesson21/)، بإجمالي 92 تدريبًا و265 جولة. وضمّ [فهرس الإدارة](https://www.aarem.net/bogga/curriculum#units) حينها 7 وحدات و21 درسًا و84 جزءًا و918 تدريبًا. يفتح اسم الجزء أوّل تدريب فيه.
 
 | الجزء | التدريبات | الجولات |
 |---|---|---|
-| [أستمع وأفهم](https://arem-my-day.glossyhill18.chatgpt.site/lesson21/#21/s1/t1) | 8 | 20 |
-| [أتحدّث وأتفاعل](https://arem-my-day.glossyhill18.chatgpt.site/lesson21/#21/s2/t1) | 10 | 27 |
-| [أميّز الحرف وأقرأ](https://arem-my-day.glossyhill18.chatgpt.site/lesson21/#21/s3/t1) | 16 | 57 |
-| [أكتب وأطبّق](https://arem-my-day.glossyhill18.chatgpt.site/lesson21/#21/s4/t1) | 12 | 29 |
+| [أستمع وأفهم](https://www.aarem.net/learn/units/7/lesson21/#21/s1/t1) | 8 | 20 |
+| [أتحدّث وأتفاعل](https://www.aarem.net/learn/units/7/lesson21/#21/s2/t1) | 10 | 27 |
+| [أميّز الحرف وأقرأ](https://www.aarem.net/learn/units/7/lesson21/#21/s3/t1) | 16 | 57 |
+| [أكتب وأطبّق](https://www.aarem.net/learn/units/7/lesson21/#21/s4/t1) | 12 | 29 |
 | المجموع | 46 | 133 |
 
-تضاف إلى جولات الدرس 8 مهمّات في [الحقيبة المفقودة](https://arem-my-day.glossyhill18.chatgpt.site/lesson21/try.html). يضع المراقب القطعة المطابقة للوصف المنقول في حقيبة ثانية. رُوجعت [خريطة الربط](https://arem-my-day.glossyhill18.chatgpt.site/lesson21/map21.pdf) ضمن وثائق الدرس التسع، وطُوبقت 108 صفحات و505 إحالات بعد نقلها إلى مسار الوحدة. يقرأ المعلّم المسموعات من [الدليل](https://arem-my-day.glossyhill18.chatgpt.site/lesson21/guide21.pdf) بعيدًا عن شاشة الطفل دون توليد تسجيلات جديدة.
+تضاف إلى جولات الدرس 8 مهمّات في [الحقيبة المفقودة](https://www.aarem.net/learn/units/7/lesson21/try.html). يضع المراقب القطعة المطابقة للوصف المنقول في حقيبة ثانية. رُوجعت [خريطة الربط](https://www.aarem.net/learn/units/7/lesson21/map21.pdf) ضمن وثائق الدرس التسع، وطُوبقت 108 صفحات و505 إحالات بعد نقلها إلى مسار الوحدة. يقرأ المعلّم المسموعات من [الدليل](https://www.aarem.net/learn/units/7/lesson21/guide21.pdf) بعيدًا عن شاشة الطفل دون توليد تسجيلات جديدة.
 
 أُعيدت قراءة الفهرس بعد الحفظ وتحقّقت مطابقة عناوين التدريبات الـ46 ومساراتها ورابط كرّاسة الكتابة. بقيت بيانات الدروس السابقة والأغلفة وصلاحيّات الوصول كما هي. شمل الفحص البحث في بيانات الإدارة المسترجعة. تبقى المعاينة بحساب إداري والطباعة الورقيّة والملاحظة الصفّيّة وتجربة القلم على هاتف ولوح فعليّين.
 
 ## افتتاح الوحدة السابعة «يومي وملابسي» • 25 ديسمبر 2026
 
-نُشر [الدرس 20 «أحدّد وقت الفعل»](https://arem-my-day.glossyhill18.chatgpt.site/lesson20/) وحرف الهاء في [الوحدة السابعة](https://arem-my-day.glossyhill18.chatgpt.site/). عند افتتاح الوحدة ضمّ [فهرس الإدارة](https://www.aarem.net/bogga/curriculum#units) 7 وحدات و20 درسًا و80 جزءًا و872 تدريبًا. تفتح الروابط في الجدول أوّل تدريب من كلّ جزء.
+نُشر [الدرس 20 «أحدّد وقت الفعل»](https://www.aarem.net/learn/units/7/lesson20/) وحرف الهاء في [الوحدة السابعة](https://www.aarem.net/learn/units/7/). عند افتتاح الوحدة ضمّ [فهرس الإدارة](https://www.aarem.net/bogga/curriculum#units) 7 وحدات و20 درسًا و80 جزءًا و872 تدريبًا. تفتح الروابط في الجدول أوّل تدريب من كلّ جزء.
 
 | الجزء | التدريبات | الجولات |
 |---|---|---|
-| [أستمع وأفهم](https://arem-my-day.glossyhill18.chatgpt.site/lesson20/#20/s1/t1) | 8 | 20 |
-| [أتحدّث وأتفاعل](https://arem-my-day.glossyhill18.chatgpt.site/lesson20/#20/s2/t1) | 10 | 27 |
-| [أميّز الحرف وأقرأ](https://arem-my-day.glossyhill18.chatgpt.site/lesson20/#20/s3/t1) | 16 | 57 |
-| [أكتب وأطبّق](https://arem-my-day.glossyhill18.chatgpt.site/lesson20/#20/s4/t1) | 12 | 28 |
+| [أستمع وأفهم](https://www.aarem.net/learn/units/7/lesson20/#20/s1/t1) | 8 | 20 |
+| [أتحدّث وأتفاعل](https://www.aarem.net/learn/units/7/lesson20/#20/s2/t1) | 10 | 27 |
+| [أميّز الحرف وأقرأ](https://www.aarem.net/learn/units/7/lesson20/#20/s3/t1) | 16 | 57 |
+| [أكتب وأطبّق](https://www.aarem.net/learn/units/7/lesson20/#20/s4/t1) | 12 | 28 |
 | المجموع | 46 | 132 |
 
-تضمّ [خريطة الربط](https://arem-my-day.glossyhill18.chatgpt.site/lesson20/map20.pdf) إحالات التدريبات و[مهمّات نادي القراءة الثماني](https://arem-my-day.glossyhill18.chatgpt.site/lesson20/try.html) الإضافية. طُوبقت 107 صفحات و504 إحالات في 9 وثائق بعد نقلها إلى الوحدة. يقرأ المعلّم نصوص السماع من [الدليل](https://arem-my-day.glossyhill18.chatgpt.site/lesson20/guide20.pdf) بعيدًا عن شاشة الطفل. لم تُولَّد أصوات جديدة.
+تضمّ [خريطة الربط](https://www.aarem.net/learn/units/7/lesson20/map20.pdf) إحالات التدريبات و[مهمّات نادي القراءة الثماني](https://www.aarem.net/learn/units/7/lesson20/try.html) الإضافية. طُوبقت 107 صفحات و504 إحالات في 9 وثائق بعد نقلها إلى الوحدة. يقرأ المعلّم نصوص السماع من [الدليل](https://www.aarem.net/learn/units/7/lesson20/guide20.pdf) بعيدًا عن شاشة الطفل. لم تُولَّد أصوات جديدة.
 
 تأكّد حفظ الغلاف وبيانات الوحدة ووجهات التدريبات الـ46 وكرّاسة الكتابة، وبقاء بيانات الوحدات الستّ السابقة كما هي. فُحص البحث بالعنوان والحرف والرقم وأسماء التدريبات على البيانات المسترجعة. تبقى معاينة الإدارة بحساب مخوّل وتجربة القلم على اللوح والهاتف الفعليّين والطباعة الورقيّة والملاحظة الصفّيّة.
 
 ## دمج الدرسين 18 و19 في «في السوق» • 25 ديسمبر 2026
 
-تضمّ [الوحدة السادسة](https://arem-market.glossyhill18.chatgpt.site/) العين والزاي والشين بالترتيب، بإجمالي 138 تدريبًا في 399 جولة. عند اكتمال الوحدة السادسة ضمّ [فهرس الإدارة](https://www.aarem.net/bogga/curriculum#units) 19 درسًا و76 جزءًا و826 تدريبًا في 6 وحدات. يعرض الجدول عدد التدريبات ثمّ الجولات، ويفتح عدد التدريبات بداية الجزء.
+تضمّ [الوحدة السادسة](https://www.aarem.net/learn/units/6/) العين والزاي والشين بالترتيب، بإجمالي 138 تدريبًا في 399 جولة. عند اكتمال الوحدة السادسة ضمّ [فهرس الإدارة](https://www.aarem.net/bogga/curriculum#units) 19 درسًا و76 جزءًا و826 تدريبًا في 6 وحدات. يعرض الجدول عدد التدريبات ثمّ الجولات، ويفتح عدد التدريبات بداية الجزء.
 
-| الجزء | [أسأل عن الثمن](https://arem-market.glossyhill18.chatgpt.site/lesson18/) | [أصحّح طلبي](https://arem-market.glossyhill18.chatgpt.site/lesson19/) |
+| الجزء | [أسأل عن الثمن](https://www.aarem.net/learn/units/6/lesson18/) | [أصحّح طلبي](https://www.aarem.net/learn/units/6/lesson19/) |
 |---|---|---|
-| أستمع وأفهم | [8](https://arem-market.glossyhill18.chatgpt.site/lesson18/#18/s1/t1) / 19 | [8](https://arem-market.glossyhill18.chatgpt.site/lesson19/#19/s1/t1) / 19 |
-| أتحدّث وأتفاعل | [10](https://arem-market.glossyhill18.chatgpt.site/lesson18/#18/s2/t1) / 26 | [10](https://arem-market.glossyhill18.chatgpt.site/lesson19/#19/s2/t1) / 26 |
-| أميّز الحرف وأقرأ | [16](https://arem-market.glossyhill18.chatgpt.site/lesson18/#18/s3/t1) / 60 | [16](https://arem-market.glossyhill18.chatgpt.site/lesson19/#19/s3/t1) / 57 |
-| أكتب وأطبّق | [12](https://arem-market.glossyhill18.chatgpt.site/lesson18/#18/s4/t1) / 28 | [12](https://arem-market.glossyhill18.chatgpt.site/lesson19/#19/s4/t1) / 29 |
+| أستمع وأفهم | [8](https://www.aarem.net/learn/units/6/lesson18/#18/s1/t1) / 19 | [8](https://www.aarem.net/learn/units/6/lesson19/#19/s1/t1) / 19 |
+| أتحدّث وأتفاعل | [10](https://www.aarem.net/learn/units/6/lesson18/#18/s2/t1) / 26 | [10](https://www.aarem.net/learn/units/6/lesson19/#19/s2/t1) / 26 |
+| أميّز الحرف وأقرأ | [16](https://www.aarem.net/learn/units/6/lesson18/#18/s3/t1) / 60 | [16](https://www.aarem.net/learn/units/6/lesson19/#19/s3/t1) / 57 |
+| أكتب وأطبّق | [12](https://www.aarem.net/learn/units/6/lesson18/#18/s4/t1) / 28 | [12](https://www.aarem.net/learn/units/6/lesson19/#19/s4/t1) / 29 |
 | المجموع | 46 / 133 | 46 / 131 |
 
-لكلّ درس 9 ملفات، منها [خريطة الزاي](https://arem-market.glossyhill18.chatgpt.site/lesson18/map18.pdf) و[خريطة الشين](https://arem-market.glossyhill18.chatgpt.site/lesson19/map19.pdf). تضاف إلى الجولات 8 مهمّات مستقلّة في كلّ من [تطبيق الزاي](https://arem-market.glossyhill18.chatgpt.site/lesson18/try.html) و[تطبيق الشين](https://arem-market.glossyhill18.chatgpt.site/lesson19/try.html). أعيد توجيه 991 إحالة في 214 صفحة إلى مسار الوحدة. تطابق عرض الصفحات قبل الدمج وبعده.
+لكلّ درس 9 ملفات، منها [خريطة الزاي](https://www.aarem.net/learn/units/6/lesson18/map18.pdf) و[خريطة الشين](https://www.aarem.net/learn/units/6/lesson19/map19.pdf). تضاف إلى الجولات 8 مهمّات مستقلّة في كلّ من [تطبيق الزاي](https://www.aarem.net/learn/units/6/lesson18/try.html) و[تطبيق الشين](https://www.aarem.net/learn/units/6/lesson19/try.html). أعيد توجيه 991 إحالة في 214 صفحة إلى مسار الوحدة. تطابق عرض الصفحات قبل الدمج وبعده.
 
 قورنت بيانات الإدارة بعد الحفظ بالنسخة السابقة. بقيت الدروس 1–17 وروابطها كما هي. نجح البحث في بيانات الفهرس برقم الدرس وعنوانه وحرفه، واختُبرت عناوين التدريبات الـ92 الجديدة ووجهاتها. يقتصر هذا الفحص على بيانات الإدارة وآلية البحث، وتحتاج معاينة واجهة الإدارة المنشورة إلى حساب إداري.
 
@@ -164,31 +170,31 @@
 
 ## اعتماد «أعرض الطعام» وحرف القاف • 25 ديسمبر 2026
 
-يأتي [الدرس 16](https://arem-food-drinks.glossyhill18.chatgpt.site/lesson16/) بعد الجيم والحاء في [الوحدة الخامسة](https://arem-food-drinks.glossyhill18.chatgpt.site/). تضمّ الوحدة 3 دروس و139 تدريبًا. عند دمج القاف ضمّ [فهرس الإدارة](https://www.aarem.net/bogga/curriculum#units) الدروس من 1 إلى 17 في ستّ وحدات و68 جزءًا و734 تدريبًا.
+يأتي [الدرس 16](https://www.aarem.net/learn/units/5/lesson16/) بعد الجيم والحاء في [الوحدة الخامسة](https://www.aarem.net/learn/units/5/). تضمّ الوحدة 3 دروس و139 تدريبًا. عند دمج القاف ضمّ [فهرس الإدارة](https://www.aarem.net/bogga/curriculum#units) الدروس من 1 إلى 17 في ستّ وحدات و68 جزءًا و734 تدريبًا.
 
 | الجزء | التدريبات | الجولات |
 |---|---|---|
-| [أستمع وأفهم](https://arem-food-drinks.glossyhill18.chatgpt.site/lesson16/#16/s1/t1) | 8 | 23 |
-| [أتحدّث وأتفاعل](https://arem-food-drinks.glossyhill18.chatgpt.site/lesson16/#16/s2/t1) | 10 | 26 |
-| [أميّز الحرف وأقرأ](https://arem-food-drinks.glossyhill18.chatgpt.site/lesson16/#16/s3/t1) | 16 | 63 |
-| [أكتب وأطبّق](https://arem-food-drinks.glossyhill18.chatgpt.site/lesson16/#16/s4/t1) | 12 | 28 |
+| [أستمع وأفهم](https://www.aarem.net/learn/units/5/lesson16/#16/s1/t1) | 8 | 23 |
+| [أتحدّث وأتفاعل](https://www.aarem.net/learn/units/5/lesson16/#16/s2/t1) | 10 | 26 |
+| [أميّز الحرف وأقرأ](https://www.aarem.net/learn/units/5/lesson16/#16/s3/t1) | 16 | 63 |
+| [أكتب وأطبّق](https://www.aarem.net/learn/units/5/lesson16/#16/s4/t1) | 12 | 28 |
 
-تربط [الخريطة](https://arem-food-drinks.glossyhill18.chatgpt.site/lesson16/map16.pdf) التدريبات الـ46 بصفحات الكرّاسة والدليل. تتوزّع عليها 140 جولة، وتبقى مهمّات [أجرّب ما تعلّمت](https://arem-food-drinks.glossyhill18.chatgpt.site/lesson16/try.html) الثماني خارج هذا العدد. يضمّ [الدليل](https://arem-food-drinks.glossyhill18.chatgpt.site/lesson16/guide16.pdf#page=25) نصوص الجولات والمهمّات في الصفحات 25–58. تبقى تجربة الأدوار مع المتعلّمين والكتابة بالقلم على جهاز فعليّ والطباعة الورقيّة للمراجعة الميدانيّة.
+تربط [الخريطة](https://www.aarem.net/learn/units/5/lesson16/map16.pdf) التدريبات الـ46 بصفحات الكرّاسة والدليل. تتوزّع عليها 140 جولة، وتبقى مهمّات [أجرّب ما تعلّمت](https://www.aarem.net/learn/units/5/lesson16/try.html) الثماني خارج هذا العدد. يضمّ [الدليل](https://www.aarem.net/learn/units/5/lesson16/guide16.pdf#page=25) نصوص الجولات والمهمّات في الصفحات 25–58. تبقى تجربة الأدوار مع المتعلّمين والكتابة بالقلم على جهاز فعليّ والطباعة الورقيّة للمراجعة الميدانيّة.
 
-على غلاف القاف يظهر [المعجم المصوّر](https://arem-food-drinks.glossyhill18.chatgpt.site/lesson16/lexicon16.pdf) بجانب [كرّاسة الكتابة](https://arem-food-drinks.glossyhill18.chatgpt.site/lesson16/writing16.pdf). بعد نقل الروابط إلى الوحدة، تطابقت صور الصفحات الـ105 مع نسخة التجربة الملوّنة، وفُحصت 504 إحالات داخل الملفات التسعة. شمل فحص المسارات البرمجيّ 444 عرضًا بالعربيّة والإنجليزيّة والفرنسيّة. بقيت ملفات الجيم والحاء دون تعديل.
+على غلاف القاف يظهر [المعجم المصوّر](https://www.aarem.net/learn/units/5/lesson16/lexicon16.pdf) بجانب [كرّاسة الكتابة](https://www.aarem.net/learn/units/5/lesson16/writing16.pdf). بعد نقل الروابط إلى الوحدة، تطابقت صور الصفحات الـ105 مع نسخة التجربة الملوّنة، وفُحصت 504 إحالات داخل الملفات التسعة. شمل فحص المسارات البرمجيّ 444 عرضًا بالعربيّة والإنجليزيّة والفرنسيّة. بقيت ملفات الجيم والحاء دون تعديل.
 
 ## افتتاح الوحدة السادسة «في السوق» • 25 ديسمبر 2026
 
-نُشر [الدرس 17 وحرف العين](https://arem-market.glossyhill18.chatgpt.site/lesson17/) في [الوحدة السادسة](https://arem-market.glossyhill18.chatgpt.site/)، وأُدرج في [فهرس الإدارة](https://www.aarem.net/bogga/curriculum#units). عند افتتاح الوحدة السادسة كان الفهرس يضمّ 16 درسًا و64 جزءًا و688 تدريبًا، قبل اعتماد درس القاف.
+نُشر [الدرس 17 وحرف العين](https://www.aarem.net/learn/units/6/lesson17/) في [الوحدة السادسة](https://www.aarem.net/learn/units/6/)، وأُدرج في [فهرس الإدارة](https://www.aarem.net/bogga/curriculum#units). عند افتتاح الوحدة السادسة كان الفهرس يضمّ 16 درسًا و64 جزءًا و688 تدريبًا، قبل اعتماد درس القاف.
 
 | الجزء | التدريبات | الجولات |
 |---|---|---|
-| [أستمع وأفهم](https://arem-market.glossyhill18.chatgpt.site/lesson17/#17/s1/t1) | 8 | 22 |
-| [أتحدّث وأتفاعل](https://arem-market.glossyhill18.chatgpt.site/lesson17/#17/s2/t1) | 10 | 25 |
-| [أميّز الحرف وأقرأ](https://arem-market.glossyhill18.chatgpt.site/lesson17/#17/s3/t1) | 16 | 60 |
-| [أكتب وأطبّق](https://arem-market.glossyhill18.chatgpt.site/lesson17/#17/s4/t1) | 12 | 28 |
+| [أستمع وأفهم](https://www.aarem.net/learn/units/6/lesson17/#17/s1/t1) | 8 | 22 |
+| [أتحدّث وأتفاعل](https://www.aarem.net/learn/units/6/lesson17/#17/s2/t1) | 10 | 25 |
+| [أميّز الحرف وأقرأ](https://www.aarem.net/learn/units/6/lesson17/#17/s3/t1) | 16 | 60 |
+| [أكتب وأطبّق](https://www.aarem.net/learn/units/6/lesson17/#17/s4/t1) | 12 | 28 |
 
-تضمّ [خريطة الربط](https://arem-market.glossyhill18.chatgpt.site/lesson17/map17.pdf) 46 تدريبًا في 135 جولة مع [ثماني مهمّات إضافيّة](https://arem-market.glossyhill18.chatgpt.site/lesson17/try.html). تطابق عرض 105 صفحات مع النسخة المعتمدة بعد تحديث 499 إحالة. شمل الفحص البرمجيّ 429 عرضًا باللغات الثلاث. تحقّقنا من بيانات الفهرس بعد الإدراج ومن البحث عن الدرس وتدريباته ومن رابط كرّاسة الكتابة. بقيت الوحدات السابقة على حالها. تُستكمل الملاحظة الميدانيّة عند الاستخدام مع المتعلّمين.
+تضمّ [خريطة الربط](https://www.aarem.net/learn/units/6/lesson17/map17.pdf) 46 تدريبًا في 135 جولة مع [ثماني مهمّات إضافيّة](https://www.aarem.net/learn/units/6/lesson17/try.html). تطابق عرض 105 صفحات مع النسخة المعتمدة بعد تحديث 499 إحالة. شمل الفحص البرمجيّ 429 عرضًا باللغات الثلاث. تحقّقنا من بيانات الفهرس بعد الإدراج ومن البحث عن الدرس وتدريباته ومن رابط كرّاسة الكتابة. بقيت الوحدات السابقة على حالها. تُستكمل الملاحظة الميدانيّة عند الاستخدام مع المتعلّمين.
 
 ## تحيّة الدخول إلى فهرس الوحدات • 25 ديسمبر 2026
 
@@ -196,36 +202,36 @@
 
 ## فهرس المستوى الأوّل بعد دمج الياء والجيم • 25 ديسمبر 2026
 
-عند دمج الياء والجيم ضمّت الوحدات الخمس 15 درسًا معتمدًا في 60 جزءًا و642 تدريبًا. تتوزّع التدريبات بين «التحيّة والتعارف» (160) و«محيطي» (129) و«أسرتي وبيتي» (127) و[في صفّي](https://arem-classroom.glossyhill18.chatgpt.site/) (133) و[طعامي وشرابي](https://arem-food-drinks.glossyhill18.chatgpt.site/) (93). تبقى أنشطة «أجرّب ما تعلّمت» الإضافية خارج المجموع.
+عند دمج الياء والجيم ضمّت الوحدات الخمس 15 درسًا معتمدًا في 60 جزءًا و642 تدريبًا. تتوزّع التدريبات بين «التحيّة والتعارف» (160) و«محيطي» (129) و«أسرتي وبيتي» (127) و[في صفّي](https://www.aarem.net/learn/units/4/) (133) و[طعامي وشرابي](https://www.aarem.net/learn/units/5/) (93). تبقى أنشطة «أجرّب ما تعلّمت» الإضافية خارج المجموع.
 
-| الجزء | [13 · الياء](https://arem-classroom.glossyhill18.chatgpt.site/lesson13/) | [14 · الجيم](https://arem-food-drinks.glossyhill18.chatgpt.site/lesson14/) |
+| الجزء | [13 · الياء](https://www.aarem.net/learn/units/4/lesson13/) | [14 · الجيم](https://www.aarem.net/learn/units/5/lesson14/) |
 |---|---|---|
-| أستمع وأفهم | [8 / 25](https://arem-classroom.glossyhill18.chatgpt.site/lesson13/#13/s1/t1) | [8 / 26](https://arem-food-drinks.glossyhill18.chatgpt.site/lesson14/#14/s1/t1) |
-| أتحدّث وأتفاعل | [10 / 23](https://arem-classroom.glossyhill18.chatgpt.site/lesson13/#13/s2/t1) | [10 / 25](https://arem-food-drinks.glossyhill18.chatgpt.site/lesson14/#14/s2/t1) |
-| أميّز الحرف وأقرأ | [16 / 63](https://arem-classroom.glossyhill18.chatgpt.site/lesson13/#13/s3/t1) | [16 / 62](https://arem-food-drinks.glossyhill18.chatgpt.site/lesson14/#14/s3/t1) |
-| أكتب وأطبّق | [11 / 28](https://arem-classroom.glossyhill18.chatgpt.site/lesson13/#13/s4/t1) | [12 / 31](https://arem-food-drinks.glossyhill18.chatgpt.site/lesson14/#14/s4/t1) |
+| أستمع وأفهم | [8 / 25](https://www.aarem.net/learn/units/4/lesson13/#13/s1/t1) | [8 / 26](https://www.aarem.net/learn/units/5/lesson14/#14/s1/t1) |
+| أتحدّث وأتفاعل | [10 / 23](https://www.aarem.net/learn/units/4/lesson13/#13/s2/t1) | [10 / 25](https://www.aarem.net/learn/units/5/lesson14/#14/s2/t1) |
+| أميّز الحرف وأقرأ | [16 / 63](https://www.aarem.net/learn/units/4/lesson13/#13/s3/t1) | [16 / 62](https://www.aarem.net/learn/units/5/lesson14/#14/s3/t1) |
+| أكتب وأطبّق | [11 / 28](https://www.aarem.net/learn/units/4/lesson13/#13/s4/t1) | [12 / 31](https://www.aarem.net/learn/units/5/lesson14/#14/s4/t1) |
 | مجموع التدريبات / الجولات | 45 / 139 | 46 / 144 |
 
-يتقدّم عدد التدريبات على عدد الجولات في كلّ خانة. ترتبط بطاقتا الدرسين بكرّاستي [الياء](https://arem-classroom.glossyhill18.chatgpt.site/lesson13/writing13.pdf) و[الجيم](https://arem-food-drinks.glossyhill18.chatgpt.site/lesson14/writing14.pdf). أُزيل التقسيم الزمني القديم من قائمة الياء وخريطتها ومقدّمة [دليلها](https://arem-classroom.glossyhill18.chatgpt.site/lesson13/guide13.pdf). حُدّثت 537 إحالة في دليل الجيم ومفتاحه وخريطته. شملت المقارنة الرقميّة 132 صفحة في 14 ملفًا. اقتصر التغيير المرئي على فقرة الدليل المصحّحة.
+يتقدّم عدد التدريبات على عدد الجولات في كلّ خانة. ترتبط بطاقتا الدرسين بكرّاستي [الياء](https://www.aarem.net/learn/units/4/lesson13/writing13.pdf) و[الجيم](https://www.aarem.net/learn/units/5/lesson14/writing14.pdf). أُزيل التقسيم الزمني القديم من قائمة الياء وخريطتها ومقدّمة [دليلها](https://www.aarem.net/learn/units/4/lesson13/guide13.pdf). حُدّثت 537 إحالة في دليل الجيم ومفتاحه وخريطته. شملت المقارنة الرقميّة 132 صفحة في 14 ملفًا. اقتصر التغيير المرئي على فقرة الدليل المصحّحة.
 
 اختُبر البحث في بيانات الإدارة المحفوظة بالرقم والعنوان والحرف وبأسماء التدريبات الـ91. شملت معاينة المتصفّح داخل بيئة التجربة فهرسَي الوحدتين وإملاء الياء وخريطة الجيم وفتح كرّاسة كتابته. تبقى الطباعة الفعليّة والتجريب مع الأطفال للملاحظة الميدانيّة. لم تُولّد أصوات جديدة.
 
 ## اعتماد «أختار شرابي» وحرف الحاء • 25 ديسمبر 2026
 
-يفتح [الدرس 15](https://arem-food-drinks.glossyhill18.chatgpt.site/lesson15/) بعد درس الجيم في الوحدة الخامسة. بقيت روابط تدريباته وملفّاته كما كانت عند اعتماده.
+يفتح [الدرس 15](https://www.aarem.net/learn/units/5/lesson15/) بعد درس الجيم في الوحدة الخامسة. بقيت روابط تدريباته وملفّاته كما كانت عند اعتماده.
 
 | الجزء | التدريبات | الجولات |
 |---|---|---|
-| [أستمع وأفهم](https://arem-food-drinks.glossyhill18.chatgpt.site/lesson15/#15/s1/t1) | 8 | 28 |
-| [أتحدّث وأتفاعل](https://arem-food-drinks.glossyhill18.chatgpt.site/lesson15/#15/s2/t1) | 10 | 26 |
-| [أميّز الحرف وأقرأ](https://arem-food-drinks.glossyhill18.chatgpt.site/lesson15/#15/s3/t1) | 16 | 62 |
-| [أكتب وأطبّق](https://arem-food-drinks.glossyhill18.chatgpt.site/lesson15/#15/s4/t1) | 13 | 31 |
+| [أستمع وأفهم](https://www.aarem.net/learn/units/5/lesson15/#15/s1/t1) | 8 | 28 |
+| [أتحدّث وأتفاعل](https://www.aarem.net/learn/units/5/lesson15/#15/s2/t1) | 10 | 26 |
+| [أميّز الحرف وأقرأ](https://www.aarem.net/learn/units/5/lesson15/#15/s3/t1) | 16 | 62 |
+| [أكتب وأطبّق](https://www.aarem.net/learn/units/5/lesson15/#15/s4/t1) | 13 | 31 |
 
-تضمّ [الرحلة المدرسية](https://arem-food-drinks.glossyhill18.chatgpt.site/lesson15/try.html) 9 مهمّات إضافية. حُدّثت 564 إحالة في الدليل ومفتاح الإجابات وخريطة الربط. تطابق [الكتابة](https://arem-food-drinks.glossyhill18.chatgpt.site/lesson15/writing15.pdf) ص 14–17 من [كرّاسة المتعلّم](https://arem-food-drinks.glossyhill18.chatgpt.site/lesson15/book15.pdf#page=14). يقرأ المعلّم الحوار ونصوص الجولات من [الدليل](https://arem-food-drinks.glossyhill18.chatgpt.site/lesson15/guide15.pdf). يبقى اختبار الطباعة الفعليّة والملاحظة مع الطفل مؤجّلًا.
+تضمّ [الرحلة المدرسية](https://www.aarem.net/learn/units/5/lesson15/try.html) 9 مهمّات إضافية. حُدّثت 564 إحالة في الدليل ومفتاح الإجابات وخريطة الربط. تطابق [الكتابة](https://www.aarem.net/learn/units/5/lesson15/writing15.pdf) ص 14–17 من [كرّاسة المتعلّم](https://www.aarem.net/learn/units/5/lesson15/book15.pdf#page=14). يقرأ المعلّم الحوار ونصوص الجولات من [الدليل](https://www.aarem.net/learn/units/5/lesson15/guide15.pdf). يبقى اختبار الطباعة الفعليّة والملاحظة مع الطفل مؤجّلًا.
 
 ## مراجع الوحدات السابقة
 
-طُوبقت روابط الراء الـ44 مع الدرس المدمج وورقة الكتابة. يفتح البحث الدرس 11 برقمه وعنوانه وحرف الراء. [الوحدة الرابعة](https://arem-classroom.glossyhill18.chatgpt.site/) · [الدرس الحادي عشر](https://arem-classroom.glossyhill18.chatgpt.site/lesson11/) · [الكلمات](https://arem-classroom.glossyhill18.chatgpt.site/lesson11/#words) · [الكتابة](https://arem-classroom.glossyhill18.chatgpt.site/lesson11/writing11.pdf)
+طُوبقت روابط الراء الـ44 مع الدرس المدمج وورقة الكتابة. يفتح البحث الدرس 11 برقمه وعنوانه وحرف الراء. [الوحدة الرابعة](https://www.aarem.net/learn/units/4/) · [الدرس الحادي عشر](https://www.aarem.net/learn/units/4/lesson11/) · [الكلمات](https://www.aarem.net/learn/units/4/lesson11/#words) · [الكتابة](https://www.aarem.net/learn/units/4/lesson11/writing11.pdf)
 
 يضمّ الدرس 10 «ماذا يفعل؟ أصف مشهدًا» 8 تدريبات للاستماع والفهم، و9 للمحادثة، و16 للسين والقراءة، و11 للكتابة والتطبيق. المراد أن يتعرّف المستمع إلى الصورة التي اختارها زميله اعتمادًا على الفعل والمكان، وأن يسأل عن اللون عند الحاجة. من أدلّة التعلّم أن يصف الطفل شخصين بعد تبدّل فعليهما، وأن يقرأ «لَبِسَ» ويركّب «فُسْتَان» وينسخها، ويكتب «نَامَ» من السماع. يُراجع الأثر ميدانيًّا بعد اكتمال البناء.
 
@@ -235,7 +241,7 @@
 
 ### الدرس الثاني المعتمد من «في صفّي»
 
-يستمع المتعلّم إلى أمرين متتابعين، وينقل أداة حقيقيّة من مكان إلى آخر بعد إخفاء البطاقة. ثمّ يوجّه زميله دون إشارة. يضمّ الدرس 44 تدريبًا في 116 جولة موزّعة على الاستماع والفهم (8) والمحادثة (9) والحرف والقراءة (16) والكتابة والتطبيق (11). يقرأ المعلّم نصوص السماع من الدليل. يتضمّن التطبيق الإضافيّ 10 خطوات في 22 جولة خارج العدد. طُبّقت اختبارات المسارات بالعربيّة والإنجليزيّة والفرنسيّة. ما زال قياس الفهم مع المتعلّمين مؤجّلًا. أُدرج [أستمع وأنفّذ](https://arem-classroom.glossyhill18.chatgpt.site/lesson12/) مع ورقة الكتابة في فهرس الإدارة.
+يستمع المتعلّم إلى أمرين متتابعين، وينقل أداة حقيقيّة من مكان إلى آخر بعد إخفاء البطاقة. ثمّ يوجّه زميله دون إشارة. يضمّ الدرس 44 تدريبًا في 116 جولة موزّعة على الاستماع والفهم (8) والمحادثة (9) والحرف والقراءة (16) والكتابة والتطبيق (11). يقرأ المعلّم نصوص السماع من الدليل. يتضمّن التطبيق الإضافيّ 10 خطوات في 22 جولة خارج العدد. طُبّقت اختبارات المسارات بالعربيّة والإنجليزيّة والفرنسيّة. ما زال قياس الفهم مع المتعلّمين مؤجّلًا. أُدرج [أستمع وأنفّذ](https://www.aarem.net/learn/units/4/lesson12/) مع ورقة الكتابة في فهرس الإدارة.
 
 في الجزء الأوّل من تجربة الدرس 12 تكرّرت تعليمة «تأمّل الصورة وأجب شفويًّا» في خمس جولات، وتكرّر سؤال «أين الكتاب؟» مرّتين. عُدّلت جولات «بلال ومريم» الثلاث وجولتا «أين أدواتي؟». بقيت الصور وأعداد التدريبات كما هي. يقرأ المعلّم التعليمة المناسبة لكلّ صورة، ويجد النماذج في الصفحة 11 من دليله. أُوقف تشغيل التعليمة السابقة في هذه الجولات فقط وحُفظ التسجيل.
 

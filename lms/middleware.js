@@ -5,7 +5,7 @@ import { getRole, isSuspended } from './lib/auth-role';
 // Routes that require a logged-in user
 const PROTECTED = [
   '/dashboard', '/teacher', '/supervisor', '/bogga',
-  '/profile', '/library', '/admin', '/journey',
+  '/profile', '/library', '/admin', '/journey', '/learn/units',
 ];
 
 // Auth pages where a logged-in user should be redirected away
@@ -24,6 +24,21 @@ const AUTH_TIMEOUT_MS = 8000;
 export async function middleware(request) {
   let supabaseResponse = NextResponse.next({ request });
   const { pathname } = request.nextUrl;
+
+  // The resource route checks its own session (including refresh), even for media.
+  // Don't add another auth round trip or send an HTML login page to a media request.
+  if (pathname.startsWith('/learn/units/')) return supabaseResponse;
+  if (pathname === '/_next/image') {
+    // The shared image optimizer must never cache authenticated course assets.
+    const src = request.nextUrl.searchParams.get('url');
+    if (src?.startsWith('/')) {
+      try {
+        const resource = new URL(decodeURIComponent(src), request.nextUrl.origin);
+        if (/^\/learn\/units(?:\/|$)/i.test(resource.pathname)) return new NextResponse(null, { status: 403 });
+      } catch { return new NextResponse(null, { status: 400 }); }
+    }
+    return supabaseResponse;
+  }
 
   // This exact API authenticates every GET/POST in journeyAuth and refreshes
   // session cookies in its route handler. It has no middleware-only page gate;
@@ -66,6 +81,10 @@ export async function middleware(request) {
     if (!user && isProtected) {
       const url = request.nextUrl.clone();
       url.pathname = '/auth/login';
+      if (pathname === '/learn/units') {
+        url.search = '';
+        url.searchParams.set('next', '/learn/units');
+      }
       // الإدارة تستعمل بوابة الطاقم، وليس نموذج دخول الطلاب.
       if (pathname === '/bogga/lessons' || pathname.startsWith('/bogga/lessons/') ||
           pathname === '/bogga/curriculum' || pathname.startsWith('/bogga/curriculum/') ||
@@ -157,6 +176,7 @@ export async function middleware(request) {
 
 export const config = {
   matcher: [
+    '/_next/image',
     // الوسائط الثابتة (مثل مقطع فهيم /media/elephant.mp4) لا تمر بفحص الجلسة — كان يضيف طلباً
     // لـ Supabase قبل كل جزء من الفيديو فيتأخر بدء المقطع
     '/((?!_next/static|_next/image|favicon.ico|.*\.(?:svg|png|jpg|jpeg|gif|webp|ico|json|txt|mp4|webm|mp3|m4a|wav|ogg)$).*)',

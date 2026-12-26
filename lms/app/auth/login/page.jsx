@@ -6,6 +6,7 @@ import { useRouter, useSearchParams } from 'next/navigation';
 import { createClient } from '../../../lib/supabase';
 import { useLanguage } from '../../../contexts/LanguageContext';
 import { getRole } from '../../../lib/auth-role';
+import { unitReturnForUser, unitReturnPath } from '../../../lib/unit-return';
 
 /* ── icon input helper ── */
 function IconInput({ icon, children }) {
@@ -62,7 +63,9 @@ function LoginForm() {
   const [loading,  setLoading]  = useState(false);
   const [gLoading, setGLoading] = useState(false);
 
-  const forTeacher   = searchParams.get('for') === 'teacher';
+  const unitPath = unitReturnPath(searchParams.get('next'));
+  const [portal, setPortal] = useState(null);
+  const forTeacher = (unitPath && portal ? portal : searchParams.get('for')) === 'teacher';
   const urlError     = searchParams.get('error');
   const { t } = useLanguage();
 
@@ -104,6 +107,12 @@ function LoginForm() {
         return;
       }
 
+      const destination = unitReturnForUser(user, unitReturnPath(unitPath, window.location.hash));
+      if (destination) {
+        // Lessons are standalone HTML responses, not React Server Components.
+        window.location.replace(destination);
+        return;
+      }
       router.push(
         role === 'admin' || role === 'super_admin' ? '/bogga'
         : role === 'teacher'                        ? '/teacher'
@@ -127,8 +136,10 @@ function LoginForm() {
 
     try {
       const supabase = createClient();
+      const destination = unitReturnPath(unitPath, window.location.hash);
       const callbackUrl =
-        `${window.location.origin}/auth/callback?for=${forTeacher ? 'teacher' : 'student'}`;
+        `${window.location.origin}/auth/callback?for=${forTeacher ? 'teacher' : 'student'}` +
+        (destination ? '&next=' + encodeURIComponent(destination) : '');
 
       const { error: oauthError } = await supabase.auth.signInWithOAuth({
         provider: 'google',
@@ -187,11 +198,35 @@ function LoginForm() {
           </div>
         </div>
 
+        {unitPath && (
+          <div role="group" aria-label="اختر بوابة الدخول" style={{ display: 'flex', gap: 8, padding: '18px 24px 0' }}>
+            {['student', 'teacher'].map(kind => {
+              const selected = forTeacher === (kind === 'teacher');
+              return (
+                <button type="button" key={kind} aria-pressed={selected} disabled={anyLoading}
+                  onClick={() => {
+                    if (selected) return;
+                    setPortal(kind);
+                    setError('');
+                    setPassword('');
+                  }}
+                  style={{
+                    flex: 1, minHeight: 44, padding: '8px 4px', borderRadius: 10,
+                    font: 'inherit', fontWeight: 700, cursor: 'pointer', border: '1px solid #1A2B4A',
+                    background: selected ? '#1A2B4A' : '#fff', color: selected ? '#fff' : '#1A2B4A',
+                  }}>
+                  {kind === 'teacher' ? t('login.teacherLogin') : t('login.studentLogin')}
+                </button>
+              );
+            })}
+          </div>
+        )}
+
         {/* ════════ عرض الاختيار (الحالة الأولى) ════════ */}
         {view === 'choose' && (
           <div style={{ padding: '32px 24px 28px', display: 'flex', flexDirection: 'column', gap: 14 }}>
 
-            {(urlErrorMsg) && (
+            {urlErrorMsg && !(unitPath && portal) && (
               <div className="alert alert-error" style={{ marginBottom: 4 }}>{urlErrorMsg}</div>
             )}
 

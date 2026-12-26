@@ -1,4 +1,4 @@
-const CACHE = 'aarem-v21';
+const CACHE = 'aarem-v22';
 
 const PRECACHE = [
   '/',
@@ -30,6 +30,9 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
 
   const url = new URL(e.request.url);
+
+  // Do not cache course assets or hand a different account a previous user's files.
+  if (url.pathname === '/learn/units' || url.pathname.startsWith('/learn/units/')) return;
 
   // API + Supabase: network only (no caching)
   if (url.pathname.startsWith('/api/') || url.hostname.includes('supabase')) return;

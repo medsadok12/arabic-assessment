@@ -32,31 +32,35 @@ export function sessionLabel(session, index) {
 function validUnit(unit) {
   const safePath = path => typeof path === 'string' &&
     /^[\w-][\w/-]*(?:\.(?:pdf|html)(?:\?lesson=\d+)?)?$/.test(path);
-  return /^https:\/\/[a-z0-9-]+\.glossyhill18\.chatgpt\.site\/$/.test(unit.site_url) &&
+  return Number.isInteger(unit?.unit_no) && unit.unit_no >= 1 && unit.unit_no <= 9 &&
     Array.isArray(unit.lessons) && unit.lessons.length > 0 && unit.lessons.every(l =>
-      Number.isInteger(l.id) && safePath(l.path) && safePath(l.sheet) &&
+      Number.isInteger(l?.id) && safePath(l.path) && safePath(l.sheet) &&
       Array.isArray(l.sessions) && l.sessions.length === partTitles.length && l.sessions.every((s, index) =>
-        (s.number == null || s.number === index + 1) &&
-        normalizeTerm(s.title) === normalizeTerm(partTitles[index]) &&
+        (s?.number == null || s.number === index + 1) &&
+        normalizeTerm(s?.title) === normalizeTerm(partTitles[index]) &&
         Array.isArray(s.items) && s.items.length && s.items.every(a =>
-          typeof a.title === 'string' && (a.hash === null || /^#[a-z0-9/-]+$/i.test(a.hash)))));
+          typeof a?.title === 'string' && (a.hash === null || (typeof a.hash === 'string' && /^#[a-z0-9/-]+$/i.test(a.hash))))));
 }
 
+// Build every destination from the academy unit number. The source row may
+// contain older publishing metadata. It must never choose the visitor's origin.
 export function readCatalog(rows) {
-  return (rows || []).filter(validUnit).map(({unit_no, title, site_url, restricted, cover_webp, lessons}) => ({
-    id: unit_no, title: displayDigits(title), url: site_url, restricted, cover: 'data:image/webp;base64,' + cover_webp,
-    lessons: lessons.map(l => ({
-      ...l, title: displayDigits(l.title), letterName: displayDigits(l.letterName),
-      url: site_url + l.path, paper: site_url + l.sheet,
-      sessions: l.sessions.map((part, index) => ({
-        ...part, number: index + 1, title: partTitles[index],
-        items: part.items.map(item => ({
-          ...item, title: displayDigits(item.title),
-          ...(typeof item.number === 'string' ? {number: displayDigits(item.number)} : {}),
+  return (rows || []).filter(validUnit).map(({unit_no, title, cover_webp, lessons}) => {
+    const url = '/learn/units/' + unit_no + '/';
+    return {
+      id: unit_no, title: displayDigits(title), url, cover: 'data:image/webp;base64,' + cover_webp,
+      lessons: lessons.map(l => ({
+        id: l.id, letter: l.letter, title: displayDigits(l.title), letterName: displayDigits(l.letterName),
+        url: url + l.path, paper: url + l.sheet,
+        sessions: l.sessions.map((part, index) => ({
+          number: index + 1, title: partTitles[index],
+          items: part.items.map(({title, number, hash}) => ({
+            title: displayDigits(title), hash, number: displayDigits(number),
+          })),
         })),
       })),
-    })),
-  }));
+    };
+  });
 }
 
 // A single letter searches the target letter, not every word containing it.

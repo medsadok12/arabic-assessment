@@ -734,6 +734,10 @@ export default function TeacherPage() {
               <span>📓</span>
               <span>كراس الدروس</span>
             </a>
+            <a href="/learn/units" className="side-link">
+              <span aria-hidden="true">📘</span>
+              <span>وحدات المنهج</span>
+            </a>
             <a href="/journey/manage" className="side-link">
               <span>🧭</span>
               <span>متابعة الرحلة التعليمية</span>

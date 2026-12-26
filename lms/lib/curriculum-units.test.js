@@ -4,7 +4,7 @@ import { displayDigits, normalizeTerm, readCatalog, searchCatalog, sessionLabel 
 const labels=['أستمع وأفهم','أتحدّث وأتفاعل','أميّز الحرف وأقرأ','أكتب وأطبّق'];
 const names=['الأوّل','الثاني','الثالث','الرابع'];
 const source = {
-  site_url:'https://example.glossyhill18.chatgpt.site/', unit_no:2, restricted:true,
+  unit_no:2,
   title:'محيطي', cover_webp:'fixture', lessons:[{
     id:5,title:'أسمّي الأماكن',letter:'د',letterName:'الدال',path:'example/',sheet:'example/writing.html',
     sessions:labels.map((title, i)=>({ title, items:[
@@ -45,12 +45,26 @@ describe('فهرس الوحدات الإداري',()=>{
     expect(match.results).toMatchObject([{session:2,hash:'#5/s3/link',number:1}]);
     expect(searchCatalog(units,'الحي')[0].lessons[0].results[0].hash).toBeNull();
     expect(units[0].lessons[0].sessions).toHaveLength(4);
-    expect(units[0].lessons[0].paper).toBe(source.site_url+'example/writing.html');
+    expect(units[0].lessons[0].paper).toBe('/learn/units/2/example/writing.html');
   });
-  it('يرفض وجهات خارج مضيف المنهج وملفات غير متوقعة',()=>{
-    expect(readCatalog([{...source, site_url:'https://example.invalid/'}])).toEqual([]);
-    for(const path of ['//bad.test','../a','javascript:alert(1)']) {
-      expect(readCatalog([{...source,lessons:[{...source.lessons[0],path}]}])).toEqual([]);
+  it('يبني روابط الوحدات التسع من أرقامها ويحصر بيانات العرض في الفهرس',()=>{
+    for (let unit_no=1; unit_no<=9; unit_no++) {
+      const [u]=readCatalog([{...source,unit_no,site_url:'https://example.invalid/',restricted:true,
+        lessons:[{...source.lessons[0],internal:'hidden'}]}]);
+      expect(u.url).toBe('/learn/units/'+unit_no+'/');
+      expect(u.lessons[0].url).toBe(u.url+'example/');
+      expect(u.lessons[0].paper).toBe(u.url+'example/writing.html');
+      expect(JSON.stringify(u)).not.toMatch(/example\.invalid|restricted|hidden/);
+    }
+  });
+  it('يرفض أرقام الوحدات والمواقع ومسارات الطباعة غير الصالحة',()=>{
+    for(const unit_no of [0,10,'2',2.5,'../a']) {
+      expect(readCatalog([{...source,unit_no}])).toEqual([]);
+    }
+    for(const path of ['//bad.test','../a','javascript:alert(1)','https://example.invalid/','a/%2e%2e/b']) {
+      for(const field of ['path','sheet']) {
+        expect(readCatalog([{...source,lessons:[{...source.lessons[0],[field]:path}]}])).toEqual([]);
+      }
     }
   });
 });
@@ -75,7 +89,7 @@ describe('أجزاء الدرس المرنة', () => {
       expect(lessons[0].sessions.map(s=>s.title)).toEqual(labels);
       expect(lessons[0].sessions.map(s=>s.number)).toEqual([1,2,3,4]);
     }
-    expect(catalog[1].lessons[0].paper).toBe(source.site_url+'lesson8/writing8.pdf');
+    expect(catalog[1].lessons[0].paper).toBe('/learn/units/3/lesson8/writing8.pdf');
   });
   it('يبحث عن الجزء بعنوانه أو ترتيبه دون الخلط برقم الدرس', () => {
     for (const q of ['الجزء الثالث','الجزء \u0663','جزء 3','أُمَيِّزُ الْحَرْفَ وَأَقْرَأُ']) {
@@ -96,13 +110,13 @@ describe('أجزاء الدرس المرنة', () => {
     }
   });
   it('يفتح الأجزاء بروابط الوحدات المختلفة ويحفظ رابط الكتابة', () => {
-    for (const [id,path,hash,sheet] of [[1,'greetings/','#p1-t1','greetings/writing80.pdf'],
-      [3,'lesson.html?lesson=3','#p1-t1','docs/writing3.pdf'],
-      [5,'lesson5/','#5/p1/warmup','lesson5/dal-paper.html']]) {
+    for (const [unit_no,id,path,hash,sheet] of [[1,1,'greetings/','#p1-t1','greetings/writing80.pdf'],
+      [1,3,'lesson.html?lesson=3','#p1-t1','docs/writing3.pdf'],
+      [2,5,'lesson5/','#5/p1/warmup','lesson5/dal-paper.html']]) {
       const sessions=eighth.sessions.map((s,i)=>i?s:{...s,items:[{number:1,title:'صورة',hash}]});
-      const [u]=readCatalog([{...unit, lessons:[{...eighth,id,path,sheet,sessions}]}]);
-      expect(u.lessons[0].url).toBe(source.site_url+path);
-      expect(u.lessons[0].paper).toBe(source.site_url+sheet);
+      const [u]=readCatalog([{...unit, unit_no, lessons:[{...eighth,id,path,sheet,sessions}]}]);
+      expect(u.lessons[0].url).toBe('/learn/units/'+unit_no+'/'+path);
+      expect(u.lessons[0].paper).toBe('/learn/units/'+unit_no+'/'+sheet);
       expect(u.lessons[0].sessions[0].items[0].hash).toBe(hash);
     }
   });

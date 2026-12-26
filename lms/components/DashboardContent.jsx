@@ -1022,6 +1022,16 @@ export default function DashboardContent({
           <div className="db-sec">
             <div className="db-sec-h">🚀 وصول سريع</div>
             <div className="db-actions">
+              {isStudent && (
+                <Link href={`/learn/units?child=${encodeURIComponent(viewingChildId || 'self')}`}
+                  prefetch={false} className="db-action" style={{ background: 'linear-gradient(135deg,#075985,#0e7490)' }}>
+                  <span className="db-action-icon" aria-hidden="true">📘</span>
+                  <div>
+                    <div className="db-action-title">وحدات المنهج</div>
+                    <div className="db-action-desc">أختار درسي وأتدرّب</div>
+                  </div>
+                </Link>
+              )}
               {ACTION_CARDS.map(a => (
                 <Link key={a.href} href={a.href} className="db-action" style={{ background: a.grad }}>
                   <span className="db-action-icon">{a.icon}</span>
