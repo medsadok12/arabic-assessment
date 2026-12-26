@@ -1,0 +1,51 @@
+// Delivery rules for the first lesson only. The archive and standalone files stay
+// intact (including the CSS loaded when an activity mounts its shadow root).
+const entry = '1/greetings/index.html';
+const coverHint = '<link rel="preload" href="art/cover.webp" as="image">';
+const classroom = '<link rel="stylesheet" href="../classroom.css?v=words6a">';
+
+function useWebp(text) {
+  return text.replaceAll('url(art/story.png)', 'url(art/story.webp)');
+}
+
+// read() resolves each dependency using the same role and digest checks as a
+// normal request. Only the main file is required. A missing optional dependency
+// keeps its original same-origin URL so the browser can retry independently.
+export async function greetingsDelivery(resource, read, resolve) {
+  const original = read(resource.id);
+  const asset = name => resolve('1/greetings/' + name);
+  const picture = () => asset('art/story.webp');
+  if (resource.name === '1/greetings/dialogue.css' || resource.name === '1/greetings/repeat.css') {
+    const bytes = await original;
+    return picture() ? Buffer.from(useWebp(bytes.toString())) : bytes;
+  }
+  if (resource.name !== entry) return original;
+
+  const optional = file => file ? read(file.id).catch(() => null) : null;
+  const [page, cover, items, logo, styles] = await Promise.all([
+    original, optional(asset('art/cover.webp')), optional(asset('art/items.webp')),
+    optional(asset('art/logo.svg')), optional(resolve('1/classroom.css')),
+  ]);
+  let html = page.toString();
+  const end = html.indexOf('</head>');
+  if (end < 0) return page;
+  let head = html.slice(0, end).replace(/<link rel="preload" as="style" href="[^"]+">/g, '');
+  if (styles && !/<\/style|@import|url\s*\(/i.test(styles.toString())) {
+    head = head.replace(classroom, () => '<style>' + styles.toString() + '</style>');
+  }
+  // Deliver the approved, byte-identical cover with the page instead of
+  // waiting for a second round of authorization after the HTML arrives.
+  if (cover && head.includes('url(art/cover.webp)')) {
+    head = head.replace(coverHint, '').replace('url(art/cover.webp)',
+      'url(data:image/webp;base64,' + cover.toString('base64') + ')');
+  } else {
+    head = head.replace(coverHint, '<link rel="preload" href="art/cover.webp" as="image" fetchpriority="high">');
+  }
+  if (items) head = head.replace('url(art/items.webp)', 'url(data:image/webp;base64,' + items.toString('base64') + ')');
+  html = head + html.slice(end);
+  if (logo) html = html.replaceAll('"art/logo.svg"', '"data:image/svg+xml;base64,' + logo.toString('base64') + '"');
+  if (picture()) html = useWebp(html);
+  return Buffer.from(html
+    .replace("const preload=new Image();preload.src='art/scenes.jpg';", '')
+    .replace("if(index===0)frame.fetchPriority='high';", "frame.fetchPriority=index<2?'high':'low';"));
+}

@@ -3,6 +3,7 @@ import { createHash } from 'node:crypto';
 import { createAdminClient } from '../../../../lib/supabase-admin';
 import { getUnitAccess } from '../../../../lib/unit-access';
 import { resolveUnitResource, unitHeaders, unitResponse } from '../../../../lib/unit-resource';
+import { greetingsDelivery } from '../../../../lib/greetings-delivery';
 import manifest from '../../../../content/level-one.json';
 
 export const dynamic = 'force-dynamic';
@@ -49,7 +50,10 @@ export async function GET(request, { params }) {
   if (!resource) return new Response(null,{status:404,headers:unitHeaders});
   if (resource.redirect) return redirectTo(resource.redirect + new URL(request.url).search);
   try {
-    return unitResponse(request,resource,await getBytes(resource.id));
+    const bytes = resource.name.startsWith('1/greetings/')
+      ? await greetingsDelivery(resource, getBytes, name => resolveUnitResource(manifest.assets, name.split('/'), audience))
+      : await getBytes(resource.id);
+    return unitResponse(request,resource,bytes);
   } catch {
     return new Response('تعذّر تحميل الملف. حاول مرة أخرى.', {status:503,headers:unitHeaders});
   }
