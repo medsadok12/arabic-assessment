@@ -1,3 +1,5 @@
+import { enableIntroduction } from './greetings-introduction.mjs';
+
 // Delivery rules for the first lesson only. The archive and standalone files stay
 // intact (including the CSS loaded when an activity mounts its shadow root).
 const entry = '1/greetings/index.html';
@@ -54,7 +56,7 @@ export async function greetingsDelivery(resource, read, resolve) {
     head = head.replace(coverHint, '<link rel="preload" href="art/cover.webp" as="image" fetchpriority="high">');
   }
   if (items) head = head.replace('url(art/items.webp)', 'url(data:image/webp;base64,' + items.toString('base64') + ')');
-  html = head + html.slice(end);
+  html = enableIntroduction(head + html.slice(end));
   if (logo) html = html.replaceAll('"art/logo.svg"', '"data:image/svg+xml;base64,' + logo.toString('base64') + '"');
   if (picture()) html = useWebp(html);
   if (asset('art/scenes.jpg')?.id === leftHandSheet) html = rightHandGreetings(html);
