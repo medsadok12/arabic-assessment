@@ -3,7 +3,8 @@ import { createHash } from 'node:crypto';
 import { resolveUnitResource, unitResponse } from './unit-resource';
 import manifest from '../content/level-one.json';
 
-const fakes = vi.hoisted(() => ({ access:vi.fn(),download:vi.fn() }));
+const fakes = vi.hoisted(() => ({ access:vi.fn(),download:vi.fn(),readFile:vi.fn() }));
+vi.mock('node:fs/promises', async importOriginal => ({...await importOriginal(),readFile:fakes.readFile}));
 vi.mock('./unit-access', () => ({getUnitAccess:fakes.access}));
 vi.mock('./supabase-admin', () => ({createAdminClient:() => ({
   storage:{from:bucket => {if(bucket !== 'academy-curriculum') throw Error('wrong bucket');return { download:fakes.download };}},
@@ -14,9 +15,29 @@ const resolve = (file, audience = 'learner') => resolveUnitResource(manifest.ass
 const req = (file, options) => new Request('https://www.aarem.net/learn/units/' + file,options);
 const load = (file,opts) => GET(req(file,opts),{params:{path:file.split('?')[0].split('/')}});
 const hash = x => createHash('sha256').update(x).digest('hex');
-beforeEach(() => { fakes.access.mockReset();fakes.download.mockReset(); });
+beforeEach(() => {
+  fakes.access.mockReset();
+  fakes.download.mockReset();
+  fakes.readFile.mockReset().mockRejectedValue(new Error('Development build'));
+});
 
 describe('Private curriculum delivery', () => {
+  it('selects the private compiled page after the account check, including on repeat access', async()=>{
+    const name = '1/greetings/index.html';
+    const [staff,student] = manifest.assets[name];
+    fakes.readFile.mockImplementation(async path => Buffer.from(path.endsWith(student+'.html') ? 'student' : 'staff'));
+    for (const [audience,id,expected] of [['learner',student,'student'],['teacher',staff,'staff']]) {
+      fakes.access.mockResolvedValue({status:200,audience});
+      const response = await load(name+'?role=teacher');
+      expect(response.headers.get('cache-control')).toContain('no-store');
+      expect(await response.text()).toBe(expected);
+      expect(fakes.readFile).toHaveBeenLastCalledWith(expect.stringContaining(id+'.html'));
+    }
+    fakes.access.mockResolvedValue({status:403});
+    expect((await load(name)).status).toBe(403);
+    expect(fakes.readFile).toHaveBeenCalledTimes(2);
+    expect(fakes.download).not.toHaveBeenCalled();
+  });
   it('checks all release paths against their assigned audiences',()=>{
     const hashes = new Set(Object.values(manifest.batches).flatMap(b=>Object.keys(b.blobs)));
     let restricted = 0, learnerPdf = 0;

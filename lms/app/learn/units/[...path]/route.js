@@ -1,9 +1,11 @@
 import { unitReturnPath } from '../../../../lib/unit-return';
 import { createHash } from 'node:crypto';
+import { readFile } from 'node:fs/promises';
+import { join } from 'node:path';
 import { createAdminClient } from '../../../../lib/supabase-admin';
 import { getUnitAccess } from '../../../../lib/unit-access';
 import { resolveUnitResource, unitHeaders, unitResponse } from '../../../../lib/unit-resource';
-import { greetingsDelivery } from '../../../../lib/greetings-delivery';
+import { greetingsDelivery } from '../../../../lib/greetings-delivery.mjs';
 import manifest from '../../../../content/level-one.json';
 
 export const dynamic = 'force-dynamic';
@@ -50,6 +52,13 @@ export async function GET(request, { params }) {
   if (!resource) return new Response(null,{status:404,headers:unitHeaders});
   if (resource.redirect) return redirectTo(resource.redirect + new URL(request.url).search);
   try {
+    // A compiled page is private server output. Only use the audience-specific
+    // digest selected above, never a path, cookie or role supplied by the client.
+    if (resource.name === '1/greetings/index.html') {
+      const file = join(process.cwd(), '.private-greetings', resource.id + '.html');
+      const page = await readFile(file).catch(() => null);
+      if (page) return unitResponse(request,resource,page);
+    }
     const bytes = resource.name.startsWith('1/greetings/')
       ? await greetingsDelivery(resource, getBytes, name => resolveUnitResource(manifest.assets, name.split('/'), audience))
       : await getBytes(resource.id);

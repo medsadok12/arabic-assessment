@@ -1,0 +1,110 @@
+import { createHash } from 'node:crypto';
+import { mkdir, writeFile } from 'node:fs/promises';
+import { Script } from 'node:vm';
+import { decodeBuffer, resize, encodeWebp } from 'next/dist/server/lib/squoosh/impl.js';
+import { greetingsDelivery } from '../lib/greetings-delivery.mjs';
+import { lessonPicturesRuntime } from './greetings-pictures.mjs';
+
+const dir = '1/greetings/';
+const entry = dir + 'index.html';
+const image = /^(?:art\/(?:dialogue-turns\/)?[\w-]+\.webp|art\/scenes\.jpg|\.\.\/art\/(?:bilal|maryam)\.webp)$/;
+const sheet = /\/(?:baa|story|boys|girls|cards|scenes)\./;
+const link = /<link rel=\\?"stylesheet\\?" href=\\?"([\w-]+\.css)(?:\?[^"\\]+)?\\?">/g;
+const data = (type, bytes) => 'data:image/' + type + ';base64,' + Buffer.from(bytes).toString('base64');
+
+// Include an immediate version for each picture. Keep the original ratio for
+// CSS sprite coordinates and leave the original approved files untouched.
+async function preview(path, bytes) {
+  const image = await decodeBuffer(bytes);
+  const width = Math.min(image.width, sheet.test(path) ? 330 : path.startsWith('../') ? 106 : 210);
+  const small = await resize({image, width, height:0});
+  return data('webp', await encodeWebp(small,{quality:64}));
+}
+
+export function composePictures(html, styles, previews, fixed) {
+  const vars = new Map(Object.keys(previews).map((path,i) => [path, 'var(--pic' + i + ')']));
+  function css(text) {
+    return text.replaceAll('url(art/story.png)','url(art/story.webp)')
+      .replace(/url\(['"]?((?:\.\.\/)?art\/[\w./-]+)['"]?\)/g, (original,path) =>
+        vars.get(path) || (fixed[path] ? 'url(' + fixed[path] + ')' : original))
+      .replace('animation:arrive .3s ease-out','animation:none')
+      .replace('animation:priorIn .32s ease-out both','animation:none');
+  }
+  // Shadow roots cannot inherit a document stylesheet. Place the exact style
+  // where the link used to be, preserving each exercise's CSS isolation.
+  html = html.replace(/<style>([\s\S]*?)<\/style>/g, (_,text) => '<style>'+css(text)+'</style>');
+  html = html.replace(link, (tag,name) => {
+    const source = styles[name];
+    if (!source || /<\/(?:script|style)|@import/i.test(source)) throw Error('Unexpected exercise CSS: '+name);
+    const inline = '<style>'+css(source)+'</style>';
+    if (tag.includes('\\')) return JSON.stringify(inline).slice(1,-1);
+    return inline.replaceAll('\\','\\\\').replaceAll('\x60','\\\x60').replaceAll('$','\\$');
+  });
+
+  // Handle both the original HTML strings and the computed sources used by
+  // the audio-synchronized scenes. Never replace recording or drawing URLs.
+  html = html.replace(/src=(\\?)"(art\/[\w./-]+\.(?:webp|png))\1"/g, (tag,slash,path) => {
+    if (fixed[path]) return tag.replace(path,fixed[path]);
+    if (!vars.has(path)) return tag;
+    const call = "lessonPictures.src('" + path + "')";
+    return tag.replace(path, slash ? '" + ' + call + ' + "' : '$'+'{'+call+'}');
+  });
+  html = html.replace("const dialogueFramePath=art=>'art/dialogue-turns/'+art+'.webp';",
+      "const dialogueFramePath=art=>lessonPictures.src('art/dialogue-turns/'+art+'.webp');")
+    .replaceAll("'url(\"'+dialogueFramePath(frame)+'\")'", 'lessonPictures.css(frame)')
+    .replace("'url(\"'+dialogueFramePath(frame)+'\") center / cover no-repeat'", "lessonPictures.css(frame)+' center / cover no-repeat'")
+    .replace("const frameFor=(t,v)=>t?eveningFrames[v]:schoolGreetingFrame(v);",
+      "const frameFor=(t,v)=>t?dialogueFramePath(v?'evening-maryam-right':'evening-bilal'):schoolGreetingFrame(v);")
+    .replace("index?'art/evening-greeting.webp':schoolGreetingFrame", "index?lessonPictures.src('art/evening-greeting.webp'):schoolGreetingFrame")
+    .replace(":'art/'+scenes[r.context][k]+'.webp'", ":lessonPictures.src('art/'+scenes[r.context][k]+'.webp')")
+    .replace("const preload=new Image();preload.src='art/baa.webp';", '')
+    .replace('function home(){', 'function home(){\n lessonPictures.prepare(null);')
+    .replace('const activityStart=groupFor(i);', 'lessonPictures.prepare(steps[i],steps[i+1]);\n const activityStart=groupFor(i);');
+  const setup = '<script>const lessonPictures=(' + lessonPicturesRuntime.toString() + ')(' + JSON.stringify(previews) + ');</script>';
+  html = html.replace('</head>', () => setup + '</head>');
+  if (!html.includes('lessonPictures.prepare(steps[i]') || !html.includes('lessonPictures.prepare(null)')) {
+    throw Error('Unrecognized greetings navigation');
+  }
+  for (const match of html.matchAll(/<script>([\s\S]*?)<\/script>/g)) new Script(match[1]);
+  return html;
+}
+
+// Only the existing private release can supply bytes. The two output files
+// are keyed by the distinct, authorized entry digests, never by a request URL.
+export async function prepareGreetings(assets, download, pool, folder) {
+  const paths = Object.keys(assets).filter(name => name.startsWith(dir) &&
+    image.test(name.slice(dir.length)) && !/\/(cover|items|sheet-\d)\.webp$/.test(name))
+    .map(name => name.slice(dir.length)).concat('../art/bilal.webp','../art/maryam.webp').sort();
+  const ids = assets[entry];
+  if (!ids[0] || !ids[1] || ids[0] === ids[1]) throw Error('Missing audience variants');
+  const bytes = new Map();
+  async function read(id) {
+    if (bytes.has(id)) return bytes.get(id);
+    const content = await download(id);
+    if (createHash('sha256').update(content).digest('hex') !== id) throw Error('Invalid lesson asset');
+    bytes.set(id,content);
+    return content;
+  }
+  const common = name => {
+    const [staff,learner] = assets[name] || [];
+    if (!staff || staff !== learner) throw Error('Not a shared picture or style: '+name);
+    return {id:staff};
+  };
+  const file = path => common(path.startsWith('../') ? '1/'+path.slice(3) : dir+path).id;
+  await pool(ids,2,read);
+  const styles = {}, previews = {}, fixed = {};
+  const sheets = new Set(ids.flatMap(id => Array.from(bytes.get(id).toString().matchAll(link), m=>m[1])));
+  const shared = ['../classroom.css','art/logo.svg','art/cover.webp','art/items.webp','art/hills.svg','art/handout80.png'];
+  await pool([...new Set([...paths,...shared,...sheets].map(file))],6,read);
+  for (const name of sheets) styles[name] = bytes.get(file(name)).toString();
+  for (const path of paths) previews[path] = await preview(path,bytes.get(file(path)));
+  fixed['art/hills.svg'] = data('svg+xml',bytes.get(file('art/hills.svg')));
+  fixed['art/handout80.png'] = data('png',bytes.get(file('art/handout80.png')));
+  await mkdir(folder,{recursive:true});
+  for (const id of ids) {
+    const page = await greetingsDelivery({id,name:entry},read,common);
+    const html = composePictures(page.toString(),styles,previews,fixed);
+    await writeFile(new URL(id+'.html',folder),html);
+  }
+  console.log('Prepared private greetings pages:', ids.length, 'pictures:', paths.length, 'styles:', sheets.size);
+}

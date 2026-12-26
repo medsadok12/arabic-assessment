@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { greetingsDelivery } from './greetings-delivery';
+import { greetingsDelivery } from './greetings-delivery.mjs';
 import { unitResponse } from './unit-resource';
 
 const page = { name:'1/greetings/index.html', id:'student', contentType:'text/html', filename:'index.html' };

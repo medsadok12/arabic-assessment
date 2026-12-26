@@ -50,6 +50,9 @@ const SECURITY_HEADERS = [
 ];
 
 const nextConfig = {
+  experimental: {
+    outputFileTracingIncludes: { '/learn/units/*': ['./.private-greetings/*.html'] },
+  },
   // نسخة هذه النشرة داخل كود المتصفح — تُقارَن بـ/api/version لاكتشاف نشرة أحدث
   env: { NEXT_PUBLIC_BUILD_SHA: process.env.VERCEL_GIT_COMMIT_SHA || '' },
 

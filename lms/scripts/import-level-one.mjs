@@ -5,6 +5,7 @@ import { createHash } from 'node:crypto';
 import { inflateSync } from 'node:zlib';
 import { readFileSync } from 'node:fs';
 import { setTimeout as delay } from 'node:timers/promises';
+import { prepareGreetings } from './prepare-greetings.mjs';
 
 const bucket = 'academy-curriculum';
 const buffer = readFileSync(new URL('../content/level-one.json', import.meta.url));
@@ -32,6 +33,13 @@ if (status && (await status.text()) === JSON.stringify({revision})) {
 } else {
   await importAll();
 }
+// Rebuild against the verified private release, including on a marker hit.
+await prepareGreetings(plan.assets, async id => {
+  const { data, error } = await storage.download(filePath(id));
+  if (!data || error) throw Error('Missing private lesson asset');
+  return Buffer.from(await data.arrayBuffer());
+}, pool, new URL('../.private-greetings/', import.meta.url));
+
 async function pool(items, workers, action) {
   const queue = items.slice();
   await Promise.all(Array.from({ length: workers }, async () => {
