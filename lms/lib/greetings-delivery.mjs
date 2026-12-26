@@ -4,6 +4,18 @@ const entry = '1/greetings/index.html';
 const coverHint = '<link rel="preload" href="art/cover.webp" as="image">';
 const classroom = '<link rel="stylesheet" href="../classroom.css?v=words6a">';
 
+// On this particular contact sheet Bilal waves with his left hand in three
+// cells. The garden already shows his right. Never mirror text or controls.
+const leftHandSheet = '2721a5518d2f433b5a8f07f865530bf700916d52c349fe0f31c0f01f956064c9';
+function rightHandGreetings(html) {
+  const style = '<style>.scene.school,.scene.home,.scene.meal{transform:scaleX(-1)}</style>';
+  // The exported board draws just breakfast and garden in a saved context.
+  // Reflect the breakfast crop about the midpoint of its 218px box at x=310.
+  const draw = 'g.drawImage(sheet,(am?9:633)*sx,633*sy,611*sx,611*sy,310,35,218,218);';
+  return html.replace('</head>', style + '</head>')
+    .replace(draw, 'if(am){g.translate(2*310+218,0);g.scale(-1,1);}\n      ' + draw);
+}
+
 function useWebp(text) {
   return text.replaceAll('url(art/story.png)', 'url(art/story.webp)');
 }
@@ -45,6 +57,7 @@ export async function greetingsDelivery(resource, read, resolve) {
   html = head + html.slice(end);
   if (logo) html = html.replaceAll('"art/logo.svg"', '"data:image/svg+xml;base64,' + logo.toString('base64') + '"');
   if (picture()) html = useWebp(html);
+  if (asset('art/scenes.jpg')?.id === leftHandSheet) html = rightHandGreetings(html);
   return Buffer.from(html
     .replace("const preload=new Image();preload.src='art/scenes.jpg';", '')
     .replace("if(index===0)frame.fetchPriority='high';", "frame.fetchPriority=index<2?'high':'low';"));

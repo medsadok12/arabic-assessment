@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { greetingsDelivery } from './greetings-delivery.mjs';
 import { unitResponse } from './unit-resource';
+import manifest from '../content/level-one.json';
 
 const page = { name:'1/greetings/index.html', id:'student', contentType:'text/html', filename:'index.html' };
 const resolve = name => ({ id:name });
@@ -17,6 +18,27 @@ if(index===0)frame.fetchPriority='high';
 const read = async id => Buffer.from(id === page.id ? html : id === '1/classroom.css' ? '.menu{color:red}' : id);
 
 describe('Greetings lesson delivery', () => {
+  it('orients only the three left-handed panels and only the breakfast card in the board export',async()=>{
+    const draw = 'g.drawImage(sheet,(am?9:633)*sx,633*sy,611*sx,611*sy,310,35,218,218);';
+    const template = '<head></head><script>g.save();'+draw+'g.restore();</script>';
+    const load = async id => Buffer.from(id === page.id ? template : '');
+    const render = async id => (await greetingsDelivery(page,load,name =>
+      name === '1/greetings/art/scenes.jpg' ? {id} : null)).toString();
+    for (const id of manifest.assets['1/greetings/art/scenes.jpg']) {
+      const result = await render(id);
+      expect(result).toContain('<style>.scene.school,.scene.home,.scene.meal{transform:scaleX(-1)}</style>');
+      const renderCard = new Function('g','am','sheet','sx','sy',result.split('<script>')[1].split('</script>')[0]);
+      for (const am of [true,false]) {
+        const calls = [];
+        const g = Object.fromEntries(['save','translate','scale','drawImage','restore'].map(method =>
+          [method,(...args) => calls.push([method,...args])]));
+        renderCard(g,am,'sheet',1,1);
+        expect(calls).toEqual([['save'],...(am ? [['translate',838,0],['scale',-1,1]] : []),
+          ['drawImage','sheet',am ? 9 : 633,633,611,611,310,35,218,218],['restore']]);
+      }
+    }
+    expect(await render('replacement-sheet')).toEqual(template);
+  });
   it('includes the original cover and menu assets, not future exercises, in the authorized page', async () => {
     const bytes = await greetingsDelivery(page,read,resolve);
     const content = bytes.toString();
