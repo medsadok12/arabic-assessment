@@ -135,6 +135,27 @@ export async function prepareGreetings(assets, download, pool, folder) {
     // unrelated future edition may have entirely different scene controllers.
     if (['25ea62fdf398cb22e30e3e1212aa1336a5daf5278491792d3843fd4c695aef5e',
          'ae181e9cdb15ba6b98260f2d128201cda79d1ee486f872b128b72850b0ba5690'].includes(id)) {
+      // Validate both delivery paths against the actual role-specific release.
+      // Only counts and booleans may appear in logs, never the guide itself.
+      const teacher = id === ids[0];
+      const repairName = dir+'repair.js';
+      const repairId = assets[repairName][teacher ? 0 : 1];
+      const script = String(await greetingsDelivery({id:repairId,name:repairName},read,common));
+      const guideText = 'يتدرّب الطفل في هذه الكلمات على تمييز الباء في أوّل الكلمة ووسطها وآخرها.';
+      function checkGuide(text, path) {
+        const count = text.split(guideText).length - 1;
+        const activity = text.includes('function mountBaaRepair(');
+        const atResults = text.includes(guideText + '</p>') && text.includes('أوّل حرف لمسه الطفل');
+        const outdated = text.includes('تتدرّب هذه الكلمات على الباء في أوّل الكلمة ووسطها وآخرها.');
+        console.log('Greetings p3-t4:',teacher?'teacher':'learner',path,'activity:',activity,
+          'guide sentences:',count,'at results:',atResults,'old wording:',outdated);
+        if (!activity || (teacher ? count !== 1 || !atResults || outdated : count !== 0)) {
+          throw Error('Check the colour exercise guide and role separation');
+        }
+      }
+      checkGuide(script, 'script');
+      if (html.includes('function mountBaaRepair(')) checkGuide(html, 'page');
+      else if (!/<script[^>]+src=["'](?:\.\/)?repair\.js[?"']/.test(html)) throw Error('Missing colour exercise');
       const frames = ['evening-bilal','evening-maryam-right'].every(frame =>
         previews['art/dialogue-turns/'+frame+'.webp']);
       const dialogue = html.includes("showEveningSpeaker(id==='reply')");
