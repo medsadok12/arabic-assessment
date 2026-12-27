@@ -131,6 +131,20 @@ export async function prepareGreetings(assets, download, pool, folder) {
   for (const id of ids) {
     const page = await greetingsDelivery({id,name:entry},read,common);
     const html = composePictures(page.toString(),styles,previews,fixed);
+    // Require the three speaker transitions in both reviewed releases. An
+    // unrelated future edition may have entirely different scene controllers.
+    if (['25ea62fdf398cb22e30e3e1212aa1336a5daf5278491792d3843fd4c695aef5e',
+         'ae181e9cdb15ba6b98260f2d128201cda79d1ee486f872b128b72850b0ba5690'].includes(id)) {
+      const frames = ['evening-bilal','evening-maryam-right'].every(frame =>
+        previews['art/dialogue-turns/'+frame+'.webp']);
+      const dialogue = html.includes("showEveningSpeaker(id==='reply')");
+      const replies = html.includes('pos===5?eveningSpeaker:sceneFrames') &&
+        html.includes("eveningSpeaker='evening-maryam-right'") && html.includes('lessonPictures.css(frame)');
+      const correction = html.includes('showEveningReply(sound.girl)');
+      console.log('Evening turns:',id===ids[0]?'teacher':'learner','previews:',frames,
+        'p1-t6:',dialogue,'p1-t11:',replies,'p2-t5:',correction);
+      if (!(frames && dialogue && replies && correction)) throw Error('Check greetings evening turns');
+    }
     // Verify the actual private role bundles, including the inlined lesson menu.
     const board = html.includes('classroom.js?v=' + boardVersion) || html.includes('const baaAttempts=');
     const reset = html.includes('window.resetBaaAttempts?.()') || /<script[^>]+src=["'](?:\.\/)?lesson\.js[?"']/.test(html);

@@ -7,6 +7,7 @@ import { withWorkConfirmation } from './greetings-work-confirmation.mjs';
 import { speakingScores } from './greetings-speaking-scores.mjs';
 import { withRepeatTitle } from './greetings-repeat-title.mjs';
 import { enableIntroduction } from './greetings-introduction.mjs';
+import { withEveningTurns } from './greetings-evening-turns.mjs';
 
 // Delivery rules for the first lesson only. The archive and standalone files stay
 // intact (including the CSS loaded when an activity mounts its shadow root).
@@ -55,10 +56,10 @@ export async function greetingsDelivery(resource, read, resolve) {
     return Buffer.from(withManualLanguage((await original).toString()));
   }
   // The lesson scripts may be inline in the release or requested separately.
-  if (/^1\/greetings\/(meet|repeat|ask|build|fix)\.js$/.test(resource.name)) {
+  if (/^1\/greetings\/(meet|repeat|ask|build|fix|morning|reply11)\.js$/.test(resource.name)) {
     const script = (await original).toString();
     const titled = /\/(meet|repeat)\.js$/.test(resource.name) ? withRepeatTitle(script) : script;
-    const scored = speakingScores(resource.name, titled);
+    const scored = withEveningTurns(resource.name, speakingScores(resource.name, titled));
     return Buffer.from(resource.name === '1/greetings/meet.js' ? withGuidePages(withBaaWords(scored)) : scored);
   }
   if (resource.name !== entry) return original;
@@ -70,7 +71,7 @@ export async function greetingsDelivery(resource, read, resolve) {
   ]);
   let html = withWritingPage(withWorkConfirmation(speakingScores(entry, withRepeatTitle(page.toString()))));
   html = withRepairReport(withBaaWords(withManualLanguage(html)));
-  html = withGuidePages(html);
+  html = withEveningTurns(entry, withGuidePages(html));
   const end = html.indexOf('</head>');
   if (end < 0) return page;
   let head = html.slice(0, end).replace(/<link rel="preload" as="style" href="[^"]+">/g, '');

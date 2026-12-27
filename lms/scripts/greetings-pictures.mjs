@@ -62,6 +62,7 @@ export function lessonPicturesRuntime(previews) {
   const scene = name => 'art/' + name + '.webp';
   const turn = name => scene('dialogue-turns/' + name);
   const firstPair = ['greeting-bilal', 'greeting-maryam-right'].map(turn);
+  const eveningPair = ['evening-bilal','evening-maryam-right'].map(turn);
   const dialogue = [...firstPair, ...['name-maryam','name-bilal','how-question','how-maryam',
     'how-bilal','farewell-maryam','farewell-bilal'].map(turn)];
   const people = ['../art/bilal.webp','../art/maryam.webp'];
@@ -70,11 +71,11 @@ export function lessonPicturesRuntime(previews) {
   const meals = [scene('breakfast'),scene('garden')];
   const plan = {
     prior, listenAll:[...firstPair,...people,...dialogue], story:[...dialogue,...people],
-    scenes:['art/scenes.jpg'], morning:[...firstPair,...people], evening:[evening,...people],
-    reply11:[...firstPair,evening,...people,scene('bilal-card'),...dialogue],
+    scenes:['art/scenes.jpg'], morning:[...firstPair,...people], evening:[...eveningPair,evening,...people],
+    reply11:[...firstPair,...eveningPair,evening,...people,scene('bilal-card'),...dialogue],
     contrast:[morning], address:[morning],
-    buildTalk:[...firstPair,turn('evening-bilal'),turn('evening-maryam-right'),morning],
-    fixReply:[...firstPair,evening], echo:[...firstPair,...people,...meals,scene('bilal-card'),...dialogue],
+    buildTalk:[...firstPair,...eveningPair,morning],
+    fixReply:[...firstPair,...eveningPair], echo:[...firstPair,...people,...meals,scene('bilal-card'),...dialogue],
     roles:[...dialogue,...people,...prior,scene('cards'),scene('boys'),scene('girls')],
     discover:[morning,scene('baa')], wordPictures:[scene('baa')], baa:[scene('baa')],
     finalTask:people, board:['art/scenes.jpg'], peer:['art/scenes.jpg'], secret:['art/scenes.jpg']
