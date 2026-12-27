@@ -149,6 +149,19 @@ export async function prepareGreetings(assets, download, pool, folder) {
         const outdated = text.includes('تتدرّب هذه الكلمات على الباء في أوّل الكلمة ووسطها وآخرها.');
         console.log('Greetings p3-t4:',teacher?'teacher':'learner',path,'activity:',activity,
           'guide sentences:',count,'at results:',atResults,'old wording:',outdated);
+        // A closed dialog template can remain in the shared markup. Check
+        // both ways of opening it, including the button on the finish screen.
+        const block = text.slice(text.indexOf('function mountBaaRepair(')).split('</script>')[0];
+        const dialog = block.match(/<dialog\b[^>]*\bid="manual"[^>]*>[\s\S]*?<\/dialog>/)?.[0] || '';
+        const hidden = !!dialog && !/<dialog\b[^>]*\bopen\b/.test(dialog);
+        const opens = /\bmanual\s*\.\s*show(?:Modal)?\s*\(/.test(block);
+        const noOp = /function showGuide\s*\(\s*\)\s*\{\s*(?:return\s*;?)?\s*\}/.test(block);
+        const menu = /id="openRepairGuide"/.test(block);
+        const onFinish = /ui\('report'\)\.onclick\s*=[^}]*showGuide\(/.test(block);
+        const onlyInDialog = !!dialog && !text.replace(dialog,'').includes('تتدرّب هذه الكلمات على الباء');
+        console.log('Colour guide access:',teacher?'teacher':'learner',path,'closed:',hidden,
+          'opens:',opens,'empty handler:',noOp,'menu:',menu,'finish:',onFinish,'outside clean:',onlyInDialog);
+        if (teacher && !(hidden && opens && menu && onFinish)) throw Error('Check teacher report entry points');
         if (!activity || (teacher ? count !== 1 || !atResults || outdated : count !== 0)) {
           throw Error('Check the colour exercise guide and role separation');
         }
