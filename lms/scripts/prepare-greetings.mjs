@@ -5,6 +5,7 @@ import { decodeBuffer, resize, encodeWebp } from 'next/dist/server/lib/squoosh/i
 import { correctWorkbook } from './greetings-workbook.mjs';
 import { boardVersion } from '../lib/greetings-writing-attempts.mjs';
 import { greetingsDelivery } from '../lib/greetings-delivery.mjs';
+import { withDuckWord } from '../lib/try-duck-word.mjs';
 import { lessonPicturesRuntime } from './greetings-pictures.mjs';
 
 const dir = '1/greetings/';
@@ -94,6 +95,20 @@ export async function prepareGreetings(assets, download, pool, folder) {
   };
   const file = path => common(path.startsWith('../') ? '1/'+path.slice(3) : dir+path).id;
   await pool(ids,2,read);
+  // Verify both real, access-controlled practice pages in memory. Keep the
+  // audience wrappers private and fingerprint only the shared exercise.
+  const practice = '1/try.html';
+  for (const [role, id] of assets[practice].entries()) {
+    const source = (await read(id)).toString('utf8');
+    const html = withDuckWord(practice, source);
+    const exercise = html.match(/const lessonOrder =[\s\S]*?draw\(false\);/)?.[0];
+    if (html === source || !exercise?.includes('if (isDuckWord(step)) fitDuckWord();') ||
+        !exercise.includes('attempt.done || !attempt.heard') ||
+        !html.includes('#activity .duck-word button')) throw Error('Check lesson 1 practice step 7');
+    new Script(exercise);
+    console.log('Try L1 step 7:', role === 0 ? 'teacher' : 'learner', 'connected, audio gated, script:',
+      createHash('sha256').update(exercise).digest('hex'));
+  }
   const styles = {}, previews = {}, fixed = {};
   const sheets = new Set(ids.flatMap(id => Array.from(bytes.get(id).toString().matchAll(link), m=>m[1])));
   const shared = ['../classroom.css','art/logo.svg','art/cover.webp','art/items.webp','art/hills.svg','art/handout80.png'];
