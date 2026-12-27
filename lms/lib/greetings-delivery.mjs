@@ -1,3 +1,4 @@
+import { speakingScores } from './greetings-speaking-scores.mjs';
 import { withRepeatTitle } from './greetings-repeat-title.mjs';
 import { enableIntroduction } from './greetings-introduction.mjs';
 
@@ -34,9 +35,11 @@ export async function greetingsDelivery(resource, read, resolve) {
     const bytes = await original;
     return picture() ? Buffer.from(useWebp(bytes.toString())) : bytes;
   }
-  // The same two scripts may be inline in the release or requested separately.
-  if (resource.name === '1/greetings/meet.js' || resource.name === '1/greetings/repeat.js') {
-    return Buffer.from(withRepeatTitle((await original).toString()));
+  // The lesson scripts may be inline in the release or requested separately.
+  if (/^1\/greetings\/(meet|repeat|ask|build|fix)\.js$/.test(resource.name)) {
+    const script = (await original).toString();
+    const titled = /\/(meet|repeat)\.js$/.test(resource.name) ? withRepeatTitle(script) : script;
+    return Buffer.from(speakingScores(resource.name, titled));
   }
   if (resource.name !== entry) return original;
 
@@ -45,7 +48,7 @@ export async function greetingsDelivery(resource, read, resolve) {
     original, optional(asset('art/cover.webp')), optional(asset('art/items.webp')),
     optional(asset('art/logo.svg')), optional(resolve('1/classroom.css')),
   ]);
-  let html = withRepeatTitle(page.toString());
+  let html = speakingScores(entry, withRepeatTitle(page.toString()));
   const end = html.indexOf('</head>');
   if (end < 0) return page;
   let head = html.slice(0, end).replace(/<link rel="preload" as="style" href="[^"]+">/g, '');
