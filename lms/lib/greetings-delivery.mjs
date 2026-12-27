@@ -1,3 +1,4 @@
+import { withManualLanguage } from './greetings-language-audio.mjs';
 import { withWritingAttempts, withWritingPage, withWritingSession } from './greetings-writing-attempts.mjs';
 import { withWorkConfirmation } from './greetings-work-confirmation.mjs';
 import { speakingScores } from './greetings-speaking-scores.mjs';
@@ -41,7 +42,10 @@ export async function greetingsDelivery(resource, read, resolve) {
     return Buffer.from(withWritingAttempts((await original).toString()));
   }
   if (resource.name === '1/greetings/lesson.js') {
-    return Buffer.from(withWritingSession(withWorkConfirmation((await original).toString())));
+    return Buffer.from(withManualLanguage(withWritingSession(withWorkConfirmation((await original).toString()))));
+  }
+  if (resource.name === '1/greetings/baa.js' || resource.name === '1/greetings/reading.js') {
+    return Buffer.from(withManualLanguage((await original).toString()));
   }
   // The lesson scripts may be inline in the release or requested separately.
   if (/^1\/greetings\/(meet|repeat|ask|build|fix)\.js$/.test(resource.name)) {
@@ -57,6 +61,7 @@ export async function greetingsDelivery(resource, read, resolve) {
     optional(asset('art/logo.svg')), optional(resolve('1/classroom.css')),
   ]);
   let html = withWritingPage(withWorkConfirmation(speakingScores(entry, withRepeatTitle(page.toString()))));
+  html = withManualLanguage(html);
   const end = html.indexOf('</head>');
   if (end < 0) return page;
   let head = html.slice(0, end).replace(/<link rel="preload" as="style" href="[^"]+">/g, '');
