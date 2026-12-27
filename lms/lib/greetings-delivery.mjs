@@ -1,3 +1,4 @@
+import { withGuidePages } from './greetings-guide-pages.mjs';
 import { withRepairReport } from './greetings-repair-report.mjs';
 import { withBaaWords } from './greetings-baa-words.mjs';
 import { withManualLanguage } from './greetings-language-audio.mjs';
@@ -58,7 +59,7 @@ export async function greetingsDelivery(resource, read, resolve) {
     const script = (await original).toString();
     const titled = /\/(meet|repeat)\.js$/.test(resource.name) ? withRepeatTitle(script) : script;
     const scored = speakingScores(resource.name, titled);
-    return Buffer.from(resource.name === '1/greetings/meet.js' ? withBaaWords(scored) : scored);
+    return Buffer.from(resource.name === '1/greetings/meet.js' ? withGuidePages(withBaaWords(scored)) : scored);
   }
   if (resource.name !== entry) return original;
 
@@ -69,6 +70,7 @@ export async function greetingsDelivery(resource, read, resolve) {
   ]);
   let html = withWritingPage(withWorkConfirmation(speakingScores(entry, withRepeatTitle(page.toString()))));
   html = withRepairReport(withBaaWords(withManualLanguage(html)));
+  html = withGuidePages(html);
   const end = html.indexOf('</head>');
   if (end < 0) return page;
   let head = html.slice(0, end).replace(/<link rel="preload" as="style" href="[^"]+">/g, '');

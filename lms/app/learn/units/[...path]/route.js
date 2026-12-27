@@ -35,6 +35,23 @@ async function getBytes(id) {
   return bytes;
 }
 
+// This edition is derived once per server instance, after the normal role check.
+// A later source PDF has a different digest and passes through unmodified.
+const guideEdition = '454be93b1ce53f0c27ba5b33e9ad0b5e6546d80e255b43830cc9ff427ba68228';
+let preparedGuide;
+async function teacherGuide() {
+  try {
+    preparedGuide ??= Promise.all([
+      getBytes(guideEdition),
+      import('../../../../scripts/greetings-teacher-guide.mjs'),
+    ]).then(([source, { correctTeacherGuide }]) => correctTeacherGuide(source));
+    return await preparedGuide;
+  } catch (error) {
+    preparedGuide = undefined;
+    throw error;
+  }
+}
+
 function redirectTo(location) {
   return new Response(null, { status:307, headers:{...unitHeaders,Location:location} });
 }
@@ -53,6 +70,9 @@ export async function GET(request, { params }) {
   if (!resource) return new Response(null,{status:404,headers:unitHeaders});
   if (resource.redirect) return redirectTo(resource.redirect + new URL(request.url).search);
   try {
+    if (resource.name === '1/greetings/teacher.pdf' && resource.id === guideEdition) {
+      return unitResponse(request,resource,await teacherGuide());
+    }
     // A compiled page is private server output. Only use the audience-specific
     // digest selected above, never a path, cookie or role supplied by the client.
     if (resource.name === '1/greetings/index.html' || resource.name === '1/greetings/workbook.pdf') {
