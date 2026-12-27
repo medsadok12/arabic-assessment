@@ -115,6 +115,11 @@ export async function prepareGreetings(assets, download, pool, folder) {
   for (const id of ids) {
     const page = await greetingsDelivery({id,name:entry},read,common);
     const html = composePictures(page.toString(),styles,previews,fixed);
+    // Verify the actual private role bundles, including the inlined lesson menu.
+    const title = 'أَسْتَمِعُ وَأُشِيرُ وَأُرَدِّدُ';
+    const heading = html.includes('<h1>' + title + '</h1>');
+    const menu = html.includes("stage(0,'" + title + "','story',null)");
+    console.log('Greetings p1-t3:', id === ids[0] ? 'teacher' : 'learner', 'heading:', heading, 'menu:', menu);
     await writeFile(new URL(id+'.html',folder),html);
   }
   console.log('Prepared private greetings pages:', ids.length, 'pictures:', paths.length, 'styles:', sheets.size);
