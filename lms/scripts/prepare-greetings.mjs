@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { Script } from 'node:vm';
 import { decodeBuffer, resize, encodeWebp } from 'next/dist/server/lib/squoosh/impl.js';
+import { correctWorkbook } from './greetings-workbook.mjs';
 import { greetingsDelivery } from '../lib/greetings-delivery.mjs';
 import { lessonPicturesRuntime } from './greetings-pictures.mjs';
 
@@ -101,6 +102,16 @@ export async function prepareGreetings(assets, download, pool, folder) {
   fixed['art/hills.svg'] = data('svg+xml',bytes.get(file('art/hills.svg')));
   fixed['art/handout80.png'] = data('png',bytes.get(file('art/handout80.png')));
   await mkdir(folder,{recursive:true});
+  // Keep the archived PDF intact. Only this reviewed shared workbook gets the
+  // page-one correction. New source editions must use their own documents.
+  const workbook = '9074db2124905e631c15973260aa74e7542602e40c58b0d305438fa63794bee6';
+  if (assets[dir+'workbook.pdf']?.includes(workbook)) {
+    const audio = '072e598fdaf03a5d2c56868e6b3686d4ab8aec4832ed9a26944942f178dd8d97';
+    if (file('audio/anas-l01/dialogue.mp3') !== audio) throw Error('Recheck the lesson 1 recording');
+    const pdf = await correctWorkbook(await read(workbook));
+    await writeFile(new URL(workbook+'.pdf',folder),pdf);
+    console.log('Verified private greetings workbook, page 1 QR and link:', pdf.length, createHash('sha256').update(pdf).digest('hex'));
+  }
   for (const id of ids) {
     const page = await greetingsDelivery({id,name:entry},read,common);
     const html = composePictures(page.toString(),styles,previews,fixed);

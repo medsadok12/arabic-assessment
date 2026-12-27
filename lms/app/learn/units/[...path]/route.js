@@ -54,8 +54,9 @@ export async function GET(request, { params }) {
   try {
     // A compiled page is private server output. Only use the audience-specific
     // digest selected above, never a path, cookie or role supplied by the client.
-    if (resource.name === '1/greetings/index.html') {
-      const file = join(process.cwd(), '.private-greetings', resource.id + '.html');
+    if (resource.name === '1/greetings/index.html' || resource.name === '1/greetings/workbook.pdf') {
+      const ext = resource.name.endsWith('.pdf') ? '.pdf' : '.html';
+      const file = join(process.cwd(), '.private-greetings', resource.id + ext);
       const page = await readFile(file).catch(() => null);
       if (page) return unitResponse(request,resource,page);
     }
