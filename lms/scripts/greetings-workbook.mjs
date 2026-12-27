@@ -4,7 +4,6 @@ import { Buffer } from 'node:buffer';
 const { PDFDocument, PDFName, PDFString, PDFHexString, PDFDict, PDFRawStream, PDFRef, decodePDFRawStream } = createRequire(import.meta.url)('pdf-lib');
 
 const target = 'https://arem-unit-one.glossyhill18.chatgpt.site/greetings/audio/anas-l01/dialogue.mp3';
-const oldHash = '219812f8020649079f6244680c65a16c567335be7f3befc793625cfaa1faaa83';
 const newHash = '44636e86c8f05f169e17c452d34e10da1b75b85dba83330598b3ed1b2e08a51b';
 const sha = s => createHash('sha256').update(s, 'latin1').digest('hex');
 const key = s => PDFName.of(s);
@@ -31,6 +30,30 @@ function drawing() {
   return result;
 }
 
+// Different releases can encode different URLs. Check the actual QR grid,
+// not the data pattern of one release. A shape outside this grid must not move.
+function verifyGrid(block) {
+  const parts = block.slice(2).split(' re');
+  requireMatch(parts.pop() === '\nf*', 'end of QR path');
+  const cells = new Set(), step = 96 / 45;
+  for (const part of parts) {
+    const v = part.trim().split(' ').map(Number);
+    const x = (v[0] - 249.5) / step - 4, y = (650.8898 - v[1]) / step - 5;
+    const col = Math.round(x), row = Math.round(y);
+    requireMatch(v.length === 4 && v[2] === 2.147333 && v[3] === 2.147333 &&
+      Math.abs(x-col) < .001 && Math.abs(y-row) < .001 &&
+      col >= 0 && col < 37 && row >= 0 && row < 37, 'invalid QR cell');
+    cells.add(row * 37 + col);
+  }
+  requireMatch(cells.size === parts.length, 'duplicate QR cell');
+  for (const [x, y] of [[0,0],[30,0],[0,30]]) {
+    for (let i=0; i<7; i++) for (let j=0; j<7; j++) {
+      const dark = Math.max(Math.abs(i-3),Math.abs(j-3)) !== 2;
+      requireMatch(cells.has((y+i)*37+x+j) === dark, 'QR finder pattern');
+    }
+  }
+}
+
 // Only the first page of the approved ten-page workbook can be changed.
 export async function correctWorkbook(bytes) {
   const pdf = await PDFDocument.load(bytes, { updateMetadata: false });
@@ -54,16 +77,36 @@ export async function correctWorkbook(bytes) {
   const matches = [...body.matchAll(/\.078431 \.160784 \.27451 rg\n(n 258\.0333[^\n]+\nf\*?)(?=\n)/g)];
   requireMatch(matches.length === 1, 'unique QR drawing');
   const block = matches[0][1], hash = sha(block);
-  requireMatch(hash === oldHash || hash === newHash, 'unknown QR drawing');
+  if (hash !== newHash) verifyGrid(block);
   if (hash === newHash && uri.decodeText() === target) return Buffer.from(bytes);
-  if (hash === oldHash) {
+  let fixed = body;
+  if (hash !== newHash) {
     const start = matches[0].index + matches[0][0].length - block.length;
-    const fixed = body.slice(0,start) + drawing() + body.slice(start+block.length);
+    fixed = body.slice(0,start) + drawing() + body.slice(start+block.length);
     pdf.context.assign(ref,pdf.context.flateStream(Buffer.from(fixed,'latin1')));
   }
   // Use a private copy even if the former action was shared.
   const replacement = action.clone(pdf.context);
   replacement.set(key('URI'), PDFString.of(target));
   link.set(key('A'), replacement);
-  return Buffer.from(await pdf.save({ useObjectStreams: false, updateFieldAppearances: false }));
+  const output = Buffer.from(await pdf.save({ useObjectStreams: false, updateFieldAppearances: false }));
+  const result = await PDFDocument.load(output, {updateMetadata:false});
+  const first = result.getPage(0).node;
+  const actual = Buffer.from(decodePDFRawStream(first.Contents()).decode()).toString('latin1');
+  requireMatch(actual === fixed && actual.includes(drawing()) &&
+    first.Annots().lookup(0).lookup(key('A')).lookup(key('URI')).decodeText() === target,
+    'QR and link readback');
+  const streams = node => {
+    const contents = node.Contents();
+    if (contents instanceof PDFRawStream) return [contents.getContents()];
+    return contents.asArray().map((_, j) => contents.lookup(j, PDFRawStream).getContents());
+  };
+  for (let i = 1; i < 10; i++) {
+    const before = streams(pdf.getPage(i).node);
+    const after = streams(result.getPage(i).node);
+    requireMatch(before.length === after.length &&
+      before.every((part, j) => Buffer.from(part).equals(after[j])), 'other page content');
+  }
+  console.log('Page 1 QR verified, pages 2-10 unchanged. Previous QR digest:', hash);
+  return output;
 }
