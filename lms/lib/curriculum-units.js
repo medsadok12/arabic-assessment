@@ -1,3 +1,5 @@
+import { greetingsCatalogTitle } from './greetings-repeat-title.mjs';
+
 // The catalog is a directory. It never reads or writes student results.
 // The stored key stays "sessions". Its entries describe the four parts of one lesson.
 export const partTitles = ['أستمع وأفهم', 'أتحدّث وأتفاعل', 'أميّز الحرف وأقرأ', 'أكتب وأطبّق'];
@@ -55,7 +57,8 @@ export function readCatalog(rows) {
         sessions: l.sessions.map((part, index) => ({
           number: index + 1, title: partTitles[index],
           items: part.items.map(({title, number, hash}) => ({
-            title: displayDigits(title), hash, number: displayDigits(number),
+            title: displayDigits(greetingsCatalogTitle(unit_no, l, index, hash, title)),
+            hash, number: displayDigits(number),
           })),
         })),
       })),

@@ -1,3 +1,4 @@
+import { withRepeatTitle } from './greetings-repeat-title.mjs';
 import { enableIntroduction } from './greetings-introduction.mjs';
 
 // Delivery rules for the first lesson only. The archive and standalone files stay
@@ -33,6 +34,10 @@ export async function greetingsDelivery(resource, read, resolve) {
     const bytes = await original;
     return picture() ? Buffer.from(useWebp(bytes.toString())) : bytes;
   }
+  // The same two scripts may be inline in the release or requested separately.
+  if (resource.name === '1/greetings/meet.js' || resource.name === '1/greetings/repeat.js') {
+    return Buffer.from(withRepeatTitle((await original).toString()));
+  }
   if (resource.name !== entry) return original;
 
   const optional = file => file ? read(file.id).catch(() => null) : null;
@@ -40,7 +45,7 @@ export async function greetingsDelivery(resource, read, resolve) {
     original, optional(asset('art/cover.webp')), optional(asset('art/items.webp')),
     optional(asset('art/logo.svg')), optional(resolve('1/classroom.css')),
   ]);
-  let html = page.toString();
+  let html = withRepeatTitle(page.toString());
   const end = html.indexOf('</head>');
   if (end < 0) return page;
   let head = html.slice(0, end).replace(/<link rel="preload" as="style" href="[^"]+">/g, '');
