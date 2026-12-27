@@ -1,3 +1,4 @@
+import { withBaaWords } from './greetings-baa-words.mjs';
 import { withManualLanguage } from './greetings-language-audio.mjs';
 import { withWritingAttempts, withWritingPage, withWritingSession } from './greetings-writing-attempts.mjs';
 import { withWorkConfirmation } from './greetings-work-confirmation.mjs';
@@ -42,7 +43,8 @@ export async function greetingsDelivery(resource, read, resolve) {
     return Buffer.from(withWritingAttempts((await original).toString()));
   }
   if (resource.name === '1/greetings/lesson.js') {
-    return Buffer.from(withManualLanguage(withWritingSession(withWorkConfirmation((await original).toString()))));
+    const lesson = withWritingSession(withWorkConfirmation((await original).toString()));
+    return Buffer.from(withBaaWords(withManualLanguage(lesson)));
   }
   if (resource.name === '1/greetings/baa.js' || resource.name === '1/greetings/reading.js') {
     return Buffer.from(withManualLanguage((await original).toString()));
@@ -51,7 +53,8 @@ export async function greetingsDelivery(resource, read, resolve) {
   if (/^1\/greetings\/(meet|repeat|ask|build|fix)\.js$/.test(resource.name)) {
     const script = (await original).toString();
     const titled = /\/(meet|repeat)\.js$/.test(resource.name) ? withRepeatTitle(script) : script;
-    return Buffer.from(speakingScores(resource.name, titled));
+    const scored = speakingScores(resource.name, titled);
+    return Buffer.from(resource.name === '1/greetings/meet.js' ? withBaaWords(scored) : scored);
   }
   if (resource.name !== entry) return original;
 
@@ -61,7 +64,7 @@ export async function greetingsDelivery(resource, read, resolve) {
     optional(asset('art/logo.svg')), optional(resolve('1/classroom.css')),
   ]);
   let html = withWritingPage(withWorkConfirmation(speakingScores(entry, withRepeatTitle(page.toString()))));
-  html = withManualLanguage(html);
+  html = withBaaWords(withManualLanguage(html));
   const end = html.indexOf('</head>');
   if (end < 0) return page;
   let head = html.slice(0, end).replace(/<link rel="preload" as="style" href="[^"]+">/g, '');
