@@ -44,6 +44,8 @@ export function withRepairReport(source) {
   if (!source.includes('function mountBaaRepair(') || !source.includes(choose) ||
       !oldMeasures.test(source) || !oldTotals.test(source) || !oldCell.test(source)) return source;
   return source.replace(oldMeasures, () => measures)
+    .replace('تتدرّب هذه الكلمات على الباء في أوّل الكلمة ووسطها وآخرها.</p>',
+      'يتدرّب الطفل في هذه الكلمات على تمييز الباء في أوّل الكلمة ووسطها وآخرها.</p>')
     .replace(choose, () => record)
     .replace(oldTotals, "ui('totals').innerHTML = repairSummary(session);")
     .replace(oldCell, 'repairFirstLetter(round)')

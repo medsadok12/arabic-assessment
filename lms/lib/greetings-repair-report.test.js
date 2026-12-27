@@ -77,3 +77,18 @@ it('changes staff repair code only, for either delivery path, exactly once', asy
   expect(await deliver('2/greetings/repair.js',staff)).toBe(staff);
   expect(await deliver('1/greetings/repair-rounds.js',staff)).toBe(staff);
 });
+it('attributes the practice to the child only in the teacher’s colour report', async () => {
+  const prior = 'تتدرّب هذه الكلمات على الباء في أوّل الكلمة ووسطها وآخرها.';
+  const next = 'يتدرّب الطفل في هذه الكلمات على تمييز الباء في أوّل الكلمة ووسطها وآخرها.';
+  const context = text => '<p>اعرض الكلمة بالحرف الملوَّن ودَعِ الطفل يلمس الباء. ينتقل اللون إليها فورًا. ' +
+    text + '</p>\n      <h3>نتائج هذه المحاولة</h3>';
+  const source = staff + context(prior);
+  const expected = withRepairReport(staff) + context(next);
+  const deliver = async (name, text) => String(await greetingsDelivery({name}, async () => Buffer.from(text), () => null));
+  expect(await deliver('1/greetings/repair.js', source)).toBe(expected);
+  expect(await deliver('1/greetings/index.html', '<head></head><script>' + source + '</script>'))
+    .toBe('<head></head><script>' + expected + '</script>');
+  expect(withRepairReport(expected)).toBe(expected);
+  expect(withRepairReport(context(prior))).toBe(context(prior));
+  expect(await deliver('2/greetings/repair.js', source)).toBe(source);
+});
