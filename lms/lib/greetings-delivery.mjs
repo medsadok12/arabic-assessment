@@ -1,3 +1,4 @@
+import { withRepairReport } from './greetings-repair-report.mjs';
 import { withBaaWords } from './greetings-baa-words.mjs';
 import { withManualLanguage } from './greetings-language-audio.mjs';
 import { withWritingAttempts, withWritingPage, withWritingSession } from './greetings-writing-attempts.mjs';
@@ -42,6 +43,9 @@ export async function greetingsDelivery(resource, read, resolve) {
   if (resource.name === '1/classroom.js') {
     return Buffer.from(withWritingAttempts((await original).toString()));
   }
+  if (resource.name === '1/greetings/repair.js') {
+    return Buffer.from(withRepairReport((await original).toString()));
+  }
   if (resource.name === '1/greetings/lesson.js') {
     const lesson = withWritingSession(withWorkConfirmation((await original).toString()));
     return Buffer.from(withBaaWords(withManualLanguage(lesson)));
@@ -64,7 +68,7 @@ export async function greetingsDelivery(resource, read, resolve) {
     optional(asset('art/logo.svg')), optional(resolve('1/classroom.css')),
   ]);
   let html = withWritingPage(withWorkConfirmation(speakingScores(entry, withRepeatTitle(page.toString()))));
-  html = withBaaWords(withManualLanguage(html));
+  html = withRepairReport(withBaaWords(withManualLanguage(html)));
   const end = html.indexOf('</head>');
   if (end < 0) return page;
   let head = html.slice(0, end).replace(/<link rel="preload" as="style" href="[^"]+">/g, '');
