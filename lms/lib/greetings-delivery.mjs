@@ -1,3 +1,4 @@
+import { withWritingAttempts, withWritingPage, withWritingSession } from './greetings-writing-attempts.mjs';
 import { withWorkConfirmation } from './greetings-work-confirmation.mjs';
 import { speakingScores } from './greetings-speaking-scores.mjs';
 import { withRepeatTitle } from './greetings-repeat-title.mjs';
@@ -36,8 +37,11 @@ export async function greetingsDelivery(resource, read, resolve) {
     const bytes = await original;
     return picture() ? Buffer.from(useWebp(bytes.toString())) : bytes;
   }
+  if (resource.name === '1/classroom.js') {
+    return Buffer.from(withWritingAttempts((await original).toString()));
+  }
   if (resource.name === '1/greetings/lesson.js') {
-    return Buffer.from(withWorkConfirmation((await original).toString()));
+    return Buffer.from(withWritingSession(withWorkConfirmation((await original).toString())));
   }
   // The lesson scripts may be inline in the release or requested separately.
   if (/^1\/greetings\/(meet|repeat|ask|build|fix)\.js$/.test(resource.name)) {
@@ -52,7 +56,7 @@ export async function greetingsDelivery(resource, read, resolve) {
     original, optional(asset('art/cover.webp')), optional(asset('art/items.webp')),
     optional(asset('art/logo.svg')), optional(resolve('1/classroom.css')),
   ]);
-  let html = withWorkConfirmation(speakingScores(entry, withRepeatTitle(page.toString())));
+  let html = withWritingPage(withWorkConfirmation(speakingScores(entry, withRepeatTitle(page.toString()))));
   const end = html.indexOf('</head>');
   if (end < 0) return page;
   let head = html.slice(0, end).replace(/<link rel="preload" as="style" href="[^"]+">/g, '');

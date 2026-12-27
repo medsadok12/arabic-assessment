@@ -3,6 +3,7 @@ import { mkdir, writeFile } from 'node:fs/promises';
 import { Script } from 'node:vm';
 import { decodeBuffer, resize, encodeWebp } from 'next/dist/server/lib/squoosh/impl.js';
 import { correctWorkbook } from './greetings-workbook.mjs';
+import { boardVersion } from '../lib/greetings-writing-attempts.mjs';
 import { greetingsDelivery } from '../lib/greetings-delivery.mjs';
 import { lessonPicturesRuntime } from './greetings-pictures.mjs';
 
@@ -116,6 +117,10 @@ export async function prepareGreetings(assets, download, pool, folder) {
     const page = await greetingsDelivery({id,name:entry},read,common);
     const html = composePictures(page.toString(),styles,previews,fixed);
     // Verify the actual private role bundles, including the inlined lesson menu.
+    const board = html.includes('classroom.js?v=' + boardVersion) || html.includes('const baaAttempts=');
+    const reset = html.includes('window.resetBaaAttempts?.()') || /<script[^>]+src=["'](?:\.\/)?lesson\.js[?"']/.test(html);
+    console.log('Greetings p4-t1:', id === ids[0] ? 'teacher' : 'learner', 'separate attempts:', board, 'session reset:', reset);
+    if (!board || !reset) throw Error('Check greetings writing board integration');
     const title = 'أَسْتَمِعُ وَأُشِيرُ وَأُرَدِّدُ';
     const heading = html.includes('<h1>' + title + '</h1>');
     const menu = html.includes("stage(0,'" + title + "','story',null)");
