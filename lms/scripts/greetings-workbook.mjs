@@ -33,19 +33,27 @@ function drawing() {
 // Different releases can encode different URLs. Check the actual QR grid,
 // not the data pattern of one release. A shape outside this grid must not move.
 function verifyGrid(block) {
-  const parts = block.slice(2).split(' re');
-  requireMatch(parts.pop() === '\nf*', 'end of QR path');
+  // PDF generators vary the overlap between neighbouring dark modules to
+  // avoid hairline seams. Test drawn coverage instead of the overlap width.
+  const tokens = block.trim().split(/\s+/);
+  requireMatch(tokens.shift() === 'n' && /^f\*?$/.test(tokens.pop()) &&
+    tokens.length % 5 === 0, 'QR path');
+  console.log('Checked drawing bounds for first page:', tokens.length/5, 'rectangles, first x/y/w/h', tokens.slice(0,4).map(Number));
   const cells = new Set(), step = 96 / 45;
-  for (const part of parts) {
-    const v = part.trim().split(' ').map(Number);
-    const x = (v[0] - 249.5) / step - 4, y = (650.8898 - v[1]) / step - 5;
-    const col = Math.round(x), row = Math.round(y);
-    requireMatch(v.length === 4 && v[2] === 2.147333 && v[3] === 2.147333 &&
-      Math.abs(x-col) < .001 && Math.abs(y-row) < .001 &&
-      col >= 0 && col < 37 && row >= 0 && row < 37, 'invalid QR cell');
-    cells.add(row * 37 + col);
+  for (let k = 0; k < tokens.length; k += 5) {
+    const [x,y,w,h] = tokens.slice(k,k+4).map(Number);
+    requireMatch(tokens[k+4] === 're' && w>0 && h>0 &&
+      x >= 249.5 && y >= 554.889 && x+w <= 345.5 && y+h <= 650.89,
+      'QR drawing extends beyond the reserved square');
+    const left = Math.ceil((x-249.5)/step-4.5);
+    const right = Math.floor((x+w-249.5)/step-4.5);
+    const top = Math.ceil((650.8898-y-h)/step-4.5);
+    const bottom = Math.floor((650.8898-y)/step-4.5);
+    requireMatch(left >= 0 && left <= right && right < 37 &&
+      top >= 0 && top <= bottom && bottom < 37, 'QR grid extent');
+    for (let row = top; row <= bottom; row++)
+      for (let col = left; col <= right; col++) cells.add(row*37+col);
   }
-  requireMatch(cells.size === parts.length, 'duplicate QR cell');
   for (const [x, y] of [[0,0],[30,0],[0,30]]) {
     for (let i=0; i<7; i++) for (let j=0; j<7; j++) {
       const dark = Math.max(Math.abs(i-3),Math.abs(j-3)) !== 2;
