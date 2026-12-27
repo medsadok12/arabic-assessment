@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { createAdminClient } from '../../../../lib/supabase-admin';
 import { getUnitAccess } from '../../../../lib/unit-access';
 import { resolveUnitResource, unitHeaders, unitResponse } from '../../../../lib/unit-resource';
+import { boardVersion } from '../../../../lib/greetings-writing-attempts.mjs';
 import { greetingsDelivery } from '../../../../lib/greetings-delivery.mjs';
 import manifest from '../../../../content/level-one.json';
 
@@ -60,7 +61,8 @@ export async function GET(request, { params }) {
       const page = await readFile(file).catch(() => null);
       if (page) return unitResponse(request,resource,page);
     }
-    const bytes = resource.name.startsWith('1/greetings/')
+    const writingBoard = resource.name === '1/classroom.js' && new URL(request.url).searchParams.get('v') === boardVersion;
+    const bytes = writingBoard || resource.name.startsWith('1/greetings/')
       ? await greetingsDelivery(resource, getBytes, name => resolveUnitResource(manifest.assets, name.split('/'), audience))
       : await getBytes(resource.id);
     return unitResponse(request,resource,bytes);
