@@ -2,6 +2,7 @@
 // Apply the reviewed mark paths to both print editions, replace the five-row
 // self-assessment and change the two teacher guide passages about swapping.
 // Uses the existing embedded Noto Naskh fonts and adds the shaped runs only.
+import { applyM172 } from './m172-print.mjs';
 import { createHash } from 'node:crypto';
 import { inflateSync } from 'node:zlib';
 import { PDFDocument, PDFRef, PDFRawStream, decodePDFRawStream } from 'pdf-lib';
@@ -74,5 +75,6 @@ export async function correctIntroductionsPrint(name, bytes) {
       change(doc, 159, text => overwrite(text, top, '37.602 413 m 557.676 413 l S', top + '\n' + addition(2) + '\n'));
     }
   }
+  applyM172(doc, name);
   return Buffer.from(await doc.save({ addDefaultPage:false, updateFieldAppearances:false, useObjectStreams:false }));
 }

@@ -10,9 +10,9 @@ import { thumbnailSource } from './introductions-thumbnail.mjs';
 const sha = data => createHash('sha256').update(data).digest('hex');
 const root = '1/introductions/';
 const print = {
-  'docs/workbook.pdf':'a020163427935f3d0797dafa37ab2e8a6bef8bb03fbabf4333124bdb55f3cf63',
+  'docs/workbook.pdf':'52ad73d5a6752ce207bbb0637c14800290be74b1a4338f03daa0e8a01904e108',
   'docs/writing.pdf':'9bfd11378532528ae57531058f361d6b07259afbfe1fa11e06204ce5a1756e67',
-  'docs/teacher.pdf':'163c533d1b55f7638b02c2a91e276754bd1f3e0828baae41368a20687249d1c0',
+  'docs/teacher.pdf':'277bc2ea813afc337d72074dadfebef5e14394a40faf9780d1b380a4227b50b7',
   'art/mim-print.png':'16b5695909c36de1f7c117c31fab3e65c106f9c472ba0839fb0d89f817ebbcc5',
 };
 function check(ok, subject) {
@@ -50,17 +50,19 @@ export async function verifyIntroductions(assets, download, pool) {
     console.log('Introductions print verified', file, sha(output));
   });
   const names = ['1/classroom.js', '1/try.html', '1/try.js', '1/try.css',
-    ...['index.html','content.js','activities.js','lesson.js'].map(file => root + file)];
+    ...['index.html','content.js','activities.js','mim.js','lesson.js'].map(file => root + file)];
   await pool([...new Set(names.flatMap(name => assets[name]))],4,read);
   for (const role of [0,1]) {
     const label = role === 0 ? 'teacher' : 'learner';
     const content = await render(root+'content.js',role);
     const activities = await render(root+'activities.js',role);
+    const mim = await render(root+'mim.js',role);
     const board = await render('1/classroom.js',role);
     const session = await render(root+'lesson.js',role);
     const html = await render(root+'index.html',role);
-    check(sha(content) === '5ecc7263ab0012008c3b48e02b3c8435ae3f974ecfd8bfae540a41686ef385c5', 'assessment');
-    check(sha(activities) === '3b14e4fad40a899e267e35d8e0a90b9315b5310dbc245e69ead14c4a6ebbb271', 'conversation');
+    check(sha(content) === '9c00616b6b04abafefa3bf203b44b0896b5e3be537d4cd9a6e9b35390fa25541', 'assessment');
+    check(sha(activities) === 'ea8173e80aee84800b04ecbe7fa61d7f4e38a3abfc7ccef31758005156a48b66', 'conversation');
+    check(sha(mim) === '1a2ff19c942c460c5aca46af6d3ec9c434a74f9404b52f1a900ae9cce918ca86', 'syllable selection');
     const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
     for (const [_,attrs,code] of scripts) {
       if (code.trim() && !/type=["'](?:application\/|text\/template)/i.test(attrs)) syntax(code, label);
@@ -74,6 +76,14 @@ export async function verifyIntroductions(assets, download, pool) {
       (role || shown.includes('يحتفظ كلّ طفل بدميته واسمها')), label+' checklist and guide');
     check(dialog.includes('يَبْدَأُ مَنْ أَجَابَ أَوَّلًا.') &&
       dialog.includes('const starter = r===0 ? 0 : 1;'),label+' switch roles');
+    const split = loaded('mim.js',mim);
+    check(dialog.includes("case 'clap':return splitRows[1-r].parts.length") &&
+      dialog.includes("done?splitRows[1-r].parts.join(") &&
+      split.includes("word:'مَرْيَمُ',parts:['مَرْ','يَ','مُ']") &&
+      split.includes("word:'مَامَا',parts:['مَا','مَا']") &&
+      split.includes('mSpots(row.parts.slice(0,pos),row.parts.length)') &&
+      split.includes("pos===row.parts.length?say(") &&
+      (role || shown.includes('ضمّة الميم الأخيرة في «مَرْيَمُ»')), label+' syllables');
     const writing = html.includes('../classroom.js?v='+mimBoardVersion) ? board : html;
     check(writing.includes('const mimAttempts=') && writing.includes('drawMimMarks(g,') &&
       writing.includes('history[ex].memory:history[ex].trace'),label+' board');
