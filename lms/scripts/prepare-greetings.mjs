@@ -138,6 +138,24 @@ export async function prepareGreetings(assets, download, pool, folder) {
       // Validate both delivery paths against the actual role-specific release.
       // Only counts and booleans may appear in logs, never the guide itself.
       const teacher = id === ids[0];
+      const talkName = dir+'talk.js';
+      const talkId = assets[talkName][teacher ? 0 : 1];
+      const talk = String(await greetingsDelivery({id:talkId,name:talkName},read,common));
+      const talkTitle = 'أَتَحَدَّثُ مَعَ سَامِي وَمَرْيَمَ';
+      const inline = html.includes('function mountTalk(');
+      if (!html.includes("stage(1,'" + talkTitle + "','echo','listenReply')") ||
+          (!inline && !/<script[^>]+src=["'](?:\.\/)?talk\.js[?"']/.test(html))) {
+        throw Error('Check p2-t6 lesson menu and entry point');
+      }
+      for (const body of inline ? [talk,html] : [talk]) {
+        if (!body.includes('class="talk-body"') || !body.includes('seen.size===rounds.length') ||
+            !body.includes('id="badge">'+talkTitle+'</span>') ||
+            body.includes('id="talkGradeSummary"') !== teacher) {
+          throw Error('Check p2-t6 exercise, completion and guide');
+        }
+      }
+      new Script(talk);
+      console.log('Greetings p2-t6:', teacher?'teacher':'learner', 'menu, role and controller checked');
       const repairName = dir+'repair.js';
       const repairId = assets[repairName][teacher ? 0 : 1];
       const script = String(await greetingsDelivery({id:repairId,name:repairName},read,common));
