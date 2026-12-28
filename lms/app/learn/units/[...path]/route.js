@@ -6,7 +6,8 @@ import { createAdminClient } from '../../../../lib/supabase-admin';
 import { getUnitAccess } from '../../../../lib/unit-access';
 import { resolveUnitResource, unitHeaders, unitResponse } from '../../../../lib/unit-resource';
 import { boardVersion } from '../../../../lib/greetings-writing-attempts.mjs';
-import { withDuckWord } from '../../../../lib/try-duck-word.mjs';
+import { introductionsDelivery } from '../../../../lib/introductions-delivery.mjs';
+import { mimBoardVersion } from '../../../../lib/mim-attempts.mjs';
 import { greetingsDelivery } from '../../../../lib/greetings-delivery.mjs';
 import manifest from '../../../../content/level-one.json';
 import { withTalkAudio } from '../../../../lib/greetings-talk-audio.mjs';
@@ -20,6 +21,7 @@ export const runtime = 'nodejs';
 
 // Cache immutable bytes by digest only, never session data or an authorization decision.
 const cache = new Map();
+const mimEditions = new Map();
 const limit = 16 * 1024 * 1024;
 let total = 0;
 async function getBytes(id) {
@@ -81,12 +83,11 @@ export async function GET(request, { params }) {
       return unitResponse(request,resource,await teacherGuide());
     }
 
-    // The practice sheets have an inline edition for each audience and
-    // separate assets. Only this edition of unit one uses the touch exercise.
-    if (resource.name === '1/try.html' || resource.name === '1/try.js' || resource.name === '1/try.css') {
-      const original = await getBytes(resource.id);
-      const revised = withDuckWord(resource.name, original.toString('utf8'));
-      return unitResponse(request,resource,Buffer.from(revised,'utf8'));
+    // Only lesson 2 requests this version of the shared handwriting board.
+    const board = resource.name === '1/classroom.js' ? new URL(request.url).searchParams.get('v') : null;
+    if (board === mimBoardVersion || resource.name.startsWith('1/introductions/') ||
+        ['1/try.html', '1/try.css', '1/try.js'].includes(resource.name)) {
+      return unitResponse(request, resource, await introductionsDelivery(resource, getBytes, board, mimEditions));
     }
     // A compiled page is private server output. Only use the audience-specific
     // digest selected above, never a path, cookie or role supplied by the client.
@@ -96,7 +97,7 @@ export async function GET(request, { params }) {
       const page = await readFile(file).catch(() => null);
       if (page) return unitResponse(request,resource,page);
     }
-    const writingBoard = resource.name === '1/classroom.js' && new URL(request.url).searchParams.get('v') === boardVersion;
+    const writingBoard = board === boardVersion;
     const bytes = writingBoard || resource.name.startsWith('1/greetings/')
       ? await greetingsDelivery(resource, getBytes, name => resolveUnitResource(assets, name.split('/'), audience))
       : await getBytes(resource.id);

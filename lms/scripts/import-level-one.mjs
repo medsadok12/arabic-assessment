@@ -6,6 +6,7 @@ import { inflateSync } from 'node:zlib';
 import { readFileSync } from 'node:fs';
 import { setTimeout as delay } from 'node:timers/promises';
 import { withFirstBaa, firstBaaDigests } from '../lib/greetings-first-baa.mjs';
+import { verifyIntroductions } from './verify-introductions.mjs';
 import { prepareGreetings } from './prepare-greetings.mjs';
 import { talkAudio, withTalkAudio } from '../lib/greetings-talk-audio.mjs';
 
@@ -85,11 +86,13 @@ await pool(recordings, 4, async id => {
     throw Error('Dialogue recording verification failed');
 });
 console.log('Greetings p2-t6: verified private recordings', recordings.length);
-await prepareGreetings(releaseAssets, async id => {
+async function readPrivateAsset(id) {
   const { data, error } = await storage.download(filePath(id));
   if (!data || error) throw Error('Missing private lesson asset');
   return Buffer.from(await data.arrayBuffer());
-}, pool, new URL('../.private-greetings/', import.meta.url));
+}
+await verifyIntroductions(releaseAssets, readPrivateAsset, pool);
+await prepareGreetings(releaseAssets, readPrivateAsset, pool, new URL('../.private-greetings/', import.meta.url));
 
 async function pool(items, workers, action) {
   const queue = items.slice();
