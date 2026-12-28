@@ -14,7 +14,17 @@ import { withTalkAudio } from '../../../../lib/greetings-talk-audio.mjs';
 
 import { withFirstBaa } from '../../../../lib/greetings-first-baa.mjs';
 
-const assets = withFirstBaa(withTalkAudio(manifest.assets));
+import { gardenMovie, withGardenAssets } from '../../../../lib/greetings-garden.mjs';
+
+const assets = withGardenAssets(withFirstBaa(withTalkAudio(manifest.assets)));
+
+// Reuse only these immutable, digest-checked bytes for repeated range requests.
+// getUnitAccess and resolveUnitResource are run for every request, including seeks.
+let gardenBytes;
+function getGarden(id) {
+  gardenBytes ??= getBytes(id).catch(error => { gardenBytes = undefined; throw error; });
+  return gardenBytes;
+}
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -79,6 +89,9 @@ export async function GET(request, { params }) {
   if (!resource) return new Response(null,{status:404,headers:unitHeaders});
   if (resource.redirect) return redirectTo(resource.redirect + new URL(request.url).search);
   try {
+    if (resource.name === gardenMovie) {
+      return unitResponse(request, resource, await getGarden(resource.id));
+    }
     if (resource.name === '1/greetings/teacher.pdf' && resource.id === guideEdition) {
       return unitResponse(request,resource,await teacherGuide());
     }

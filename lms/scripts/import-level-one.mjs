@@ -10,6 +10,8 @@ import { verifyIntroductions } from './verify-introductions.mjs';
 import { prepareGreetings } from './prepare-greetings.mjs';
 import { talkAudio, withTalkAudio } from '../lib/greetings-talk-audio.mjs';
 
+import { gardenFiles, gardenMovie } from '../lib/greetings-garden.mjs';
+
 const bucket = 'academy-curriculum';
 const buffer = readFileSync(new URL('../content/level-one.json', import.meta.url));
 const plan = JSON.parse(buffer);
@@ -37,6 +39,36 @@ if (status && (await status.text()) === JSON.stringify({revision})) {
 } else {
   await importAll();
 }
+// Stage only once from the private owner library, as with the first-baa
+// recordings. All future builds verify the stored objects independently.
+for (const [name,id] of Object.entries(gardenFiles)) {
+  const key = filePath(id);
+  let {data} = await storage.download(key);
+  if (!data) {
+    const parts = name === gardenMovie
+      ? Array.from({length:34}, (_,i) => 'video-'+String(i).padStart(2,'0'))
+      : ['cover.webp'];
+    const chunks = new Array(parts.length);
+    await pool(parts, 4, async part => {
+      const {data:row,error} = await client.from('owner_study_assets')
+        .select('content_b64').eq('slug','arem-l01-garden-a32833875467').eq('file_path',part).single();
+      if (error || !row?.content_b64) throw Error('Missing private garden media');
+      chunks[parts.indexOf(part)] = Buffer.from(row.content_b64,'base64');
+    });
+    const bytes = Buffer.concat(chunks);
+    if (digest(bytes) !== id) throw Error('Invalid garden media transfer');
+    const {error:upload} = await storage.upload(key, bytes, {
+      contentType: name === gardenMovie ? 'video/mp4' : 'image/webp',
+      cacheControl:'0', upsert:false,
+    });
+    if (upload && Number(upload.statusCode) !== 409 && !/duplicate|already exists/i.test(upload.message))
+      throw Error('Private garden media upload failed');
+    data = (await storage.download(key)).data;
+  }
+  if (!data || digest(Buffer.from(await data.arrayBuffer())) !== id)
+    throw Error('Invalid private garden media');
+}
+console.log('Greetings p1-t2: private film and poster verified');
 // Rebuild against the verified private release, including on a marker hit.
 // The three approved recordings are staged once in the owner's private
 // lesson library. No user identity, media or credentials enter the build log.

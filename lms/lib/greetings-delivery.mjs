@@ -1,3 +1,4 @@
+import { withGardenVideo } from './greetings-garden.mjs';
 import { withAssessment } from './greetings-assessment.mjs';
 import { withTalkRoles } from './greetings-talk-roles.mjs';
 import { withGuidePages } from './greetings-guide-pages.mjs';
@@ -53,6 +54,9 @@ export async function greetingsDelivery(resource, read, resolve) {
   if (resource.name === '1/greetings/repair.js') {
     return Buffer.from(withRepairReport((await original).toString()));
   }
+  if (resource.name === '1/greetings/dialogue.js') {
+    return Buffer.from(withGardenVideo((await original).toString()));
+  }
   if (resource.name === '1/greetings/lesson.js') {
     const lesson = withWritingSession(withWorkConfirmation((await original).toString()));
     return Buffer.from(withBaaWords(withManualLanguage(lesson)));
@@ -78,6 +82,7 @@ export async function greetingsDelivery(resource, read, resolve) {
   html = withRepairReport(withBaaWords(withManualLanguage(html)));
   html = withEveningTurns(entry, withGuidePages(html));
   html = withAssessment(resource.name, withTalkRoles(resource, html), resource.id);
+  html = withGardenVideo(html);
   const end = html.indexOf('</head>');
   if (end < 0) return page;
   let head = html.slice(0, end).replace(/<link rel="preload" as="style" href="[^"]+">/g, '');

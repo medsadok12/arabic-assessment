@@ -1,7 +1,7 @@
 const types = {
   html: 'text/html; charset=utf-8', js: 'text/javascript; charset=utf-8',
   css: 'text/css; charset=utf-8', svg: 'image/svg+xml', webp: 'image/webp',
-  jpg: 'image/jpeg', png: 'image/png', mp3: 'audio/mpeg', wav: 'audio/wav',
+  jpg: 'image/jpeg', png: 'image/png', mp3: 'audio/mpeg', mp4: 'video/mp4', wav: 'audio/wav',
   pdf: 'application/pdf', txt: 'text/plain; charset=utf-8', woff: 'font/woff',
 };
 const learnerFile = /^(?:book|workbook|writing|baa-writing|cards|lexicon)[0-9]*\.pdf$/;
