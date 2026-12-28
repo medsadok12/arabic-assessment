@@ -2,6 +2,7 @@ import { createHash } from 'node:crypto';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { Script } from 'node:vm';
 import { decodeBuffer, resize, encodeWebp } from 'next/dist/server/lib/squoosh/impl.js';
+import { correctTeacherGuide } from './greetings-teacher-guide.mjs';
 import { correctWorkbook } from './greetings-workbook.mjs';
 import { boardVersion } from '../lib/greetings-writing-attempts.mjs';
 import { talkAudio } from '../lib/greetings-talk-audio.mjs';
@@ -129,6 +130,12 @@ export async function prepareGreetings(assets, download, pool, folder) {
     await writeFile(new URL(workbook+'.pdf',folder),pdf);
     console.log('Verified private greetings workbook, page 1 QR and link:', pdf.length, createHash('sha256').update(pdf).digest('hex'));
   }
+  const [guide, learnerGuide] = assets[dir+'teacher.pdf'] || [];
+  if (guide === '454be93b1ce53f0c27ba5b33e9ad0b5e6546d80e255b43830cc9ff427ba68228') {
+    if (learnerGuide) throw Error('Teacher-only PDF required');
+    const staffPdf = await correctTeacherGuide(await read(guide), await read(file('audio/anas-l01/dialogue.mp3')));
+    console.log('Greetings teacher guide: private, dialogue verified', createHash('sha256').update(staffPdf).digest('hex'));
+  }
   for (const id of ids) {
     const page = await greetingsDelivery({id,name:entry},read,common);
     const html = composePictures(page.toString(),styles,previews,fixed);
@@ -151,7 +158,8 @@ export async function prepareGreetings(assets, download, pool, folder) {
       for (const body of inline ? [talk,html] : [talk]) {
         if (!body.includes('class="talk-body"') || !body.includes('seen.size===rounds.length') ||
             !body.includes('id="badge">'+talkTitle+'</span>') ||
-            body.includes('id="talkGradeSummary"') !== teacher) {
+            body.includes('id="talkGradeSummary"') !== teacher ||
+            body.includes("meNotes.get('oral/talk6')") !== teacher) {
           throw Error('Check p2-t6 exercise, completion and guide');
         }
       }
@@ -165,6 +173,27 @@ export async function prepareGreetings(assets, download, pool, folder) {
       }
       new Script(talk);
       console.log('Greetings p2-t6:', teacher?'teacher':'learner', 'menu, role, controller and eight recordings checked');
+      if (teacher) {
+        const meet = (await read(assets[dir+'meet.js'][0])).toString();
+        if (!/meNotes\s*=\s*new Map\(/.test(meet + html)) throw Error('Check p2-t6 session store');
+      }
+      const partnerName = dir+'partner.js';
+      const partnerId = assets[partnerName][teacher ? 0 : 1];
+      const partner = String(await greetingsDelivery({id:partnerId,name:partnerName},read,common));
+      new Script(partner);
+      const embedded = html.includes('function mountPartner(');
+      if (!embedded && !/<script[^>]+src=["'](?:\.\/)?partner\.js[?"']/.test(html)) throw Error('Check p2-t7 entry');
+      for (const body of embedded ? [partner,html] : [partner]) {
+        if (!body.includes('const confirmedTurns=new Map()') ||
+            !body.includes('if(allScenes())markDone()') ||
+            !body.includes('function resumeDialogue()') ||
+            body.includes('if(round){markDone();advance()}') ||
+            body.includes('const coreSkills=[') !== teacher) {
+          throw Error('Check p2-t7 completion, resume and teacher-only assessment');
+        }
+      }
+      console.log('Greetings p2-t6/t7:',teacher?'teacher':'learner','session, completion and rubric checked',
+        createHash('sha256').update(talk).digest('hex'),createHash('sha256').update(partner).digest('hex'));
       const repairName = dir+'repair.js';
       const repairId = assets[repairName][teacher ? 0 : 1];
       const script = String(await greetingsDelivery({id:repairId,name:repairName},read,common));

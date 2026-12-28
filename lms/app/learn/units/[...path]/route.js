@@ -11,7 +11,9 @@ import { greetingsDelivery } from '../../../../lib/greetings-delivery.mjs';
 import manifest from '../../../../content/level-one.json';
 import { withTalkAudio } from '../../../../lib/greetings-talk-audio.mjs';
 
-const assets = withTalkAudio(manifest.assets);
+import { withFirstBaa } from '../../../../lib/greetings-first-baa.mjs';
+
+const assets = withFirstBaa(withTalkAudio(manifest.assets));
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -47,8 +49,9 @@ async function teacherGuide() {
   try {
     preparedGuide ??= Promise.all([
       getBytes(guideEdition),
+      getBytes(assets['1/greetings/audio/anas-l01/dialogue.mp3'][0]),
       import('../../../../scripts/greetings-teacher-guide.mjs'),
-    ]).then(([source, { correctTeacherGuide }]) => correctTeacherGuide(source));
+    ]).then(([source, dialogue, { correctTeacherGuide }]) => correctTeacherGuide(source, dialogue));
     return await preparedGuide;
   } catch (error) {
     preparedGuide = undefined;

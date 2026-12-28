@@ -1,6 +1,6 @@
 import { createHash } from 'node:crypto';
 import { Buffer } from 'node:buffer';
-import { PDFDocument, PDFRef, PDFRawStream, decodePDFRawStream } from 'pdf-lib';
+import { PDFDocument, PDFRef, PDFRawStream, PDFName, PDFDict, PDFNumber, decodePDFRawStream } from 'pdf-lib';
 
 // Apply only to the five-page staff edition in the lesson-one asset manifest.
 const sourceDigest = '454be93b1ce53f0c27ba5b33e9ad0b5e6546d80e255b43830cc9ff427ba68228';
@@ -36,10 +36,30 @@ function stripHeader(body) {
   return body.slice(0, start) + body.slice(end+4);
 }
 
-export async function correctTeacherGuide(bytes) {
+// The sourceDigest check below pins this PDF to the edition whose only
+// attachment, Bilal-Maryam.mp3, is stream 50. Reuse that reference and its
+// metadata so the file name, Arabic description and page content stay intact.
+const previousDialogue = '0910c61ab4e920fd29d5ec3a2c954656b589fcd977e841966b4cb98d6d289cc0';
+const approvedDialogue = '072e598fdaf03a5d2c56868e6b3686d4ab8aec4832ed9a26944942f178dd8d97';
+function replaceDialogue(doc, dialogue) {
+  check(dialogue instanceof Uint8Array && digest(dialogue) === approvedDialogue);
+  const ref = PDFRef.of(50);
+  const stream = doc.context.lookup(ref, PDFRawStream);
+  const type = stream.dict.lookup(PDFName.of('Type'), PDFName);
+  check(type.decodeText() === 'EmbeddedFile');
+  check(digest(decodePDFRawStream(stream).decode()) === previousDialogue);
+  const params = stream.dict.lookup(PDFName.of('Params'), PDFDict);
+  params.set(PDFName.of('Size'), PDFNumber.of(dialogue.length));
+  doc.context.assign(ref, doc.context.flateStream(dialogue, {
+    Type: type, DL: dialogue.length, Params: params,
+  }));
+}
+
+export async function correctTeacherGuide(bytes, dialogue) {
   check(digest(bytes) === sourceDigest);
   const doc = await PDFDocument.load(bytes, { updateMetadata: false });
   check(doc.getPageCount() === 5);
+  replaceDialogue(doc, dialogue);
   // The old part labels were set in separate PDF forms. Remove only the first
   // marked run from each, keeping the additional teacher instruction on page 1.
   const stripPart = body => body.replace(/q\n\/Span << \/ActualText <FEFF06270644062c06320621[\s\S]*?EMC\nQ\n/, '');

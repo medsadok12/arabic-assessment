@@ -5,12 +5,14 @@ import { createHash } from 'node:crypto';
 import { inflateSync } from 'node:zlib';
 import { readFileSync } from 'node:fs';
 import { setTimeout as delay } from 'node:timers/promises';
+import { withFirstBaa, firstBaaDigests } from '../lib/greetings-first-baa.mjs';
 import { prepareGreetings } from './prepare-greetings.mjs';
 import { talkAudio, withTalkAudio } from '../lib/greetings-talk-audio.mjs';
 
 const bucket = 'academy-curriculum';
 const buffer = readFileSync(new URL('../content/level-one.json', import.meta.url));
 const plan = JSON.parse(buffer);
+const releaseAssets = withFirstBaa(withTalkAudio(plan.assets));
 const digest = data => createHash('sha256').update(data).digest('hex');
 const revision = digest(buffer);
 const client = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, {
@@ -35,8 +37,33 @@ if (status && (await status.text()) === JSON.stringify({revision})) {
   await importAll();
 }
 // Rebuild against the verified private release, including on a marker hit.
-// The review recordings are supplied privately once. A subsequent build
-// reads and verifies the immutable objects without the transfer table.
+// The three approved recordings are staged once in the owner's private
+// lesson library. No user identity, media or credentials enter the build log.
+// Further builds use only the verified, content-addressed storage objects.
+await pool(firstBaaDigests, 3, async id => {
+  const key = filePath(id);
+  let {data} = await storage.download(key);
+  if (!data) {
+    const lang = ['ar','en','fr'].find(code =>
+      releaseAssets['1/greetings/audio/'+code+'-inWord.mp3'].every(value => value === id));
+    if (!lang) throw Error('Check private cue mapping');
+    const {data: row, error} = await client.from('owner_study_assets')
+      .select('content_b64').eq('slug','arem-l01-first-baa-20261228')
+      .eq('file_path',lang+'-inWord.mp3').single();
+    if (error || !row?.content_b64) throw Error('First baa instruction unavailable or invalid');
+    const bytes = Buffer.from(row.content_b64, 'base64');
+    if (digest(bytes) !== id) throw Error('First baa instruction unavailable or invalid');
+    const {error: upload} = await storage.upload(key, bytes, {
+      contentType:'application/octet-stream', cacheControl:'0', upsert:false,
+    });
+    if (upload && Number(upload.statusCode) !== 409 && !/duplicate|already exists/i.test(upload.message))
+      throw Error('First baa instruction upload failed');
+    data = (await storage.download(key)).data;
+  }
+  if (!data || digest(Buffer.from(await data.arrayBuffer())) !== id)
+    throw Error('First baa instruction unavailable or invalid');
+});
+console.log('Greetings p3-t12: approved first baa recordings checked', firstBaaDigests.length);
 const recordings = Object.values(talkAudio);
 await pool(recordings, 4, async id => {
   const key = filePath(id);
@@ -58,7 +85,7 @@ await pool(recordings, 4, async id => {
     throw Error('Dialogue recording verification failed');
 });
 console.log('Greetings p2-t6: verified private recordings', recordings.length);
-await prepareGreetings(withTalkAudio(plan.assets), async id => {
+await prepareGreetings(releaseAssets, async id => {
   const { data, error } = await storage.download(filePath(id));
   if (!data || error) throw Error('Missing private lesson asset');
   return Buffer.from(await data.arrayBuffer());
