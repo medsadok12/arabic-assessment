@@ -9,6 +9,9 @@ import { boardVersion } from '../../../../lib/greetings-writing-attempts.mjs';
 import { withDuckWord } from '../../../../lib/try-duck-word.mjs';
 import { greetingsDelivery } from '../../../../lib/greetings-delivery.mjs';
 import manifest from '../../../../content/level-one.json';
+import { withTalkAudio } from '../../../../lib/greetings-talk-audio.mjs';
+
+const assets = withTalkAudio(manifest.assets);
 
 export const dynamic = 'force-dynamic';
 export const runtime = 'nodejs';
@@ -67,7 +70,7 @@ export async function GET(request, { params }) {
     }
     return new Response(null,{status,headers:unitHeaders});
   }
-  const resource = resolveUnitResource(manifest.assets,params.path,audience);
+  const resource = resolveUnitResource(assets,params.path,audience);
   if (!resource) return new Response(null,{status:404,headers:unitHeaders});
   if (resource.redirect) return redirectTo(resource.redirect + new URL(request.url).search);
   try {
@@ -92,7 +95,7 @@ export async function GET(request, { params }) {
     }
     const writingBoard = resource.name === '1/classroom.js' && new URL(request.url).searchParams.get('v') === boardVersion;
     const bytes = writingBoard || resource.name.startsWith('1/greetings/')
-      ? await greetingsDelivery(resource, getBytes, name => resolveUnitResource(manifest.assets, name.split('/'), audience))
+      ? await greetingsDelivery(resource, getBytes, name => resolveUnitResource(assets, name.split('/'), audience))
       : await getBytes(resource.id);
     return unitResponse(request,resource,bytes);
   } catch {

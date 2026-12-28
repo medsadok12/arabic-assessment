@@ -6,6 +6,7 @@ import { inflateSync } from 'node:zlib';
 import { readFileSync } from 'node:fs';
 import { setTimeout as delay } from 'node:timers/promises';
 import { prepareGreetings } from './prepare-greetings.mjs';
+import { talkAudio, withTalkAudio } from '../lib/greetings-talk-audio.mjs';
 
 const bucket = 'academy-curriculum';
 const buffer = readFileSync(new URL('../content/level-one.json', import.meta.url));
@@ -34,7 +35,30 @@ if (status && (await status.text()) === JSON.stringify({revision})) {
   await importAll();
 }
 // Rebuild against the verified private release, including on a marker hit.
-await prepareGreetings(plan.assets, async id => {
+// The review recordings are supplied privately once. A subsequent build
+// reads and verifies the immutable objects without the transfer table.
+const recordings = Object.values(talkAudio);
+await pool(recordings, 4, async id => {
+  const key = filePath(id);
+  let { data } = await storage.download(key);
+  if (!data) {
+    const {data: row, error} = await client.from('arem_talk_six_transfer')
+      .select('payload').eq('digest', id).single();
+    if (error || !row?.payload?.startsWith('\\x')) throw Error('Missing private dialogue recording');
+    const bytes = Buffer.from(row.payload.slice(2), 'hex');
+    if (digest(bytes) !== id) throw Error('Invalid dialogue transfer');
+    const {error: upload} = await storage.upload(key, bytes, {
+      contentType:'application/octet-stream', cacheControl:'0', upsert:false,
+    });
+    if (upload && Number(upload.statusCode) !== 409 && !/duplicate|already exists/i.test(upload.message))
+      throw Error('Private dialogue upload failed');
+    data = (await storage.download(key)).data;
+  }
+  if (!data || digest(Buffer.from(await data.arrayBuffer())) !== id)
+    throw Error('Dialogue recording verification failed');
+});
+console.log('Greetings p2-t6: verified private recordings', recordings.length);
+await prepareGreetings(withTalkAudio(plan.assets), async id => {
   const { data, error } = await storage.download(filePath(id));
   if (!data || error) throw Error('Missing private lesson asset');
   return Buffer.from(await data.arrayBuffer());

@@ -4,6 +4,7 @@ import { Script } from 'node:vm';
 import { decodeBuffer, resize, encodeWebp } from 'next/dist/server/lib/squoosh/impl.js';
 import { correctWorkbook } from './greetings-workbook.mjs';
 import { boardVersion } from '../lib/greetings-writing-attempts.mjs';
+import { talkAudio } from '../lib/greetings-talk-audio.mjs';
 import { greetingsDelivery } from '../lib/greetings-delivery.mjs';
 import { withDuckWord } from '../lib/try-duck-word.mjs';
 import { lessonPicturesRuntime } from './greetings-pictures.mjs';
@@ -138,6 +139,32 @@ export async function prepareGreetings(assets, download, pool, folder) {
       // Validate both delivery paths against the actual role-specific release.
       // Only counts and booleans may appear in logs, never the guide itself.
       const teacher = id === ids[0];
+      const talkName = dir+'talk.js';
+      const talkId = assets[talkName][teacher ? 0 : 1];
+      const talk = String(await greetingsDelivery({id:talkId,name:talkName},read,common));
+      const talkTitle = 'أَتَحَدَّثُ مَعَ سَامِي وَمَرْيَمَ';
+      const inline = html.includes('function mountTalk(');
+      if (!html.includes("stage(1,'" + talkTitle + "','echo','listenReply')") ||
+          (!inline && !/<script[^>]+src=["'](?:\.\/)?talk\.js[?"']/.test(html))) {
+        throw Error('Check p2-t6 lesson menu and entry point');
+      }
+      for (const body of inline ? [talk,html] : [talk]) {
+        if (!body.includes('class="talk-body"') || !body.includes('seen.size===rounds.length') ||
+            !body.includes('id="badge">'+talkTitle+'</span>') ||
+            body.includes('id="talkGradeSummary"') !== teacher) {
+          throw Error('Check p2-t6 exercise, completion and guide');
+        }
+      }
+      for (const [path, digest] of Object.entries(talkAudio)) {
+        const sound = path.slice((dir+'audio/').length);
+        if (common(path).id !== digest || !talk.includes("'"+sound+"'") ||
+            (inline && !html.includes("'"+sound+"'"))) throw Error('Check p2-t6 audio: '+sound);
+      }
+      if (teacher && html.includes('بعد أن أجاب الطفل عن الحاسوب، يتحاور الآن مع زميله.')) {
+        throw Error('Check the staff guide reference to p2-t6');
+      }
+      new Script(talk);
+      console.log('Greetings p2-t6:', teacher?'teacher':'learner', 'menu, role, controller and eight recordings checked');
       const repairName = dir+'repair.js';
       const repairId = assets[repairName][teacher ? 0 : 1];
       const script = String(await greetingsDelivery({id:repairId,name:repairName},read,common));

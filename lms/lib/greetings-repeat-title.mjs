@@ -3,9 +3,13 @@
 const previous = 'أَقْرَأُ الْحِوَارَ وَأُرَدِّدُ';
 const revised = 'أَسْتَمِعُ وَأُشِيرُ وَأُرَدِّدُ';
 
+export const talkTitle = 'أَتَحَدَّثُ مَعَ سَامِي وَمَرْيَمَ';
+
 export function greetingsCatalogTitle(unit, lesson, partIndex, hash, title) {
-  return unit === 1 && lesson.id === 1 && lesson.path === 'greetings/' &&
-    partIndex === 0 && hash === '#p1-t3' && title === previous ? revised : title;
+  if (unit !== 1 || lesson.id !== 1 || lesson.path !== 'greetings/') return title;
+  if (partIndex === 1 && hash === '#p2-t6' &&
+      title.replace(/[\u0640\u064B-\u065F\u0670]/g, '') === 'أتحدث مع الحاسوب') return talkTitle;
+  return partIndex === 0 && hash === '#p1-t3' && title === previous ? revised : title;
 }
 
 export function withRepeatTitle(source) {

@@ -1,3 +1,4 @@
+import { withTalkRoles } from './greetings-talk-roles.mjs';
 import { withGuidePages } from './greetings-guide-pages.mjs';
 import { withRepairReport } from './greetings-repair-report.mjs';
 import { withBaaWords } from './greetings-baa-words.mjs';
@@ -42,6 +43,9 @@ export async function greetingsDelivery(resource, read, resolve) {
     const bytes = await original;
     return picture() ? Buffer.from(useWebp(bytes.toString())) : bytes;
   }
+  if (resource.name === '1/greetings/talk.js' || resource.name === '1/greetings/talk.css' || resource.name === '1/greetings/partner.js') {
+    return Buffer.from(withTalkRoles(resource, (await original).toString()));
+  }
   if (resource.name === '1/classroom.js') {
     return Buffer.from(withWritingAttempts((await original).toString()));
   }
@@ -60,7 +64,7 @@ export async function greetingsDelivery(resource, read, resolve) {
     const script = (await original).toString();
     const titled = /\/(meet|repeat)\.js$/.test(resource.name) ? withRepeatTitle(script) : script;
     const scored = withEveningTurns(resource.name, speakingScores(resource.name, titled));
-    return Buffer.from(resource.name === '1/greetings/meet.js' ? withGuidePages(withBaaWords(scored)) : scored);
+    return Buffer.from(resource.name === '1/greetings/meet.js' ? withTalkRoles(resource, withGuidePages(withBaaWords(scored))) : scored);
   }
   if (resource.name !== entry) return original;
 
@@ -72,6 +76,7 @@ export async function greetingsDelivery(resource, read, resolve) {
   let html = withWritingPage(withWorkConfirmation(speakingScores(entry, withRepeatTitle(page.toString()))));
   html = withRepairReport(withBaaWords(withManualLanguage(html)));
   html = withEveningTurns(entry, withGuidePages(html));
+  html = withTalkRoles(resource, html);
   const end = html.indexOf('</head>');
   if (end < 0) return page;
   let head = html.slice(0, end).replace(/<link rel="preload" as="style" href="[^"]+">/g, '');

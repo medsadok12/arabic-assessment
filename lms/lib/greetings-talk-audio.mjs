@@ -1,0 +1,20 @@
+// These are private object digests, shared by the two authorized editions.
+// The original release manifest stays byte-identical to its import marker.
+export const talkAudio = Object.freeze({
+  "1/greetings/audio/anas-t6/fine-and-you-f.mp3": "8437638463e92387e274a38cda97a48f107f16b8316eb2e224a944a3fd9c01f4",
+  "1/greetings/audio/anas-t6/how-m.mp3": "e1de14c9827050dd81bfd692dd49196704ae52b02d4abd1b0e5506838dbb7290",
+  "1/greetings/audio/anas-t6/name-f.mp3": "02ac9a94edf9e54f4ac15c1fe7e1cd58e4c5a1ee89c15500b04cefe24b83ed66",
+  "1/greetings/audio/anas-t6/name-m.mp3": "0f4d91d58c46086263f45ada8833b2b0e26dfc12a9dc0185346c97a2b2d11be8",
+  "1/greetings/audio/habibah-t6/how-m.mp3": "e54295b5937b59bda0ad2d6bd80767862bbd9f583340ae3506379178eda2a03e",
+  "1/greetings/audio/salama-t6/fine.mp3": "1cd3bdc2687988f287c727553b31ef97c56f2baef31e917dd116a62ea5d6d0f0",
+  "1/greetings/audio/salama-t6/how-m.wav": "8d3da7a5b393986bfb7f85666f650bc69679e8db16a925a3b7c358eb3208f094",
+  "1/greetings/audio/salama-t6/name.mp3": "6eaca289b09df8503c3636fb1fa015e2182795c3079e90cbc6b03b1b8329b967"
+});
+
+export function withTalkAudio(assets) {
+  const inventory = { ...assets };
+  for (const [path, id] of Object.entries(talkAudio)) {
+    if (!Object.hasOwn(inventory, path)) inventory[path] = [id, id];
+  }
+  return inventory;
+}
