@@ -1,5 +1,7 @@
 # Arem Academy project instructions
 
+طبّق م170 من [وثيقة المنهج](docs/arem-curriculum/README.md) مع كلّ رسالة. أسند كلّ سؤال أو عمل إلى وكيل تسمّيه باختصاصه، وتحقّق من ردّه قبل الإجابة.
+
 مع كل رسالة تخصّ الأكاديمية، حتى سؤال التوضيح، ارجع قبل الرد أو التنفيذ إلى [وثيقة المنهج](docs/arem-curriculum/README.md) واقرأ القسم المتصل بالطلب. حدّث الوثيقة في كل مرة بحصيلة الرسالة، وزامن نسخة لوحة الإدارة وفق تعليمات المرجع. اذكر لمحمد بإيجاز القسم الذي راجعته وما حدّثته فعلاً.
 
 - Letter Catcher word voice (Mohamed, 2026-12-07): use the approved ElevenLabs "Hamid - Friendly, Natural and Positive" voice (`A9ATTqUUQ6GHu0coCz8t`) for vocabulary recordings, including نَمْلَةٌ، فَرَاشَةٌ، نَحْلَةٌ. Keep the written and spoken endings, including dammatan /un/; do not apply the general narrator's final-sukun rule to these teaching recordings. Eleven v4 settings: Arabic, stability 0.5, similarity 0.75, clone strength 0. Record a fixed audio_url rather than silently substituting another voice. Preserve teacher replacements and the balanced cue level. Inline upload previews must use temporary blob URLs and release them on replacement/unmount; do not add data: to media-src to make a preview work.
