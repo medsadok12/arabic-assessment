@@ -128,7 +128,7 @@ const seven = {
   "1/activities.js": "5b40f671557d023fde30a8398627786fd44e03c4c12f44968515413b30f68fca",
   "1/role.js": "363ff32e19479a5129fe8a79e9fde8d9c937a6cbaebf62fdb9931feece659486",
   "1/lam.js": "5b1eafaaa254c16d4200f0e100694754c6fb10bb251391dfb8fc3662c1a3a4fb",
-  "1/lam.css": "4298a3a495d9bcbab6983e01ad1acc99c4d1e52454f26820115a5eb289559662",
+  "1/lam.css": "a2b36afdfc83f7045f75f333f92eb72bc55b0491d4797d6b375006e531986167",
   "1/content.js": "8d2faa124eb6ef83cb1bd864d6621ee89a8b1a85c5192eb5bb67aa2eadb7adaa",
   "1/classroom.js": "a2b2495e32f31a393f14f3f652ecd31b942f9b28ca2ce89c29fd4831b3613de3",
   "1/flex.js": "1d6669262f00181088999497c520a56d91a8046626e171466bad2da203556bc0",
@@ -162,6 +162,7 @@ async function verifyLamSeven(inventory, read, pool) {
       const file = name.slice(2);
       if (!sevenMarkers[file]) continue;
       const code = bytes.toString('utf8');
+      if (file === 'lam.css' && digest(bytes) !== seven[name]) throw Error('Unapproved Lam layout');
       if ((file !== 'lesson.js' || id === staff) && !code.includes(sevenMarkers[file]))
         throw Error('Missing lam seven feature: ' + name);
       if (file === 'lesson.js' && !/\bteacher\s*=/.test(code))
@@ -175,6 +176,8 @@ async function verifyLamSeven(inventory, read, pool) {
   const [staff, learner] = inventory[name];
   for (const id of [staff, learner]) {
     const html = (await deliverLamSeven({name, id},read)).toString('utf8');
+    if (!html.includes('lam.css?v='+lamSevenVersion) && !html.includes('.lamStage:is(.penCompare,.lex)'))
+      throw Error('Missing part 4 responsive styles');
     if (id === learner && html.includes(sevenMarkers['lesson.js']))
       throw Error('Unexpected teacher journal in learner page');
     for (const file of sevenSources) {
@@ -183,5 +186,6 @@ async function verifyLamSeven(inventory, read, pool) {
         throw Error('Missing updated lam dependency: ' + file);
     }
   }
+  console.log('Lam part 4: verified responsive layout for both editions');
   console.log('Lam seven: verified teacher and learner delivery, 4 approved PDFs and handwriting preview');
 }

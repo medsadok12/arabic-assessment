@@ -113,7 +113,7 @@ export async function GET(request, { params }) {
     // Only lesson 2 requests this version of the shared handwriting board.
     const board = resource.name === '1/classroom.js' ? new URL(request.url).searchParams.get('v') : null;
     if (board === mimBoardVersion || resource.name.startsWith('1/introductions/') ||
-        ['1/try.html', '1/try.css', '1/try.js'].includes(resource.name)) {
+        ['1/try.html', '1/try.css', '1/try.js', '1/try-data.js'].includes(resource.name)) {
       return unitResponse(request, resource, await introductionsDelivery(resource, getBytes, board, mimEditions));
     }
     // A compiled page is private server output. Only use the audience-specific

@@ -1,3 +1,4 @@
+import { withLamPractice } from './lam-m172/practice.mjs';
 // Called only with the resource selected by resolveUnitResource. Checks are
 // shared with the production build, including both audiences' inline pages.
 import { withDuckWord } from './try-duck-word.mjs';
@@ -40,7 +41,7 @@ async function edition({ name, id }, read, thumbnail, editions) {
 }
 
 export function practiceSource(name, source) {
-  return withMimWord(name, withDuckWord(name, source));
+  return withLamPractice(name, withMimWord(name, withDuckWord(name, source)));
 }
 
 export async function introductionsDelivery(resource, read, version, editions = new Map()) {
@@ -49,7 +50,7 @@ export async function introductionsDelivery(resource, read, version, editions = 
     return edition(resource, read, false, editions);
   if (name === '1/introductions/art/mim-print.png' && id === thumbnailSource)
     return edition(resource, read, true, editions);
-  if (name === '1/try.html' || name === '1/try.css' || name === '1/try.js')
+  if (name === '1/try.html' || name === '1/try.css' || name === '1/try.js' || name === '1/try-data.js')
     return Buffer.from(practiceSource(name, (await read(id)).toString('utf8')));
   if (name === '1/introductions/content.js' || name === '1/introductions/activities.js' || name === '1/introductions/mim.js')
     return Buffer.from(withMimReview(resource, withMimSyllables(resource, withMimConversation(resource, (await read(id)).toString('utf8')))));
