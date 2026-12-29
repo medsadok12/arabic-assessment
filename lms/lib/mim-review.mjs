@@ -14,6 +14,80 @@ function reset(source) {
   );
 }
 
+// Use the on-screen position (like Lam). Keep the source IDs for workbook
+// references and routing. In dictation, bind each fresh canvas to its round.
+function lessonNavigation(source) {
+  let out = source
+    .replace("const count=u===3?(act.id?act.id+' / 8':''):((part+1)+' / '+g.length);", "const count=(part+1)+' / '+g.length;")
+    .replace("const pct=u===3?(!act.id?100:part===0?50:Number(act.id)*12.5):((part+1)*100/g.length);", "const pct=(part+1)*100/g.length;")
+    .replace("'التدريب <bdi>'+act.id+'</bdi>'", "'التدريب <bdi>'+(part+1)+'</bdi>'")
+    .replace("x.id?'<bdi>'+x.id+'</bdi>'","x.id?'<bdi>'+(groups[x.unit].indexOf(x)+1)+'</bdi>'");
+  if (!out.includes('lessonPen.connect(mem,')) {
+    out = out.replace("$('#work').innerHTML=activity();", line => line +
+      "\n if(act.kind==='penCompare')lessonPen.connect(mem,render,done,tr);");
+  }
+  if (!out.includes('data-unit-fit="2"')) out = out.replace('</head>', `<style data-unit-fit="2">
+@media screen and (orientation:landscape) and (max-height:560px) and (min-width:520px) {
+ #work.penCompare:not(.lamStage,.alifStage) .fpWrite {
+  display:grid;grid-template-columns:auto minmax(0,36vw);grid-template-rows:1fr auto 1fr;
+  justify-content:center;justify-items:center;gap:5px 3vw
+ }
+ #work.penCompare:not(.lamStage,.alifStage) .fpPair {grid-area:1/1/4/2}
+ #work.penCompare:not(.lamStage,.alifStage) .fpTools {grid-area:2/2;flex-wrap:nowrap}
+ #work.penCompare:not(.lamStage,.alifStage) .fpNote {grid-area:3/2;align-self:start}
+ #work.penCompare:not(.lamStage,.alifStage) + #feedback:empty {display:none}
+}
+@media screen and (orientation:landscape) and (max-height:450px) and (min-width:520px) {
+ #work:is(.whose,.read) > .stack {flex-direction:row;gap:4vw}
+ #work.whose .voiceM .portrait img {width:18dvh;height:18dvh}
+ #work.whose .voiceM .lineM {flex-direction:row;gap:6px}
+ #work.whose .mNames {flex-direction:column}
+ #work.discover .duo > .stack:has(.singleLetter) {
+  display:grid;grid-template-columns:auto auto;gap:4px 4vw;justify-items:center;width:auto
+ }
+ #work.discover .singleLetter {grid-area:1/2/3/3}
+ #work.read .plainRead {padding-block:2px}
+}
+@media screen and (orientation:portrait) and (max-height:680px) {
+ #work.discover .duo:has(.singleLetter) {flex-direction:row;gap:3vw}
+ #work.discover .portrait.large img {width:29vw;height:29vw}
+ #work.discover .duo > .stack:has(.singleLetter) {width:auto}
+}
+@media screen and (orientation:landscape) and (max-height:380px) and (min-width:520px) {
+ #work.discover .wordPair .wordCard {display:grid;grid-template-columns:1fr 1fr;justify-items:center}
+ #work.discover .wordCard img {grid-row:1/3;width:15vw;height:20dvh}
+}
+</style></head>`);
+  return out;
+}
+
+// Preserve the eight cards in the guide's first reading. A new reading
+// starts on explicit replay only. Rerendering or moving back keeps the deck.
+function readingOrder(source) {
+  const original = '(mem.reading||read[r])';
+  if (!source.includes(original)) return source;
+  return source.replace('function openCourseSession(){', () => `document.addEventListener('click', event => {
+ if (act?.kind !== 'read' || !event.target.closest('button[data-do="again"]:enabled')) return;
+ const cards = (cache.mimReadingCards || read).slice();
+ for (let i = 0; i < cards.length - 1; i++) {
+   const from = Math.max(1, i);
+   const j = from + Math.floor(Math.random() * (cards.length - from));
+   [cards[i], cards[j]] = [cards[j], cards[i]];
+ }
+ cache.mimReadingCards = cards;
+}, true);
+function openCourseSession(){`).replace(original, '(mem.reading||(cache.mimReadingCards||read)[r])');
+}
+
+// Only the two Maryam activities. The other roles keep their original cues.
+function maryam(source) {
+  return source
+    .replace("phrase+mimAudio(r?'lines/F-nameM.wav':'ismMaryam')",
+      "phrase+mimAudio(r?'introductions/maryam-ask.wav':'introductions/maryam-self.wav')")
+    .replace("mimAudio('ismMaryam')+say('رَدَّدْتُ')",
+      "mimAudio('introductions/maryam-self.wav')+say('رَدَّدْتُ')");
+}
+
 function sami(source) {
   // Sami is owner 0. Keep the shared player and the two existing recordings.
   return source.replace(
@@ -100,8 +174,8 @@ function discoverNote(source) {
 
 export function withMimReview({name, id}, text) {
   // introductionsDelivery has already matched the index and lesson IDs.
-  if (name === '1/introductions/lesson.js') return reset(text);
+  if (name === '1/introductions/lesson.js') return lessonNavigation(reset(text));
   if (name !== '1/introductions/index.html' && sources[name] !== id) return text;
-  const body = ma(sami(wasl(discoverNote(text))));
-  return name.endsWith('/index.html') ? reset(body) : body;
+  const body = readingOrder(maryam(ma(sami(wasl(discoverNote(text))))));
+  return name.endsWith('/index.html') ? lessonNavigation(reset(body)) : body;
 }

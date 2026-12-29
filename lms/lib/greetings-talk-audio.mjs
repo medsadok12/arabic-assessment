@@ -15,11 +15,34 @@ export const talkAudio = Object.freeze({
 export const samiNamePath = '1/greetings/audio/salama-t6/sami.wav';
 export const samiNameDigest = 'ee2f8afe25be7170ef32430f3130aab535acf87f310b5f2a8ac4dd11e63bcf54';
 
+// m84. The two approved lines are consecutive PCM frames of the same
+// authenticated WAV. The digest pins the 44-byte header and the exact cut.
+const dialogue = '1/greetings/audio/repeat/t3.wav';
+const recording = '5b5e032496d2d568faec79e6430d24b17066f4c1e2e6ffd033d2e37d6aed6364';
+const self = '1/greetings/audio/introductions/maryam-self.wav';
+const ask = '1/greetings/audio/introductions/maryam-ask.wav';
+
+export function maryamLine({name,id}, bytes) {
+  if (id !== recording || (name !== self && name !== ask)) return bytes;
+  const cut = 44 + 53361 * 2; // 16-bit mono at 44.1 kHz
+  const samples = name === self ? bytes.subarray(44,cut) : bytes.subarray(cut);
+  const wav = Buffer.concat([bytes.subarray(0,44),samples]);
+  wav.writeUInt32LE(wav.length - 8,4);
+  wav.writeUInt32LE(samples.length,40);
+  return wav;
+}
+
 export function withTalkAudio(assets) {
   const inventory = { ...assets };
   for (const [path, id] of Object.entries(talkAudio)) {
     if (!Object.hasOwn(inventory, path)) inventory[path] = [id, id];
   }
   if (!Object.hasOwn(inventory, samiNamePath)) inventory[samiNamePath] = [samiNameDigest, samiNameDigest];
+  // Preserve any future explicit files. Excerpts inherit each role's access.
+  if (assets[dialogue]?.includes(recording)) {
+    for (const path of [self,ask]) {
+      if (!Object.hasOwn(inventory,path)) inventory[path] = assets[dialogue].map(id => id === recording ? id : null);
+    }
+  }
   return inventory;
 }

@@ -117,8 +117,10 @@ function applyProgress(js) {
   }
 
   replaceOnce('progress.max = course.steps.length;', `progress.max = course.steps.length;
-const canSkip = lesson === 3 || lesson === 4;
-if (lesson === 3) {
+const countCompleted = [1, 2, 3].includes(lesson);
+const canSkip = countCompleted || lesson === 4;
+if (countCompleted) {
+  document.body.classList.add('practice-progress');
   const row = document.createElement('div');
   row.className = 'lam-progress';
   row.innerHTML = '<span><span id="lam-count-label"></span> </span><span id="lam-done-count"></span>';
@@ -132,7 +134,7 @@ if (lesson === 3) {
   replaceOnce('const unfinished = lesson === 4 &&', 'const unfinished = canSkip &&');
   replaceOnce("if (action === 'resume' && lesson === 4)", "if (action === 'resume' && canSkip)");
 
-  replaceOnce('  progress.value = Math.min(index + 1, course.steps.length);', `  if (lesson === 3) {
+  replaceOnce('  progress.value = Math.min(index + 1, course.steps.length);', `  if (countCompleted) {
     const reviewing = index === attempts.length;
     progress.value = attempts.filter(a => a.done).length;
     document.getElementById('lam-count-label').textContent = reviewing ? 'أَتْمَمْتُ' : 'الْخُطْوَةُ';
@@ -143,7 +145,7 @@ if (lesson === 3) {
   }`);
 
   replaceOnce('    if (unfinished) progress.value = attempts.filter(a => a.done).length;', `    if (lesson === 4 && unfinished) progress.value = attempts.filter(a => a.done).length;
-    const pending = lesson === 3 && unfinished ?
+    const pending = countCompleted && unfinished ?
       '<p class="cue lam-pending">الْخُطُوَاتُ الْمُتَبَقِّيَةُ<br>' +
         attempts.flatMap((a, i) => a.done ? [] : ['<bdi>' + (i + 1) + '</bdi>']).join('، ') + '</p>' : '';`);
   replaceOnce(") + '<div class=\"choices\">' +\n      (unfinished ?", ") + pending + '<div class=\"choices\">' +\n      (unfinished ?");
@@ -155,6 +157,89 @@ if (lesson === 3) {
 const counts = `
 .lam-progress{display:flex;justify-content:space-between;flex-wrap:wrap;gap:.2rem .75rem;font-size:.95rem;color:var(--muted)}
 #lam-done-count,.lam-pending bdi{color:var(--violet);font-weight:700}
+.practice-progress summary{min-height:44px;line-height:44px}
+/* Only the measured letter buttons are interactive, never the font’s ink box. */
+.practice-progress #activity [role=group] > span{pointer-events:none}
+
+/* Reserve room for feedback and navigation without shrinking the Arabic type. */
+@media (max-height:960px) {
+  .practice-progress main{margin:clamp(.35rem,1.7vh,1rem) auto;padding-block:clamp(.35rem,2vh,1.25rem)}
+  .practice-progress progress{margin:.3rem 0 .75rem}
+  .practice-progress h2,.practice-progress .listen{margin-bottom:.5rem}
+  .practice-progress details{margin:.35rem auto;padding-block:0}
+  .practice-progress details p{margin:0}
+  .practice-progress .actions{padding-top:.6rem}
+}
+@media (max-height:740px) {
+  .practice-progress .site-header{min-height:48px;padding-block:.15rem}
+  .practice-progress main{margin:.25rem auto;padding:.3rem .65rem}
+  .practice-progress h1{margin:0;line-height:1.5}
+  .practice-progress progress{margin:.1rem 0 .35rem}
+  .practice-progress #activity :is(h2,.listen,.choices,.cue,.word){margin:0 auto .3rem}
+  .practice-progress #activity :is(.duck-word,.mim-word,.layla-word){margin:0 auto;line-height:1.24}
+  .practice-progress details,.practice-progress #feedback{margin-block:0}
+  .practice-progress .actions{padding-top:.3rem}
+  .practice-progress details p{line-height:1.5}
+  .practice-progress #feedback{min-height:1.8rem}
+  .practice-progress .site-header nav{row-gap:0}
+}
+
+/* In short landscape viewports, place the exercise beside the lesson controls. */
+@media (min-width:480px) and (max-height:580px) {
+  .practice-progress main{
+    display:grid;grid-template-columns:clamp(210px,30vw,300px) minmax(0,1fr);
+    grid-template-rows:auto auto auto auto 1fr auto;column-gap:.5rem;
+    width:min(100% - 1rem,960px);min-height:calc(100dvh - 57px);
+  }
+  .practice-progress #activity{
+    grid-area:1/2/-1/3;align-self:center;
+    border-inline-start:1px solid var(--border);padding-inline-start:.5rem;
+  }
+  .practice-progress #activity:has(.layla-word,.duck-word){
+    display:grid;grid-template-columns:1fr auto;column-gap:.5rem;
+    align-items:center;padding-inline-end:1.4rem;
+  }
+  .practice-progress #activity :is(.layla-word,.duck-word){
+    grid-area:1/2/3/3;line-height:1.42;
+  }
+  .practice-progress .lam-progress{margin-top:.4rem}
+  .practice-progress #feedback{align-self:center}
+}
+
+/* Narrow landscape phones have room for two columns. Keep the prompt over
+   the image or word, with the listening button or guide beside it. */
+@media (min-width:480px) and (max-width:700px) and (max-height:580px) {
+  .practice-progress main{
+    grid-template-columns:clamp(190px,36vw,220px) minmax(0,1fr);
+    grid-template-rows:auto auto auto auto 1fr auto auto;column-gap:.25rem;
+    width:calc(100% - .5rem);padding-inline:.25rem;
+  }
+  .practice-progress .actions{gap:.25rem}
+  .practice-progress .lam-progress{margin-top:0}
+  .practice-progress #activity:has(.layla-word,.duck-word,.portrait){display:contents}
+  .practice-progress #activity:has(.layla-word,.duck-word,.portrait) h2{
+    grid-area:1/2/3/3;align-self:start;
+  }
+  .practice-progress #activity :is(.layla-word,.duck-word){
+    grid-area:3/2/-1/3;align-self:center;line-height:1.24;margin-top:-.9rem;
+  }
+  /* Exclude the font's empty line box from page height. Keep the full ink
+     and accents, with 10px overhang. Hit buttons stay outside this span. */
+  .practice-progress #activity :is(.duck-word,.layla-word) > span{
+    display:block;overflow:clip;overflow-clip-margin:10px;
+  }
+  .practice-progress #activity .choices:has(.portrait){grid-area:3/2/-1/3;align-self:center;width:100%;margin:0}
+  .practice-progress #activity:has(.layla-word,.duck-word,.portrait) :is(details,.listen){
+    grid-area:5/1;align-self:center;margin-block:0;
+  }
+  .practice-progress details{padding-inline:0}
+}
+@media (min-width:480px) and (max-width:700px) and (max-height:340px) {
+  .practice-progress .site-header{min-height:40px;padding-block:0}
+  .practice-progress main{margin:0 auto;padding-block:.25rem;min-height:calc(100dvh - 41px)}
+  .practice-progress progress{margin-block:0}
+  .practice-progress .actions{padding-top:.1rem}
+}
 `;
 
 function applyStyles(css) {

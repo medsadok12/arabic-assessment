@@ -6,6 +6,7 @@ import { correctTeacherGuide } from './greetings-teacher-guide.mjs';
 import { correctWorkbook } from './greetings-workbook.mjs';
 import { boardVersion } from '../lib/greetings-writing-attempts.mjs';
 import { talkAudio } from '../lib/greetings-talk-audio.mjs';
+import { baaLocationDigest, baaLocationPath } from '../lib/greetings-first-baa.mjs';
 import { baaClips } from '../lib/greetings-syllable-audio.mjs';
 import { greetingsDelivery } from '../lib/greetings-delivery.mjs';
 import { withDuckWord } from '../lib/try-duck-word.mjs';
@@ -148,6 +149,18 @@ export async function prepareGreetings(assets, download, pool, folder) {
       // Only counts and booleans may appear in logs, never the guide itself.
       const teacher = id === ids[0];
       // Check this audience's own script and its matching compiled page.
+      // Both direct delivery and precompiled pages must ask the same question.
+      if (common(baaLocationPath).id !== baaLocationDigest) throw Error('Check lesson 1 p3-t15 audio mapping');
+      await read(baaLocationDigest);
+      const controller = dir+'lesson.js';
+      const controllerId = assets[controller][teacher ? 0 : 1];
+      const lesson = String(await greetingsDelivery({id:controllerId, name:controller}, read, common));
+      new Script(lesson);
+      for (const source of html.includes('function instructionList(') ? [lesson, html] : [lesson]) {
+        if (!source.includes("if(cue==='hearPlaceB')return lang==='ar'?[['ar-p3-t15',el]]:[[lang+'-listen',el],[lang+'-placeB',el]];"))
+          throw Error('Check lesson 1 p3-t15 spoken instruction');
+      }
+
       const discoverName = dir+'discover.js';
       const discoverId = assets[discoverName][teacher ? 0 : 1];
       const discover = String(await greetingsDelivery({id:discoverId,name:discoverName},read,common));
