@@ -111,12 +111,21 @@ export async function verifyIntroductions(assets, download, pool) {
       controller.includes('attempt.done || !attempt.heard') && practice.includes('#activity .mim-word') &&
       styles.includes('#activity .mim-word') && practice.includes("word: 'مَرْيَم'"),label+' practice');
     syntax(controller, 'practice');
-    // The shared assessment may bundle distinct data for the two audiences.
-    // Report the existing Lam behaviour without altering any attempt or answer.
-    const oneLam = /\['ل',\s*'ي',\s*'ى'\],\s*0,\s*\{\s*word:\s*'لَيْلَى'/.test(practice)
-      && controller.includes('else attempt.done = true;');
-    const locksNext = controller.includes('next.disabled = lesson !== 4 && !attempts[index].done');
-    console.log('Lam assessment audit', label, 'single choice', oneLam, 'gates next', locksNext);
+    const data = await render('1/try-data.js',role);
+    for (const edition of [practice, data]) {
+      check(edition.includes("word: 'لَيْلَى', layla: true") &&
+        edition.includes('أَشِرْ إِلَى اللَّامَيْنِ فِي الِاسْمِ.'), label+' Lam two positions');
+    }
+    check([styles,practice].every(source => source.includes('#activity .layla-word') &&
+      source.includes('.lam-progress')),label+' Lam assessment layout');
+    check(controller.includes('if (attempt.phase & bit) return;') &&
+      controller.includes('if (step.layla) return laylaWord(step, attempt);') &&
+      controller.includes('const canSkip = lesson === 3 || lesson === 4;') &&
+      controller.includes('next.disabled = !canSkip && !attempts[index].done;') &&
+      controller.includes("action === 'resume' && canSkip") &&
+      controller.includes('attempts.findIndex(a => !a.done)') &&
+      controller.includes('attempts.filter(a => a.done).length'),label+' Lam choices, progress and resume');
+    console.log('Lam assessment verified', label, 'two letters, skip and resume, inline and standalone');
 
     console.log('Introductions verified',label,'dialogue, assessment, writing and reset',sha(html),'practice',sha(controller));
   }
