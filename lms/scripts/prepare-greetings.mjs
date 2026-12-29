@@ -147,6 +147,28 @@ export async function prepareGreetings(assets, download, pool, folder) {
       // Validate both delivery paths against the actual role-specific release.
       // Only counts and booleans may appear in logs, never the guide itself.
       const teacher = id === ids[0];
+      // Check this audience's own script and its matching compiled page.
+      const discoverName = dir+'discover.js';
+      const discoverId = assets[discoverName][teacher ? 0 : 1];
+      const discover = String(await greetingsDelivery({id:discoverId,name:discoverName},read,common));
+      new Script(discover);
+      const clip = 'audio/anas-l01/morning-fusha.mp3';
+      const clipId = file(clip);
+      if (clipId !== 'df7b8f86681867c9bd7a28e5d2e3b83c2d320ba7cd3bc7682e0942d38da5c5e0')
+        throw Error('Check the shared Bilal morning recording');
+      await read(clipId);
+      const embeddedDiscover = html.includes('function mountDiscover(');
+      if (!embeddedDiscover && !/<script[^>]+src=["'](?:\.\/)?discover\.js[?"']/.test(html))
+        throw Error('Check lesson 1 discover entry point');
+      for (const body of embeddedDiscover ? [discover, html] : [discover]) {
+        if (!body.includes("const path=k=>k==='greeting'?'"+clip+"':'audio/discover/'+k+'.wav';"))
+          throw Error('Check lesson 1 part 3 exercise 1 greeting audio');
+      }
+      const discoverHash = createHash('sha256').update(discover).digest('hex');
+      if (teacher && discoverHash !== '536d19927e74dbf6aec7c8dfad977762e46c01bb85ff9b32ed448ad95b59cca8')
+        throw Error('Check reviewed discover exercise');
+      console.log('Greetings p3-t1:', teacher?'teacher':'learner', embeddedDiscover?'embedded':'external',
+        'Bilal greeting verified', clipId.slice(0,12), discoverHash.slice(0,12));
       const readingName = dir+'reading.js';
       const readingId = assets[readingName][teacher ? 0 : 1];
       const reading = String(await greetingsDelivery({id:readingId,name:readingName},read,common));

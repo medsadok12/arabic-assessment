@@ -12,6 +12,7 @@ import { speakingScores } from './greetings-speaking-scores.mjs';
 import { withRepeatTitle } from './greetings-repeat-title.mjs';
 import { enableIntroduction } from './greetings-introduction.mjs';
 import { withEveningTurns } from './greetings-evening-turns.mjs';
+import { withDiscoverAudio } from './greetings-discover-audio.mjs';
 
 // Delivery rules for the first lesson only. The archive and standalone files stay
 // intact (including the CSS loaded when an activity mounts its shadow root).
@@ -52,6 +53,9 @@ export async function greetingsDelivery(resource, read, resolve) {
   if (resource.name === '1/classroom.js') {
     return Buffer.from(withWritingAttempts((await original).toString()));
   }
+  if (resource.name === '1/greetings/discover.js') {
+    return Buffer.from(withDiscoverAudio(resource.name, (await original).toString()));
+  }
   if (resource.name === '1/greetings/repair.js') {
     return Buffer.from(withRepairReport((await original).toString()));
   }
@@ -81,6 +85,7 @@ export async function greetingsDelivery(resource, read, resolve) {
   ]);
   let html = withWritingPage(withWorkConfirmation(speakingScores(entry, withRepeatTitle(page.toString()))));
   html = withRepairReport(withBaaWords(withManualLanguage(html)));
+  html = withDiscoverAudio(entry, html);
   html = withBaaSyllables(html);
   html = withEveningTurns(entry, withGuidePages(html));
   html = withAssessment(resource.name, withTalkRoles(resource, html), resource.id);
