@@ -1,3 +1,4 @@
+import { deliverLamSeven, usesLamSeven, lamSevenVersion, sevenSources } from '../lib/lam-m172/lam-seven-delivery.mjs';
 import { createHash } from 'node:crypto';
 import { Script } from 'node:vm';
 import { deliverLamFour, lamVersion, sources, usesLamFour } from '../lib/lam-m172/lam-four-delivery.mjs';
@@ -63,6 +64,7 @@ export async function prepareLam({client, storage, filePath, assets, read, pool}
   }
   console.log('Lam: verified both classroom editions, 4 exercise assets and 4 print files');
   await verifyLamFour(inventory, read, pool);
+  await verifyLamSeven(inventory, read, pool);
 }
 
 // Assets reviewed together. Only the shared board and HTML have distinct
@@ -118,4 +120,68 @@ async function verifyLamFour(inventory, read, pool) {
     }
   }
   console.log('Lam four: verified staff and learner pages, 7 UI files, 4 PDFs and worksheet thumbnail');
+}
+
+// Approved rendering of the seven changes, including the four complete
+// publications. Distinct staff/learner bundles are checked separately.
+const seven = {
+  "1/activities.js": "5b40f671557d023fde30a8398627786fd44e03c4c12f44968515413b30f68fca",
+  "1/role.js": "363ff32e19479a5129fe8a79e9fde8d9c937a6cbaebf62fdb9931feece659486",
+  "1/lam.js": "5b1eafaaa254c16d4200f0e100694754c6fb10bb251391dfb8fc3662c1a3a4fb",
+  "1/lam.css": "4298a3a495d9bcbab6983e01ad1acc99c4d1e52454f26820115a5eb289559662",
+  "1/content.js": "8d2faa124eb6ef83cb1bd864d6621ee89a8b1a85c5192eb5bb67aa2eadb7adaa",
+  "1/classroom.js": "a2b2495e32f31a393f14f3f652ecd31b942f9b28ca2ce89c29fd4831b3613de3",
+  "1/flex.js": "1d6669262f00181088999497c520a56d91a8046626e171466bad2da203556bc0",
+  "1/art/lam-sheet.png": "808ffe0477417a6d012ca45fe70d62be3c820fd53cd1e6843d0ad16794ae255a",
+  "1/docs/book3.pdf": "2d1ff0998983fb39a073b9b074f9e6fd86e6718fb4d29d03dae5fc16ae30656d",
+  "1/docs/listening.pdf": "5d9e03959dd77036cde0338149ed18dadd8f763553e659ba291e693881023375",
+  "1/docs/teacher3.pdf": "859f77c775b057af3f6e3bb8e09d5ad10bdd914fcd9b3bd8cda143fd392034c9",
+  "1/docs/writing3.pdf": "b3b064835d85da3c75edde23eae456ba5b495be9088bbeacc224166fc2f86835"
+};
+const sevenMarkers = {
+  'activities.js':'const lamReadingCards=',
+  'classroom.js':'function traceInstruction(',
+  'role.js':'partner:',
+  'lam.js':'function lamToneReady(',
+  'lam.css':'.roleJournal',
+  'content.js':'المقطع الأوّل الكامل',
+  'lesson.js':'function observedTurn(',
+  'flex.js':'data-fp-correction',
+};
+async function verifyLamSeven(inventory, read, pool) {
+  const params = new URLSearchParams({v:lamSevenVersion});
+  await pool([...Object.keys(seven), '1/lesson.js'], 2, async name => {
+    if (!usesLamSeven(name, params)) throw Error('Missing lam seven route: ' + name);
+    const [staff, learner] = inventory[name];
+    if (!staff || (name === '1/lesson.js' && (!learner || learner === staff)))
+      throw Error('Unexpected lam editions: ' + name);
+    for (const id of new Set([staff, learner].filter(Boolean))) {
+      const bytes = await deliverLamSeven({name, id}, read);
+      if (id === staff && seven[name] && digest(bytes) !== seven[name])
+        throw Error('Lam seven content differs from approval: ' + name);
+      const file = name.slice(2);
+      if (!sevenMarkers[file]) continue;
+      const code = bytes.toString('utf8');
+      if ((file !== 'lesson.js' || id === staff) && !code.includes(sevenMarkers[file]))
+        throw Error('Missing lam seven feature: ' + name);
+      if (file === 'lesson.js' && !/\bteacher\s*=/.test(code))
+        throw Error('Missing classroom mode in lam edition');
+      if (file === 'lesson.js' && id !== staff && code.includes(sevenMarkers[file]))
+        throw Error('Teacher journal must not ship in learner script');
+      if (file.endsWith('.js')) new Script(code, {filename:name});
+    }
+  });
+  const name = '1/lesson.html';
+  const [staff, learner] = inventory[name];
+  for (const id of [staff, learner]) {
+    const html = (await deliverLamSeven({name, id},read)).toString('utf8');
+    if (id === learner && html.includes(sevenMarkers['lesson.js']))
+      throw Error('Unexpected teacher journal in learner page');
+    for (const file of sevenSources) {
+      if (file === 'lesson.js' && id === learner) continue;
+      if (!html.includes(file+'?v='+lamSevenVersion) && !html.includes(sevenMarkers[file]))
+        throw Error('Missing updated lam dependency: ' + file);
+    }
+  }
+  console.log('Lam seven: verified teacher and learner delivery, 4 approved PDFs and handwriting preview');
 }

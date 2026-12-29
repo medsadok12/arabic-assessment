@@ -111,6 +111,13 @@ export async function verifyIntroductions(assets, download, pool) {
       controller.includes('attempt.done || !attempt.heard') && practice.includes('#activity .mim-word') &&
       styles.includes('#activity .mim-word') && practice.includes("word: 'مَرْيَم'"),label+' practice');
     syntax(controller, 'practice');
+    // The shared assessment may bundle distinct data for the two audiences.
+    // Report the existing Lam behaviour without altering any attempt or answer.
+    const oneLam = /\['ل',\s*'ي',\s*'ى'\],\s*0,\s*\{\s*word:\s*'لَيْلَى'/.test(practice)
+      && controller.includes('else attempt.done = true;');
+    const locksNext = controller.includes('next.disabled = lesson !== 4 && !attempts[index].done');
+    console.log('Lam assessment audit', label, 'single choice', oneLam, 'gates next', locksNext);
+
     console.log('Introductions verified',label,'dialogue, assessment, writing and reset',sha(html),'practice',sha(controller));
   }
 }
