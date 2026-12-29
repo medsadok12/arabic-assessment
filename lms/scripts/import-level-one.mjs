@@ -7,6 +7,7 @@ import { readFileSync } from 'node:fs';
 import { setTimeout as delay } from 'node:timers/promises';
 import { withFirstBaa, firstBaaDigests } from '../lib/greetings-first-baa.mjs';
 import { baaClips, withBaaClips } from '../lib/greetings-syllable-audio.mjs';
+import { prepareLam } from './prepare-lam.mjs';
 import { verifyIntroductions } from './verify-introductions.mjs';
 import { prepareGreetings } from './prepare-greetings.mjs';
 import { ensureSamiName } from './mim-sami-name.mjs';
@@ -151,6 +152,7 @@ async function readPrivateAsset(id) {
 }
 await ensureSamiName(storage, filePath, samiNameDigest);
 await verifyIntroductions(releaseAssets, readPrivateAsset, pool);
+await prepareLam({client, storage, filePath, assets:releaseAssets, read:readPrivateAsset, pool});
 await prepareGreetings(releaseAssets, readPrivateAsset, pool, new URL('../.private-greetings/', import.meta.url));
 
 async function pool(items, workers, action) {

@@ -1,3 +1,5 @@
+import { withLamClips } from '../../../../lib/lam-m172/clips.mjs';
+import { isLam172Resource, lam172Delivery } from '../../../../lib/lam-m172/delivery.mjs';
 import { unitReturnPath } from '../../../../lib/unit-return';
 import { createHash } from 'node:crypto';
 import { readFile } from 'node:fs/promises';
@@ -17,7 +19,7 @@ import { withBaaClips } from '../../../../lib/greetings-syllable-audio.mjs';
 
 import { gardenMovie, withGardenAssets } from '../../../../lib/greetings-garden.mjs';
 
-const assets = withBaaClips(withGardenAssets(withFirstBaa(withTalkAudio(manifest.assets))));
+const assets = withLamClips(withBaaClips(withGardenAssets(withFirstBaa(withTalkAudio(manifest.assets)))));
 
 // Reuse only these immutable, digest-checked bytes for repeated range requests.
 // getUnitAccess and resolveUnitResource are run for every request, including seeks.
@@ -90,6 +92,9 @@ export async function GET(request, { params }) {
   if (!resource) return new Response(null,{status:404,headers:unitHeaders});
   if (resource.redirect) return redirectTo(resource.redirect + new URL(request.url).search);
   try {
+    if (isLam172Resource(resource.name)) {
+      return unitResponse(request, resource, await lam172Delivery(resource, getBytes));
+    }
     if (resource.name === gardenMovie) {
       return unitResponse(request, resource, await getGarden(resource.id));
     }
