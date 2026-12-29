@@ -1,3 +1,4 @@
+import { usesLamFour, deliverLamFour } from '../../../../lib/lam-m172/lam-four-delivery.mjs';
 import { withLamClips } from '../../../../lib/lam-m172/clips.mjs';
 import { isLam172Resource, lam172Delivery } from '../../../../lib/lam-m172/delivery.mjs';
 import { unitReturnPath } from '../../../../lib/unit-return';
@@ -92,6 +93,9 @@ export async function GET(request, { params }) {
   if (!resource) return new Response(null,{status:404,headers:unitHeaders});
   if (resource.redirect) return redirectTo(resource.redirect + new URL(request.url).search);
   try {
+    if (usesLamFour(resource.name, new URL(request.url).searchParams)) {
+      return unitResponse(request, resource, await deliverLamFour(resource, getBytes));
+    }
     if (isLam172Resource(resource.name)) {
       return unitResponse(request, resource, await lam172Delivery(resource, getBytes));
     }

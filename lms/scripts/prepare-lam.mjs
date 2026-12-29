@@ -1,5 +1,6 @@
 import { createHash } from 'node:crypto';
 import { Script } from 'node:vm';
+import { deliverLamFour, lamVersion, sources, usesLamFour } from '../lib/lam-m172/lam-four-delivery.mjs';
 import { lamClips, withLamClips } from '../lib/lam-m172/clips.mjs';
 import { lam172Delivery } from '../lib/lam-m172/delivery.mjs';
 
@@ -61,4 +62,60 @@ export async function prepareLam({client, storage, filePath, assets, read, pool}
     }
   }
   console.log('Lam: verified both classroom editions, 4 exercise assets and 4 print files');
+  await verifyLamFour(inventory, read, pool);
+}
+
+// Assets reviewed together. Only the shared board and HTML have distinct
+// learner sources. Check those in place, never by substituting the staff file.
+const review = {
+  "1/content.js": "556bd8dda3622959d8a0225593b02ee78f197efa47c8ec3d869111972c300db1",
+  "1/lam.js": "91ed851897a4f3e3532c1defff1dc52c33cd4c1cd02fd1339095d12bfd02cf36",
+  "1/activities.js": "54474ef776be7896e9709ed6b005ca2ce57f86dd704c24e8a8a43af3565bfe3b",
+  "1/lam.css": "520a5b6d70fd0a26507f9c49fefec5381ad977ff65e6aaf6165c85f3ee08d73e",
+  "1/role.js": "1afefe292fe17e9a8a3119915c6e3add5250f5562bc8c4ffb00f370da64af5fa",
+  "1/classroom.js": "4b26f0ebe11277574c943d13bc417b69cb8bc9f41cd090594a043de245165d22",
+  "1/flex.js": "1d6669262f00181088999497c520a56d91a8046626e171466bad2da203556bc0",
+  "1/art/lam-sheet.png": "db7953fe39f654ed28ca17ee2ae702e42457b9be585ffa0ed3be11557835c324",
+  "1/docs/book3.pdf": "bab2e2fa8e2067c9181e4553426ca3e6b5b46dd6162806a8b5e87a214032cef1",
+  "1/docs/writing3.pdf": "fcdce5227c445812f1832804c4b22c34e8657b18d4b160050d56b320a2bd5b5a",
+  "1/docs/listening.pdf": "c1aacd87d5c04da3d06b43ec76bf507c62a428d2813142eb38e346ddfaf5e95d",
+  "1/docs/teacher3.pdf": "8a50ca0e55cea73e03b7a7b9bb3b62907641dc605dba93b7ddd2a6ee90358737"
+};
+const markers = {
+  'content.js':'في الجولات الثلاث الأولى',
+  'lam.js':'const lamShowExample=',
+  'lam.css':'.lamWritingSamples',
+  'activities.js':'function lamWritingReview(',
+  'flex.js':'data-fp-correction',
+  'role.js':'teacherOnly:true',
+  'classroom.js':'lamInk[ex].memory:lamInk[ex].trace',
+};
+async function verifyLamFour(inventory, read, pool) {
+  const params = new URLSearchParams({v:lamVersion});
+  await pool(Object.entries(review), 2, async ([name, expected]) => {
+    if (!usesLamFour(name, params)) throw Error('Missing lam delivery: ' + name);
+    const [staff, learner] = inventory[name];
+    if (!staff || Boolean(learner) === ['1/docs/teacher3.pdf','1/docs/listening.pdf'].includes(name))
+      throw Error('Check lam permissions: ' + name);
+    for (const id of new Set([staff, learner].filter(Boolean))) {
+      const result = await deliverLamFour({name,id},read);
+      if (name !== '1/classroom.js' || id === staff) {
+        if (digest(result) !== expected) throw Error('Unapproved lam output: ' + name);
+      }
+      if (name.endsWith('.js') || name.endsWith('.css')) {
+        const text = result.toString('utf8');
+        if (!text.includes(markers[name.slice(2)])) throw Error('Missing lam correction in ' + name);
+        if (name.endsWith('.js')) new Script(text, {filename:name});
+      }
+    }
+  });
+  const name = '1/lesson.html';
+  for (const id of inventory[name]) {
+    const html = (await deliverLamFour({name,id},read)).toString('utf8');
+    for (const file of sources) {
+      if (!html.includes(file+'?v='+lamVersion) && !html.includes(markers[file]))
+        throw Error('Missing updated lam dependency: ' + file);
+    }
+  }
+  console.log('Lam four: verified staff and learner pages, 7 UI files, 4 PDFs and worksheet thumbnail');
 }
