@@ -2,7 +2,7 @@ import { deliverLamFour, sources as fourSources } from './lam-four-delivery.mjs'
 import { updateSevenUI } from './lam-seven-ui.mjs';
 import { updatePrint } from './lam-seven-print.mjs';
 
-export const lamSevenVersion = 'lam-layla-1';
+export const lamSevenVersion = 'lam-class-2';
 export const sevenSources = [...fourSources, 'lesson.js'];
 const scripts = new Set(sevenSources.map(file => '1/' + file));
 const printed = new Set(['1/docs/book3.pdf','1/docs/teacher3.pdf','1/docs/listening.pdf',
@@ -13,7 +13,7 @@ const cache = new Map();
 // Leave existing script URLs functional for pages opened before the release.
 export function usesLamSeven(name, params) {
   if (name === '1/lesson.html') return params.get('lesson') !== '4';
-  return printed.has(name) || (scripts.has(name) && [lamSevenVersion, 'lam-seven-1'].includes(params.get('v')));
+  return printed.has(name) || (scripts.has(name) && [lamSevenVersion, 'lam-layla-1', 'lam-seven-1'].includes(params.get('v')));
 }
 
 function versionLinks(html) {
@@ -83,6 +83,28 @@ const layout = `
  .lamStage.penCompare:not(.alifStage) .lamWritingReview .fpTools button{padding-inline:5px}
 }
 
+@media screen and (orientation:landscape) and (max-height:850px) and (min-width:520px) {
+ .lamStage.peoplePick:not(.alifStage) > .stack:has(.twoPeople) {flex-direction:row;gap:3vw}
+}
+@media screen and (orientation:landscape) and (max-height:430px) and (min-width:520px) {
+ .lamStage.discover:not(.alifStage) > .duo > .stack:has(.chunk) {
+  display:grid;grid-template-columns:auto auto;gap:4px 3vw;width:auto
+ }
+ .lamStage.discover:not(.alifStage) .chunk {font-size:10dvh}
+ .lamStage.discover:not(.alifStage) .chunk + .spoken {grid-area:1/2/3/3}
+}
+@media screen and (orientation:landscape) and (max-height:355px) and (min-width:520px) {
+ .lamStage.peoplePick:not(.alifStage) .twoPeople .option.person {padding-block:3px}
+ .lamStage.peoplePick:not(.alifStage) .twoPeople .portrait img {width:15dvh;max-height:15dvh}
+ .lamStage.peoplePick:not(.alifStage) .shownCue {font-size:21px}
+ .lamStage.discover:not(.alifStage) .duo :is(.bigLabel,.chunk) {font-size:9dvh}
+ .lamStage.discover:not(.alifStage) .duo .jumbo {width:29dvh;height:29dvh}
+}
+@media screen and (orientation:portrait) and (max-height:700px) {
+ .lamStage.discover:not(.alifStage) .duo {flex-direction:row;gap:3vw}
+ .lamStage.discover:not(.alifStage) .duo .jumbo {width:37vw;height:37vw}
+ .lamStage.discover:not(.alifStage) .duo > .stack {width:48vw;gap:5px}
+}
 `;
 function fitPartFour(name, source) {
   if (name === '1/lam.css') return source + layout;

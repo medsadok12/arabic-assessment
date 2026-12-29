@@ -1,8 +1,10 @@
+import { maryamLine } from './greetings-talk-audio.mjs';
 import { withGardenVideo } from './greetings-garden.mjs';
 import { withAssessment } from './greetings-assessment.mjs';
 import { withTalkRoles } from './greetings-talk-roles.mjs';
 import { withGuidePages } from './greetings-guide-pages.mjs';
 import { withRepairReport } from './greetings-repair-report.mjs';
+import { withBaaLocationPrompt } from './greetings-first-baa.mjs';
 import { withBaaWords } from './greetings-baa-words.mjs';
 import { withBaaSyllables } from './greetings-baa-syllables.mjs';
 import { withManualLanguage } from './greetings-language-audio.mjs';
@@ -64,7 +66,7 @@ export async function greetingsDelivery(resource, read, resolve) {
   }
   if (resource.name === '1/greetings/lesson.js') {
     const lesson = withWritingSession(withWorkConfirmation((await original).toString()));
-    return Buffer.from(withBaaWords(withManualLanguage(lesson)));
+    return Buffer.from(withBaaLocationPrompt(withBaaWords(withManualLanguage(lesson))));
   }
   if (resource.name === '1/greetings/baa.js' || resource.name === '1/greetings/reading.js') {
     return Buffer.from(withBaaSyllables(withManualLanguage((await original).toString())));
@@ -76,6 +78,7 @@ export async function greetingsDelivery(resource, read, resolve) {
     const scored = withEveningTurns(resource.name, speakingScores(resource.name, titled));
     return Buffer.from(resource.name === '1/greetings/meet.js' ? withTalkRoles(resource, withGuidePages(withBaaWords(scored))) : scored);
   }
+  if (resource.name.startsWith('1/greetings/audio/introductions/')) return maryamLine(resource,await original);
   if (resource.name !== entry) return original;
 
   const optional = file => file ? read(file.id).catch(() => null) : null;
@@ -85,6 +88,7 @@ export async function greetingsDelivery(resource, read, resolve) {
   ]);
   let html = withWritingPage(withWorkConfirmation(speakingScores(entry, withRepeatTitle(page.toString()))));
   html = withRepairReport(withBaaWords(withManualLanguage(html)));
+  html = withBaaLocationPrompt(html);
   html = withDiscoverAudio(entry, html);
   html = withBaaSyllables(html);
   html = withEveningTurns(entry, withGuidePages(html));
@@ -109,6 +113,25 @@ export async function greetingsDelivery(resource, read, resolve) {
   if (logo) html = html.replaceAll('"art/logo.svg"', '"data:image/svg+xml;base64,' + logo.toString('base64') + '"');
   if (picture()) html = useWebp(html);
   if (asset('art/scenes.jpg')?.id === leftHandSheet) html = rightHandGreetings(html);
+  if (/<main\b[^>]*\bid=["']desk["']/i.test(html) && !html.includes('data-unit-fit="1"')) html = html.replace('</head>', `<style data-unit-fit="1">
+@media screen and (orientation:landscape) and (max-height:540px) and (min-width:520px) {
+ #game:is(.makeB,.penB) .fpWrite {
+  display:grid;grid-template-columns:auto minmax(0,38vw);justify-items:center;
+  gap:8px 3vw
+ }
+ #game:is(.makeB,.penB) .fpPair {grid-area:1/1/5/2}
+ #game:is(.makeB,.penB) .fpWrite > :not(.fpPair) {grid-column:2}
+ #game:is(.makeB,.penB) .fpTools {flex-wrap:nowrap}
+}
+@media screen and (orientation:landscape) and (max-height:350px) and (min-width:520px) {
+ .work:has(> #game.penB), #game.penB {padding-block:0}
+ #game.penB .fpWrite {row-gap:5px}
+}
+@media screen and (orientation:landscape) and (min-height:541px) and (max-height:830px) {
+ #game.penB {padding-block:4px}
+ #game.penB .fpWrite {gap:8px}
+}
+</style></head>`);
   return Buffer.from(html
     .replace("const preload=new Image();preload.src='art/scenes.jpg';", '')
     .replace("if(index===0)frame.fetchPriority='high';", "frame.fetchPriority=index<2?'high':'low';"));

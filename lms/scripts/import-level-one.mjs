@@ -5,7 +5,7 @@ import { createHash } from 'node:crypto';
 import { inflateSync } from 'node:zlib';
 import { readFileSync } from 'node:fs';
 import { setTimeout as delay } from 'node:timers/promises';
-import { withFirstBaa, firstBaaDigests } from '../lib/greetings-first-baa.mjs';
+import { withFirstBaa, firstBaaDigests, baaLocationDigest, baaLocationPath } from '../lib/greetings-first-baa.mjs';
 import { baaClips, withBaaClips } from '../lib/greetings-syllable-audio.mjs';
 import { prepareLam } from './prepare-lam.mjs';
 import { verifyIntroductions } from './verify-introductions.mjs';
@@ -100,6 +100,33 @@ await pool(firstBaaDigests, 3, async id => {
     throw Error('First baa instruction unavailable or invalid');
 });
 console.log('Greetings p3-t12: approved first baa recordings checked', firstBaaDigests.length);
+
+// M79: a single approved Arabic listening question, shared by both editions.
+// Read the temporary private transfer only once. Later builds verify the stored bytes.
+if (releaseAssets[baaLocationPath]?.length !== 2 ||
+    !releaseAssets[baaLocationPath].every(id => id === baaLocationDigest))
+  throw Error('Invalid greetings p3-t15 mapping');
+await pool([baaLocationDigest], 1, async id => {
+  const key = filePath(id);
+  let { data } = await storage.download(key);
+  if (!data) {
+    const { data: row, error } = await client.from('owner_study_assets')
+      .select('content_b64').eq('slug', 'arem-l01-baa-t15-20261229')
+      .eq('file_path', 'ar-p3-t15.mp3').single();
+    if (error || !row?.content_b64) throw Error('Missing authorized p3-t15 transfer');
+    const bytes = Buffer.from(row.content_b64, 'base64');
+    if (digest(bytes) !== id) throw Error('Invalid p3-t15 transfer');
+    const { error: upload } = await storage.upload(key, bytes, {
+      contentType: 'audio/mpeg', cacheControl: '0', upsert: false,
+    });
+    if (upload && Number(upload.statusCode) !== 409 && !/duplicate|already exists/i.test(upload.message))
+      throw Error('Private p3-t15 transfer failed');
+    data = (await storage.download(key)).data;
+  }
+  if (!data || digest(Buffer.from(await data.arrayBuffer())) !== id)
+    throw Error('Invalid private p3-t15 recording');
+});
+console.log('Greetings p3-t15: verified private M79 Arabic cue for both editions');
 
 // Reuse the approved recordings. The private transfer is only needed for
 // the first build. Concurrent builds may race to create the same object.

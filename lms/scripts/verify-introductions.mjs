@@ -5,6 +5,7 @@ import { Script } from 'node:vm';
 import { introductionsDelivery } from '../lib/introductions-delivery.mjs';
 import { mimBoardVersion } from '../lib/mim-attempts.mjs';
 import { introductionsPrintSources } from './introductions-print.mjs';
+import { greetingsDelivery } from '../lib/greetings-delivery.mjs';
 import { samiNamePath, samiNameDigest } from '../lib/greetings-talk-audio.mjs';
 import { thumbnailSource } from './introductions-thumbnail.mjs';
 
@@ -62,8 +63,8 @@ export async function verifyIntroductions(assets, download, pool) {
     const session = await render(root+'lesson.js',role);
     const html = await render(root+'index.html',role);
     check(sha(content) === '97faf7f39cfd937a26624bad53a8481ea9936030f01e0f4dccb16de73d4f11e0', 'assessment');
-    check(sha(activities) === '2cc833e561741937999c08265c9254f8a9ea67774c0589926769a4f2a7a7ac08', 'conversation');
-    check(sha(mim) === '6f1302e4981fdc1573dbf1fa1f10e347c40d681eb89ad339333552bba68d4c95', 'syllable selection');
+    check(sha(activities) === '497b44cef088c6b5ff80652d4f8616966406a1f1e0a5ece4a94ea9758c263dd8', 'conversation');
+    check(sha(mim) === '26ec23ddbbac07cacca5cbc424145602981f752f782ce471da0e7803178bf432', 'syllable selection');
     const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
     for (const [_,attrs,code] of scripts) {
       if (code.trim() && !/type=["'](?:application\/|text\/template)/i.test(attrs)) syntax(code, label);
@@ -78,6 +79,16 @@ export async function verifyIntroductions(assets, download, pool) {
     check(dialog.includes('يَبْدَأُ مَنْ أَجَابَ أَوَّلًا.') &&
       dialog.includes('const starter = r===0 ? 0 : 1;'),label+' switch roles');
     const split = loaded('mim.js',mim);
+    check(split.includes("phrase+mimAudio(r?'introductions/maryam-ask.wav':'introductions/maryam-self.wav')") &&
+      dialog.includes("mimAudio('introductions/maryam-self.wav')+say('رَدَّدْتُ')"),label+' Maryam lines');
+    for (const [line,expected] of [
+      ['self','fbee6685deabd9cdc3e0bd4f68a73f51b9809d006fcf8cdd769097ccfc866f6a'],
+      ['ask','d5b142eccef6a75f5557dd4e7ca6b4d9d9cf1fb546cac992ffce8e3f85b8581a'],
+    ]) {
+      const clip = resource('1/greetings/audio/introductions/maryam-'+line+'.wav',role);
+      const delivered = await greetingsDelivery(clip,read,name => resource(name,role));
+      check(sha(delivered) === expected,label+' approved Maryam '+line);
+    }
     check(dialog.includes("case 'clap':return splitRows[1-r].parts.length") &&
       dialog.includes("done?splitRows[1-r].parts.join(") &&
       split.includes("word:'مَرْيَمُ',parts:['مَرْ','يَ','مُ']") &&
@@ -85,6 +96,11 @@ export async function verifyIntroductions(assets, download, pool) {
       split.includes('mSpots(row.parts.slice(0,pos),row.parts.length)') &&
       split.includes("pos===row.parts.length?say(") &&
       (role || shown.includes('ضمّة الميم الأخيرة في «مَرْيَمُ»')), label+' syllables');
+    const active = loaded('lesson.js',session);
+    check(active.includes('lessonPen.connect(mem,render,done,tr)') &&
+      !active.includes('Number(act.id)*12.5') && html.includes('data-unit-fit="2"'),
+      label + ' on-screen activity numbers and dictation');
+    check(dialog.includes('cache.mimReadingCards = cards;'), label + ' reshuffle on replay');
     check(loaded('lesson.js',session).includes("if(steps[to]?.kind==='check')marks=[];"),
       label+' clear all six self-assessment choices');
     check(shown.includes('عَنِ اسْمِ مَنْ تَتَكَلَّمُ مَرْيَمُ؟') &&
@@ -120,12 +136,15 @@ export async function verifyIntroductions(assets, download, pool) {
       source.includes('.lam-progress')),label+' Lam assessment layout');
     check(controller.includes('if (attempt.phase & bit) return;') &&
       controller.includes('if (step.layla) return laylaWord(step, attempt);') &&
-      controller.includes('const canSkip = lesson === 3 || lesson === 4;') &&
+      controller.includes('const countCompleted = [1, 2, 3].includes(lesson);') &&
+      controller.includes('const canSkip = countCompleted || lesson === 4;') &&
+      controller.includes('const pending = countCompleted && unfinished ?') &&
+      controller.includes('nextLesson && !unfinished') &&
       controller.includes('next.disabled = !canSkip && !attempts[index].done;') &&
       controller.includes("action === 'resume' && canSkip") &&
       controller.includes('attempts.findIndex(a => !a.done)') &&
-      controller.includes('attempts.filter(a => a.done).length'),label+' Lam choices, progress and resume');
-    console.log('Lam assessment verified', label, 'two letters, skip and resume, inline and standalone');
+      controller.includes('attempts.filter(a => a.done).length'),label+' Baa, Mim and Lam progress and resume');
+    console.log('Assessment verified', label, 'Baa, Mim and Lam, skip and resume, inline and standalone');
 
     console.log('Introductions verified',label,'dialogue, assessment, writing and reset',sha(html),'practice',sha(controller));
   }
