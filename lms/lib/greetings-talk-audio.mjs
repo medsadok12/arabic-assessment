@@ -11,10 +11,15 @@ export const talkAudio = Object.freeze({
   "1/greetings/audio/salama-t6/name.mp3": "6eaca289b09df8503c3636fb1fa015e2182795c3079e90cbc6b03b1b8329b967"
 });
 
+// The name-card excerpt is derived from the approved line, never transferred.
+export const samiNamePath = '1/greetings/audio/salama-t6/sami.wav';
+export const samiNameDigest = 'ee2f8afe25be7170ef32430f3130aab535acf87f310b5f2a8ac4dd11e63bcf54';
+
 export function withTalkAudio(assets) {
   const inventory = { ...assets };
   for (const [path, id] of Object.entries(talkAudio)) {
     if (!Object.hasOwn(inventory, path)) inventory[path] = [id, id];
   }
+  if (!Object.hasOwn(inventory, samiNamePath)) inventory[samiNamePath] = [samiNameDigest, samiNameDigest];
   return inventory;
 }

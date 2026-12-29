@@ -5,14 +5,15 @@ import { Script } from 'node:vm';
 import { introductionsDelivery } from '../lib/introductions-delivery.mjs';
 import { mimBoardVersion } from '../lib/mim-attempts.mjs';
 import { introductionsPrintSources } from './introductions-print.mjs';
+import { samiNamePath, samiNameDigest } from '../lib/greetings-talk-audio.mjs';
 import { thumbnailSource } from './introductions-thumbnail.mjs';
 
 const sha = data => createHash('sha256').update(data).digest('hex');
 const root = '1/introductions/';
 const print = {
-  'docs/workbook.pdf':'52ad73d5a6752ce207bbb0637c14800290be74b1a4338f03daa0e8a01904e108',
+  'docs/workbook.pdf':'05f9ab9c012dba40379dd0d0b2ae32bd1216ba4fd78e043d51f15189abeaff97',
   'docs/writing.pdf':'9bfd11378532528ae57531058f361d6b07259afbfe1fa11e06204ce5a1756e67',
-  'docs/teacher.pdf':'277bc2ea813afc337d72074dadfebef5e14394a40faf9780d1b380a4227b50b7',
+  'docs/teacher.pdf':'ae7e8a1fd9ed25cfffa9cfab22ea4e6d6bf9638df39ca5a0b4f1959de63d6405',
   'art/mim-print.png':'16b5695909c36de1f7c117c31fab3e65c106f9c472ba0839fb0d89f817ebbcc5',
 };
 function check(ok, subject) {
@@ -60,9 +61,9 @@ export async function verifyIntroductions(assets, download, pool) {
     const board = await render('1/classroom.js',role);
     const session = await render(root+'lesson.js',role);
     const html = await render(root+'index.html',role);
-    check(sha(content) === '9c00616b6b04abafefa3bf203b44b0896b5e3be537d4cd9a6e9b35390fa25541', 'assessment');
-    check(sha(activities) === 'ea8173e80aee84800b04ecbe7fa61d7f4e38a3abfc7ccef31758005156a48b66', 'conversation');
-    check(sha(mim) === '1a2ff19c942c460c5aca46af6d3ec9c434a74f9404b52f1a900ae9cce918ca86', 'syllable selection');
+    check(sha(content) === '97faf7f39cfd937a26624bad53a8481ea9936030f01e0f4dccb16de73d4f11e0', 'assessment');
+    check(sha(activities) === '2cc833e561741937999c08265c9254f8a9ea67774c0589926769a4f2a7a7ac08', 'conversation');
+    check(sha(mim) === '6f1302e4981fdc1573dbf1fa1f10e347c40d681eb89ad339333552bba68d4c95', 'syllable selection');
     const scripts = [...html.matchAll(/<script\b([^>]*)>([\s\S]*?)<\/script>/gi)];
     for (const [_,attrs,code] of scripts) {
       if (code.trim() && !/type=["'](?:application\/|text\/template)/i.test(attrs)) syntax(code, label);
@@ -84,6 +85,17 @@ export async function verifyIntroductions(assets, download, pool) {
       split.includes('mSpots(row.parts.slice(0,pos),row.parts.length)') &&
       split.includes("pos===row.parts.length?say(") &&
       (role || shown.includes('ضمّة الميم الأخيرة في «مَرْيَمُ»')), label+' syllables');
+    check(loaded('lesson.js',session).includes("if(steps[to]?.kind==='check')marks=[];"),
+      label+' clear all six self-assessment choices');
+    check(shown.includes('عَنِ اسْمِ مَنْ تَتَكَلَّمُ مَرْيَمُ؟') &&
+      !shown.includes('عَنْ اسْمِ مَنْ تَتَكَلَّمُ مَرْيَمُ؟') &&
+      (role || shown.includes('الميم بفتحتها «مَ»، والمقطع الأوّل «مَدْ»')), label+' linked speech and teacher note');
+    check(split.includes("mimAudio('salama-t6/sami.wav')") &&
+      assets[samiNamePath]?.[role] === samiNameDigest, label+' name after handover');
+    check(dialog.includes("if(act.kind==='joinM')return toggleJoinExample(el)") &&
+      split.includes('r!==2&&!mem.joined?example()') && split.includes('if(show)return stack(example()+controls') &&
+      split.includes('r===2&&mem.assisted'), label+' join letters without revealing the third answer');
+    console.log('Introductions review checked', label, 'name card, linked speech, hidden example, teacher note, reset');
     const writing = html.includes('../classroom.js?v='+mimBoardVersion) ? board : html;
     check(writing.includes('const mimAttempts=') && writing.includes('drawMimMarks(g,') &&
       writing.includes('history[ex].memory:history[ex].trace'),label+' board');

@@ -3,6 +3,7 @@
 import { withDuckWord } from './try-duck-word.mjs';
 import { withMimWord } from './mim-word.mjs';
 import { withMimAttempts, withMimSession, withMimWritingPage, mimBoardVersion } from './mim-attempts.mjs';
+import { withMimReview } from './mim-review.mjs';
 import { withMimSyllables } from './mim-syllables.mjs';
 import { withMimConversation } from './mim-conversation.mjs';
 import { thumbnailSource, correctMimThumbnail } from '../scripts/introductions-thumbnail.mjs';
@@ -51,11 +52,12 @@ export async function introductionsDelivery(resource, read, version, editions = 
   if (name === '1/try.html' || name === '1/try.css' || name === '1/try.js')
     return Buffer.from(practiceSource(name, (await read(id)).toString('utf8')));
   if (name === '1/introductions/content.js' || name === '1/introductions/activities.js' || name === '1/introductions/mim.js')
-    return Buffer.from(withMimSyllables(resource, withMimConversation(resource, (await read(id)).toString('utf8'))));
+    return Buffer.from(withMimReview(resource, withMimSyllables(resource, withMimConversation(resource, (await read(id)).toString('utf8')))));
   if (!Object.hasOwn(original, name) || !original[name].includes(id)) return read(id);
   if (name === '1/classroom.js' && version !== mimBoardVersion) return read(id);
   const source = (await read(id)).toString('utf8');
   if (name === '1/classroom.js') return Buffer.from(withMimAttempts(source));
-  if (name === '1/introductions/lesson.js') return Buffer.from(withMimSession(source));
-  return Buffer.from(withMimWritingPage(withMimSyllables(resource, withMimConversation(resource, source))));
+  if (name === '1/introductions/lesson.js') return Buffer.from(withMimReview(resource, withMimSession(source)));
+  const page = withMimWritingPage(withMimSyllables(resource, withMimConversation(resource, source)));
+  return Buffer.from(withMimReview(resource, page));
 }

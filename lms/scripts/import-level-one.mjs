@@ -9,7 +9,8 @@ import { withFirstBaa, firstBaaDigests } from '../lib/greetings-first-baa.mjs';
 import { baaClips, withBaaClips } from '../lib/greetings-syllable-audio.mjs';
 import { verifyIntroductions } from './verify-introductions.mjs';
 import { prepareGreetings } from './prepare-greetings.mjs';
-import { talkAudio, withTalkAudio } from '../lib/greetings-talk-audio.mjs';
+import { ensureSamiName } from './mim-sami-name.mjs';
+import { talkAudio, withTalkAudio, samiNameDigest } from '../lib/greetings-talk-audio.mjs';
 
 import { gardenFiles, gardenMovie } from '../lib/greetings-garden.mjs';
 
@@ -148,6 +149,7 @@ async function readPrivateAsset(id) {
   if (!data || error) throw Error('Missing private lesson asset');
   return Buffer.from(await data.arrayBuffer());
 }
+await ensureSamiName(storage, filePath, samiNameDigest);
 await verifyIntroductions(releaseAssets, readPrivateAsset, pool);
 await prepareGreetings(releaseAssets, readPrivateAsset, pool, new URL('../.private-greetings/', import.meta.url));
 

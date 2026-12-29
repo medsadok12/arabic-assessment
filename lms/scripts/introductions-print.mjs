@@ -2,6 +2,7 @@
 // Apply the reviewed mark paths to both print editions, replace the five-row
 // self-assessment and change the two teacher guide passages about swapping.
 // Uses the existing embedded Noto Naskh fonts and adds the shaped runs only.
+import { workbook as hideModel, guide as clarifySound, key as alignKey } from './mim-review-print.mjs';
 import { applyM172 } from './m172-print.mjs';
 import { createHash } from 'node:crypto';
 import { inflateSync } from 'node:zlib';
@@ -76,5 +77,10 @@ export async function correctIntroductionsPrint(name, bytes) {
     }
   }
   applyM172(doc, name);
+  if (name.endsWith('/workbook.pdf')) hideModel(doc);
+  if (name.endsWith('/teacher.pdf')) {
+    clarifySound(doc);
+    alignKey(doc);
+  }
   return Buffer.from(await doc.save({ addDefaultPage:false, updateFieldAppearances:false, useObjectStreams:false }));
 }
