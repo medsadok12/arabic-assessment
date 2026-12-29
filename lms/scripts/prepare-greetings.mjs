@@ -6,6 +6,7 @@ import { correctTeacherGuide } from './greetings-teacher-guide.mjs';
 import { correctWorkbook } from './greetings-workbook.mjs';
 import { boardVersion } from '../lib/greetings-writing-attempts.mjs';
 import { talkAudio } from '../lib/greetings-talk-audio.mjs';
+import { baaClips } from '../lib/greetings-syllable-audio.mjs';
 import { greetingsDelivery } from '../lib/greetings-delivery.mjs';
 import { withDuckWord } from '../lib/try-duck-word.mjs';
 import { lessonPicturesRuntime } from './greetings-pictures.mjs';
@@ -146,6 +147,22 @@ export async function prepareGreetings(assets, download, pool, folder) {
       // Validate both delivery paths against the actual role-specific release.
       // Only counts and booleans may appear in logs, never the guide itself.
       const teacher = id === ids[0];
+      const readingName = dir+'reading.js';
+      const readingId = assets[readingName][teacher ? 0 : 1];
+      const reading = String(await greetingsDelivery({id:readingId,name:readingName},read,common));
+      new Script(reading);
+      const embeddedReading = html.includes('function rdRoundItem(');
+      if (!html.includes('<style data-baa-syllables>') ||
+          (!embeddedReading && !/<script[^>]+src=["'](?:\.\/)?reading\.js[?"']/.test(html)))
+        throw Error('Check lesson 1 syllable styles and entry point');
+      for (const source of embeddedReading ? [reading, html] : [reading]) {
+        if (!['const rdTanween=', 'function rdPartsAction(', 'صَبَاحٌ', 'بُومَةٌ', 'بِلَالٌ', 'طَبِيبٌ',
+              "newStep('letters'", "mode==='letters'?letters:[]", "data.r.files?'parts/'+data.r.word"].every(s => source.includes(s)))
+          throw Error('Check lesson 1 syllable rounds and separate letter analysis');
+      }
+      if (Object.keys(baaClips).length !== 16 || Object.entries(baaClips).some(([path,digest]) => common(path).id !== digest))
+        throw Error('Check teacher and learner syllable audio inventory');
+      console.log('Greetings p3-t16/18:', teacher?'teacher':'learner', 'tanween, t17, styles and 16 audio paths checked');
       const talkName = dir+'talk.js';
       const talkId = assets[talkName][teacher ? 0 : 1];
       const talk = String(await greetingsDelivery({id:talkId,name:talkName},read,common));

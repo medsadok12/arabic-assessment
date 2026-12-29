@@ -13,10 +13,11 @@ import manifest from '../../../../content/level-one.json';
 import { withTalkAudio } from '../../../../lib/greetings-talk-audio.mjs';
 
 import { withFirstBaa } from '../../../../lib/greetings-first-baa.mjs';
+import { withBaaClips } from '../../../../lib/greetings-syllable-audio.mjs';
 
 import { gardenMovie, withGardenAssets } from '../../../../lib/greetings-garden.mjs';
 
-const assets = withGardenAssets(withFirstBaa(withTalkAudio(manifest.assets)));
+const assets = withBaaClips(withGardenAssets(withFirstBaa(withTalkAudio(manifest.assets))));
 
 // Reuse only these immutable, digest-checked bytes for repeated range requests.
 // getUnitAccess and resolveUnitResource are run for every request, including seeks.

@@ -6,6 +6,7 @@ import { inflateSync } from 'node:zlib';
 import { readFileSync } from 'node:fs';
 import { setTimeout as delay } from 'node:timers/promises';
 import { withFirstBaa, firstBaaDigests } from '../lib/greetings-first-baa.mjs';
+import { baaClips, withBaaClips } from '../lib/greetings-syllable-audio.mjs';
 import { verifyIntroductions } from './verify-introductions.mjs';
 import { prepareGreetings } from './prepare-greetings.mjs';
 import { talkAudio, withTalkAudio } from '../lib/greetings-talk-audio.mjs';
@@ -15,7 +16,7 @@ import { gardenFiles, gardenMovie } from '../lib/greetings-garden.mjs';
 const bucket = 'academy-curriculum';
 const buffer = readFileSync(new URL('../content/level-one.json', import.meta.url));
 const plan = JSON.parse(buffer);
-const releaseAssets = withFirstBaa(withTalkAudio(plan.assets));
+const releaseAssets = withBaaClips(withFirstBaa(withTalkAudio(plan.assets)));
 const digest = data => createHash('sha256').update(data).digest('hex');
 const revision = digest(buffer);
 const client = createClient(process.env.NEXT_PUBLIC_SUPABASE_URL, process.env.SUPABASE_SERVICE_ROLE_KEY, {
@@ -97,6 +98,30 @@ await pool(firstBaaDigests, 3, async id => {
     throw Error('First baa instruction unavailable or invalid');
 });
 console.log('Greetings p3-t12: approved first baa recordings checked', firstBaaDigests.length);
+
+// Reuse the approved recordings. The private transfer is only needed for
+// the first build. Concurrent builds may race to create the same object.
+await pool(Object.entries(baaClips), 4, async ([path, id]) => {
+  const key = filePath(id);
+  let {data} = await storage.download(key);
+  if (!data) {
+    const {data: row, error} = await client.from('owner_study_assets')
+      .select('content_b64').eq('slug', 'arem-l01-syllables-m80-20261228')
+      .eq('file_path', path.split('/').at(-1)).single();
+    if (error || !row?.content_b64) throw Error('Missing approved syllable transfer: '+path);
+    const bytes = Buffer.from(row.content_b64, 'base64');
+    if (digest(bytes) !== id) throw Error('Invalid syllable transfer: '+path);
+    const {error: upload} = await storage.upload(key, bytes, {
+      contentType: 'application/octet-stream', cacheControl: '0', upsert: false
+    });
+    if (upload && Number(upload.statusCode) !== 409 && !/duplicate|already exists/i.test(upload.message))
+      throw Error('Cannot store approved syllable: '+path);
+    data = (await storage.download(key)).data;
+  }
+  if (!data || digest(Buffer.from(await data.arrayBuffer())) !== id)
+    throw Error('Check private syllable recording: '+path);
+});
+console.log('Greetings p3-t16 and t18: verified private recordings', Object.keys(baaClips).length);
 const recordings = Object.values(talkAudio);
 await pool(recordings, 4, async id => {
   const key = filePath(id);

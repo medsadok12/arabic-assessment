@@ -1,3 +1,4 @@
+import { appendM172 } from './greetings-print-m172.mjs';
 import { createHash } from 'node:crypto';
 import { Buffer } from 'node:buffer';
 import { PDFDocument, PDFRef, PDFRawStream, PDFName, PDFDict, PDFNumber, decodePDFRawStream } from 'pdf-lib';
@@ -79,5 +80,6 @@ export async function correctTeacherGuide(bytes, dialogue) {
   check(digest(bands) === '9dbe678cc0ddd42b0ccb783c3ed1e191d8e3fa0050b5ede92d9853b3a8ef7a23');
   const pages = await doc.embedPdf(bands, [0,1]);
   for (const [i,band] of pages.entries()) doc.getPage(i).drawPage(band, {x:0,y:0});
-  return Buffer.from(await doc.save({ addDefaultPage:false, updateFieldAppearances:false }));
+  const corrected = Buffer.from(await doc.save({ addDefaultPage:false, updateFieldAppearances:false }));
+  return appendM172(corrected, 'teacher');
 }

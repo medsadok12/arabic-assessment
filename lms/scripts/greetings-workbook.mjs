@@ -1,3 +1,4 @@
+import { appendM172 } from './greetings-print-m172.mjs';
 import { createRequire } from 'node:module';
 import { createHash } from 'node:crypto';
 import { Buffer } from 'node:buffer';
@@ -62,7 +63,7 @@ function verifyGrid(block) {
   }
 }
 
-// Only the first page of the approved ten-page workbook can be changed.
+// Preserve the page-one QR fix before appending the approved eleventh page.
 export async function correctWorkbook(bytes) {
   const pdf = await PDFDocument.load(bytes, { updateMetadata: false });
   requireMatch(pdf.getPageCount() === 10, 'page count');
@@ -86,13 +87,13 @@ export async function correctWorkbook(bytes) {
   requireMatch(matches.length === 1, 'unique QR drawing');
   const block = matches[0][1], hash = sha(block);
   if (hash !== newHash) verifyGrid(block);
-  if (hash === newHash && uri.decodeText() === target) return Buffer.from(bytes);
   let fixed = body;
   if (hash !== newHash) {
     const start = matches[0].index + matches[0][0].length - block.length;
     fixed = body.slice(0,start) + drawing() + body.slice(start+block.length);
-    pdf.context.assign(ref,pdf.context.flateStream(Buffer.from(fixed,'latin1')));
   }
+  // Use the reviewed compression even when the source already has the current QR.
+  pdf.context.assign(ref,pdf.context.flateStream(Buffer.from(fixed,'latin1')));
   // Use a private copy even if the former action was shared.
   const replacement = action.clone(pdf.context);
   replacement.set(key('URI'), PDFString.of(target));
@@ -116,5 +117,5 @@ export async function correctWorkbook(bytes) {
       before.every((part, j) => Buffer.from(part).equals(after[j])), 'other page content');
   }
   console.log('Page 1 QR verified, pages 2-10 unchanged. Previous QR digest:', hash);
-  return output;
+  return appendM172(output, 'workbook');
 }

@@ -4,6 +4,7 @@ import { withTalkRoles } from './greetings-talk-roles.mjs';
 import { withGuidePages } from './greetings-guide-pages.mjs';
 import { withRepairReport } from './greetings-repair-report.mjs';
 import { withBaaWords } from './greetings-baa-words.mjs';
+import { withBaaSyllables } from './greetings-baa-syllables.mjs';
 import { withManualLanguage } from './greetings-language-audio.mjs';
 import { withWritingAttempts, withWritingPage, withWritingSession } from './greetings-writing-attempts.mjs';
 import { withWorkConfirmation } from './greetings-work-confirmation.mjs';
@@ -62,7 +63,7 @@ export async function greetingsDelivery(resource, read, resolve) {
     return Buffer.from(withBaaWords(withManualLanguage(lesson)));
   }
   if (resource.name === '1/greetings/baa.js' || resource.name === '1/greetings/reading.js') {
-    return Buffer.from(withManualLanguage((await original).toString()));
+    return Buffer.from(withBaaSyllables(withManualLanguage((await original).toString())));
   }
   // The lesson scripts may be inline in the release or requested separately.
   if (/^1\/greetings\/(meet|repeat|ask|build|fix|morning|reply11)\.js$/.test(resource.name)) {
@@ -80,6 +81,7 @@ export async function greetingsDelivery(resource, read, resolve) {
   ]);
   let html = withWritingPage(withWorkConfirmation(speakingScores(entry, withRepeatTitle(page.toString()))));
   html = withRepairReport(withBaaWords(withManualLanguage(html)));
+  html = withBaaSyllables(html);
   html = withEveningTurns(entry, withGuidePages(html));
   html = withAssessment(resource.name, withTalkRoles(resource, html), resource.id);
   html = withGardenVideo(html);
