@@ -1,3 +1,4 @@
+import { prepareM175 } from './prepare-m175.mjs';
 import { prepareM174 } from './prepare-m174.mjs';
 // Production-only, idempotent import. Only release the directory after every private
 // object exists and matches the approved manifest. Never fetch lessons from an external site.
@@ -183,6 +184,7 @@ await verifyIntroductions(releaseAssets, readPrivateAsset, pool);
 await prepareLam({client, storage, filePath, assets:releaseAssets, read:readPrivateAsset, pool});
 await prepareGreetings(releaseAssets, readPrivateAsset, pool, new URL('../.private-greetings/', import.meta.url));
 await prepareM174({client,storage,filePath,assets:releaseAssets,read:readPrivateAsset,pool});
+await prepareM175({client,storage,filePath,assets:releaseAssets,read:readPrivateAsset,pool});
 
 async function pool(items, workers, action) {
   const queue = items.slice();

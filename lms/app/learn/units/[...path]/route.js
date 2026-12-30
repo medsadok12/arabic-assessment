@@ -1,5 +1,6 @@
+import { withM175Assets } from '../../../../lib/m175-assets.mjs';
 import { withM174Assets } from '../../../../lib/m174-assets.mjs';
-import { withM174Delivery } from '../../../../lib/m174-delivery.mjs';
+import { withM175Delivery } from '../../../../lib/m175-delivery.mjs';
 import { usesLamSeven, deliverLamSeven } from '../../../../lib/lam-m172/lam-seven-delivery.mjs';
 import { usesLamFour, deliverLamFour } from '../../../../lib/lam-m172/lam-four-delivery.mjs';
 import { withLamClips } from '../../../../lib/lam-m172/clips.mjs';
@@ -23,7 +24,7 @@ import { withBaaClips } from '../../../../lib/greetings-syllable-audio.mjs';
 
 import { gardenMovie, withGardenAssets } from '../../../../lib/greetings-garden.mjs';
 
-const assets = withM174Assets(withLamClips(withBaaClips(withGardenAssets(withFirstBaa(withTalkAudio(manifest.assets))))));
+const assets = withM175Assets(withM174Assets(withLamClips(withBaaClips(withGardenAssets(withFirstBaa(withTalkAudio(manifest.assets)))))));
 
 // Reuse only these immutable, digest-checked bytes for repeated range requests.
 // getUnitAccess and resolveUnitResource are run for every request, including seeks.
@@ -96,7 +97,7 @@ export async function GET(request, { params }) {
   if (!resource) return new Response(null,{status:404,headers:unitHeaders});
   if (resource.redirect) return redirectTo(resource.redirect + new URL(request.url).search);
   const query = new URL(request.url).searchParams;
-  const respond = bytes => unitResponse(request, resource, withM174Delivery(resource.name, bytes, query));
+  const respond = bytes => unitResponse(request, resource, withM175Delivery(resource.name, bytes, query));
   try {
     if (usesLamSeven(resource.name, query)) {
       return respond(await deliverLamSeven(resource, getBytes));
