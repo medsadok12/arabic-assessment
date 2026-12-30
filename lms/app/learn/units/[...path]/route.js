@@ -1,3 +1,5 @@
+import { withM174Assets } from '../../../../lib/m174-assets.mjs';
+import { withM174Delivery } from '../../../../lib/m174-delivery.mjs';
 import { usesLamSeven, deliverLamSeven } from '../../../../lib/lam-m172/lam-seven-delivery.mjs';
 import { usesLamFour, deliverLamFour } from '../../../../lib/lam-m172/lam-four-delivery.mjs';
 import { withLamClips } from '../../../../lib/lam-m172/clips.mjs';
@@ -21,7 +23,7 @@ import { withBaaClips } from '../../../../lib/greetings-syllable-audio.mjs';
 
 import { gardenMovie, withGardenAssets } from '../../../../lib/greetings-garden.mjs';
 
-const assets = withLamClips(withBaaClips(withGardenAssets(withFirstBaa(withTalkAudio(manifest.assets)))));
+const assets = withM174Assets(withLamClips(withBaaClips(withGardenAssets(withFirstBaa(withTalkAudio(manifest.assets))))));
 
 // Reuse only these immutable, digest-checked bytes for repeated range requests.
 // getUnitAccess and resolveUnitResource are run for every request, including seeks.
@@ -93,9 +95,11 @@ export async function GET(request, { params }) {
   const resource = resolveUnitResource(assets,params.path,audience);
   if (!resource) return new Response(null,{status:404,headers:unitHeaders});
   if (resource.redirect) return redirectTo(resource.redirect + new URL(request.url).search);
+  const query = new URL(request.url).searchParams;
+  const respond = bytes => unitResponse(request, resource, withM174Delivery(resource.name, bytes, query));
   try {
-    if (usesLamSeven(resource.name, new URL(request.url).searchParams)) {
-      return unitResponse(request, resource, await deliverLamSeven(resource, getBytes));
+    if (usesLamSeven(resource.name, query)) {
+      return respond(await deliverLamSeven(resource, getBytes));
     }
     if (usesLamFour(resource.name, new URL(request.url).searchParams)) {
       return unitResponse(request, resource, await deliverLamFour(resource, getBytes));
@@ -114,7 +118,7 @@ export async function GET(request, { params }) {
     const board = resource.name === '1/classroom.js' ? new URL(request.url).searchParams.get('v') : null;
     if (board === mimBoardVersion || resource.name.startsWith('1/introductions/') ||
         ['1/try.html', '1/try.css', '1/try.js', '1/try-data.js'].includes(resource.name)) {
-      return unitResponse(request, resource, await introductionsDelivery(resource, getBytes, board, mimEditions));
+      return respond(await introductionsDelivery(resource, getBytes, board, mimEditions));
     }
     // A compiled page is private server output. Only use the audience-specific
     // digest selected above, never a path, cookie or role supplied by the client.
@@ -122,13 +126,13 @@ export async function GET(request, { params }) {
       const ext = resource.name.endsWith('.pdf') ? '.pdf' : '.html';
       const file = join(process.cwd(), '.private-greetings', resource.id + ext);
       const page = await readFile(file).catch(() => null);
-      if (page) return unitResponse(request,resource,page);
+      if (page) return respond(page);
     }
     const writingBoard = board === boardVersion;
     const bytes = writingBoard || resource.name.startsWith('1/greetings/')
       ? await greetingsDelivery(resource, getBytes, name => resolveUnitResource(assets, name.split('/'), audience))
       : await getBytes(resource.id);
-    return unitResponse(request,resource,bytes);
+    return respond(bytes);
   } catch {
     return new Response('تعذّر تحميل الملف. حاول مرة أخرى.', {status:503,headers:unitHeaders});
   }
