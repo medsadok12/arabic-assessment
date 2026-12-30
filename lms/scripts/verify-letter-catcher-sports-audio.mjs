@@ -1,6 +1,7 @@
 // Check the approved public sports recordings before activating their URLs.
 // Local checks are offline. The production option uses the existing speech
 // service without reference text, recognition hints or persistent uploads.
+import { wordsRequiringRecognition } from './approved-word-checks.mjs';
 import { requestWordCheck } from './request-word-check.mjs';
 import { readFile, realpath } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
@@ -37,6 +38,11 @@ export function normalizeSportsAudioText(value) {
     .replace(/\p{P}/gu, ' ').trim().replace(/\s+/gu, ' ');
 }
 
+function acceptsSportsWord(target, recognized) {
+  return /^[\p{Script=Arabic} ]+$/u.test(target)
+    && (target === recognized || asrSpellingAlternates.get(target) === recognized);
+}
+
 export function sportsAudioLexicalProof(expected, result) {
   const target = normalizeSportsAudioText(expected);
   const best = result?.NBest?.[0];
@@ -45,7 +51,7 @@ export function sportsAudioLexicalProof(expected, result) {
   const orthographicEquivalent = asrSpellingAlternates.get(target) === recognized;
   // A compound label must be recognized in full, including its prepositions
   // and definite articles. Do not remove suffixes or match a word substring.
-  assert(/^[\p{Script=Arabic} ]+$/u.test(target) && (target === recognized || orthographicEquivalent), 'sports_audio_lexical_mismatch');
+  assert(acceptsSportsWord(target, recognized), 'sports_audio_lexical_mismatch');
   return { text: recognized, confidence: Number.isFinite(best.Confidence) ? best.Confidence : null,
     ...(orthographicEquivalent ? { orthographicEquivalent: true } : {}) };
 }
@@ -80,7 +86,7 @@ export async function validateSportsAudioAssets() {
     const duration = decoded.channelData[0].length / decoded.sampleRate;
     assert(Number.isFinite(duration) && duration >= .4 && duration <= 6, 'sports_audio_asset_duration');
     keys.add(record.key); hashes.add(record.sha256);
-    files.push({ key: record.key, text: SPORTS_AUDIO_WORDS[record.key], wav: readAlongPcmToWav(decoded.channelData, decoded.sampleRate) });
+    files.push({ key: record.key, sha256: record.sha256, text: SPORTS_AUDIO_WORDS[record.key], wav: readAlongPcmToWav(decoded.channelData, decoded.sampleRate) });
   }
   return files;
 }
@@ -107,11 +113,14 @@ export async function verifySportsAudio({ production = false } = {}) {
     console.log(JSON.stringify({ sportsAudio: 'local-assets-validated', recordings: files.length, independentAsr: false }));
     return;
   }
-  const key = process.env.AZURE_SPEECH_KEY?.trim();
-  const region = (process.env.AZURE_SPEECH_REGION || 'eastus').trim().toLowerCase();
-  assert(key && !/[\r\n]/u.test(key) && /^[a-z0-9]+$/u.test(region), 'sports_audio_speech_not_configured');
-  await verifySportsAudioWords(files, { key, region });
-  console.log(JSON.stringify({ sportsAudio: 'independent-lexical-check-passed', recordings: files.length, referenceTextUsed: false, tanweenVerifiedByAsr: false }));
+  const pending = await wordsRequiringRecognition(files, acceptsSportsWord);
+  if (pending.length) {
+    const key = process.env.AZURE_SPEECH_KEY?.trim();
+    const region = (process.env.AZURE_SPEECH_REGION || 'eastus').trim().toLowerCase();
+    assert(key && !/[\r\n]/u.test(key) && /^[a-z0-9]+$/u.test(region), 'sports_audio_speech_not_configured');
+    await verifySportsAudioWords(pending, { key, region });
+  }
+  console.log(JSON.stringify({ sportsAudio: 'independent-lexical-check-passed', recordings: files.length, approvedChecks: files.length - pending.length, liveChecks: pending.length, referenceTextUsed: false, tanweenVerifiedByAsr: false }));
 }
 
 if (process.argv[1] && import.meta.url === pathToFileURL(resolve(process.argv[1])).href) {

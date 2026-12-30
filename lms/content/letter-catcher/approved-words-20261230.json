@@ -1,0 +1,226 @@
+{
+  "schemaVersion": 1,
+  "provider": "Azure Speech",
+  "date": "2026-12-30",
+  "sourceUri": "https://vercel.com/gandouzimohamed9-6580s-projects/aarem-lms/6YsQ5z5GqqUPGZE1HUttuBmJ3abL",
+  "sourceCommit": "d310254530ea378d8a855c8f97f747a5537f829c",
+  "proofs": [
+    {
+      "key": "tree",
+      "expected": "شجرة",
+      "recognized": "شجرة",
+      "sha256": "c4e858ceae3b9f509ebfdfb3bb86523b701d146d2a198620227bb15f64f2e2cf",
+      "confidence": 0.95532084
+    },
+    {
+      "key": "stone",
+      "expected": "حجر",
+      "recognized": "حجر",
+      "sha256": "56e39655270fb080edb5099f07269701137ac220801d4d0cbcf4d207e51b14a5",
+      "confidence": 0.7837209
+    },
+    {
+      "key": "desert",
+      "expected": "صحراء",
+      "recognized": "صحراء",
+      "sha256": "67e2005296869281dbf64a7c5ffc09c9873751b7650546396ec5d5f52d34584f",
+      "confidence": 0.7917268
+    },
+    {
+      "key": "sea",
+      "expected": "بحر",
+      "recognized": "بحر",
+      "sha256": "ed91a468237ed663f9c408e42392109f1dd429c6f662ff01127637adcdffb66d",
+      "confidence": 0.88130444
+    },
+    {
+      "key": "lake",
+      "expected": "بحيرة",
+      "recognized": "بحيرة",
+      "sha256": "e2d0460f45b45687aee1f1ed50727fbdae26cfbd07b461290ecb13e0790653e9",
+      "confidence": 0.9247793
+    },
+    {
+      "key": "waterfall",
+      "expected": "شلال",
+      "recognized": "شلال",
+      "sha256": "84a900c313ee9d3e8455641bdca142ee8301390ca29307ec1bb19569e081a764",
+      "confidence": 0.81800205
+    },
+    {
+      "key": "river",
+      "expected": "نهر",
+      "recognized": "نهر",
+      "sha256": "f2bd75b73ab83b8a2a9516ac0052f33fa43bdca7af5b933302f533ca0be6a2e9",
+      "confidence": 0.70977753
+    },
+    {
+      "key": "swimming",
+      "expected": "سباحة",
+      "recognized": "سباحة",
+      "sha256": "299a572d5d6eef0d8d5f04703dc69b1115af2a85bc4ae92a35a3ad700c3cc436",
+      "confidence": 0.9442301
+    },
+    {
+      "key": "chess",
+      "expected": "شطرنج",
+      "recognized": "شطرنج",
+      "sha256": "3fcea02946fc5edaee20d2e5f4e27448b657841f7a18c3b8f3266957f043827b",
+      "confidence": 0.84431714
+    },
+    {
+      "key": "hide-and-seek",
+      "expected": "غميضة",
+      "recognized": "غميضة",
+      "sha256": "630a4e6614e99652f840f85f38ed741b54e7cd7f64378e44f0073a5ea7e6a124",
+      "confidence": 0.7771886
+    },
+    {
+      "key": "jump-rope",
+      "expected": "قفز بالحبل",
+      "recognized": "قفز بالحبل",
+      "sha256": "808bbfb2078a355b002ad27faff091fccea9abc21867e1859b596366c5a9a913",
+      "confidence": 0.90635
+    },
+    {
+      "key": "horse-riding",
+      "expected": "ركوب الخيل",
+      "recognized": "ركوب الخيل",
+      "sha256": "fb49dd2527f3fc2ae0263f18377b25d7437d74f136ea67f3f9cd9d8c364a00f3",
+      "confidence": 0.9165593
+    },
+    {
+      "key": "cycling",
+      "expected": "ركوب الدراجة",
+      "recognized": "ركوب الدراجة",
+      "sha256": "28d3f1e50b6b52cf319a98f9925fc5b2383933f44b749ba6fec937868ba6726b",
+      "confidence": 0.9107716
+    },
+    {
+      "key": "football",
+      "expected": "كرة القدم",
+      "recognized": "كرة القدم",
+      "sha256": "e1c0ba4cd263d155655cbb2c364ac7f22c4622b880d5f8740e585e42482e3e1d",
+      "confidence": 0.8380238
+    },
+    {
+      "key": "basketball",
+      "expected": "كرة السلة",
+      "recognized": "كرة السلة",
+      "sha256": "f3bee005d374dfafb979546d6c871d0b5803e1bba7a29975a0b784bf662f580b",
+      "confidence": 0.9153043
+    },
+    {
+      "key": "handball",
+      "expected": "كرة اليد",
+      "recognized": "كرة اليد",
+      "sha256": "1f6e6abd6152ccf58b2678ac62ee08844db1eb611361077753deb0c0ec08bbde",
+      "confidence": 0.93015695
+    },
+    {
+      "key": "volleyball",
+      "expected": "الكرة الطائرة",
+      "recognized": "الكرة الطائرة",
+      "sha256": "bd9ba52754e11249750852302ced6f17bd89f52023b97bc37c38732654210a7c",
+      "confidence": 0.83326393
+    },
+    {
+      "key": "tennis",
+      "expected": "تنس",
+      "recognized": "تنس",
+      "sha256": "3a7b7ad72cc90888374889aff8a357aa9c808433f8fca640e826dfa90c4e544d",
+      "confidence": 0.73286307
+    },
+    {
+      "key": "table-tennis",
+      "expected": "كرة الطاولة",
+      "recognized": "كرة الطاولة",
+      "sha256": "82fd172ab4aee3184d6c4caae7b205f9bf7433eb3d776110a10323d8307c8788",
+      "confidence": 0.94348896
+    },
+    {
+      "key": "running",
+      "expected": "جري",
+      "recognized": "جري",
+      "sha256": "246d6d8cd619fd8de512884cfee8abac5f68da4123d5bf3cd41203f2548071a0",
+      "confidence": 0.8125122
+    },
+    {
+      "key": "ball",
+      "expected": "كرة",
+      "recognized": "كرة",
+      "sha256": "aca4b54fd5bf5dbcfff87698241eb42a88411ffead202ab5ca4c23526fdba783",
+      "confidence": 0.65492874
+    },
+    {
+      "key": "rope",
+      "expected": "حبل",
+      "recognized": "حبل",
+      "sha256": "ccc4a2cbf7fc9c14262a6c0de3a2667c20cf246f65218d9f063982c7d3c1c1ee",
+      "confidence": 0.9748352
+    },
+    {
+      "key": "racket",
+      "expected": "مضرب",
+      "recognized": "مضرب",
+      "sha256": "ac82763a1751889941e92b90587cf249c73b22c4ac2f6042e862ae3e70700640",
+      "confidence": 0.96384233
+    },
+    {
+      "key": "goal",
+      "expected": "مرمى",
+      "recognized": "مرما",
+      "sha256": "699f4438c4b38cf886f28bd9b2c4ce78277412215aedb154cc18a637af57a6b6",
+      "confidence": 0.66734064
+    },
+    {
+      "key": "whistle",
+      "expected": "صافرة",
+      "recognized": "صافرة",
+      "sha256": "c9406681cfe4e2d962770fc3198cde5fc150d49f4dac5bd4d40f80dcabea9310",
+      "confidence": 0.8270891
+    },
+    {
+      "key": "doll",
+      "expected": "دمية",
+      "recognized": "دمية",
+      "sha256": "95c88265c4e3f01a4493fce2ae8f01444bb02012c9cad6c185438c1370a5b1c7",
+      "confidence": 0.95777225
+    },
+    {
+      "key": "blocks",
+      "expected": "مكعبات",
+      "recognized": "مكعبات",
+      "sha256": "f31b2d56df5a174a92b2baf3a68fd2134ac3cde7530ce623d61bacccf393a2be",
+      "confidence": 0.96062845
+    },
+    {
+      "key": "balloon",
+      "expected": "بالون",
+      "recognized": "بالون",
+      "sha256": "e364ca059cb4509223c17b1de368ae44c8b797e4c840394524b24eba82cef3b0",
+      "confidence": 0.86784744
+    },
+    {
+      "key": "kite",
+      "expected": "طائرة ورقية",
+      "recognized": "طائرة ورقية",
+      "sha256": "e7d57430d292e6476cf283ff01fcaee91639c259cfc5a997c6a12d452579d6bd",
+      "confidence": 0.84372294
+    },
+    {
+      "key": "swing",
+      "expected": "أرجوحة",
+      "recognized": "أرجوحة",
+      "sha256": "5477d0ac0fea87dc6d7117880c8df28285a4b880c731fabd77aad58c83e24a27",
+      "confidence": 0.8135046
+    },
+    {
+      "key": "slide",
+      "expected": "زحليقة",
+      "recognized": "زحليقة",
+      "sha256": "6f9929f70a55866dcbdb205481fcce9ef6ee2fa0d61aef02a9645c68606d08cc",
+      "confidence": 0.87232876
+    }
+  ]
+}

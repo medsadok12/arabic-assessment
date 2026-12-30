@@ -1,6 +1,7 @@
 // Validate the reviewed public recordings before activating their database URLs.
 // The optional production check recognizes the exact waveform without sending
 // expected words or pronunciation-assessment hints. It never writes to storage.
+import { wordsRequiringRecognition } from './approved-word-checks.mjs';
 import { requestWordCheck } from './request-word-check.mjs';
 import { readFile, realpath } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
@@ -22,12 +23,16 @@ export function normalizeNatureAudioNoun(value) {
     .replace(/\p{P}/gu, ' ').trim().replace(/\s+/gu, ' ');
 }
 
+function acceptsNatureWord(noun, recognized) {
+  return /^\p{Script=Arabic}+$/u.test(noun) && noun === recognized;
+}
+
 export function natureAudioLexicalProof(word, result) {
   const noun = normalizeNatureAudioNoun(word);
   const best = result?.NBest?.[0];
   const recognized = normalizeNatureAudioNoun(best?.Lexical);
   assert(result?.RecognitionStatus === 'Success' && typeof best?.Lexical === 'string', 'nature_audio_recognition_unavailable');
-  assert(/^\p{Script=Arabic}+$/u.test(noun) && noun === recognized, 'nature_audio_lexical_mismatch');
+  assert(acceptsNatureWord(noun, recognized), 'nature_audio_lexical_mismatch');
   return { noun: recognized, confidence: Number.isFinite(best.Confidence) ? best.Confidence : null };
 }
 
@@ -53,7 +58,7 @@ export async function validateNatureAudioAssets() {
     assert(Number.isFinite(duration) && duration >= 0.4 && duration <= 2.5, 'nature_audio_asset_duration');
     const wav = readAlongPcmToWav(decoded.channelData, decoded.sampleRate);
     keys.add(record.key); hashes.add(record.sha256);
-    files.push({ key: record.key, word: expected[record.key], wav });
+    files.push({ key: record.key, sha256: record.sha256, word: expected[record.key], wav });
   }
   return files;
 }
@@ -66,12 +71,15 @@ export async function verifyNatureAudio({ production = false } = {}) {
     console.log(JSON.stringify({ natureAudio: 'local-assets-validated', recordings: files.length, independentAsr: false }));
     return;
   }
-  const key = process.env.AZURE_SPEECH_KEY?.trim();
-  const region = (process.env.AZURE_SPEECH_REGION || 'eastus').trim().toLowerCase();
-  assert(key && !/[\r\n]/u.test(key) && /^[a-z0-9]+$/u.test(region), 'nature_audio_speech_not_configured');
-  await verifyNatureAudioWords(files, { key, region });
+  const pending = await wordsRequiringRecognition(files, acceptsNatureWord);
+  if (pending.length) {
+    const key = process.env.AZURE_SPEECH_KEY?.trim();
+    const region = (process.env.AZURE_SPEECH_REGION || 'eastus').trim().toLowerCase();
+    assert(key && !/[\r\n]/u.test(key) && /^[a-z0-9]+$/u.test(region), 'nature_audio_speech_not_configured');
+    await verifyNatureAudioWords(pending, { key, region });
+  }
   // Lexical identity does not establish an Arabic case ending or tanween.
-  console.log(JSON.stringify({ natureAudio: 'independent-lexical-check-passed', recordings: files.length, referenceTextUsed: false, tanweenVerifiedByAsr: false }));
+  console.log(JSON.stringify({ natureAudio: 'independent-lexical-check-passed', recordings: files.length, approvedChecks: files.length - pending.length, liveChecks: pending.length, referenceTextUsed: false, tanweenVerifiedByAsr: false }));
 }
 
 export async function verifyNatureAudioWords(files, { key, region, request = fetch, log = console.log, wait }) {
