@@ -1,3 +1,5 @@
+import { withM178Assets } from '../../../../lib/m178-assets.mjs';
+import { withM178Delivery } from '../../../../lib/m178-delivery.mjs';
 import { lamMovie, withLamFilm, withLamMedia } from '../../../../lib/lam-film.mjs';
 import { classMovie, withClassFilm, withClassMedia } from '../../../../lib/introductions-film.mjs';
 import { withM177Assets } from '../../../../lib/m177-assets.mjs';
@@ -27,7 +29,7 @@ import { withBaaClips } from '../../../../lib/greetings-syllable-audio.mjs';
 
 import { gardenMovie, withGardenAssets } from '../../../../lib/greetings-garden.mjs';
 
-const assets = withLamMedia(withClassMedia(withM177Assets(withM175Assets(withM174Assets(withLamClips(withBaaClips(withGardenAssets(withFirstBaa(withTalkAudio(manifest.assets))))))))));
+const assets = withM178Assets(withLamMedia(withClassMedia(withM177Assets(withM175Assets(withM174Assets(withLamClips(withBaaClips(withGardenAssets(withFirstBaa(withTalkAudio(manifest.assets)))))))))));
 
 // Reuse only these immutable, digest-checked bytes for repeated range requests.
 // getUnitAccess and resolveUnitResource are run for every request, including seeks.
@@ -103,7 +105,7 @@ export async function GET(request, { params }) {
   if (resource.redirect) return redirectTo(resource.redirect + new URL(request.url).search);
   const query = new URL(request.url).searchParams;
   const respond = bytes => {
-    const page = withM177Delivery(resource.name, bytes, query);
+    const page = withM178Delivery(resource.name, withM177Delivery(resource.name, bytes, query), query);
     return unitResponse(request, resource, withLamFilm(resource.name, withClassFilm(resource.name, page), query));
   };
   try {
