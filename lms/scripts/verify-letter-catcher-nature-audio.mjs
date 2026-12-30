@@ -1,6 +1,7 @@
 // Validate the reviewed public recordings before activating their database URLs.
 // The optional production check recognizes the exact waveform without sending
 // expected words or pronunciation-assessment hints. It never writes to storage.
+import { requestWordCheck } from './request-word-check.mjs';
 import { readFile, realpath } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -73,18 +74,12 @@ export async function verifyNatureAudio({ production = false } = {}) {
   console.log(JSON.stringify({ natureAudio: 'independent-lexical-check-passed', recordings: files.length, referenceTextUsed: false, tanweenVerifiedByAsr: false }));
 }
 
-export async function verifyNatureAudioWords(files, { key, region, request = fetch, log = console.log }) {
+export async function verifyNatureAudioWords(files, { key, region, request = fetch, log = console.log, wait }) {
   const failures = [];
   for (const file of files) {
     let best;
     try {
-      const response = await request(`https://${region}.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=ar-SA&format=detailed`, {
-        method: 'POST',
-        headers: { 'Ocp-Apim-Subscription-Key': key, 'Content-Type': 'audio/wav; codecs=audio/pcm; samplerate=16000', Accept: 'application/json' },
-        body: file.wav, signal: AbortSignal.timeout(25000),
-      });
-      assert(response.ok, 'nature_audio_speech_http_failed');
-      const result = await response.json();
+      const result = await requestWordCheck(file.wav, { key, region, request, wait });
       best = result?.NBest?.[0];
       natureAudioLexicalProof(file.word, result);
     } catch {

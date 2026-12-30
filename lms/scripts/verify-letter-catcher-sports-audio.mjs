@@ -1,6 +1,7 @@
 // Check the approved public sports recordings before activating their URLs.
 // Local checks are offline. The production option uses the existing speech
 // service without reference text, recognition hints or persistent uploads.
+import { requestWordCheck } from './request-word-check.mjs';
 import { readFile, realpath } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -90,18 +91,7 @@ export async function verifySportsAudioWords(files, { key, region, request = fet
   for (const file of files) {
     let best, proof;
     try {
-      let response;
-      for (let attempt = 0; attempt < 2; attempt += 1) {
-        response = await request(`https://${region}.stt.speech.microsoft.com/speech/recognition/conversation/cognitiveservices/v1?language=ar-SA&format=detailed`, {
-          method: 'POST', headers: { 'Ocp-Apim-Subscription-Key': key, 'Content-Type': 'audio/wav; codecs=audio/pcm; samplerate=16000', Accept: 'application/json' },
-          body: file.wav, signal: AbortSignal.timeout(25000),
-        });
-        if (attempt || ![429, 503].includes(response.status)) break;
-        const retrySeconds = Number(response.headers.get('retry-after'));
-        await wait(Number.isFinite(retrySeconds) && retrySeconds > 0 ? Math.min(retrySeconds * 1000, 60000) : 3000);
-      }
-      assert(response.ok, 'sports_audio_speech_http_failed');
-      const result = await response.json();
+      const result = await requestWordCheck(file.wav, { key, region, request, wait });
       best = result?.NBest?.[0];
       proof = sportsAudioLexicalProof(file.text, result);
     } catch { failures.push(file.key); }
