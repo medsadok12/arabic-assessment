@@ -1,4 +1,5 @@
 import { prepareClassFilm } from './prepare-class-film.mjs';
+import { prepareLamFilm } from './prepare-lam-film.mjs';
 import { prepareM177 } from './prepare-m177.mjs';
 import { withM176Delivery } from '../lib/m176-delivery.mjs';
 import { verifyResponses } from './verify-responses.mjs';
@@ -194,6 +195,7 @@ await verifyResponses({assets: releaseAssets, read: readPrivateAsset, deliver: w
 
 await prepareM177({client, storage, filePath, assets: releaseAssets, read: readPrivateAsset, pool});
 await prepareClassFilm({client, storage, filePath, assets: releaseAssets, read: readPrivateAsset, pool});
+await prepareLamFilm({client, storage, filePath, assets: releaseAssets, read: readPrivateAsset, pool});
 
 async function pool(items, workers, action) {
   const queue = items.slice();

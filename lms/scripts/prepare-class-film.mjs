@@ -9,14 +9,13 @@ import { withM177Delivery } from '../lib/m177-delivery.mjs';
 const digest = bytes => createHash('sha256').update(bytes).digest('hex');
 const transfer = 'arem-l02-classroom-' + classMedia[classMovie].slice(0,12);
 
-export async function prepareClassFilm({client, storage, filePath, assets, read, pool}) {
-  const inventory = withClassMedia(assets);
-  for (const [name,id] of Object.entries(classMedia)) {
+export async function storeFilmMedia({client, storage, filePath, pool}, {media, movie, parts, transfer}) {
+  for (const [name,id] of Object.entries(media)) {
     const key=filePath(id);
     let {data}=await storage.download(key);
     if (!data) {
-      const film=name===classMovie;
-      const names=film ? Array.from({length:9},(_,i)=>'video-'+String(i).padStart(2,'0')) : ['cover.webp'];
+      const film=name===movie;
+      const names=film ? Array.from({length:parts},(_,i)=>'video-'+String(i).padStart(2,'0')) : ['cover.webp'];
       const chunks=new Array(names.length);
       await pool(names,4,async part=>{
         const {data:row,error}=await client.from('owner_study_assets').select('content_b64')
@@ -35,6 +34,12 @@ export async function prepareClassFilm({client, storage, filePath, assets, read,
     }
     if(!data||digest(Buffer.from(await data.arrayBuffer()))!==id)throw Error('Invalid classroom media');
   }
+}
+
+export async function prepareClassFilm(ctx) {
+  const {assets,read} = ctx;
+  const inventory = withClassMedia(assets);
+  await storeFilmMedia(ctx, {media:classMedia, movie:classMovie, parts:9, transfer});
   const name='1/introductions/index.html';
   for(const role of [0,1]){
     const id=inventory[name][role];

@@ -12,7 +12,7 @@ export function withClassMedia(assets) {
   return next;
 }
 
-const styles = `<style data-class-film>
+export const dialogueStyles = `<style data-class-film>
 #work.listen .class-film-stack{gap:clamp(9px,1.7dvh,18px);font:800 17px/1.3 var(--ui)}
 #work.listen .class-film-frame{
  position:relative;overflow:hidden;isolation:isolate;background:#fff;
@@ -50,11 +50,27 @@ const styles = `<style data-class-film>
 
 // Install after the existing lesson code for both staff and learner editions.
 // The original "I listened" button retains its action, state and scoring.
-const player = `<script data-class-film>
+export function dialoguePlayer({movie,poster,cuts,lam=false}) {
+ const last=cuts[cuts.length-1];
+ const selector=lam
+   ? '#work.listen.lamStage:not(.alifStage) > .duo > img.scene[src="art/scene3.webp"]'
+   : '#work.listen > .stack > img.scene';
+ const confirm=lam?'.stack > button[data-do="said"]':'button[data-do="said"]';
+ // The Lam exercise has an independent transcript and confirmation column.
+ const attach=lam
+   ? `stack.classList.add('lam-film-duo');
+   img.replaceWith(frame);
+   tools.append(bar);
+   said.parentElement.prepend(tools);
+   said.parentElement.append(message);paint();`
+   : `stack.classList.add('class-film-stack');
+   img.replaceWith(frame);said.replaceWith(tools);
+   tools.append(bar,said);stack.append(message);paint();`;
+ return `<script data-${lam?'lam':'class'}-film>
 (()=>{
  'use strict';
  let mounted;
- const stops=[0,3.17,5.85,8];
+ const stops=${JSON.stringify(cuts)};
  const playIcon='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3Q5 1 7 2L22 11Q23 12 22 13L7 22Q5 23 5 21Z"/></svg>';
  const pauseIcon='<svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 3H10V21H5ZM14 3H19V21H14Z"/></svg>';
  const labels={
@@ -70,7 +86,7 @@ const player = `<script data-class-film>
    frame.className='class-film-frame';
    const video=document.createElement('video');
    video.width=960;video.height=640;video.playsInline=true;video.setAttribute('playsinline','');
-   video.preload='metadata';video.poster='${classPoster.slice(directory.length)}';
+   video.preload='metadata';video.poster='${poster}';
    video.setAttribute('aria-label',all);
    frame.append(video);
    const tools=document.createElement('div');
@@ -80,7 +96,7 @@ const player = `<script data-class-film>
    bar.dir=lang==='ar'?'rtl':'ltr';bar.setAttribute('role','group');bar.setAttribute('aria-label',all);
    const message=document.createElement('div');
    message.className='class-film-error';message.hidden=true;message.setAttribute('role','status');
-   let selected=-1,until=8,raf=0,serial=0,pending=null;
+   let selected=-1,until=${last},raf=0,serial=0,pending=null;
    const controls=[0,1,2,3].map(i=>{
      const b=document.createElement('button');
      b.type='button';b.dataset.turn=i;
@@ -105,7 +121,7 @@ const player = `<script data-class-film>
      if(selected<0||video.seeking||pending!==null||video.paused)return;
      if(video.currentTime>=until){
        const end=until;halt();
-       if(end<8)video.currentTime=end;
+       if(end<${last})video.currentTime=end;
      }
    }
    function watch(){
@@ -123,7 +139,7 @@ const player = `<script data-class-film>
      message.hidden=true;
      window.Arem175?.stop();window.Arem174?.stop();window.stopLessonClip?.();
      document.dispatchEvent(new CustomEvent('lessonclip',{detail:'start'}));
-     selected=i;until=i?stops[i]:8;
+     selected=i;until=i?stops[i]:${last};
      if(video.error)video.load();
      if(!resume){
        pending=video.readyState?null:start;
@@ -147,17 +163,15 @@ const player = `<script data-class-film>
      cancelAnimationFrame(raf);watch();paint();
    });
    video.addEventListener('error',()=>{if(video.isConnected)failed()});
-   stack.classList.add('class-film-stack');
-   img.replaceWith(frame);said.replaceWith(tools);
-   tools.append(bar,said);stack.append(message);paint();
-   video.src='${classMovie.slice(directory.length)}';
+   ${attach}
+   video.src='${movie}';
    return {video,bar,halt};
  }
  function refresh(){
    if(mounted&&!mounted.video.isConnected){mounted.halt();mounted=null}
    if(mounted)return;
-   const img=document.querySelector('#work.listen > .stack > img.scene');
-   const said=img?.parentElement.querySelector('button[data-do="said"]');
+   const img=document.querySelector('${selector}');
+   const said=img?.parentElement.querySelector('${confirm}');
    if(said)mounted=install(img,said);
  }
  function stop(){mounted?.halt()}
@@ -173,11 +187,17 @@ const player = `<script data-class-film>
  refresh();
 })();
 </script>`;
+}
+
+const player = dialoguePlayer({
+  movie:classMovie.slice(directory.length), poster:classPoster.slice(directory.length),
+  cuts:[0,3.17,5.85,8],
+});
 
 export function withClassFilm(name, bytes) {
   if(name !== directory+'index.html')return bytes;
   const html=bytes.toString('utf8');
   if(html.includes('<script data-class-film>'))return bytes;
   if(!html.includes('</head>')||!html.includes('</body>'))throw Error('Lesson 2 page structure changed');
-  return Buffer.from(html.replace('</head>',()=>styles+'\n</head>').replace('</body>',()=>player+'\n</body>'));
+  return Buffer.from(html.replace('</head>',()=>dialogueStyles+'\n</head>').replace('</body>',()=>player+'\n</body>'));
 }
