@@ -1,3 +1,4 @@
+import { prepareM177 } from './prepare-m177.mjs';
 import { withM176Delivery } from '../lib/m176-delivery.mjs';
 import { verifyResponses } from './verify-responses.mjs';
 import { prepareM175 } from './prepare-m175.mjs';
@@ -189,6 +190,8 @@ await prepareGreetings(releaseAssets, readPrivateAsset, pool, new URL('../.priva
 await prepareM174({client,storage,filePath,assets:releaseAssets,read:readPrivateAsset,pool});
 await prepareM175({client,storage,filePath,assets:releaseAssets,read:readPrivateAsset,pool});
 await verifyResponses({assets: releaseAssets, read: readPrivateAsset, deliver: withM176Delivery});
+
+await prepareM177({client, storage, filePath, assets: releaseAssets, read: readPrivateAsset, pool});
 
 async function pool(items, workers, action) {
   const queue = items.slice();
