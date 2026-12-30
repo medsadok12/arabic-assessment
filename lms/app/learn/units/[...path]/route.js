@@ -1,3 +1,4 @@
+import { classMovie, withClassFilm, withClassMedia } from '../../../../lib/introductions-film.mjs';
 import { withM177Assets } from '../../../../lib/m177-assets.mjs';
 import { withM175Assets } from '../../../../lib/m175-assets.mjs';
 import { withM174Assets } from '../../../../lib/m174-assets.mjs';
@@ -25,7 +26,7 @@ import { withBaaClips } from '../../../../lib/greetings-syllable-audio.mjs';
 
 import { gardenMovie, withGardenAssets } from '../../../../lib/greetings-garden.mjs';
 
-const assets = withM177Assets(withM175Assets(withM174Assets(withLamClips(withBaaClips(withGardenAssets(withFirstBaa(withTalkAudio(manifest.assets))))))));
+const assets = withClassMedia(withM177Assets(withM175Assets(withM174Assets(withLamClips(withBaaClips(withGardenAssets(withFirstBaa(withTalkAudio(manifest.assets)))))))));
 
 // Reuse only these immutable, digest-checked bytes for repeated range requests.
 // getUnitAccess and resolveUnitResource are run for every request, including seeks.
@@ -33,6 +34,14 @@ let gardenBytes;
 function getGarden(id) {
   gardenBytes ??= getBytes(id).catch(error => { gardenBytes = undefined; throw error; });
   return gardenBytes;
+}
+
+// The two movies have independent bytes. Authorize every request before
+// reusing this immutable, verified object, including during range seeks.
+let classBytes;
+function getClassMovie(id) {
+  classBytes ??= getBytes(id).catch(error => { classBytes = undefined; throw error; });
+  return classBytes;
 }
 
 export const dynamic = 'force-dynamic';
@@ -98,7 +107,8 @@ export async function GET(request, { params }) {
   if (!resource) return new Response(null,{status:404,headers:unitHeaders});
   if (resource.redirect) return redirectTo(resource.redirect + new URL(request.url).search);
   const query = new URL(request.url).searchParams;
-  const respond = bytes => unitResponse(request, resource, withM177Delivery(resource.name, bytes, query));
+  const respond = bytes => unitResponse(request, resource,
+    withClassFilm(resource.name, withM177Delivery(resource.name, bytes, query)));
   try {
     if (usesLamSeven(resource.name, query)) {
       return respond(await deliverLamSeven(resource, getBytes));
@@ -108,6 +118,9 @@ export async function GET(request, { params }) {
     }
     if (isLam172Resource(resource.name)) {
       return unitResponse(request, resource, await lam172Delivery(resource, getBytes));
+    }
+    if (resource.name === classMovie) {
+      return unitResponse(request, resource, await getClassMovie(resource.id));
     }
     if (resource.name === gardenMovie) {
       return unitResponse(request, resource, await getGarden(resource.id));
