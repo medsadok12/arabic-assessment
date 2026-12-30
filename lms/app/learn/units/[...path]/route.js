@@ -1,3 +1,5 @@
+import { withAlifAssets, isAlifPrint } from '../../../../lib/alif-assets.mjs';
+import { usesAlif, alifDelivery } from '../../../../lib/alif-delivery.mjs';
 import { withM178Assets } from '../../../../lib/m178-assets.mjs';
 import { withM178Delivery } from '../../../../lib/m178-delivery.mjs';
 import { lamMovie, withLamFilm, withLamMedia } from '../../../../lib/lam-film.mjs';
@@ -29,7 +31,7 @@ import { withBaaClips } from '../../../../lib/greetings-syllable-audio.mjs';
 
 import { gardenMovie, withGardenAssets } from '../../../../lib/greetings-garden.mjs';
 
-const assets = withM178Assets(withLamMedia(withClassMedia(withM177Assets(withM175Assets(withM174Assets(withLamClips(withBaaClips(withGardenAssets(withFirstBaa(withTalkAudio(manifest.assets)))))))))));
+const assets = withAlifAssets(withM178Assets(withLamMedia(withClassMedia(withM177Assets(withM175Assets(withM174Assets(withLamClips(withBaaClips(withGardenAssets(withFirstBaa(withTalkAudio(manifest.assets))))))))))));
 
 // Reuse only these immutable, digest-checked bytes for repeated range requests.
 // getUnitAccess and resolveUnitResource are run for every request, including seeks.
@@ -109,6 +111,11 @@ export async function GET(request, { params }) {
     return unitResponse(request, resource, withLamFilm(resource.name, withClassFilm(resource.name, page), query));
   };
   try {
+    // Do not apply the Laam print edits twice to the approved listening book.
+    if (isAlifPrint(resource)) return unitResponse(request, resource, await getBytes(resource.id));
+    if (usesAlif(resource.name, query)) {
+      return unitResponse(request, resource, await alifDelivery(resource, getBytes, audience));
+    }
     if (usesLamSeven(resource.name, query)) {
       return respond(await deliverLamSeven(resource, getBytes));
     }

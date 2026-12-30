@@ -1,3 +1,4 @@
+import { prepareAlif } from './prepare-alif.mjs';
 import { prepareM178 } from './prepare-m178.mjs';
 import { prepareClassFilm } from './prepare-class-film.mjs';
 import { prepareLamFilm } from './prepare-lam-film.mjs';
@@ -198,6 +199,7 @@ await prepareM177({client, storage, filePath, assets: releaseAssets, read: readP
 await prepareClassFilm({client, storage, filePath, assets: releaseAssets, read: readPrivateAsset, pool});
 await prepareLamFilm({client, storage, filePath, assets: releaseAssets, read: readPrivateAsset, pool});
 await prepareM178({client, storage, filePath, assets: releaseAssets, read: readPrivateAsset, pool});
+await prepareAlif({client, storage, filePath, assets: releaseAssets, read: readPrivateAsset, pool});
 
 async function pool(items, workers, action) {
   const queue = items.slice();
