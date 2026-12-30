@@ -1,9 +1,9 @@
 // Lesson 1 / part 1 / activity 2 only. The film and its poster live in the
 // same private, content-addressed release as the recordings.
-export const gardenMovie = '1/greetings/garden-a32833875467.mp4';
+export const gardenMovie = '1/greetings/garden-d5e9201260a5.mp4';
 export const gardenPoster = '1/greetings/garden-d0abca05d463.webp';
 export const gardenFiles = {
-  [gardenMovie]: 'a328338754670f5db6fd30a6ab47465a5da06882c6d83a73a7f5537090da83d3',
+  [gardenMovie]: 'd5e9201260a5d22314b7c87b1b5e4c72153f5b32ea861fc779a6f5b9488f85e8',
   [gardenPoster]: 'd0abca05d463955e0b5ae0ad3723b72b56e6064bdbec7d6a177b8163deee1512',
 };
 export function withGardenAssets(assets) {
@@ -20,7 +20,13 @@ export function withGardenVideo(source) {
   const end = source.indexOf('function nav()',start);
   if (end < 0) throw Error('Missing dialogue navigation');
   let body = source.slice(start,end);
-  if (body.includes('garden-a32833875467.mp4')) return source;
+  const movieName = gardenMovie.split('/').pop();
+  if (body.includes(movieName)) return source;
+  // An already prepared dialogue keeps its player, scene timings and replay controls.
+  const previous = 'src="garden-a32833875467.mp4"';
+  if (body.includes(previous)) {
+    return source.slice(0,start) + body.replace(previous, 'src="' + movieName + '"') + source.slice(end);
+  }
   function edit(before,after) {
     if (!body.includes(before)) throw Error('Review the dialogue player: '+before.slice(0,26));
     body = body.replace(before, () => after);
@@ -44,7 +50,7 @@ export function withGardenVideo(source) {
 }
 </style><main id="lesson">`);
   edit('<span id="bubble" aria-hidden="true" class="wave"></span>',
-    `<video id="dialogue" playsinline preload="none" aria-hidden="true" poster="${gardenPoster.split('/').pop()}" src="${gardenMovie.split('/').pop()}"></video>`);
+    `<video id="dialogue" playsinline preload="none" aria-hidden="true" poster="${gardenPoster.split('/').pop()}" src="${movieName}"></video>`);
   edit('id="total">0:19','id="total">0:30');
   span('const frames=dialogueTurns.map','const scenes=[',`// Edit points at 24 fps. Speech times below refer to the mixed film, not the MP3.
 const segments=[[102,217],[217,315],[315,526],[526,636]].map(([a,b])=>[a/24,b/24]);

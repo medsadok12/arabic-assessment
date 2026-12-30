@@ -50,13 +50,14 @@ for (const [name,id] of Object.entries(gardenFiles)) {
   const key = filePath(id);
   let {data} = await storage.download(key);
   if (!data) {
+    const slug = name === gardenMovie ? 'arem-l01-garden-' + id.slice(0,12) : 'arem-l01-garden-a32833875467';
     const parts = name === gardenMovie
       ? Array.from({length:34}, (_,i) => 'video-'+String(i).padStart(2,'0'))
       : ['cover.webp'];
     const chunks = new Array(parts.length);
     await pool(parts, 4, async part => {
       const {data:row,error} = await client.from('owner_study_assets')
-        .select('content_b64').eq('slug','arem-l01-garden-a32833875467').eq('file_path',part).single();
+        .select('content_b64').eq('slug',slug).eq('file_path',part).single();
       if (error || !row?.content_b64) throw Error('Missing private garden media');
       chunks[parts.indexOf(part)] = Buffer.from(row.content_b64,'base64');
     });
