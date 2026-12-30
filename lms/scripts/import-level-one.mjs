@@ -1,3 +1,5 @@
+import { withM176Delivery } from '../lib/m176-delivery.mjs';
+import { verifyResponses } from './verify-responses.mjs';
 import { prepareM175 } from './prepare-m175.mjs';
 import { prepareM174 } from './prepare-m174.mjs';
 // Production-only, idempotent import. Only release the directory after every private
@@ -186,6 +188,7 @@ await prepareLam({client, storage, filePath, assets:releaseAssets, read:readPriv
 await prepareGreetings(releaseAssets, readPrivateAsset, pool, new URL('../.private-greetings/', import.meta.url));
 await prepareM174({client,storage,filePath,assets:releaseAssets,read:readPrivateAsset,pool});
 await prepareM175({client,storage,filePath,assets:releaseAssets,read:readPrivateAsset,pool});
+await verifyResponses({assets: releaseAssets, read: readPrivateAsset, deliver: withM176Delivery});
 
 async function pool(items, workers, action) {
   const queue = items.slice();
