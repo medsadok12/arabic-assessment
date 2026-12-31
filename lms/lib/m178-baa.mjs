@@ -52,9 +52,9 @@ const files = {
     ["return {setLang,interrupt,destroy,guideSection", "window.BaaVoice?.bind($('say'),()=>({src:'audio/'+language+'-meaning.mp3?v=2',ok:()=>heardDirections.add(language)}));\nreturn {setLang,interrupt,destroy,guideSection"],
   ]],
   "prior.js": ["const priorUI =", [
-    [" $('sound').setAttribute('aria-label',replying()?'سماع التعليمة وكلام الزميل':'سماع السؤال');", " $('sound').setAttribute('aria-label',replying()?'سماع التعليمة وكلام الزميل':'سماع السؤال');\n if(window.BaaVoice){\n  let peer=$('peerVoice');\n  if(!peer){\n   peer=document.createElement('button');peer.id='peerVoice';peer.type='button';\n   $('sound').after(peer);\n  }\n  peer.hidden=!replying();\n  const bind=window.BaaVoice.bind;\n  const cue=()=>({src:'audio/'+promptKey()+'.mp3',ok:()=>{\n   listenCue.add(promptKey());\n   if(replying())hint(startHint);else signal()\n  }});\n  const voice=()=>({src:'audio/'+partnerKey()+'.mp3',ok:signal});\n  setBtn('sound','sound',(replying()?['التَّعْلِيمَةُ','Instruction','Consigne']:['السُّؤَالُ','Question','Question'])[language]);\n  setBtn('peerVoice','sound',['زَمِيلِي','My partner','Camarade'][language]);\n  peer.setAttribute('aria-label',['أَسْمَعُ زَمِيلِي','Listen to my partner','Écouter mon camarade'][language]);\n  $('sound').setAttribute('aria-label',(replying()?['سماع التعليمة','Play the instruction','Écouter la consigne']:['سماع السؤال','Play the question','Écouter la question'])[language]);\n  bind($('sound'),cue);bind(peer,voice);bind($('picture'),replying()?voice:cue);\n }"],
+    [" $('sound').setAttribute('aria-label',replying()?'سماع التعليمة وكلام الزميل':'سماع السؤال');", " $('sound').setAttribute('aria-label',replying()?'سماع التعليمة وكلام الزميل':'سماع السؤال');\n if(window.BaaVoice){\n  let peer=$('peerVoice');\n  if(!peer){\n   peer=document.createElement('button');peer.id='peerVoice';peer.type='button';\n   $('sound').after(peer);\n  }\n  peer.hidden=!replying();\n  const bind=window.BaaVoice.bind;\n  const cue=()=>({src:'audio/'+promptKey()+'.mp3',ok:()=>{\n   listenCue.add(promptKey());\n   if(replying())hint(startHint);else signal()\n  }});\n  const voice=()=>({src:'audio/'+partnerKey()+'.mp3',ok:signal});\n  const q=$('question');\n  let qBtn=q?._baaQuestionBtn||$('priorQuestionVoice');\n  if(q&&!qBtn){\n   qBtn=document.createElement('button');qBtn.id='priorQuestionVoice';qBtn.type='button';\n   qBtn.dataset.baaQuestionCue='';qBtn.setAttribute('aria-pressed','false');\n   qBtn.innerHTML='<svg viewBox=\"0 0 24 24\" aria-hidden=\"true\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linejoin=\"round\" stroke-linecap=\"round\"><path d=\"M11 4 5 9H2v6h3l6 5Z M15 9q3 3 0 6 M18 5q7 7 0 14\"/></svg>';\n   q._baaQuestionBtn=qBtn;\n  }\n  $('sound').hidden=!replying()&&!!q;\n  if(q&&qBtn){\n   q._baaQuestionBtn=qBtn;\n   q.dir=language?'ltr':'rtl';\n   const qLabel=['سماع السؤال','Play the question','Écouter la question'][language];\n   qBtn.title=qLabel;\n   if(replying()){\n    if(qBtn.hasAttribute('data-baa-active'))window.BaaVoice.stop();\n    qBtn.setAttribute('aria-label',qLabel);\n    qBtn.hidden=true;\n    if(qBtn.isConnected)qBtn.remove();\n    bind(qBtn,cue);\n   }else{\n    qBtn.hidden=false;\n    if(qBtn.hasAttribute('data-baa-active'))qBtn.dataset.baaOriginalLabel=qLabel;\n    else{qBtn.setAttribute('aria-label',qLabel);bind(qBtn,cue);}\n    if(q.firstChild!==qBtn)q.prepend(qBtn);\n   }\n  }\n  setBtn('sound','sound',(replying()?['التَّعْلِيمَةُ','Instruction','Consigne']:['السُّؤَالُ','Question','Question'])[language]);\n  setBtn('peerVoice','sound',['زَمِيلِي','My partner','Camarade'][language]);\n  peer.setAttribute('aria-label',['أَسْمَعُ زَمِيلِي','Listen to my partner','Écouter mon camarade'][language]);\n  $('sound').setAttribute('aria-label',(replying()?['سماع التعليمة','Play the instruction','Écouter la consigne']:['سماع السؤال','Play the question','Écouter la question'])[language]);\n  bind($('sound'),cue);bind(peer,voice);bind($('picture'),replying()?voice:cue);\n }"],
     ["node.textContent=Array.isArray(msg)?msg[language]:msg;", "node.textContent=Array.isArray(msg)?msg[language]:msg;if(window.BaaVoice)node.dataset.learnerCue=msg===startHint?'tapImage':'';"],
-    ["language=langs.indexOf(k);updatePrompt();hear();return true", "language=langs.indexOf(k);updatePrompt();if(window.BaaVoice)hint(startHint);else hear();return true"],
+    ["language=langs.indexOf(k);updatePrompt();hear();return true", "language=langs.indexOf(k);window.BaaVoice?.stop();updatePrompt();if(window.BaaVoice)hint(startHint);else hear();return true"],
   ]],
   "repair.js": ["function mountBaaRepair(", [
     ["feedback = key;", "feedback = key;\n    if(window.BaaVoice)status.dataset.learnerCue=key==='retry'?'retry':'';"],
@@ -107,19 +107,19 @@ const player = String.raw`<script data-m178-baa>
     setTimeout(() => feedback.remove(), 3800);
   };
   const css = [
-    'button[data-baa-cue]{box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;vertical-align:middle!important;padding:0!important;border-radius:50%!important;border:1px solid #573bc4!important;min-height:0!important;min-width:0!important;width:clamp(36px,5.2dvh,46px)!important;height:clamp(36px,5.2dvh,46px)!important;max-width:none!important;flex:none!important;background:#6345cc!important;color:#fff!important;box-shadow:0 3px #40299a!important;position:relative;cursor:pointer;line-height:1.25;letter-spacing:0;margin-inline-end:10px!important}',
-    'button[data-baa-cue] svg{display:inline-block!important;flex:none;width:21px!important;height:21px!important;margin:0!important;pointer-events:none}',
+    ':is(button[data-baa-cue],button[data-baa-question-cue]){box-sizing:border-box!important;display:inline-flex!important;align-items:center!important;justify-content:center!important;vertical-align:middle!important;padding:0!important;border-radius:50%!important;border:1px solid #573bc4!important;min-height:0!important;min-width:0!important;width:clamp(36px,5.2dvh,46px)!important;height:clamp(36px,5.2dvh,46px)!important;max-width:none!important;flex:none!important;background:#6345cc!important;color:#fff!important;box-shadow:0 3px #40299a!important;position:relative;cursor:pointer;line-height:1.25;letter-spacing:0;margin-inline-end:10px!important}',
+    ':is(button[data-baa-cue],button[data-baa-question-cue]) svg{display:inline-block!important;flex:none;width:21px!important;height:21px!important;margin:0!important;pointer-events:none}',
     'button[data-baa-cue][data-ar]::after{content:"ع";position:absolute;right:-3px;bottom:-3px;font:700 12px/16px UI,sans-serif;color:#2c2268;background:#fff6db;border-radius:12px;width:16px;height:16px;box-shadow:0 0 0 1px #7760d9}',
-    'button[data-baa-cue]:focus-visible{outline:3px solid #eda332!important;outline-offset:3px}',
+    ':is(button[data-baa-cue],button[data-baa-question-cue]):focus-visible{outline:3px solid #eda332!important;outline-offset:3px}',
     'button[data-baa-active]{box-shadow:0 0 0 3px white,0 0 0 6px #6047c8!important}',
     'button[data-baa-active]:not(#picture){background:#352480!important;color:white!important;position:relative}',
     'button[data-baa-active]:not(#picture) svg:first-of-type{visibility:hidden!important}',
     'button[data-baa-active]:not(#picture)::before{content:"";position:absolute;inset:50% auto auto 50%;translate:-50% -50%;width:14px;height:14px;background:currentColor;border-radius:3px}',
     'button[data-baa-active] span{visibility:hidden}',
     'button[data-baa-active]#picture span,.diagnostic button[data-baa-active]#picture .scenePic{visibility:visible!important}',
-    'button[data-baa-cue][hidden]{display:none!important}',
+    ':is(button[data-baa-cue],button[data-baa-question-cue])[hidden]{display:none!important}',
     '.baaVoiceError{position:fixed;bottom:12%;left:50%;transform:translateX(-50%);padding:8px 18px;background:#2a234c;border-radius:12px;color:white;z-index:10000;font:600 15px/1.5 UI,sans-serif}',
-    '.diagnostic #peerVoice[hidden]{display:none!important}.diagnostic #peerVoice svg{width:24px;height:24px}',
+    '.diagnostic #sound[hidden]{display:none!important}.diagnostic #peerVoice[hidden]{display:none!important}.diagnostic #peerVoice svg{width:24px;height:24px}',
     '.diagnostic .actions:has(#peerVoice:not([hidden])){gap:7px;flex-wrap:wrap}',
     '.diagnostic .actions:has(#peerVoice:not([hidden])) button{padding-inline:clamp(8px,1.2vw,16px)!important}',
     '@media(max-width:540px){.diagnostic .actions:has(#peerVoice:not([hidden])) button{font-size:17px!important;padding-inline:6px!important;gap:4px!important}.diagnostic .actions:has(#peerVoice:not([hidden])) svg{width:18px!important}}',
@@ -312,6 +312,9 @@ const player = String.raw`<script data-m178-baa>
       if (note?.dataset.learnerCue) attach(note,note.dataset.learnerCue);
     }
     if (where==='prior') {
+      const q=inner?.querySelector('#question');
+      const qBtn=q?._baaQuestionBtn;
+      if (q&&qBtn&&!qBtn.hidden&&q.firstChild!==qBtn) q.prepend(qBtn);
       const note=inner?.querySelector('#hint[data-learner-cue="tapImage"]:not([hidden])');
       if (note) attach(note,'tapImage');
     }
