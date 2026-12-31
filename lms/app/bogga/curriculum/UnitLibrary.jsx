@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { ArrowUpLeft, ArrowRight, BookOpen, ChevronLeft, Files, List, Printer, Search, X } from 'lucide-react';
+import { ArrowUpLeft, ArrowRight, BookOpen, ChevronLeft, Files, List, MessageSquareText, Printer, Search, X } from 'lucide-react';
 import { displayDigits, normalizeTerm, searchCatalog, sessionLabel } from '../../../lib/curriculum-units';
 import s from './UnitLibrary.module.css';
 
@@ -102,6 +102,8 @@ export default function UnitLibrary({ units, failed, audience = 'learner', withR
   return <section id="units" dir="rtl" lang="ar" className={s.shell} aria-labelledby="level-title">
     <nav className={s.nav} aria-label="مسار المنهج">
       <a href={back}><ArrowRight size={18}/>{backLabel}</a>
+      {['teacher','admin'].includes(audience) &&
+        <a href="/learn/unit-comments" className={s.docs}><MessageSquareText size={18}/> سجلّ التعليقات</a>}
       {reference && <>
         <span aria-hidden="true">/</span><span>المرجعية التربوية</span>
         <a href="#documents" className={s.docs}><Files size={18}/> وثائق المنهج</a>

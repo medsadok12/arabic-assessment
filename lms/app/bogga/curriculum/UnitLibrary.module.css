@@ -5,7 +5,7 @@
 .shell svg,.dialog svg{flex:none}
 .shell :is(a,button):focus-visible,.dialog :is(a,button):focus-visible{outline:3px solid #b27503;outline-offset:2px}
 .nav,.head,.head p,.nav a,.search,.contents,.row,.primary,.cover strong,.tip,.panel header,.panel footer,.launch,.paper,.activity,.results :is(button,a){display:flex;align-items:center}
-.nav{gap:12px;font-weight:600;font-size:.88rem;color:var(--dim)}
+.nav{flex-wrap:wrap;gap:12px;font-weight:600;font-size:.88rem;color:var(--dim)}
 .nav a{gap:7px;min-height:40px;color:var(--ink);font-weight:750}
 .nav .docs{margin-inline-start:auto;border-radius:12px;padding:6px 13px;background:white;border:1px solid #dbd9d3}
 .nav a:hover,.paper:hover{text-decoration:underline}
