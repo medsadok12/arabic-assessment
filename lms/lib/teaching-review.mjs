@@ -95,13 +95,13 @@ export function reviewUnit(name, bytes, params, audience) {
   }
   // Oral observation and comprehension have different criteria. This is only
   // applied to the teacher's guide. Leave all learner assets and keys intact.
-  if(name==='4/lesson13/app.js' && audience!=='learner'){
+  if((name==='4/lesson13/app.js'||name==='4/lesson13/index.html') && audience!=='learner'){
     const source=bytes.toString('utf8');
     const anchor="const reading=a&&dualMark();";
     const grade="gradeRow(readingKey(),'gradeReading',round.readAloud,";
     const guard="value==='0'&&!round.readAloud";
     if(!source.includes('function lateLetters13()') && ['function guide(){',anchor,grade,guard].every(x=>source.includes(x))){
-      return Buffer.from(source.replace(anchor, `const reading=a&&dualMark();
+      bytes=Buffer.from(source.replace(anchor, `const reading=a&&dualMark();
  if(reading&&lateLetters13())text='<b>قراءة بمرافقة المعلّم</b> · من الحروف اللاحقة هنا «'+lateLetters13()+'». اقرأ الجزء الجديد للطفل، ثم اطلب منه إتمام المألوف. قدّر فهمه أو مطابقته للصورة على حدة.<br>'+text;`)
         .replace(grade,"gradeRow(readingKey(),'gradeReading',round.readAloud&&!lateLetters13(),")
         .replace(guard,"value==='0'&&(!round.readAloud||lateLetters13())")
@@ -117,8 +117,17 @@ function guide(){`));
   if(!match)return bytes;
   const lesson=Number(match[2]);
   if(lesson<5||lesson>28||Math.floor((lesson-5)/3)+2!==Number(match[1]))return bytes;
-  const html=bytes.toString('utf8');
+  let html=bytes.toString('utf8');
   if(html.includes('data-response-review'))return bytes;
+  // Only the bundled edition contains sequence5 here. External dialogue scripts
+  // are still handled in the dedicated branch above.
+  if (lesson<=7 && match[3]==='index' && html.includes('function sequence5()')) {
+    html=html.replace(/(<script\b[^>]*>)([\s\S]*?)(<\/script\s*>)/gi,
+     (tag,open,body,close)=>/\bsrc\s*=/i.test(open)?tag:open+series(body,lesson)+close);
+  }
+  // Existing resource paths with their own query/version are left untouched.
+  html=html.replace(/(<script\b[^>]*?\bsrc=["'])(?:\.\/)?([\w.-]+\.js)(["'])/gi,
+    (tag,start,file,end)=>start+file+'?classroom=57-2'+end);
   return Buffer.from(html.replace(/<\/body>/i,()=> (lesson<=7?seriesCSS:'')+mountPractice(lesson,match[3]==='try')+'</body>'));
 }
 

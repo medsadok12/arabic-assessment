@@ -1,3 +1,4 @@
+import { verifyClassroomRelease } from './verify-classroom-release.mjs';
 import { prepareAlif } from './prepare-alif.mjs';
 import { prepareM178 } from './prepare-m178.mjs';
 import { prepareClassFilm } from './prepare-class-film.mjs';
@@ -200,6 +201,8 @@ await prepareClassFilm({client, storage, filePath, assets: releaseAssets, read: 
 await prepareLamFilm({client, storage, filePath, assets: releaseAssets, read: readPrivateAsset, pool});
 await prepareM178({client, storage, filePath, assets: releaseAssets, read: readPrivateAsset, pool});
 await prepareAlif({client, storage, filePath, assets: releaseAssets, read: readPrivateAsset, pool});
+
+await verifyClassroomRelease({assets:releaseAssets, read:readPrivateAsset, pool});
 
 async function pool(items, workers, action) {
   const queue = items.slice();

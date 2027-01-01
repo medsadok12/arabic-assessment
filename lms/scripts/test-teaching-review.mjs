@@ -60,3 +60,30 @@ test('Three numbered sounds, no answers in the visible labels and no empty audio
   assert.equal(window.Arem174.parts(['mu','not-a-clip','mi'],'المقطع'),'');
   for(let i=1;i<=6;i++)assert(recordings['clear/p'+i+'.wav']);
 });
+test('Apply changes to bundled scripts as well as separate files',()=>{
+  for (const n of [5,6,7]){
+    const name='2/lesson'+n+'/index.html';
+    const original='<body><main></main><script>function sequence5(){}</script></body>';
+    const result=apply(name,original);
+    assert.equal((String(result).match(/function splitSeries5\(/g)||[]).length,1);
+    assert.deepEqual(apply(name,result),result);
+    const external=String(apply(name,'<body><script defer src="dialogue'+n+'.js"></script></body>'));
+    assert.doesNotMatch(external,/function splitSeries5/);
+    assert(external.includes('dialogue'+n+'.js?classroom=57-2'));
+  }
+  const p='<body>أَهْنِئُ<script>const prompt="أَهْنِئُ"</script></body>';
+  assert(String(apply('9/lesson28/index.html',p)).includes('أَهْنِئُ<script>const prompt="أُهَنِّئُ"'));
+  assert(!String(apply('9/lesson27/index.html',p)).includes('أُهَنِّئُ'));
+});
+test('The learner never receives the embedded teacher guide adjustment',()=>{
+  const html=`<body><script>function guide(){const reading=a&&dualMark();
+    gradeRow(readingKey(),'gradeReading',round.readAloud,title);
+    return value==='0'&&!round.readAloud
+  }</script></body>`;
+  for(const role of ['teacher','learner','admin']){
+    const result=String(apply('4/lesson13/index.html',html,role));
+    assert.equal(result.includes('function lateLetters13()'),role!=='learner');
+    assert(result.includes('data-response-review'));
+    assert.equal(result,String(apply('4/lesson13/index.html',result,role)));
+  }
+});

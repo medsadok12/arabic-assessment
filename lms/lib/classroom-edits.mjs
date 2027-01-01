@@ -169,10 +169,30 @@ const edits = {
     ["أَهْنِئُ", "أُهَنِّئُ"],
   ],
 };
+// Some private editions bundle their lesson scripts inside the HTML.
+// Restrict replacements to scripts from this lesson and the selected edition.
+const bundled = new Map();
+for (const [file, pairs] of Object.entries(edits)) {
+  if (!file.endsWith('.js')) continue;
+  const dir = file.slice(0, file.lastIndexOf('/') + 1);
+  const main = dir + 'index.html';
+  const annex = dir + 'try.html';
+  const targets = /\/(?:try\d+|trial)\.js$/.test(file) ? [annex] : [main];
+  for (const name of targets) {
+    if (!bundled.has(name)) bundled.set(name, new Map());
+    for (const [prev, next] of pairs) bundled.get(name).set(prev, next);
+  }
+}
+function applyPairs(text, pairs) {
+  for (const [prev, next] of pairs) text=text.replaceAll(prev,()=>next);
+  return text;
+}
 export function classroomEdits(name,bytes){
- if(!Object.hasOwn(edits,name))return bytes;
+ if(!Object.hasOwn(edits,name) && !bundled.has(name))return bytes;
  const source=bytes.toString('utf8');
- let updated=source;
- for (const [prev,next] of edits[name])updated=updated.replaceAll(prev,()=>next);
+ const updated=bundled.has(name)
+   ? source.replace(/(<script\b[^>]*>)([\s\S]*?)(<\/script\s*>)/gi,
+     (tag,open,body,close)=>/\bsrc\s*=/i.test(open)?tag:open+applyPairs(body,bundled.get(name))+close)
+   : applyPairs(source,edits[name]);
  return source===updated?bytes:Buffer.from(updated);
 }
