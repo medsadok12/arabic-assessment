@@ -15,6 +15,15 @@ const resolve = (file, audience = 'learner') => resolveUnitResource(manifest.ass
 const req = (file, options) => new Request('https://www.aarem.net/learn/units/' + file,options);
 const load = (file,opts) => GET(req(file,opts),{params:{path:file.split('?')[0].split('/')}});
 const hash = x => createHash('sha256').update(x).digest('hex');
+// The renderer expects a document and decorates it according to the resolved role.
+const page = role => '<!doctype html><html><head></head><body><main>'+role+'</main></body></html>';
+async function expectPage(response, expected, staff) {
+  expect(response.status).toBe(200);
+  const text = await response.text();
+  expect(text.match(/<main>(.*?)<\/main>/g)).toEqual(['<main>'+expected+'</main>']);
+  expect(text.match(/<script data-unit-digits>/g)).toHaveLength(1);
+  expect(text.includes('<script data-unit-feedback>')).toBe(staff);
+}
 beforeEach(() => {
   fakes.access.mockReset();
   fakes.download.mockReset();
@@ -25,12 +34,12 @@ describe('Private curriculum delivery', () => {
   it('selects the private compiled page after the account check, including on repeat access', async()=>{
     const name = '1/greetings/index.html';
     const [staff,student] = manifest.assets[name];
-    fakes.readFile.mockImplementation(async path => Buffer.from(path.endsWith(student+'.html') ? 'student' : 'staff'));
+    fakes.readFile.mockImplementation(async path => Buffer.from(page(path.endsWith(student+'.html') ? 'student' : 'staff')));
     for (const [audience,id,expected] of [['learner',student,'student'],['teacher',staff,'staff']]) {
       fakes.access.mockResolvedValue({status:200,audience});
       const response = await load(name+'?role=teacher');
       expect(response.headers.get('cache-control')).toContain('no-store');
-      expect(await response.text()).toBe(expected);
+      await expectPage(response, expected, audience==='teacher');
       expect(fakes.readFile).toHaveBeenLastCalledWith(expect.stringContaining(id+'.html'));
     }
     fakes.access.mockResolvedValue({status:403});
@@ -101,16 +110,30 @@ describe('Private curriculum delivery', () => {
     expect(fakes.download).toHaveBeenCalledWith('level-1/files/'+manifest.assets['1/greetings/index.html'][1]);
   });
   it('does not reuse a previous visitor’s permission or their staff version',async()=>{
-    const name='1/greetings/index.html',original=manifest.assets[name];
+    // The route snapshots its asset table on import. Supply test digests before loading it.
+    const name='1/greetings/index.html';
+    const staff = page('instructor'), student = page('exercise');
+    const files = new Map([[hash(staff),staff],[hash(student),student]]);
+    vi.resetModules();
+    vi.doMock('../content/level-one.json', () => ({ default: {
+      ...manifest, assets:{ ...manifest.assets, [name]:[hash(staff), hash(student)] },
+    }}));
     try {
-      manifest.assets[name]=[hash('instructor'),hash('exercise')];
-      fakes.download.mockImplementation(async key => ({data:new Blob([key.endsWith(hash('exercise'))?'exercise':'instructor'])}));
+      const { GET: serve } = await import('../app/learn/units/[...path]/route');
+      const request = () => serve(req(name),{params:{path:name.split('/')}});
+      fakes.download.mockImplementation(async key => {
+        const body = files.get(key.split('/').pop());
+        return body ? {data:new Blob([body])} : {error:'missing test asset'};
+      });
       fakes.access.mockResolvedValue({status:200,audience:'teacher'});
-      expect(await (await load(name)).text()).toBe('instructor');
+      await expectPage(await request(), 'instructor', true);
       fakes.access.mockResolvedValue({status:200,audience:'learner'});
-      expect(await (await load(name)).text()).toBe('exercise');
+      await expectPage(await request(), 'exercise', false);
       fakes.access.mockResolvedValue({status:401,audience:null});
-      expect((await load(name)).status).toBe(401);
-    } finally { manifest.assets[name]=original; }
+      expect((await request()).status).toBe(401);
+    } finally {
+      vi.doUnmock('../content/level-one.json');
+      vi.resetModules();
+    }
   });
 });

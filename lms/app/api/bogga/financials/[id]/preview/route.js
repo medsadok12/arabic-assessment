@@ -1,5 +1,6 @@
 import { createClient as createServerClient } from '../../../../../../lib/supabase-server';
 import { createAdminClient }   from '../../../../../../lib/supabase-admin';
+import { displayNumber }       from '../../../../../../lib/display-number';
 import { invoiceHtml }         from '../../../../../../lib/invoiceEmail';
 import { isAdmin } from '../../../../../../lib/auth-role';
 
@@ -25,7 +26,8 @@ export async function GET(request, { params }) {
   if (error || !invoice) return new Response('الفاتورة غير موجودة', { status: 404 });
 
   const html = invoiceHtml(invoice, { withPrintButton: true });
-  return new Response(html, {
+  // The printable document contains text fields only and runs outside the app layout.
+  return new Response(displayNumber(html), {
     headers: { 'Content-Type': 'text/html; charset=utf-8', 'Cache-Control': 'no-store' },
   });
 }

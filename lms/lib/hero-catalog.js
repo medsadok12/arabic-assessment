@@ -240,14 +240,14 @@ export const levelOf = (earned) => Math.max(0, Math.min(LEVELS.length - 1, Math.
 
 /* الإنجازات: تمنح ألقاباً، وبعضها يمنح قطعة لا تُشترى */
 export const ACHIEVEMENTS = [
-  { id: 'letters5',   title: 'صَدِيقُ الْحُرُوفِ',   icon: '🔤', how: 'تَعَلَّمْ ٥ حُرُوفٍ فِي «الْحُرُوفِ الْهِجَائِيَّةِ»', test: s => (s.letters?.length ?? 0) >= 5 },
+  { id: 'letters5',   title: 'صَدِيقُ الْحُرُوفِ',   icon: '🔤', how: 'تَعَلَّمْ 5 حُرُوفٍ فِي «الْحُرُوفِ الْهِجَائِيَّةِ»', test: s => (s.letters?.length ?? 0) >= 5 },
   { id: 'lettersAll', title: 'فَارِسُ الضَّادِ',      icon: '🛡️', how: 'أَتْقِنِ الْحُرُوفَ الثَّمَانِيَةَ وَالْعِشْرِينَ — وَتَكْسِبُ دِرْعَ الْحُرُوفِ', test: s => (s.letters?.length ?? 0) >= 28 || P(s, 'huroof_all_complete').n > 0 },
-  { id: 'catcher',    title: 'صَائِدُ الْحُرُوفِ',    icon: '🎯', how: 'اجْمَعْ ٢٠٠ نَجْمَةٍ فِي صَيَّادِ الْحُرُوفِ', test: s => P(s, 'letter_catcher').sum >= 200 },
-  { id: 'words',      title: 'سَيِّدُ الْكَلِمَاتِ',  icon: '🎡', how: 'اجْمَعْ ٢٠٠ نَجْمَةٍ مِنْ أَلْعَابِ الْكَلِمَاتِ', test: s => sumOf(s, WORD_PREFIXES) >= 200 },
-  { id: 'cards',      title: 'حَافِظُ الْبِطَاقَاتِ', icon: '🃏', how: 'رَاجِعْ ٢٠ بِطَاقَةً مِنْ بِطَاقَاتِ الْحِفْظِ', test: s => P(s, 'fc').n + P(s, 'flashcard_remembered').n >= 20 },
-  { id: 'stories',    title: 'رَاوِي الْحِكَايَاتِ',  icon: '📖', how: 'اقْرَأْ أَوِ احْكِ ٣ حِكَايَاتٍ', test: s => P(s, 'story').n + P(s, 'scene_story').n >= 3 },
-  { id: 'loyal',      title: 'النَّجْمُ الْمُثَابِرُ', icon: '🔥', how: 'ادْخُلِ الْمِنَصَّةَ ٧ أَيَّامٍ — وَتَكْسِبُ إِكْلِيلَ الْمُثَابِرِ', test: s => P(s, 'daily_login').n >= 7 },
-  { id: 'legend',     title: 'أُسْطُورَةُ عَارِمٍ',   icon: '🚀', how: 'اجْمَعْ ٤٠٠٠ نَجْمَةٍ وَتَصِلْ إِلَى مُسْتَوَى أُسْطُورَةٍ', test: s => (s.earned ?? 0) >= 4000 },
+  { id: 'catcher',    title: 'صَائِدُ الْحُرُوفِ',    icon: '🎯', how: 'اجْمَعْ 200 نَجْمَةٍ فِي صَيَّادِ الْحُرُوفِ', test: s => P(s, 'letter_catcher').sum >= 200 },
+  { id: 'words',      title: 'سَيِّدُ الْكَلِمَاتِ',  icon: '🎡', how: 'اجْمَعْ 200 نَجْمَةٍ مِنْ أَلْعَابِ الْكَلِمَاتِ', test: s => sumOf(s, WORD_PREFIXES) >= 200 },
+  { id: 'cards',      title: 'حَافِظُ الْبِطَاقَاتِ', icon: '🃏', how: 'رَاجِعْ 20 بِطَاقَةً مِنْ بِطَاقَاتِ الْحِفْظِ', test: s => P(s, 'fc').n + P(s, 'flashcard_remembered').n >= 20 },
+  { id: 'stories',    title: 'رَاوِي الْحِكَايَاتِ',  icon: '📖', how: 'اقْرَأْ أَوِ احْكِ 3 حِكَايَاتٍ', test: s => P(s, 'story').n + P(s, 'scene_story').n >= 3 },
+  { id: 'loyal',      title: 'النَّجْمُ الْمُثَابِرُ', icon: '🔥', how: 'ادْخُلِ الْمِنَصَّةَ 7 أَيَّامٍ — وَتَكْسِبُ إِكْلِيلَ الْمُثَابِرِ', test: s => P(s, 'daily_login').n >= 7 },
+  { id: 'legend',     title: 'أُسْطُورَةُ عَارِمٍ',   icon: '🚀', how: 'اجْمَعْ 4000 نَجْمَةٍ وَتَصِلْ إِلَى مُسْتَوَى أُسْطُورَةٍ', test: s => (s.earned ?? 0) >= 4000 },
 ];
 export const earnedAchievements = (stats) => ACHIEVEMENTS.filter(a => { try { return a.test(stats ?? {}); } catch { return false; } }).map(a => a.id);
 /* القطع المكتسبة بالإنجاز ← مفاتيحها (تُعامل كأنها مملوكة) */
@@ -282,10 +282,10 @@ export function buyBlocked(key, date = new Date()) {
 
 /* ── تحدّي الأسبوع: يتبدّل كل أسبوع (الاثنين)، وجائزته قطعة تبقى لصاحبها، وتعود في دورة لاحقة لمن فاتته ── */
 export const WEEKLY = [
-  { id: 'catcher', icon: '🎯', text: 'اجْمَعْ ٥٠ نَجْمَةً فِي صَيَّادِ الْحُرُوفِ',            prefixes: ['letter_catcher'], goal: 50,  reward: 'head:party' },
-  { id: 'words',   icon: '🎡', text: 'اجْمَعْ ٤٠ نَجْمَةً مِنْ أَلْعَابِ الْكَلِمَاتِ',          prefixes: WORD_PREFIXES,     goal: 40,  reward: 'eyes:heart' },
-  { id: 'learn',   icon: '⭐', text: 'اجْمَعْ ١٠٠ نَجْمَةٍ مِنَ التَّعَلُّمِ',                   prefixes: LEARN_PREFIXES,    goal: 100, reward: 'hand:balloon' },
-  { id: 'cards',   icon: '🃏', text: 'اجْمَعْ ١٥ نَجْمَةً مِنَ الْحُرُوفِ وَبِطَاقَاتِ الْحِفْظِ', prefixes: ['huroof_letter', 'fc'], goal: 15, reward: 'back:jetpack' },
+  { id: 'catcher', icon: '🎯', text: 'اجْمَعْ 50 نَجْمَةً فِي صَيَّادِ الْحُرُوفِ',            prefixes: ['letter_catcher'], goal: 50,  reward: 'head:party' },
+  { id: 'words',   icon: '🎡', text: 'اجْمَعْ 40 نَجْمَةً مِنْ أَلْعَابِ الْكَلِمَاتِ',          prefixes: WORD_PREFIXES,     goal: 40,  reward: 'eyes:heart' },
+  { id: 'learn',   icon: '⭐', text: 'اجْمَعْ 100 نَجْمَةٍ مِنَ التَّعَلُّمِ',                   prefixes: LEARN_PREFIXES,    goal: 100, reward: 'hand:balloon' },
+  { id: 'cards',   icon: '🃏', text: 'اجْمَعْ 15 نَجْمَةً مِنَ الْحُرُوفِ وَبِطَاقَاتِ الْحِفْظِ', prefixes: ['huroof_letter', 'fc'], goal: 15, reward: 'back:jetpack' },
 ];
 /* بداية الأسبوع (الاثنين 00:00 بتوقيت UTC) ورقمه منذ 1970 */
 export function weekStart(date = new Date()) {

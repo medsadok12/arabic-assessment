@@ -1,4 +1,5 @@
 import './globals.css';
+import DisplayDigits from '../components/DisplayDigits';
 import localFont from 'next/font/local';
 import { LanguageProvider } from '../contexts/LanguageContext';
 import PWAInstall           from '../components/PWAInstall';
@@ -96,6 +97,7 @@ export default function RootLayout({ children }) {
       className={`${cairo.className} ${cairo.variable} ${tajawal.variable} ${naskh.variable}`}
     >
       <body style={{ width: '100%', maxWidth: '100vw', overflowX: 'hidden' }}>
+        <DisplayDigits />
         <LanguageProvider>
           <main id="main-content" style={{ width: '100%', maxWidth: '100vw', overflowX: 'hidden' }}>{children}</main>
         </LanguageProvider>

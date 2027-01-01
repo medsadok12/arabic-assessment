@@ -178,8 +178,7 @@ function lineSpeaker4(i){
 }
 function listenPanel4(){
  const shown=done&&mem.shown;
- const digits=lang?'1234':'١٢٣٤';
- const turn=i=>digits[i]+' · '+(i%2?tr('سَامِي','Sami','Sami'):tr('الضَّيْفُ','Guest','Invité'));
+ const turn=i=>(i+1)+' · '+(i%2?tr('سَامِي','Sami','Sami'):tr('الضَّيْفُ','Guest','Invité'));
  const button=(id,label,accessible=label)=>loud(id,accessible,'data-model').replace('</button>','<span>'+safe(label)+'</span></button>');
  const full=button('dialogue',tr('الْحِوَارُ الْكَامِلُ','Full dialogue','Dialogue complet'),tr('الْحِوَارِ الْكَامِلِ','Full dialogue','Dialogue complet'));
  const parts=shown?

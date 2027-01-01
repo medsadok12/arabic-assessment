@@ -329,12 +329,12 @@ function WordManager({ user }) {
         {/* wrong options */}
         <div style={S.row2}>
           <div>
-            <label style={S.lbl}>خيار خاطئ ١ <span style={{ fontWeight:400, color:'#94a3b8' }}>(اختياري)</span></label>
+            <label style={S.lbl}>خيار خاطئ 1 <span style={{ fontWeight:400, color:'#94a3b8' }}>(اختياري)</span></label>
             <input style={S.inp} value={form.wrong_option_1} onChange={upd('wrong_option_1')}
               placeholder="مد بالواو" dir="rtl" />
           </div>
           <div>
-            <label style={S.lbl}>خيار خاطئ ٢ <span style={{ fontWeight:400, color:'#94a3b8' }}>(اختياري)</span></label>
+            <label style={S.lbl}>خيار خاطئ 2 <span style={{ fontWeight:400, color:'#94a3b8' }}>(اختياري)</span></label>
             <input style={S.inp} value={form.wrong_option_2} onChange={upd('wrong_option_2')}
               placeholder="حركة قصيرة" dir="rtl" />
           </div>
@@ -405,8 +405,8 @@ function WordManager({ user }) {
               <tr>
                 <th style={S.th}>الصوت</th>
                 <th style={S.th}>الصحيح</th>
-                <th style={S.th}>خاطئ ١</th>
-                <th style={S.th}>خاطئ ٢</th>
+                <th style={S.th}>خاطئ 1</th>
+                <th style={S.th}>خاطئ 2</th>
                 <th style={S.th}>القاعدة</th>
                 <th style={S.th}>إجراءات</th>
               </tr>

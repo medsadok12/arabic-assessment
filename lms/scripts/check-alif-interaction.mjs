@@ -81,6 +81,12 @@ async function exercise({assets,read}, audience, practice) {
       await toggle('t100');
     } else {
       check(!!find('[data-do="guide"]') === teacher, 'guide');
+      for (let n=1;n<=4;n++) {
+        const button=find('.dialogueTurns4 [data-voice="d'+n+'"]');
+        const prefix=n+' · ';
+        check(button?.querySelector('span')?.textContent.startsWith(prefix)
+          && button.title.includes(prefix) && button.getAttribute('aria-label')?.includes(prefix), 'turn label '+n);
+      }
       for (const key of ['t2','dialogue','d1','d2','d3','d4']) await toggle(key);
       const sequence = JSON.parse(run('JSON.stringify(steps.map(s=>[s.idx,s.rounds]))'));
       let count=0;

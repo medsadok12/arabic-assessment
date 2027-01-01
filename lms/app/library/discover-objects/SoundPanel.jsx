@@ -6,7 +6,7 @@ export default function SoundPanel({ value, onChange, onPreview, onStop, MediaFi
   const patch = fields => onChange({ ...sounds, ...fields });
   return <details className="de-panel" open>
     <summary>الأصوات والموسيقى — تحكم كامل</summary>
-    <p>٨ ألحان خلفية و٨ ألحان نجاح، أو ارفع ملفاتك الخاصة. تتوقف الخلفية أثناء نطق الكلمة والدليل والنجاح حتى تُسمع بوضوح. تبدأ الموسيقى بعد أول تفاعل للطالب.</p>
+    <p>8 ألحان خلفية و8 ألحان نجاح، أو ارفع ملفاتك الخاصة. تتوقف الخلفية أثناء نطق الكلمة والدليل والنجاح حتى تُسمع بوضوح. تبدأ الموسيقى بعد أول تفاعل للطالب.</p>
     <div className="de-grid">
       <div>
         <label htmlFor="de-sound-background">موسيقى خلفية التدريب</label><select id="de-sound-background" value={sounds.background} onChange={e => patch({ background: e.target.value })}>

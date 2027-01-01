@@ -252,7 +252,7 @@ export default function ScenesManage() {
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img src={s.image_url} alt="" loading="lazy" />
                         {!s.is_active ? <span className="wa-badge muted">🙈 مخفي</span>
-                          : scheduled ? <span className="wa-badge">🕒 يظهر {new Date(s.publish_at).toLocaleDateString('ar', { weekday: 'long', day: 'numeric', month: 'long' })}</span>
+                          : scheduled ? <span className="wa-badge">🕒 يظهر {new Date(s.publish_at).toLocaleDateString('ar-u-nu-latn', { weekday: 'long', day: 'numeric', month: 'long' })}</span>
                           : <span className="wa-badge ok">👁️ ظاهر</span>}
                       </div>
                       <div className="sm-body">

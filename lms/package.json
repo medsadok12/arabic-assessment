@@ -3,6 +3,9 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
+    "check:digits": "node scripts/check-display-digits.mjs",
+    "prebuild": "npm run check:digits",
+    "prebuild:production": "npm run check:digits",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",

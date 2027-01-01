@@ -2,6 +2,7 @@
    فكل قطعة تُلبس أو تُلوَّن فوراً بلا ملفات نماذج ثقيلة، ويبقى خفيفاً على الجوال والآيباد.
    يُحمَّل كسولاً من components/HeroAvatar3D.jsx فلا يثقل three.js بقية الصفحات. */
 import * as T from 'three';
+import { displayNumber } from './display-number';
 import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { HAIR_C, HIJAB_C, CLOTH_C, PANTS_C, SHOE_C, CHARACTERS, normalizeLook, charOf } from './hero-catalog';
 
@@ -1390,8 +1391,8 @@ export function createHeroStage(canvas, { look, interactive = true, onTap, level
         x.lineWidth = 10; x.strokeStyle = '#E8B84B'; x.beginPath(); x.roundRect(24, 24, W - 48, H - 48, 36); x.stroke();
         const ui = cssFont('--font-cairo', 'Cairo, sans-serif'), story = cssFont('--font-naskh', '"Noto Naskh Arabic", serif');
         x.direction = 'rtl'; x.textAlign = 'center'; x.fillStyle = '#1A2B4A';
-        x.font = `900 46px ${ui}`; x.fillText(`⭐ ${title} ⭐`, W / 2, H + 52);
-        x.fillStyle = '#7C5CD9'; x.font = `700 40px ${story}`; x.fillText(name, W / 2, H + 115);
+        x.font = `900 46px ${ui}`; x.fillText(`⭐ ${displayNumber(title)} ⭐`, W / 2, H + 52);
+        x.fillStyle = '#7C5CD9'; x.font = `700 40px ${story}`; x.fillText(displayNumber(name), W / 2, H + 115);
         return out.toDataURL('image/png');
       } catch { return null; } finally {
         camera.aspect = saved.aspect; camera.fov = saved.fov; camera.updateProjectionMatrix();

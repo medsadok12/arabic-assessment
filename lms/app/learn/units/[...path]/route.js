@@ -20,6 +20,7 @@ import { createAdminClient } from '../../../../lib/supabase-admin';
 import { getUnitAccess } from '../../../../lib/unit-access';
 import { resolveUnitResource, unitHeaders, unitResponse as sendUnit } from '../../../../lib/unit-resource';
 import { attachUnitComments } from '../../../../lib/unit-comment-delivery.mjs';
+import { attachUnitDigits } from '../../../../lib/unit-display-digits.mjs';
 import { boardVersion } from '../../../../lib/greetings-writing-attempts.mjs';
 import { introductionsDelivery } from '../../../../lib/introductions-delivery.mjs';
 import { mimBoardVersion } from '../../../../lib/mim-attempts.mjs';
@@ -103,10 +104,12 @@ export async function GET(request, { params }) {
     }
     return new Response(null,{status,headers:unitHeaders});
   }
-  // Decorate the final staff response only. Keep cached bytes, films and learners untouched.
-  const unitResponse = (req, file, bytes) => sendUnit(req, file, attachUnitComments(
-    file.name, bytes, new URL(req.url).searchParams, audience
-  ));
+  // Unit HTML runs outside the Next layout. Decorate the selected edition
+  // before calculating response lengths and ranges, never the cached bytes.
+  const unitResponse = (req, file, bytes) => {
+    const page = attachUnitComments(file.name, bytes, new URL(req.url).searchParams, audience);
+    return sendUnit(req, file, attachUnitDigits(file.name, page));
+  };
   const resource = resolveUnitResource(assets,params.path,audience);
   if (!resource) return new Response(null,{status:404,headers:unitHeaders});
   if (resource.redirect) return redirectTo(resource.redirect + new URL(request.url).search);

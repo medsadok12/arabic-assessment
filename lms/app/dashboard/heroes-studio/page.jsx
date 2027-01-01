@@ -400,7 +400,7 @@ export default function HeroesStudio() {
                 {group(SLOT_LABEL.back, tiles('back'))}
               </>}
               {tab === 'magic' && <>
-                {group(SLOT_LABEL.aura, tiles('aura'), `هَالَةُ الْحُرُوفِ تُدِيرُ حَوْلَ بَطَلِكَ الْحُرُوفَ الَّتِي أَتْقَنْتَهَا: ${d.letters.length} مِنْ ٢٨`)}
+                {group(SLOT_LABEL.aura, tiles('aura'), `هَالَةُ الْحُرُوفِ تُدِيرُ حَوْلَ بَطَلِكَ الْحُرُوفَ الَّتِي أَتْقَنْتَهَا: ${d.letters.length} مِنْ 28`)}
                 {group('رَفِيقِي', <>
                   {tiles('pet')}
                   {look.pet === 'egg' && !d.egg.hatched && (

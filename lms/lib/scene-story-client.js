@@ -80,5 +80,5 @@ export function timeAgo(iso) {
   const d = Math.round(h / 24);
   if (d <= 1) return 'أمس';
   if (d < 30) return `قبل ${d} أيام`;
-  return new Date(t).toLocaleDateString('ar', { day: 'numeric', month: 'long' });
+  return new Date(t).toLocaleDateString('ar-u-nu-latn', { day: 'numeric', month: 'long' });
 }

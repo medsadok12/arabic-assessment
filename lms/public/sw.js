@@ -1,4 +1,4 @@
-const CACHE = 'aarem-v22';
+const CACHE = 'aarem-v23';
 
 const PRECACHE = [
   '/',

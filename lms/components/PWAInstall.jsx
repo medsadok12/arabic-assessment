@@ -285,9 +285,9 @@ export default function PWAInstall() {
               {isIOS ? (
                 <div style={{ background: '#f8fafc', borderRadius: 12, padding: '14px 16px', marginBottom: 16, border: '1.5px solid #e2e8f0' }}>
                   <div style={{ fontSize: '.85rem', color: '#334155', lineHeight: 1.8 }}>
-                    <div>١. اضغط زر <strong>المشاركة</strong> <span style={{ fontSize: '1.1rem' }}>⬆️</span> أسفل الشاشة</div>
-                    <div>٢. اختر <strong>"إضافة إلى الشاشة الرئيسية"</strong></div>
-                    <div>٣. اضغط <strong>إضافة</strong> في الأعلى</div>
+                    <div>1. اضغط زر <strong>المشاركة</strong> <span style={{ fontSize: '1.1rem' }}>⬆️</span> أسفل الشاشة</div>
+                    <div>2. اختر <strong>"إضافة إلى الشاشة الرئيسية"</strong></div>
+                    <div>3. اضغط <strong>إضافة</strong> في الأعلى</div>
                   </div>
                 </div>
               ) : (

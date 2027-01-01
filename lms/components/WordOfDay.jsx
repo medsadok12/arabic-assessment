@@ -128,7 +128,7 @@ export default function WordOfDay() {
             background: '#E8B84B', borderRadius: 99, padding: '3px 12px',
             animation: 'wodPop .4s ease',
           }}>
-            +٣ ⭐
+            +3 ⭐
           </span>
         )}
       </div>

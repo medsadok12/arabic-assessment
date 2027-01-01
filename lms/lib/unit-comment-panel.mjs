@@ -126,19 +126,22 @@ export function mountUnitComments({
       </a>
     </aside>`;
   const $ = id => root.getElementById(id);
+  // The lesson's observer cannot reach this shadow root. Keep drafts and
+  // request payloads intact and format only the text presented to staff.
+  const digits = text => String(text ?? '').replace(/[\u0660-\u0669\u06f0-\u06f9]/g, n => String(n.charCodeAt(0) % 16));
   const toggle = $('toggle'), panel = $('panel'), field = $('body'), submit = $('submit');
   $('archive').href = archive;
   if (preview) {
     $('preview').hidden = false;
-    $('preview').textContent = preview === true ? 'معاينة تجريبية. تُحفظ التعليقات في هذا المتصفّح فقط.' : preview;
+    $('preview').textContent = preview === true ? 'معاينة تجريبية. تُحفظ التعليقات في هذا المتصفّح فقط.' : digits(preview);
     $('hint').querySelector('span').textContent = 'اكتب عن التدريب فقط، وتجنّب ذكر أسماء الطلاب أو بياناتهم الشخصية.';
   }
   document.body.append(host);
 
   const format = new Intl.DateTimeFormat('ar-QA-u-nu-latn', {
+    numberingSystem: 'latn',
     timeZone: 'Asia/Qatar', year: 'numeric', month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit',
   });
-  const digits = text => String(text || '').replace(/[٠-٩۰-۹]/g, n => String(n.charCodeAt(0) % 16));
   const drafts = new Map();
   let active = null, reading = null, cursor = null, rows = [], stopped = false;
   let owner = '', verified = false, away = document.hidden;
@@ -176,14 +179,14 @@ export function mountUnitComments({
       info.className = 'bar';
       const author = document.createElement('bdi');
       author.style.fontWeight = '700';
-      author.textContent = row.author;
+      author.textContent = digits(row.author);
       const time = document.createElement('time');
       time.dateTime = row.createdAt;
       time.textContent = format.format(new Date(row.createdAt));
       info.append(author, time);
       const body = document.createElement('p');
       body.dir = 'auto';
-      body.textContent = row.body;
+      body.textContent = digits(row.body);
       item.append(info, body);
       return item;
     }));

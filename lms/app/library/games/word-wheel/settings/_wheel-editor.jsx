@@ -26,7 +26,7 @@ const HELP_KEYS = {
   complete:  ['hints_enabled', 'hints_limit', 'max_attempts', 'instant_check', 'shuffle_words', 'show_card', 'card_seconds'],
   challenge: ['hints_enabled', 'hints_limit', 'show_card', 'card_seconds'],
 };
-const NAME_HINT = { picture: '🐾 حيوانات الغابة', complete: '🧩 أكمل الحرف الناقص', challenge: '🟢 مبتدئ ٦' };
+const NAME_HINT = { picture: '🐾 حيوانات الغابة', complete: '🧩 أكمل الحرف الناقص', challenge: '🟢 مبتدئ 6' };
 
 const pick = (obj, keys) => Object.fromEntries(keys.filter(k => obj[k] !== undefined).map(k => [k, obj[k]]));
 

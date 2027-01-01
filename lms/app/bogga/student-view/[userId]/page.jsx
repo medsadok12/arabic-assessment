@@ -254,10 +254,10 @@ export default async function StudentViewPage({ params }) {
             color: '#fff', borderRadius: 16, padding: '14px 20px',
             textAlign: 'center', minWidth: 130,
           }}>
-            <div style={{ fontSize: '1.8rem', fontWeight: 900, lineHeight: 1 }}>{balance.toLocaleString()}</div>
+            <div style={{ fontSize: '1.8rem', fontWeight: 900, lineHeight: 1 }}>{balance.toLocaleString('en-US')}</div>
             <div style={{ fontSize: '.72rem', opacity: .85, marginTop: 2 }}>⭐ رصيد النقاط</div>
             <div style={{ fontSize: '.7rem', opacity: .7, marginTop: 4 }}>
-              إجمالي مكتسب: {earned.toLocaleString()}
+              إجمالي مكتسب: {earned.toLocaleString('en-US')}
             </div>
             <div style={{ fontSize: '.75rem', fontWeight: 800, marginTop: 6,
               background: 'rgba(255,255,255,.2)', borderRadius: 99, padding: '2px 8px' }}>
@@ -354,7 +354,7 @@ export default async function StudentViewPage({ params }) {
                   🎁 القطع المملوكة: <strong>{ownedCount}</strong> / 6
                 </div>
                 <div style={{ fontSize: '.82rem', color: '#475569', marginBottom: 8 }}>
-                  ⭐ المستوى: <strong>{LEVEL_NAMES[lvlIdx]}</strong> ({earned.toLocaleString()} / {(lvlIdx+1)*1000} نقطة)
+                  ⭐ المستوى: <strong>{LEVEL_NAMES[lvlIdx]}</strong> ({earned.toLocaleString('en-US')} / {(lvlIdx+1)*1000} نقطة)
                 </div>
                 {/* mini progress bar */}
                 <div style={{ height: 6, background: '#f1f5f9', borderRadius: 99, overflow: 'hidden' }}>

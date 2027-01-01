@@ -1,3 +1,4 @@
+import { displayNumber } from './display-number';
 import { parseDocument, plainText, wrapText } from './curriculum-format';
 
 export async function downloadCurriculumPdf(documents) {
@@ -39,7 +40,7 @@ export async function downloadCurriculumPdf(documents) {
       const lineHeight=heading?34:27;
       const color=heading?'#1a2b4a':'#202a38';
       ctx.font=font;
-      const text=(block.kind==='bullet'?'• ':'')+plainText(block.text);
+      const text=(block.kind==='bullet'?'• ':'')+displayNumber(plainText(block.text));
       const lines=wrapText(text,s=>ctx.measureText(s).width,W-2*M);
       if(heading && y+lineHeight*(lines.length+2)>H-52){await finishPage();newPage();}
       for(const line of lines){

@@ -1,6 +1,7 @@
 'use client';
 import { useRef, useState } from 'react';
 import WheelSVG from '../../../../components/WordWheelSVG';
+import { displayNumber } from '../../../../lib/display-number';
 import { cardFor } from '../../../../lib/word-wheel';
 import { WordCard, WordVisual, goodMsg, tryMsg } from './_ui';
 
@@ -136,8 +137,9 @@ export default function WordRound({ wheel, cards, voice, pointsPerWord, onAward,
 
   // التلميح النصي: تلميح المعلم (مع عدد الحروف إن لم يذكره)، وإلا الشرح، وإلا عدد الحروف
   const count = `من ${n} حروف`;
-  const hintText = info.hint ? (/[0-9٠-٩]/.test(info.hint) ? info.hint : `${info.hint} — ${count}`)
-    : info.definition ? `${info.definition} — ${count}` : `كلمة ${count} ${info.emoji || ''}`;
+  const hint = displayNumber(info.hint);
+  const hintText = hint ? (/[0-9]/.test(hint) ? hint : `${hint} — ${count}`)
+    : info.definition ? `${displayNumber(info.definition)} — ${count}` : `كلمة ${count} ${info.emoji || ''}`;
   const showPicture = style === 'picture' && (info.image_url || info.emoji);
   const nextPos = filled.indexOf(null);
   const done = status !== 'play';
@@ -146,7 +148,7 @@ export default function WordRound({ wheel, cards, voice, pointsPerWord, onAward,
     <div className="ww-wrap">
       <div className="ww-top">
         <button type="button" className="ww-back" onClick={onExit}>→ العجلات</button>
-        <div className="ww-top-title">{wheel.name}</div>
+        <div className="ww-top-title">{displayNumber(wheel.name)}</div>
         <span className="ww-pill">{idx + 1}/{order.length}</span>
       </div>
       <div className="ww-dots" aria-hidden="true">

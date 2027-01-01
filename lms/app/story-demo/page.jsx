@@ -57,7 +57,7 @@ export default function StoryDemo() {
       .story-demo .done{background:#eef8ed;border-radius:18px;padding:22px;margin-top:18px;text-align:center}.story-demo small{display:block;margin-top:18px;color:#64766e;line-height:1.8}
       @media(max-width:520px){.story-demo .copy{padding:18px}.story-demo{padding:16px 10px}.story-demo nav button{padding:10px 16px}}
     `}</style>
-    <div className="shell"><header><Link href="/">أكاديمية عارم</Link><span className="tag">نموذج قصة تفاعلية · ٧ سنوات</span></header>
+    <div className="shell"><header><Link href="/">أكاديمية عارم</Link><span className="tag">نموذج قصة تفاعلية · 7 سنوات</span></header>
       <progress max={pages.length} value={page+1} aria-label="التقدم في القصة"/>
       <article><img className="story-illustration" src="/stories/faheem-runaway-letter-generated.png" alt="مشاهد قصة فهيم والحرف الهارب — صورة قصصية مولّدة" fetchPriority="high"/><div className="copy"><span className="tag">{chapter}</span><h1>{title}</h1><p>{text}</p>
         {page === 3 && <section aria-label="اختيار الحرف"><div className="choices">{['ت', 'ب', 'ن'].map(letter => <button key={letter} aria-label={`حرف ${letter}`} aria-pressed={answer === letter} onClick={() => { setAnswer(letter); if (letter === 'ب') setSolved(true); }} disabled={solved}>{letter}</button>)}</div><p className="feedback" role="status">{solved ? 'أَحْسَنْتَ! ب + اب = بَابٌ. لِنُكْمِلِ الْقِصَّةَ!' : answer ? 'حَاوِلْ مَرَّةً أُخْرَى. ابْحَثْ عَنِ الْحَرْفِ ذِي النُّقْطَةِ الْوَاحِدَةِ تَحْتَهُ.' : 'اخْتَرِ الْحَرْفَ الْمُنَاسِبَ.'}</p></section>}

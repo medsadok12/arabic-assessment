@@ -2121,7 +2121,7 @@ button { font-family: 'Tajawal', sans-serif; cursor: pointer; border: none; }
 
 .lc-option:hover { border-color: #a090d0; background: #f4f2ff; }
 
-/* شارة الرتبة (١ ٢ ٣) — تظهر فوق الزر عند الاختيار */
+/* شارة الرتبة (1 2 3) — تظهر فوق الزر عند الاختيار */
 .lc-rank-badge {
   position: absolute;
   top: -10px;

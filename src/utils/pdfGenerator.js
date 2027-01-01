@@ -2,6 +2,7 @@
 // ديناميكياً داخل generateAssessmentPDF نفسها بدل استيراد ثابت هنا — بهذا
 // لا تُحمَّلان إطلاقاً إلا عند إنشاء تقرير فعلي (نهاية التقييم)، لا ضمن
 // الحزمة الرئيسية التي يُحمِّلها كل طفل فور فتح التطبيق.
+import { installDisplayDigits } from '../../lms/lib/display-digits.mjs';
 import { LEVELS, SKILLS, questionsBank } from '../data/questions.js';
 import { getGradeInfo } from './scoring.js';
 
@@ -371,6 +372,8 @@ export async function generateAssessmentPDF(studentInfo, scores, finalLevel, all
     </div>
   `;
 
+  // Normalize before measuring the PDF. The original answers and recording URLs stay intact.
+  installDisplayDigits(el, undefined, false);
   document.body.appendChild(el);
   await new Promise(r => setTimeout(r, 400));
 

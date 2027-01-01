@@ -4,6 +4,8 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "check:digits": "node lms/scripts/check-display-digits.mjs --assessment",
+    "prebuild": "npm run check:digits",
     "dev": "vite",
     "build": "vite build",
     "lint": "eslint .",

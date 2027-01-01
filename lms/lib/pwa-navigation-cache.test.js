@@ -6,7 +6,7 @@ const source=readFileSync(new URL('../public/sw.js',import.meta.url),'utf8');
 function worker(cached,fresh=new Response('new deployment')){
  const handlers={},put=vi.fn(),remove=vi.fn(async()=>true);
  const cache={addAll:vi.fn(async()=>{}),put};
- const caches={match:vi.fn(async()=>cached),open:vi.fn(async()=>cache),keys:vi.fn(async()=>['aarem-v19','aarem-v20','aarem-v21','aarem-v22','learning-downloads']),delete:remove};
+ const caches={match:vi.fn(async()=>cached),open:vi.fn(async()=>cache),keys:vi.fn(async()=>['aarem-v19','aarem-v20','aarem-v21','aarem-v22','aarem-v23','learning-downloads']),delete:remove};
  const fetch=vi.fn(async()=>fresh),self={addEventListener:(type,fn)=>{handlers[type]=fn},skipWaiting:vi.fn(),clients:{claim:vi.fn()}};
  runInNewContext(source,{self,caches,fetch,URL,Response});
  function request(path,{headers={},mode='cors',destination='',method='GET'}={}){
@@ -50,6 +50,6 @@ describe('الانتقال بين صفحات التطبيق بعد نشر إصد
  });
  it('يحذف كاش التطبيق القديم فقط عند تفعيل النسخة الجديدة',async()=>{
   const w=worker();let done;w.handlers.activate({waitUntil:promise=>{done=promise}});await done;
-  expect(w.remove.mock.calls.map(([key])=>key)).toEqual(['aarem-v19','aarem-v20','aarem-v21']);expect(w.remove).not.toHaveBeenCalledWith('learning-downloads');
+  expect(w.remove.mock.calls.map(([key])=>key)).toEqual(['aarem-v19','aarem-v20','aarem-v21','aarem-v22']);expect(w.remove).not.toHaveBeenCalledWith('learning-downloads');
  });
 });

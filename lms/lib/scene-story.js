@@ -63,7 +63,7 @@ const TASHKEEL_RE = /[ً-ْٰـ]/g;
 export const plainArabic = (t) => String(t || '').replace(TASHKEEL_RE, '');
 
 export function countWords(text) {
-  return (plainArabic(text).match(/[ء-ي٠-٩A-Za-z0-9]+/g) || []).length;
+  return (plainArabic(text).match(/[ء-ي\u0660-\u0669A-Za-z0-9]+/g) || []).length;
 }
 
 /* تمييز العدد: 3–10 كلمات، وما عداها كلمة (11 كلمة، 40 كلمة) */

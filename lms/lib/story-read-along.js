@@ -8,8 +8,8 @@ export function normalizeReadAlongWord(value) {
     .replace(/[\u0610-\u061a\u064b-\u065f\u0670\u06d6-\u06ed\u0640]/gu, '')
     .replace(/[أإآٱ]/gu, 'ا')
     .replace(/ى/gu, 'ي')
-    .replace(/[٠-٩]/gu, digit => String(digit.charCodeAt(0) - 0x660))
-    .replace(/[۰-۹]/gu, digit => String(digit.charCodeAt(0) - 0x6f0))
+    .replace(/[\u0660-\u0669]/gu, digit => String(digit.charCodeAt(0) - 0x660))
+    .replace(/[\u06f0-\u06f9]/gu, digit => String(digit.charCodeAt(0) - 0x6f0))
     .replace(/[^\p{L}\p{N}]/gu, '')
     .toLowerCase();
 }

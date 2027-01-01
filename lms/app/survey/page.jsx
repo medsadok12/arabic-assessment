@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { displayNumber } from '../../lib/display-number';
 
 // نُقلت هذه الاستبانة من assessment.aarem.net/?survey=1 (تطبيق Vite منفصل)
 // إلى www.aarem.net/survey (هنا، داخل تطبيق الـLMS الفعلي) — طلب صريح من
@@ -11,16 +12,6 @@ import { useState } from 'react';
 // مهلة طلب الإرسال — تمنع بقاء الزر عالقاً على "جارٍ الإرسال..." إلى ما لا
 // نهاية عند اتصال معلّق (لا استجابة، لا خطأ صريح من الشبكة).
 const SUBMIT_TIMEOUT_MS = 15000;
-
-// تطبيع الأرقام العربية/الهندية (٠-٩) والفارسية الممتدة (۰-۹) إلى أرقام
-// لاتينية — لوحات مفاتيح كثيرة لدى أولياء الأمور تكتب هذه الأرقام افتراضياً،
-// فكانت تُفشِل تحقق رقم الواتساب بصمت (regex يقبل [0-9] فقط).
-function normalizeDigits(str) {
-  return str.replace(/[٠-٩۰-۹]/g, d => {
-    const code = d.charCodeAt(0);
-    return String(code >= 0x06F0 ? code - 0x06F0 : code - 0x0660);
-  });
-}
 
 // لوحة الألوان الرسمية لأكاديمية عارم (القسم 2.1 من CLAUDE.md) — لا ألوان
 // خارجها. الذهبي للاختيار/الأزرار الأساسية (القاعدة الذهبية للزر، 2.2)،
@@ -420,7 +411,7 @@ export default function SurveyPage() {
                 autoComplete="tel"
                 placeholder="مثال: 966500000000+"
                 value={answers.whatsappNumber}
-                onChange={e => setField('whatsappNumber', normalizeDigits(e.target.value))}
+                onChange={e => setField('whatsappNumber', displayNumber(e.target.value))}
               />
             </div>
 

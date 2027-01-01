@@ -138,7 +138,7 @@
     P.forEach(function (p, idx) {
       var c = (progress.magic.revealed[idx] || []).length;
       var done = c === PIECES_PER_PIC;
-      var thumb = done ? (p.img ? '<span class="gi-emo gi-img" style="background-image:url(\'' + p.img + '\')"></span>' : '<span class="gi-emo">' + p.emoji + '</span>') : '<span class="gi-emo">🔒</span>';
+      var thumb = done ? (p.img ? '<span class="gi-emo gi-img" style="background-image:url(\'' + p.img + '\')"></span>' : '<span class="gi-emo">' + esc(displayDigits(p.emoji)) + '</span>') : '<span class="gi-emo">🔒</span>';
       gal += '<button class="gal-item' + (idx === sel ? ' sel' : '') + (c === PIECES_PER_PIC ? ' done' : '') + '" data-pic="' + idx + '">' + thumb + '<span class="gi-n">' + c + '/30</span></button>';
     });
     var cells = '';
@@ -149,9 +149,9 @@
     $('magic-card').innerHTML =
       '<div class="magic-avail">⭐ لديك <b>' + avail + '</b> قطعة جاهزة — اضغط مربّعاً لكشفه!</div>' +
       '<div class="gallery">' + gal + '</div>' +
-      '<div class="magic-head"><div class="mh-name">' + pic.emoji + ' ' + pic.name + (revCount === PIECES_PER_PIC ? ' 🏆' : '') + '</div><div class="mh-pts">' + revCount + '/30 — ' + pct + '%</div></div>' +
+      '<div class="magic-head"><div class="mh-name">' + esc(displayDigits(pic.emoji)) + ' ' + esc(displayDigits(pic.name)) + (revCount === PIECES_PER_PIC ? ' 🏆' : '') + '</div><div class="mh-pts">' + revCount + '/30 — ' + pct + '%</div></div>' +
       '<div class="mp-bar"><i style="width:' + pct + '%"></i></div>' +
-      '<div class="magic-pic" style="' + (pic.img ? "background-image:url('" + pic.img + "');background-size:cover;background-position:center" : 'background:' + pic.bg) + '">' + (pic.img ? '' : '<div class="magic-emoji">' + pic.emoji + '</div>') + '<div class="magic-grid">' + cells + '</div></div>' +
+      '<div class="magic-pic" style="' + (pic.img ? "background-image:url('" + pic.img + "');background-size:cover;background-position:center" : 'background:' + pic.bg) + '">' + (pic.img ? '' : '<div class="magic-emoji">' + esc(displayDigits(pic.emoji)) + '</div>') + '<div class="magic-grid">' + cells + '</div></div>' +
       '<div class="magic-foot">' + (revCount === PIECES_PER_PIC ? '🎉 اكتملت الصورة! اختر صورة أخرى من الأعلى.' : (avail > 0 ? 'اضغط المربّعات لكشف الصورة ⬆️' : 'اجمع نقاطاً أكثر باللعب لتكشف المزيد!')) + '</div>' +
       ((avail <= 0 && revCount < PIECES_PER_PIC) ? '<button class="btn btn-primary" id="magic-play" style="width:100%;margin-top:6px">🎮 العب لتكسب قطعاً</button>' : '');
 
@@ -524,7 +524,7 @@
 
   /* ---------- الرئيسية ---------- */
   function renderHome() {
-    var sub = $('home-sub'); if (sub) sub.textContent = studentName() ? ('أهلاً ' + studentName() + '! 👋 اختر ما تريد تعلّمه') : 'اختر ما تريد تعلّمه';
+    var sub = $('home-sub'); if (sub) sub.textContent = studentName() ? ('أهلاً ' + displayDigits(studentName()) + '! 👋 اختر ما تريد تعلّمه') : 'اختر ما تريد تعلّمه';
     var lvl = playerLevel(), prog = levelProgress();
     $('level-card').innerHTML =
       '<div class="lc-top"><span class="lc-lvl">⭐ المستوى ' + lvl + '</span><span class="lc-title">' + levelTitle(lvl) + '</span></div>' +
@@ -543,7 +543,7 @@
     var pz = $('puzzles-stars'); if (pz) pz.textContent = '⭐ ' + (progress.puzzles.stars || 0) + '/3';
     var P0 = pics(), selIdx = Math.min(progress.magic.selected || 0, P0.length - 1);
     var avail = magicAvailable(), selPic = P0[selIdx], selCount = picRevealed(selIdx).length;
-    var mb = $('magic-banner'); if (mb) { mb.innerHTML = '<span class="mb-ic">🧩</span><span class="mb-tx"><b>الأحجية السحرية</b><small>' + (avail > 0 ? ('🎁 ' + avail + ' قطعة جاهزة للكشف!') : (selCount + '/30 · ' + selPic.name)) + '</small></span><span class="mb-go">←</span>'; mb.style.display = adminVisible('magic') ? '' : 'none'; }
+    var mb = $('magic-banner'); if (mb) { mb.innerHTML = '<span class="mb-ic">🧩</span><span class="mb-tx"><b>الأحجية السحرية</b><small>' + (avail > 0 ? ('🎁 ' + avail + ' قطعة جاهزة للكشف!') : (selCount + '/30 · ' + esc(displayDigits(selPic.name)))) + '</small></span><span class="mb-go">←</span>'; mb.style.display = adminVisible('magic') ? '' : 'none'; }
     var tp = $('tile-patterns'); if (tp) tp.style.display = adminVisible('pattern') ? '' : 'none';
     var tu = $('tile-puzzles'); if (tu) tu.style.display = adminVisible('puzzle') ? '' : 'none';
     var tbl = $('tile-table'); if (tbl) tbl.style.display = '';
@@ -603,6 +603,9 @@
   function adminLogin(email, pwd) { if (email && email.trim().toLowerCase() === adminEmail().trim().toLowerCase() && ('' + pwd) === adminPassword()) { try { localStorage.setItem(ADMIN_KEY, email.trim()); } catch (e) {} return true; } return false; }
   function adminLogout() { try { localStorage.removeItem(ADMIN_KEY); } catch (e) {} }
   function cfg(k, def) { return (progress.admin.cfg && progress.admin.cfg[k] != null) ? progress.admin.cfg[k] : def; }
+  function displayDigits(text) {
+    return String(text).replace(/[\u0660-\u0669\u06f0-\u06f9]/g, function (d) { return String(d.charCodeAt(0) % 16); });
+  }
   function studentName() { return (progress.admin && progress.admin.studentName) || ''; }
   function pics() { return (progress.admin.pictures && progress.admin.pictures.length) ? progress.admin.pictures : PICTURES; }
   function ensurePics() { if (!progress.admin.pictures || !progress.admin.pictures.length) progress.admin.pictures = PICTURES.map(function (p) { return { emoji: p.emoji, name: p.name, bg: p.bg }; }); return progress.admin.pictures; }
@@ -683,7 +686,7 @@
     var stats2 = '<div class="mastery-stats">' + OP_LIST.map(function (op) { return mstat(masteredCount(op) + '/100', OPS[op].name); }).join('') + '</div>';
 
     $('admin-body').innerHTML =
-      '<div class="admin-sec"><h3>👤 حساب الإدارة</h3><div class="setting-row"><span>' + esc(adminEmail()) + '</span></div><div class="admin-btn-row"><button class="ghost-btn dark" id="admin-change-email">✏️ البريد</button><button class="ghost-btn dark" id="admin-change-pass">🔑 كلمة السر</button><button class="ghost-btn dark" id="admin-logout">🚪 خروج</button></div></div>' +
+      '<div class="admin-sec"><h3>👤 حساب الإدارة</h3><div class="setting-row"><span>' + esc(displayDigits(adminEmail())) + '</span></div><div class="admin-btn-row"><button class="ghost-btn dark" id="admin-change-email">✏️ البريد</button><button class="ghost-btn dark" id="admin-change-pass">🔑 كلمة السر</button><button class="ghost-btn dark" id="admin-logout">🚪 خروج</button></div></div>' +
       '<div class="admin-sec"><h3>🧒 اسم الطالب</h3><input id="admin-student-name" class="admin-input" placeholder="اكتب اسم الطالب (اختياري)" value="' + esc(studentName()) + '"></div>' +
       '<div class="admin-sec"><h3>👁️ الأنشطة الظاهرة للطالب</h3>' + toggles + '</div>' +
       '<div class="admin-sec"><h3>🧩 نقاط كشف قطعة الأحجية</h3><div class="ppp-row">' + pppBtns + '</div><h3 style="margin:14px 0 10px">📝 عدد أسئلة الجلسة</h3><div class="ppp-row">' + rlBtns + '</div></div>' +
@@ -713,16 +716,16 @@
 
   /* ---------- جدول الضرب ---------- */
   var TABLE_LEVELS = [
-    { id:  1, label: 'م١ — ١٠ خانات',  count: 10  },
-    { id:  2, label: 'م٢ — ٢٠ خانة',   count: 20  },
-    { id:  3, label: 'م٣ — ٣٠ خانة',   count: 30  },
-    { id:  4, label: 'م٤ — ٤٠ خانة',   count: 40  },
-    { id:  5, label: 'م٥ — ٥٠ خانة',   count: 50  },
-    { id:  6, label: 'م٦ — ٦٠ خانة',   count: 60  },
-    { id:  7, label: 'م٧ — ٧٠ خانة',   count: 70  },
-    { id:  8, label: 'م٨ — ٨٠ خانة',   count: 80  },
-    { id:  9, label: 'م٩ — ٩٠ خانة',   count: 90  },
-    { id: 10, label: '🔥 م١٠ — الكل',   count: 100 }
+    { id:  1, label: 'م1 — 10 خانات',  count: 10  },
+    { id:  2, label: 'م2 — 20 خانة',   count: 20  },
+    { id:  3, label: 'م3 — 30 خانة',   count: 30  },
+    { id:  4, label: 'م4 — 40 خانة',   count: 40  },
+    { id:  5, label: 'م5 — 50 خانة',   count: 50  },
+    { id:  6, label: 'م6 — 60 خانة',   count: 60  },
+    { id:  7, label: 'م7 — 70 خانة',   count: 70  },
+    { id:  8, label: 'م8 — 80 خانة',   count: 80  },
+    { id:  9, label: 'م9 — 90 خانة',   count: 90  },
+    { id: 10, label: '🔥 م10 — الكل',   count: 100 }
   ];
 
   function tblLvlUnlocked(id) { return id === 1 || !!(progress.tableProgress && progress.tableProgress[id - 1]); }

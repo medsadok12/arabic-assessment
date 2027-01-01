@@ -220,7 +220,7 @@ export default function HuroofAdmin({ letters, settings, onSettings, onEdit, onP
                       <div style={{ height: 8, background: '#e2e8f0', borderRadius: 99, overflow: 'hidden', margin: '4px 0' }}>
                         <div style={{ height: '100%', width: `${(s.solved / HUROOF_COUNT) * 100}%`, background: 'linear-gradient(90deg,#E8B84B,#1a7c40)' }} />
                       </div>
-                      <div style={{ fontSize: '.75rem', color: '#64748b' }}>{s.solved} / {HUROOF_COUNT} · آخر حلّ {new Date(s.last_at).toLocaleDateString('ar')}</div>
+                      <div style={{ fontSize: '.75rem', color: '#64748b' }}>{s.solved} / {HUROOF_COUNT} · آخر حلّ {new Date(s.last_at).toLocaleDateString('ar-u-nu-latn')}</div>
                     </div>
                     <button type="button" onClick={() => resetStudent(s)} disabled={busy} style={{ ...BTN_WARN, flexShrink: 0 }}>↺ إعادة ضبط</button>
                   </div>
