@@ -1,6 +1,12 @@
 // Private storage keys only. Keep the learner/staff distinction from level-one.json.
 export const alifAudio = '1/alif/audio/';
 export const recordings = Object.freeze({
+  "clear/p1.wav": "4aa33d0706a75cd91563f1edbcd077b8a21e30db155d09ce66097babf8a622f5",
+  "clear/p2.wav": "d0fcfd3e8bc0cf0c272f5da6be3f39d1526fa760295073341e61375d8688805c",
+  "clear/p3.wav": "1563f931d209e52e99f6cdb050dcc7c773a25596cbef032af4f80809e73a4e33",
+  "clear/p4.wav": "006c7f5e9a0f20b32df21f180b11939cb9517a20890e99651731207db473fe81",
+  "clear/p5.wav": "416c29db5c4fdb177cd5c69d4fa567196cb19cb865924d81614245d76189477b",
+  "clear/p6.wav": "11bc79f176b6ba4ac7c4561088acdbfcd4cdf7f8ecb42adfb848b4289e8f9920",
   "t1.mp3": "7e0d1fbc6e2dfae4b2254a0b80c269f4e21098b5556411308e6826d1c15b50c9",
   "t2.mp3": "7fee75badb03b552fcf95a4e6d1b9aa11380e0d6ac67bfecbf95c3f4ff09b0b0",
   "t3.mp3": "e6a8b51b06a17c72f4f09c0e62309ebbadbf21f8305dec21b49b49fd7c587229",

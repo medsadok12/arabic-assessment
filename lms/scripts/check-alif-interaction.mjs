@@ -97,6 +97,25 @@ async function exercise({assets,read}, audience, practice) {
         }
       }
       check(sequence.length===39 && count===93 && calls.length===6, 'lesson navigation');
+      const orders = [[3,1,2],[6,4,3],[2,5,6]];
+      for (const [round, order] of orders.entries()) {
+        const before=calls.length;
+        run('go(groups[2][3].idx,'+round+',true)');
+        const parts=[...d.querySelectorAll('.parts4 button[data-part]')];
+        const available=()=>d.querySelectorAll('.bank button:enabled').length;
+        check(parts.length===3 && !available() && !active.size && calls.length===before, 'order start '+round);
+        check(find('#prompt button[data-voice]')?.dataset.voice==='t26','separate order prompt');
+        check(!!find('[data-delivered]')===teacher, 'teacher reading option');
+        for (const [i,num] of order.entries()) {
+          const file='clear/p'+num+'.wav', n=calls.length;
+          parts[i].click();
+          const [audio]=active;
+          check(active.size===1 && !audio.loop && recordings[file] &&
+            calls[n]==='/learn/units/1/alif/audio/'+file, 'order clip '+round+'/'+i);
+          audio.onended(); await tick();
+          check(!active.size && calls.length===n+1 && available()===(i===2?3:0), 'one play per click '+round+'/'+i);
+        }
+      }
       run('go(groups[0][0].idx,0,true)');
       const field=find('[data-m176="answer"]');
       check(field && find('[data-m176="record"]'), 'answer controls');
@@ -123,6 +142,6 @@ async function exercise({assets,read}, audience, practice) {
 export async function checkAlifInteraction(ctx) {
   for (const audience of ['learner','teacher']) {
     for (const practice of [false,true]) await exercise(ctx,audience,practice);
-    console.log('Alif DOM verified',audience,'39 exercises, 93 prompts, silent navigation, 4 turns, dialogue, typing, simulated microphone and practice t100');
+    console.log('Alif DOM verified',audience,'39 exercises, 93 prompts, 3 syllable orders, silent navigation, 4 turns, dialogue, typing, simulated microphone and practice t100');
   }
 }

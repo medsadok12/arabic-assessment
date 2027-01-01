@@ -28,6 +28,16 @@ button.loud4 small, .studio80 button.loud4 small{position:absolute;inset:auto -5
 .audioRow4,.listening4,.boardHint{gap:9px 17px;margin:8px auto}
 .listening4{width:fit-content;padding:7px 11px;background:#fff;border:1px solid #dbe2ed;border-radius:19px;margin-bottom:17px}
 [data-delivered]{font:700 .88em/1.5 var(--n);background:#e8f5f1;padding:5px 12px;color:#106257}
+#work .listenParts4{max-width:100%;gap:7px 14px;padding:7px 13px}
+.parts4{display:inline-flex;align-items:center;gap:10px;direction:rtl;flex-wrap:nowrap}
+.parts4 .loud4{--side:44px;margin:0;padding:7px;position:relative}
+.parts4 button.loud4[aria-pressed=false][data-heard]{background:#ebfaf5;color:#056956;border-color:#76c6b1;box-shadow:0 2px #8cd2c1}
+.parts4 .loud4 b{position:absolute;right:-4px;top:-3px;border:1.5px solid white;font:800 12px/17px var(--ui);color:white;background:#583bb8;min-width:19px;border-radius:20px}
+.parts4 [data-heard] b{background:#07785e}
+.parts4 [data-heard]:before{content:"";position:absolute;bottom:-2px;left:0;width:8px;height:4px;border:solid #08745d;border-width:0 0 2px 2px;transform:rotate(-45deg)}
+.parts4 .loud4:focus-visible{outline:3px solid #ba700d;outline-offset:3px}
+@media(max-width:520px){#work .listenParts4{padding:6px 9px;gap:5px 10px}#work .listenParts4 [data-delivered]{padding:4px 7px;font-size:14px}}
+@media(max-height:520px){.parts4 .loud4{--side:38px}#work .listenParts4{padding:3px 10px;margin:1px auto 6px}}
 .checked4{font-size:.83em;color:#007263;gap:4px}
 #work [data-waiting]:disabled{opacity:.63;cursor:default;box-shadow:none}
 .voicedOption4{flex-wrap:nowrap;gap:4px;max-width:100%;min-width:0}
@@ -249,7 +259,9 @@ function decorateStage(){
  case 'discover':
   work.querySelectorAll('.bigExtract>div').forEach((el,i)=>el.insertAdjacentHTML('afterbegin',loud(i?'p6':'noun6',el.textContent)));break;
  case 'contrast':first('.stack',window.sixPairs(r));work.querySelector('.bigExtract')?.remove();work.querySelector('.aWordRead')?.remove();break;
- case 'orderA':if(done)row(model('order'+(r+1)));break;
+ case 'orderA':
+  if(mem.reading||done)row(partButtons4('order'+(r+1)));
+  break;
  case 'joinA':if(done){
    const keys=[['p3','p4'],['p5','p6'],['p1','p2']][r];
    row(keys.map(id=>model(id,trackText[id])).join(''))
@@ -335,13 +347,32 @@ function needsAudio(){
  default:return ''
  }
 }
+function partButtons4(sequence){
+ const title=tr('الْمَقَاطِعُ','Syllables','Syllabes');
+ const controls=trackSequence[sequence].map((clip,i)=>{
+  const name=tr('الْمَقْطَعِ ','Syllable ','Syllabe ')+(i+1);
+  const flags='data-part="'+i+'" data-sequence="'+sequence+'"'+(mem.listened4?.[i]?' data-heard':'');
+  return loud(clip,name,flags).replace(/<small[^>]*>AR<\/small>/,'').replace('</button>','<b aria-hidden="true">'+(i+1)+'</b></button>');
+ }).join('');
+ return '<div dir="rtl" role="group" class="parts4" aria-label="'+title+'">'+controls+'</div>'
+}
+function heardPart4(button){
+ const group=button.dataset.sequence, index=Number(button.dataset.part);
+ if(group!==needsAudio()||trackSequence[group]?.[index]!==button.dataset.voice)return;
+ const listened=mem.listened4??={};
+ listened[index]=true;
+ button.setAttribute('data-heard','');
+ if(trackSequence[group].every((_,i)=>listened[i]))confirmHearing('clip')
+}
 function audioGate(){
  const id=needsAudio();if(!id)return;
  const work=$('#work');
  const s=tr('الْمَسْمُوعُ','Listening','Écoute');
  const played=tr('تَمَّ السَّمَاعُ','Heard','Écouté');
 ` + (staff ? String.raw` const confirmed=tr('أَلْقَيْتُهُ بِنَفْسِي','I read it aloud','J’ai lu à voix haute');
-` : '') + String.raw` work.insertAdjacentHTML('afterbegin','<div class="listening4" lang="'+locale[lang]+'">'+spokenLine(id,s,'data-question')+(mem.heard?'<span class="checked4" role="status">'+icon('tick',17)+played+'</span>'` + (staff ? String.raw`:teacher?'<button type="button" data-delivered>'+confirmed+'</button>'` : '') + String.raw`:'')+'</div>');
+` : '') + String.raw` const split=act.kind==='orderA';
+ const controls=split?partButtons4(id):spokenLine(id,s,'data-question');
+ work.insertAdjacentHTML('afterbegin','<div class="listening4'+(split?' listenParts4':'')+'" lang="'+locale[lang]+'">'+controls+(mem.heard?'<span class="checked4" role="status">'+icon('tick',17)+played+'</span>'` + (staff ? String.raw`:teacher?'<button type="button" data-delivered>'+confirmed+'</button>'` : '') + String.raw`:'')+'</div>');
  if(!mem.heard)work.querySelectorAll('[data-do="alifPick"],[data-do="pick"],[data-do="fpPick"],[data-do="alifStep"]').forEach(el=>{el.disabled=true;el.dataset.waiting=''});
 }
 function confirmHearing(source){
@@ -387,10 +418,11 @@ function confirmHearing(source){
       if(channel!==live||live.round!==mem||!button.isConnected||document.hidden){if(channel===live)stop();return}
       if(n+1<items.length){part(n+1);return}
       stop();
-      if(button.hasAttribute('data-question')&&id===needsAudio())confirmHearing('clip')
+      if(button.hasAttribute('data-part'))heardPart4(button);
+      else if(button.hasAttribute('data-question')&&id===needsAudio())confirmHearing('clip')
     };
     a.onerror=failed;
-    a.src=alifClip(items[n]);
+    a.src=button.hasAttribute('data-part')?'alif/audio/clear/'+id+'.wav?v=3':alifClip(items[n]);
     try{a.play()?.catch(failed)}catch{failed()}
   };
   part(0)
