@@ -42,6 +42,7 @@ export async function verifyAlifPages({assets,read}) {
     }
     check(ids.size===166 && ids.has('dialogue') && ids.has('t100'),'cue count');
     for(const id of ids) for(const fileOf of players) {
+      if (/^p[1-6]$/.test(id)) check(fileOf(id)==='alif/audio/clear/'+id+'.wav','single-syllable file '+id);
       const pair = assets['1/'+fileOf(id)];
       check(pair?.[0] && pair[0] === pair[1], 'shared clip '+id);
     }

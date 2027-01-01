@@ -22,7 +22,8 @@ function once(html, anchor, next) {
 
 // The four reused PCM sources keep their original lossless files.
 const media = `function alifClip(id) {
-  return 'alif/audio/' + id + (['p4','noun1','noun2','r13'].includes(id) ? '.wav' : '.mp3');
+  if (/^p[1-6]$/.test(id)) return 'alif/audio/clear/' + id + '.wav';
+  return 'alif/audio/' + id + (['noun1','noun2','r13'].includes(id) ? '.wav' : '.mp3');
 }`;
 
 function withPractice(html, staff, {practiceRows}) {

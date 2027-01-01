@@ -422,7 +422,7 @@ function confirmHearing(source){
       else if(button.hasAttribute('data-question')&&id===needsAudio())confirmHearing('clip')
     };
     a.onerror=failed;
-    a.src=button.hasAttribute('data-part')?'alif/audio/clear/'+id+'.wav?v=3':alifClip(items[n]);
+    a.src=alifClip(items[n])+(/^p[1-6]$/.test(items[n])?'?v=3':'');
     try{a.play()?.catch(failed)}catch{failed()}
   };
   part(0)

@@ -83,7 +83,7 @@ function promptText(){
  case 'penCompare':sound=lamModel174(act.extra.rows[r][0],cue);break;
  case 'orderL':{
   const row=lamDictation[r];
-  sound=window.Arem174.button(row.key.map(i=>lamKeys174[row.cards[i]]),cue);break
+  sound=window.Arem174.parts(row.key.map(i=>lamKeys174[row.cards[i]]),tr('الْمَقْطَعُ','Syllable','Syllabe'));break
  }
  case 'paint':if(done)sound=lamModel174(paintWords[r]);break;
  case 'point':if(done)sound=lamModel174(where[r]);break;

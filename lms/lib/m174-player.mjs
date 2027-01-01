@@ -16,6 +16,11 @@ export const player = String.raw`<script data-m174-player>
   if(!list.length||list.some(x=>!url(x)))return '';
   return '<button type="button" class="m174-play" data-m174="'+list.join(' ')+'" aria-label="'+name+'" title="'+name+'" aria-pressed="false">'+icon+'</button>';
  }
+ function parts(ids,label){
+  const controls=ids.map((id,i)=>button(id,label+' '+(i+1)).replace('</button>','<b aria-hidden="true" data-ordinal="'+(i+1)+'"></b></button>'));
+  if (controls.some(s=>!s))return '';
+  return '<span class="orderParts" role="group" dir="rtl" aria-label="'+escape(label)+'">'+controls.join('')+'</span>';
+ }
  let current,owner,timer,epoch=0;
  function stop(){
   ++epoch;clearTimeout(timer);
@@ -53,7 +58,7 @@ export const player = String.raw`<script data-m174-player>
   };
   next();
  }
- window.Arem174=Object.freeze({button,url,play,stop});
+ window.Arem174=Object.freeze({button,parts,url,play,stop});
  document.addEventListener('click',event=>{
   const btn=event.composedPath().find(el=>el?.matches?.('button[data-m174]'));
   if(!btn){if(current)stop();return}
@@ -67,6 +72,12 @@ export const player = String.raw`<script data-m174-player>
 })();
 </script>
 <style data-m174-player>
+.orderParts{display:inline-flex;align-items:center;justify-content:center;gap:11px;margin:6px 10px;vertical-align:middle}
+.orderParts button.m174-play{position:relative;flex:none;margin:0;width:44px;height:44px}
+.orderParts b::after{content:attr(data-ordinal)}
+#prompt:has(>.m175-cue)>.orderParts{grid-column:1/-1;justify-self:center}
+.orderParts b{position:absolute;bottom:-5px;left:-5px;border:1px solid #ccc4ee;background:#fff;color:#402e99;border-radius:10px;min-width:18px;font:700 13px/18px Cairo,sans-serif}
+.orderParts button:focus-visible{outline:3px solid #ab5200;outline-offset:3px}
 button.m174-play{display:inline-flex;box-sizing:border-box;align-items:center;justify-content:center;flex:0 0 auto;width:clamp(32px,4.6dvh,42px);height:clamp(32px,4.6dvh,42px);min-width:0;min-height:0;vertical-align:middle;border-radius:50%;padding:2px;border:1px solid #cec5f5;box-shadow:none;background:#f3f0ff;color:#4e36a4;cursor:pointer;touch-action:manipulation}
 button.m174-play svg{width:19px;height:19px;pointer-events:none}
 button.m174-play:is(:hover,:focus-visible){background:#e4ddff;outline:2px solid #7551c6;outline-offset:1px}

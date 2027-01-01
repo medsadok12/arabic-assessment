@@ -189,7 +189,7 @@ function baaTarget(){
 }
 `;
 
-const responses = String.raw`
+const controls = String.raw`
 let view=null,away=false;
 const icons={
  record:'<rect x="9" y="3" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v5m-4 0h8"/>',
@@ -269,7 +269,8 @@ function build(key,personal){
  return {key,area,field,action,dispose,interrupt,language}
 }
 
-// A consent click is never a score or a completed answer. Only mount alongside
+`;
+const responses = controls + String.raw`// A consent click is never a score or a completed answer. Only mount alongside
 // an existing spoken-response action; listening, models, choices and handoffs
 // are excluded even if they happen to share the same outer activity.
 function locate(){
@@ -362,6 +363,12 @@ function watch(){
  refresh()
 }
 `;
+
+// Share the existing in-memory recorder and translated buttons with the other
+// units. Do not ship the first unit's activity selectors or teacher controls.
+export function responseTools(){
+  return {script:[turnRecorder(),common,controls].join('\n'),css:inputStyle};
+}
 
 const targets = new Map([
   ['1/greetings/index.html',1],

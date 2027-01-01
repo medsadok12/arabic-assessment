@@ -251,7 +251,11 @@ const player = String.raw`<script data-m178-baa>
     button.dataset.baaLang = ui;
     if (!/^b\d\d$/.test(id)) button.dataset.baaSecondary='';
     button.setAttribute('aria-pressed','false');
-    const label = ({ ar:'سماع التعليمة', en:'Play instruction in Arabic', fr:'Écouter la consigne en arabe' })[ui];
+    const label = (id === 'b02'
+      ? {ar:'سماع تعليمة التلوين',en:'Play colouring instructions',fr:'Écouter la consigne de coloriage'}
+      : heading.id==='status' && state().current?.mode==='baaPaint'
+        ? {ar:'سماع التلميح',en:'Play hint',fr:'Écouter l’indice'}
+        : {ar:'سماع التعليمة',en:'Play instruction in Arabic',fr:'Écouter la consigne en arabe'})[ui];
     if (ui !== 'ar') button.dataset.ar = '';
     button.setAttribute('aria-label', label);
     button.title = label;

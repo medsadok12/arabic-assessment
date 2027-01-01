@@ -1,3 +1,4 @@
+import { reviewUnit } from '../../../../lib/teaching-review.mjs';
 import { withAlifAssets, isAlifPrint } from '../../../../lib/alif-assets.mjs';
 import { usesAlif, alifDelivery } from '../../../../lib/alif-delivery.mjs';
 import { withM178Assets } from '../../../../lib/m178-assets.mjs';
@@ -107,7 +108,9 @@ export async function GET(request, { params }) {
   // Unit HTML runs outside the Next layout. Decorate the selected edition
   // before calculating response lengths and ranges, never the cached bytes.
   const unitResponse = (req, file, bytes) => {
-    const page = attachUnitComments(file.name, bytes, new URL(req.url).searchParams, audience);
+    const params = new URL(req.url).searchParams;
+    const reviewed = reviewUnit(file.name, bytes, params, audience);
+    const page = attachUnitComments(file.name, reviewed, params, audience);
     return sendUnit(req, file, attachUnitDigits(file.name, page));
   };
   const resource = resolveUnitResource(assets,params.path,audience);

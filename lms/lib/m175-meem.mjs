@@ -157,7 +157,7 @@ const controller = String.raw`<script data-m175-player>
  // Label the existing m174 question control in place. Its source, timing and
  // event handler stay unchanged. No answer text is used in a label.
  function nameQuestion(host,language){
-  const control=host.querySelector('button[data-m174]');
+  const control=host.querySelector('button[data-m174]:not(.orderParts *)');
   if(!control)return;
   const kind=typeof act!=='undefined'?act?.kind:'';
   const name=kind==='length'?['الْمَقْطَعُ','Syllable','Syllabe']:

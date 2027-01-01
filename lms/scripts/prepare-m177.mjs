@@ -21,7 +21,7 @@ function verifyPage(name, original, query) {
   const css = styles[0][0], [script, body] = players[0];
   // Only the two approved blocks from the final audition may be added.
   check(digest(css) === '9f41d3f68cf2de2a91a1f99f8362fc50a5cee6117318648642fff0d44a439ea3', 'style');
-  check(digest(script) === 'f001854ed3103b2a8ff6c43c561d03fafc069f39456be98994bf40898dd41c33', 'player');
+  check(digest(script) === '1c641bbbea920a65c339360c4fa9e0dddcbe7e072f484431045c279d16671e7f', 'player');
   check(current.replace(css + '\n', '').replace(script + '\n', '') === previous, name + ' audience content');
   check(previous.includes('<script data-m174-player>'), name + ' question and model audio');
   if (name === '1/lesson.html') {

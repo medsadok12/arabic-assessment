@@ -265,7 +265,7 @@ const js = String.raw`<script data-m175-player>
    button.lang=language;if(language!=='ar')button.dataset.arabic='ع';
    paint(button,false);host.prepend(button)
   }
-  const model=document.querySelector('#prompt [data-m174]');
+  const model=document.querySelector('#prompt [data-m174]:not(.orderParts *)');
   if(model && typeof act!=='undefined' && act?.kind==='check'){
    const models=document.querySelectorAll('#prompt [data-m174]');
    models.forEach((btn,i)=>{

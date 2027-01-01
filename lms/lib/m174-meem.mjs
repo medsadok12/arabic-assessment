@@ -53,7 +53,7 @@ function m174MeemAudio(){
   break;
  case 'orderM':{
   const row=soundRows[r];
-  cue(row.key.map(i=>row.cards[i]));
+  append($('#prompt'),player.parts(row.key.map(i=>keys[row.cards[i]]),tr('الْمَقْطَعُ','Syllable','Syllabe')));
   if(done)spots();
   break;
  }
